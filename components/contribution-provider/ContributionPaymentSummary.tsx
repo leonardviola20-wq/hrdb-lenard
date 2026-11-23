@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import ScrollableListTable from "@/components/ScrollableListTable";
 
 type Provider = "sss" | "pagibig" | "philhealth";
-type Payment = { applicableMonth: number; applicableYear: number; payDate: string; amountPaid: string };
+type Payment = { applicableMonth: number; applicableYear: number; payDate: string; amountPaid: string; amountDue?: string };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return Boolean(value) && typeof value === "object" && !Array.isArray(value);
@@ -34,11 +34,15 @@ function normalizePayment(
   applicableYear: unknown,
   payDate: unknown,
   amountPaid: unknown,
+  amountDue: unknown,
+  requireAmountDue: boolean,
 ): Payment {
   if (!Number.isInteger(applicableMonth) || Number(applicableMonth) < 1 || Number(applicableMonth) > 12
     || !Number.isInteger(applicableYear) || typeof payDate !== "string" || !payDate
     || (typeof amountPaid !== "string" && typeof amountPaid !== "number")
-    || !Number.isFinite(Number(amountPaid))) {
+    || !Number.isFinite(Number(amountPaid))
+    || (requireAmountDue && (typeof amountDue !== "string" && typeof amountDue !== "number"))
+    || (requireAmountDue && !Number.isFinite(Number(amountDue)))) {
     throw new Error("Contribution payment response is invalid.");
   }
   return {
@@ -46,21 +50,31 @@ function normalizePayment(
     applicableYear: Number(applicableYear),
     payDate,
     amountPaid: String(amountPaid),
+    ...(typeof amountDue === "string" || typeof amountDue === "number" ? { amountDue: String(amountDue) } : {}),
   };
 }
 
-function normalizePayments(value: unknown): Payment[] {
+function normalizePayments(value: unknown, provider: Provider): Payment[] {
   if (!isRecord(value)) throw new Error("Contribution payment response is invalid.");
+  const requireAmountDue = provider === "sss";
 
   if (Array.isArray(value.payments)) {
-    return value.payments.map((payment) => {
+    const payments = value.payments.map((payment) => {
       if (!isRecord(payment)) throw new Error("Contribution payment response is invalid.");
-      return normalizePayment(payment.applicableMonth, payment.applicableYear, payment.payDate, payment.amountPaid);
+      return normalizePayment(
+        payment.applicableMonth,
+        payment.applicableYear,
+        payment.payDate,
+        payment.amountPaid,
+        payment.amountDue,
+        requireAmountDue,
+      );
     });
+    return requireAmountDue ? payments.filter(isFullyPaid) : payments;
   }
 
   if (Array.isArray(value.reports)) {
-    return value.reports.flatMap((report) => {
+    const payments = value.reports.flatMap((report) => {
       if (!isRecord(report)) throw new Error("Contribution payment response is invalid.");
       if (report.payment === null) return [];
       if (!isRecord(report.payment)) throw new Error("Contribution payment response is invalid.");
@@ -69,11 +83,19 @@ function normalizePayments(value: unknown): Payment[] {
         report.applicableYear,
         report.payment.transactionDate,
         report.payment.amountPaid ?? report.amountPaid,
+        report.amountDue,
+        requireAmountDue,
       )];
     });
+    return requireAmountDue ? payments.filter(isFullyPaid) : payments;
   }
 
   throw new Error("Contribution payment response is invalid.");
+}
+
+function isFullyPaid(payment: Payment) {
+  if (payment.amountDue === undefined) throw new Error("Contribution payment response is invalid.");
+  return Number(payment.amountPaid) >= Number(payment.amountDue);
 }
 
 function formatPaymentDate(value: string) {
@@ -106,7 +128,7 @@ export default function ContributionPaymentSummary({
           const message = isRecord(data) && typeof data.error === "string" ? data.error : "";
           throw new Error(message || `Unable to load ${providerLabels[provider]} payments.`);
         }
-        return normalizePayments(data);
+        return normalizePayments(data, provider);
       })
       .then((loadedPayments) => {
         if (!controller.signal.aborted) setResult({ key: requestKey, payments: loadedPayments });
@@ -126,6 +148,10 @@ export default function ContributionPaymentSummary({
   const loading = Boolean(employerId) && result.key !== requestKey;
   const payments = result.key === requestKey ? result.payments ?? [] : [];
   const error = result.key === requestKey ? result.error : "";
+  const hasStatusColumn = provider === "sss";
+  const gridClassName = hasStatusColumn
+    ? "grid grid-cols-[minmax(0,1.2fr)_minmax(0,1.3fr)] sm:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(4.25rem,0.6fr)_minmax(0,1.3fr)]"
+    : "grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]";
 
   return (
     <section aria-labelledby="contribution-payments-heading" className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -150,20 +176,35 @@ export default function ContributionPaymentSummary({
           className="max-h-[65dvh]"
           contentClassName="w-full"
           header={
-            <div role="row" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] bg-white text-xs font-semibold uppercase tracking-wide text-slate-600 shadow-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
+            <div role="row" className={`${gridClassName} bg-white text-xs font-semibold uppercase tracking-wide text-slate-600 shadow-sm`}>
               <div role="columnheader" className="px-4 py-3">Period</div>
               <div role="columnheader" className="hidden px-4 py-3 sm:block">Payment Date</div>
+              {hasStatusColumn && <div role="columnheader" className="hidden px-3 py-3 text-center sm:block">Status</div>}
               <div role="columnheader" className="px-4 py-3 text-right">Amount Paid</div>
             </div>
           }
           rowsClassName="divide-y divide-slate-100"
         >
           {payments.map((payment, index) => (
-            <div key={`${payment.applicableYear}-${payment.applicableMonth}-${payment.payDate}-${index}`} role="row" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] text-sm sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-              <div role="cell" className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">
-                {new Date(payment.applicableYear, payment.applicableMonth - 1).toLocaleString("en", { month: "long", year: "numeric" })}
+            <div key={`${payment.applicableYear}-${payment.applicableMonth}-${payment.payDate}-${index}`} role="row" className={`${gridClassName} text-sm`}>
+              <div role="cell" className="px-4 py-3 font-medium text-slate-900 sm:whitespace-nowrap">
+                <div>
+                  {new Date(payment.applicableYear, payment.applicableMonth - 1).toLocaleString("en", { month: "long", year: "numeric" })}
+                </div>
+                {hasStatusColumn && (
+                  <span className="mt-1 text-[10px] font-semibold text-emerald-800 sm:hidden">
+                    Paid
+                  </span>
+                )}
               </div>
               <div role="cell" className="hidden whitespace-nowrap px-4 py-3 text-slate-700 sm:block">{formatPaymentDate(payment.payDate)}</div>
+              {hasStatusColumn && (
+                <div role="cell" className="hidden px-2 py-3 text-center sm:block">
+                  <span className="text-[10px] font-semibold text-emerald-800 sm:text-xs">
+                    Paid
+                  </span>
+                </div>
+              )}
               <div role="cell" className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums text-slate-900">
                 {Number(payment.amountPaid).toLocaleString("en-PH", { style: "currency", currency: "PHP" })}
               </div>

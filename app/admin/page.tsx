@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { PAGE_ACCESS_OPTIONS, type PageAccessHref } from "@/lib/pageAccess";
 import PageHeader from "@/components/PageHeader";
+import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
 
 type AdminUser = {
   id: number;
@@ -26,6 +27,7 @@ export default function AdminPage() {
   const [deletingUserId, setDeletingUserId] = useState<number | null>(null);
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState("");
+  useAutoDismissNotice(notice, () => setNotice(""));
   const [accessUser, setAccessUser] = useState<AdminUser | null>(null);
   const [confirmDeleteUser, setConfirmDeleteUser] = useState<AdminUser | null>(null);
   const [selectedPages, setSelectedPages] = useState<PageAccessHref[]>([]);
@@ -114,9 +116,10 @@ export default function AdminPage() {
   const savePageAccess = async () => {
     if (!accessUser || selectedPages.length === 0) return;
     setAccessError("");
+    setMessage("");
     try {
       await patchUser(accessUser.id, { accessiblePages: selectedPages });
-      setMessage(`Page access updated for ${accessUser.name || accessUser.username || accessUser.email}. Changes apply at the next sign-in.`);
+      setNotice(`Page access updated for ${accessUser.name || accessUser.username || accessUser.email}. Changes apply at the next sign-in.`);
       setAccessUser(null);
     } catch (error) {
       setAccessError(error instanceof Error ? error.message : "Unable to update page access");

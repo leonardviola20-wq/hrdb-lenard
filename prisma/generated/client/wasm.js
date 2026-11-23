@@ -683,6 +683,89 @@ exports.Prisma.OfficeContactScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.PurchasingCategoryScalarFieldEnum = {
+  id: 'id',
+  categoryNumber: 'categoryNumber',
+  inventoryArea: 'inventoryArea',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchasingSubCategoryScalarFieldEnum = {
+  id: 'id',
+  inventoryArea: 'inventoryArea',
+  categoryId: 'categoryId',
+  name: 'name',
+  code: 'code',
+  description: 'description',
+  active: 'active',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchasingProductScalarFieldEnum = {
+  id: 'id',
+  inventoryArea: 'inventoryArea',
+  sku: 'sku',
+  name: 'name',
+  categoryId: 'categoryId',
+  subCategoryId: 'subCategoryId',
+  unit: 'unit',
+  catalogOnly: 'catalogOnly',
+  reorderLevel: 'reorderLevel',
+  unitCost: 'unitCost',
+  branch: 'branch',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchasingStockScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  branch: 'branch',
+  onHand: 'onHand',
+  reserved: 'reserved',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchasingDeliveryDefaultsScalarFieldEnum = {
+  id: 'id',
+  defaultDriverEmployeeId: 'defaultDriverEmployeeId',
+  motorcycleDriverName: 'motorcycleDriverName',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchasingDeliveryNumberCounterScalarFieldEnum = {
+  deliveryDate: 'deliveryDate',
+  lastNumber: 'lastNumber'
+};
+
+exports.Prisma.PurchasingDeliveryScalarFieldEnum = {
+  id: 'id',
+  deliveryNumber: 'deliveryNumber',
+  destinationBranch: 'destinationBranch',
+  deliveryMethod: 'deliveryMethod',
+  courierDetails: 'courierDetails',
+  scheduledDate: 'scheduledDate',
+  status: 'status',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.PurchasingDeliveryItemScalarFieldEnum = {
+  id: 'id',
+  deliveryId: 'deliveryId',
+  productId: 'productId',
+  sourceInventoryArea: 'sourceInventoryArea',
+  sourceBranch: 'sourceBranch',
+  quantity: 'quantity'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -722,6 +805,28 @@ exports.LoanStatus = exports.$Enums.LoanStatus = {
   INACTIVE: 'INACTIVE'
 };
 
+exports.PurchasingInventoryArea = exports.$Enums.PurchasingInventoryArea = {
+  STOCKROOM: 'STOCKROOM',
+  COMMISSARY: 'COMMISSARY'
+};
+
+exports.PurchasingDeliveryMethod = exports.$Enums.PurchasingDeliveryMethod = {
+  IN_HOUSE_FLEET: 'IN_HOUSE_FLEET',
+  IN_HOUSE_DRIVER_VAN: 'IN_HOUSE_DRIVER_VAN',
+  IN_HOUSE_DRIVER_MOTORCYCLE: 'IN_HOUSE_DRIVER_MOTORCYCLE',
+  IN_HOUSE_DRIVER_CAR: 'IN_HOUSE_DRIVER_CAR',
+  THIRD_PARTY_COURIER: 'THIRD_PARTY_COURIER',
+  BRANCH_PICKUP: 'BRANCH_PICKUP',
+  DIRECT_SUPPLIER: 'DIRECT_SUPPLIER'
+};
+
+exports.PurchasingDeliveryStatus = exports.$Enums.PurchasingDeliveryStatus = {
+  PENDING: 'PENDING',
+  IN_TRANSIT: 'IN_TRANSIT',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Post: 'Post',
@@ -758,7 +863,15 @@ exports.Prisma.ModelName = {
   LoanMonitorReport: 'LoanMonitorReport',
   LoanMonitorReportEntry: 'LoanMonitorReportEntry',
   LoanPayment: 'LoanPayment',
-  OfficeContact: 'OfficeContact'
+  OfficeContact: 'OfficeContact',
+  PurchasingCategory: 'PurchasingCategory',
+  PurchasingSubCategory: 'PurchasingSubCategory',
+  PurchasingProduct: 'PurchasingProduct',
+  PurchasingStock: 'PurchasingStock',
+  PurchasingDeliveryDefaults: 'PurchasingDeliveryDefaults',
+  PurchasingDeliveryNumberCounter: 'PurchasingDeliveryNumberCounter',
+  PurchasingDelivery: 'PurchasingDelivery',
+  PurchasingDeliveryItem: 'PurchasingDeliveryItem'
 };
 
 /**

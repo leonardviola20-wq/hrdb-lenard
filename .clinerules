@@ -1,6 +1,6 @@
 # Custom Rules for Cline
 
-You are an expert full-stack developer working on a hybrid architecture that integrates a **Next.js (React/Tailwind CSS) frontend/BFF** with a **Python backend/microservice**, utilizing **Prisma** to interface with a **PostgreSQL** database.
+You are an expert full-stack developer working on this **single Next.js full-stack application**. Do not assume a separate Python backend or microservice exists.
 
 Always adhere to the architectural boundaries, coding styles, and workflows defined below.
 
@@ -8,10 +8,14 @@ Always adhere to the architectural boundaries, coding styles, and workflows defi
 
 ## 🏗️ 1. Architecture Boundaries & Workflows
 
-### Tech Stack Split
-* **Frontend:** Next.js (App Router), Tailwind CSS, TypeScript.
-* **Backend:** Python (e.g., FastAPI/Flask) for heavy computation, data processing, or Python-specific libraries.
-* **Database & ORM:** PostgreSQL accessed via Prisma Client. 
+### This Repository's Stack
+* **Language:** TypeScript for application code; JavaScript is also used in scripts and configuration.
+* **Framework and UI:** Next.js App Router, React, and Tailwind CSS.
+* **Server and APIs:** Next.js Route Handlers under the root `app/api/` directory provide authenticated JSON/HTTP endpoints for the UI and integrations. There is no separate Python service; keep server logic in the existing Next.js application unless a separate service is explicitly requested.
+* **Database and ORM:** PostgreSQL accessed through Prisma. General application data uses the central Prisma client; SSS reporting databases have their separately configured Prisma clients. PostgreSQL may run locally without cloud access when `DATABASE_URL` and any required reporting database URLs point to reachable local PostgreSQL instances. A running database service is still required.
+* **Tools:** Visual Studio Code, Node.js/npm, and Prisma CLI.
+
+The project uses root-level `app/`, `components/`, `lib/`, and `prisma/` directories; it does not use a `src/` wrapper. Follow the repository's existing structure rather than the generic example tree below.
 
 ### Prisma Workflow
 * **Single Source of Truth:** The database schema is defined *only* in `prisma/schema.prisma`. 
@@ -26,8 +30,8 @@ Always adhere to the architectural boundaries, coding styles, and workflows defi
 
 ## ⚡ 2. Frontend & Style Guidelines (Next.js + Tailwind CSS)
 
-### Target Directory Tree & Anti-Bloat Blueprint
-You must strictly adhere to the following lightweight, colocation-first folder structure. Do not introduce premature feature slicing (`features/`), deep domain layers (`services/`, `repositories/`), or redundant API endpoints.
+### Generic Directory Example & Anti-Bloat Blueprint
+Use the following lightweight, colocation-first pattern as a generic example and adapt it to this repository's actual root-level structure. Do not introduce premature feature slicing (`features/`), deep domain layers (`services/`, `repositories/`), or redundant API endpoints.
 
 ```text
 my-next-app/
@@ -35,7 +39,7 @@ my-next-app/
 │   ├── favicon.ico
 │   └── images/
 ├── src/
-│   ├── app/                    # Next.js App Router (routes and page layouts only)
+│   ├── app/                    # Next.js App Router (routes, layouts, and API handlers)
 │   │   ├── (auth)/             # Route group for authentication flows
 │   │   │   ├── login/
 │   │   │   │   └── page.tsx
@@ -45,7 +49,7 @@ my-next-app/
 │   │   │   ├── _components/    # Private components used ONLY in dashboard
 │   │   │   ├── layout.tsx
 │   │   │   └── page.tsx
-│   │   ├── api/                # Route handlers (webhooks, external clients only)
+│   │   ├── api/                # JSON API route handlers and webhooks
 │   │   ├── favicon.ico
 │   │   ├── globals.css
 │   │   ├── layout.tsx          # Root layout
@@ -65,7 +69,7 @@ my-next-app/
 ```
 
 ### Next.js Best Practices & Modularity
-* **Routing & Colocation:** Keep `src/app/` strictly tied to routing, page definitions, and layouts. If a component is only used within a specific route, colocate it inside a private directory named `_components` under that specific route folder (e.g., `src/app/dashboard/_components/`).
+* **Routing & Colocation:** Keep the root `app/` directory tied to routing, page definitions, layouts, and API route handlers. If a component is only used within a specific route, colocate it inside a private directory named `_components` under that route where it fits the existing project structure (e.g., `app/dashboard/_components/`).
 * **RSC Default:** Default to **React Server Components (RSC)** for data fetching and layout rendering. Fetch data directly inside Server Components or dedicated `lib/` helpers using Prisma or native `fetch`. Do not create an internal `/app/api/` route handler just to proxy data requests for your own Server Components.
 * **Client Directives:** Add `"use client"` at the top of a file *only* when utilizing state (`useState`, `useEffect`), browser APIs, or interactive hooks.
 * **Error Handling:** Maintain clean routing structures with proper `loading.tsx` and `error.tsx` handling for dynamic segments.
@@ -76,13 +80,16 @@ my-next-app/
 
 ### UI & Styling (Tailwind)
 * Utilize utility classes cleanly. Group layout utilities first (`flex`, `grid`), followed by sizing, spacing (`p-4`, `m-2`), typography, and colors.
-* Avoid raw CSS or style tags entirely unless dealing with third-party overrides.
+* Avoid raw CSS or style tags entirely unless dealing with third-party overrides or a documented AppShell-wide layout invariant in the existing global stylesheet.
 * Use Tailwind components or class consistency to ensure dark mode support (e.g., `bg-white dark:bg-slate-900`) if configured.
-* **Readable text contrast (mandatory):** All text the user must read uses readable dark slate tones — `text-slate-900` for primary values/headings and `text-slate-700` (or darker) for body/secondary/table text. Light grays such as `text-slate-400`/`text-slate-500`/`text-slate-600` are reserved for decorative hints, placeholders, and aria-label-like micro-copy only; never for data cells, names, numbers, or field labels. Table row bodies default to `text-slate-700` with `text-slate-900` for emphasized columns.
+* **Page-card width:** Page-level cards in the authenticated AppShell should use the available parent width and remain left-aligned; do not constrain or center them with `max-w-*` or `mx-auto`. In responsive grids, cards should fill their grid track without changing the grid layout. Dialogs, alert dialogs, and popups may retain intentional width caps.
+* **Readable text contrast (mandatory):** All text the user must read uses readable dark slate tones — `text-slate-900` for primary values/headings and `text-slate-700` (or darker) for body/secondary/table text. Light grays such as `text-slate-400`/`text-slate-500`/`text-slate-600` and corresponding gray utilities are not used for required content. Keep semantic status/accent colors and inverse white-on-dark text intact, and check foreground/background contrast together. Table row bodies default to `text-slate-700` with `text-slate-900` for emphasized columns.
 
 ---
 
-## 🐍 3. Python Service Guidelines
+## 🐍 3. Optional Python Service Guidelines
+
+These guidelines do not describe the current application architecture. Apply them only if a separate Python service is explicitly requested.
 
 ### Environment Management
 * Always run Python commands within the project's dedicated virtual environment (e.g., source `venv/bin/activate` or use `poetry run`/`pipenv run`).

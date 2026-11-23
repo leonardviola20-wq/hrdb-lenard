@@ -26,6 +26,7 @@ export default function ContributionLanding({
         initialEmployerId={employerId}
         initialProvider={initialProvider}
         vertical
+        responsiveProviderLayout
         stickyOnDesktop
         showProviderActions
         onEmployerChange={setEmployerId}

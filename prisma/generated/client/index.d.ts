@@ -193,6 +193,46 @@ export type LoanPayment = $Result.DefaultSelection<Prisma.$LoanPaymentPayload>
  * 
  */
 export type OfficeContact = $Result.DefaultSelection<Prisma.$OfficeContactPayload>
+/**
+ * Model PurchasingCategory
+ * 
+ */
+export type PurchasingCategory = $Result.DefaultSelection<Prisma.$PurchasingCategoryPayload>
+/**
+ * Model PurchasingSubCategory
+ * 
+ */
+export type PurchasingSubCategory = $Result.DefaultSelection<Prisma.$PurchasingSubCategoryPayload>
+/**
+ * Model PurchasingProduct
+ * 
+ */
+export type PurchasingProduct = $Result.DefaultSelection<Prisma.$PurchasingProductPayload>
+/**
+ * Model PurchasingStock
+ * 
+ */
+export type PurchasingStock = $Result.DefaultSelection<Prisma.$PurchasingStockPayload>
+/**
+ * Model PurchasingDeliveryDefaults
+ * 
+ */
+export type PurchasingDeliveryDefaults = $Result.DefaultSelection<Prisma.$PurchasingDeliveryDefaultsPayload>
+/**
+ * Model PurchasingDeliveryNumberCounter
+ * 
+ */
+export type PurchasingDeliveryNumberCounter = $Result.DefaultSelection<Prisma.$PurchasingDeliveryNumberCounterPayload>
+/**
+ * Model PurchasingDelivery
+ * 
+ */
+export type PurchasingDelivery = $Result.DefaultSelection<Prisma.$PurchasingDeliveryPayload>
+/**
+ * Model PurchasingDeliveryItem
+ * 
+ */
+export type PurchasingDeliveryItem = $Result.DefaultSelection<Prisma.$PurchasingDeliveryItemPayload>
 
 /**
  * Enums
@@ -213,6 +253,37 @@ export const LoanStatus: {
 
 export type LoanStatus = (typeof LoanStatus)[keyof typeof LoanStatus]
 
+
+export const PurchasingInventoryArea: {
+  STOCKROOM: 'STOCKROOM',
+  COMMISSARY: 'COMMISSARY'
+};
+
+export type PurchasingInventoryArea = (typeof PurchasingInventoryArea)[keyof typeof PurchasingInventoryArea]
+
+
+export const PurchasingDeliveryMethod: {
+  IN_HOUSE_FLEET: 'IN_HOUSE_FLEET',
+  IN_HOUSE_DRIVER_VAN: 'IN_HOUSE_DRIVER_VAN',
+  IN_HOUSE_DRIVER_MOTORCYCLE: 'IN_HOUSE_DRIVER_MOTORCYCLE',
+  IN_HOUSE_DRIVER_CAR: 'IN_HOUSE_DRIVER_CAR',
+  THIRD_PARTY_COURIER: 'THIRD_PARTY_COURIER',
+  BRANCH_PICKUP: 'BRANCH_PICKUP',
+  DIRECT_SUPPLIER: 'DIRECT_SUPPLIER'
+};
+
+export type PurchasingDeliveryMethod = (typeof PurchasingDeliveryMethod)[keyof typeof PurchasingDeliveryMethod]
+
+
+export const PurchasingDeliveryStatus: {
+  PENDING: 'PENDING',
+  IN_TRANSIT: 'IN_TRANSIT',
+  DELIVERED: 'DELIVERED',
+  CANCELLED: 'CANCELLED'
+};
+
+export type PurchasingDeliveryStatus = (typeof PurchasingDeliveryStatus)[keyof typeof PurchasingDeliveryStatus]
+
 }
 
 export type LoanProvider = $Enums.LoanProvider
@@ -222,6 +293,18 @@ export const LoanProvider: typeof $Enums.LoanProvider
 export type LoanStatus = $Enums.LoanStatus
 
 export const LoanStatus: typeof $Enums.LoanStatus
+
+export type PurchasingInventoryArea = $Enums.PurchasingInventoryArea
+
+export const PurchasingInventoryArea: typeof $Enums.PurchasingInventoryArea
+
+export type PurchasingDeliveryMethod = $Enums.PurchasingDeliveryMethod
+
+export const PurchasingDeliveryMethod: typeof $Enums.PurchasingDeliveryMethod
+
+export type PurchasingDeliveryStatus = $Enums.PurchasingDeliveryStatus
+
+export const PurchasingDeliveryStatus: typeof $Enums.PurchasingDeliveryStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -705,6 +788,86 @@ export class PrismaClient<
     * ```
     */
   get officeContact(): Prisma.OfficeContactDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingCategory`: Exposes CRUD operations for the **PurchasingCategory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingCategories
+    * const purchasingCategories = await prisma.purchasingCategory.findMany()
+    * ```
+    */
+  get purchasingCategory(): Prisma.PurchasingCategoryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingSubCategory`: Exposes CRUD operations for the **PurchasingSubCategory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingSubCategories
+    * const purchasingSubCategories = await prisma.purchasingSubCategory.findMany()
+    * ```
+    */
+  get purchasingSubCategory(): Prisma.PurchasingSubCategoryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingProduct`: Exposes CRUD operations for the **PurchasingProduct** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingProducts
+    * const purchasingProducts = await prisma.purchasingProduct.findMany()
+    * ```
+    */
+  get purchasingProduct(): Prisma.PurchasingProductDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingStock`: Exposes CRUD operations for the **PurchasingStock** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingStocks
+    * const purchasingStocks = await prisma.purchasingStock.findMany()
+    * ```
+    */
+  get purchasingStock(): Prisma.PurchasingStockDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingDeliveryDefaults`: Exposes CRUD operations for the **PurchasingDeliveryDefaults** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingDeliveryDefaults
+    * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.findMany()
+    * ```
+    */
+  get purchasingDeliveryDefaults(): Prisma.PurchasingDeliveryDefaultsDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingDeliveryNumberCounter`: Exposes CRUD operations for the **PurchasingDeliveryNumberCounter** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingDeliveryNumberCounters
+    * const purchasingDeliveryNumberCounters = await prisma.purchasingDeliveryNumberCounter.findMany()
+    * ```
+    */
+  get purchasingDeliveryNumberCounter(): Prisma.PurchasingDeliveryNumberCounterDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingDelivery`: Exposes CRUD operations for the **PurchasingDelivery** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingDeliveries
+    * const purchasingDeliveries = await prisma.purchasingDelivery.findMany()
+    * ```
+    */
+  get purchasingDelivery(): Prisma.PurchasingDeliveryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.purchasingDeliveryItem`: Exposes CRUD operations for the **PurchasingDeliveryItem** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PurchasingDeliveryItems
+    * const purchasingDeliveryItems = await prisma.purchasingDeliveryItem.findMany()
+    * ```
+    */
+  get purchasingDeliveryItem(): Prisma.PurchasingDeliveryItemDelegate<ExtArgs>;
 }
 
 export namespace Prisma {
@@ -1181,7 +1344,15 @@ export namespace Prisma {
     LoanMonitorReport: 'LoanMonitorReport',
     LoanMonitorReportEntry: 'LoanMonitorReportEntry',
     LoanPayment: 'LoanPayment',
-    OfficeContact: 'OfficeContact'
+    OfficeContact: 'OfficeContact',
+    PurchasingCategory: 'PurchasingCategory',
+    PurchasingSubCategory: 'PurchasingSubCategory',
+    PurchasingProduct: 'PurchasingProduct',
+    PurchasingStock: 'PurchasingStock',
+    PurchasingDeliveryDefaults: 'PurchasingDeliveryDefaults',
+    PurchasingDeliveryNumberCounter: 'PurchasingDeliveryNumberCounter',
+    PurchasingDelivery: 'PurchasingDelivery',
+    PurchasingDeliveryItem: 'PurchasingDeliveryItem'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1197,7 +1368,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "post" | "task" | "taskReschedule" | "taskDependency" | "taskPrerequisiteItem" | "employee" | "employeeRequirement" | "employeeRequirementAttachment" | "employeeBdoAccountNumber" | "employeeCategory" | "attendance" | "attendanceImport" | "attendancePunch" | "employer" | "sssLoan" | "sssReport" | "sssReportEntry" | "importedSssLoanReport" | "importedSssLoanReportEntry" | "sssReportDraft" | "pagibigEmployeeLoan" | "pagibigEmployeeRecord" | "pagibigLoan" | "pagibigReport" | "pagibigReportDraft" | "pagibigReportEntry" | "philHealthEmployeeRecord" | "philHealthReport" | "philHealthReportEntry" | "philHealthPayment" | "loan" | "loanMonitorReport" | "loanMonitorReportEntry" | "loanPayment" | "officeContact"
+      modelProps: "user" | "post" | "task" | "taskReschedule" | "taskDependency" | "taskPrerequisiteItem" | "employee" | "employeeRequirement" | "employeeRequirementAttachment" | "employeeBdoAccountNumber" | "employeeCategory" | "attendance" | "attendanceImport" | "attendancePunch" | "employer" | "sssLoan" | "sssReport" | "sssReportEntry" | "importedSssLoanReport" | "importedSssLoanReportEntry" | "sssReportDraft" | "pagibigEmployeeLoan" | "pagibigEmployeeRecord" | "pagibigLoan" | "pagibigReport" | "pagibigReportDraft" | "pagibigReportEntry" | "philHealthEmployeeRecord" | "philHealthReport" | "philHealthReportEntry" | "philHealthPayment" | "loan" | "loanMonitorReport" | "loanMonitorReportEntry" | "loanPayment" | "officeContact" | "purchasingCategory" | "purchasingSubCategory" | "purchasingProduct" | "purchasingStock" | "purchasingDeliveryDefaults" | "purchasingDeliveryNumberCounter" | "purchasingDelivery" | "purchasingDeliveryItem"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3721,6 +3892,566 @@ export namespace Prisma {
           }
         }
       }
+      PurchasingCategory: {
+        payload: Prisma.$PurchasingCategoryPayload<ExtArgs>
+        fields: Prisma.PurchasingCategoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingCategoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingCategoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingCategoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingCategoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingCategoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingCategoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingCategoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingCategoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingCategoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>
+          }
+          update: {
+            args: Prisma.PurchasingCategoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingCategoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingCategoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingCategoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingCategoryPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingCategoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingCategory>
+          }
+          groupBy: {
+            args: Prisma.PurchasingCategoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingCategoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingCategoryCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingCategoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      PurchasingSubCategory: {
+        payload: Prisma.$PurchasingSubCategoryPayload<ExtArgs>
+        fields: Prisma.PurchasingSubCategoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingSubCategoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingSubCategoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingSubCategoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingSubCategoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingSubCategoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingSubCategoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingSubCategoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingSubCategoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingSubCategoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>
+          }
+          update: {
+            args: Prisma.PurchasingSubCategoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingSubCategoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingSubCategoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingSubCategoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingSubCategoryPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingSubCategoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingSubCategory>
+          }
+          groupBy: {
+            args: Prisma.PurchasingSubCategoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingSubCategoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingSubCategoryCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingSubCategoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      PurchasingProduct: {
+        payload: Prisma.$PurchasingProductPayload<ExtArgs>
+        fields: Prisma.PurchasingProductFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingProductFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingProductFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingProductFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingProductFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingProductFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingProductCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingProductCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingProductCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingProductDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>
+          }
+          update: {
+            args: Prisma.PurchasingProductUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingProductDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingProductUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingProductUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingProductPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingProductAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingProduct>
+          }
+          groupBy: {
+            args: Prisma.PurchasingProductGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingProductGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingProductCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingProductCountAggregateOutputType> | number
+          }
+        }
+      }
+      PurchasingStock: {
+        payload: Prisma.$PurchasingStockPayload<ExtArgs>
+        fields: Prisma.PurchasingStockFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingStockFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingStockFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingStockFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingStockFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingStockFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingStockCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingStockCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingStockCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingStockDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>
+          }
+          update: {
+            args: Prisma.PurchasingStockUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingStockDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingStockUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingStockUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingStockPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingStockAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingStock>
+          }
+          groupBy: {
+            args: Prisma.PurchasingStockGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingStockGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingStockCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingStockCountAggregateOutputType> | number
+          }
+        }
+      }
+      PurchasingDeliveryDefaults: {
+        payload: Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>
+        fields: Prisma.PurchasingDeliveryDefaultsFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingDeliveryDefaultsFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingDeliveryDefaultsFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingDeliveryDefaultsFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingDeliveryDefaultsFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingDeliveryDefaultsFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingDeliveryDefaultsCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingDeliveryDefaultsCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingDeliveryDefaultsCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingDeliveryDefaultsDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>
+          }
+          update: {
+            args: Prisma.PurchasingDeliveryDefaultsUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingDeliveryDefaultsDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingDeliveryDefaultsUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingDeliveryDefaultsUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryDefaultsPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingDeliveryDefaultsAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingDeliveryDefaults>
+          }
+          groupBy: {
+            args: Prisma.PurchasingDeliveryDefaultsGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryDefaultsGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingDeliveryDefaultsCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryDefaultsCountAggregateOutputType> | number
+          }
+        }
+      }
+      PurchasingDeliveryNumberCounter: {
+        payload: Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>
+        fields: Prisma.PurchasingDeliveryNumberCounterFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingDeliveryNumberCounterFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingDeliveryNumberCounterFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingDeliveryNumberCounterFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingDeliveryNumberCounterFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingDeliveryNumberCounterFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingDeliveryNumberCounterCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingDeliveryNumberCounterCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingDeliveryNumberCounterCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingDeliveryNumberCounterDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>
+          }
+          update: {
+            args: Prisma.PurchasingDeliveryNumberCounterUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingDeliveryNumberCounterDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingDeliveryNumberCounterUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingDeliveryNumberCounterUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryNumberCounterPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingDeliveryNumberCounterAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingDeliveryNumberCounter>
+          }
+          groupBy: {
+            args: Prisma.PurchasingDeliveryNumberCounterGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryNumberCounterGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingDeliveryNumberCounterCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryNumberCounterCountAggregateOutputType> | number
+          }
+        }
+      }
+      PurchasingDelivery: {
+        payload: Prisma.$PurchasingDeliveryPayload<ExtArgs>
+        fields: Prisma.PurchasingDeliveryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingDeliveryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingDeliveryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingDeliveryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingDeliveryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingDeliveryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingDeliveryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingDeliveryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingDeliveryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingDeliveryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>
+          }
+          update: {
+            args: Prisma.PurchasingDeliveryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingDeliveryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingDeliveryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingDeliveryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingDeliveryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingDelivery>
+          }
+          groupBy: {
+            args: Prisma.PurchasingDeliveryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingDeliveryCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryCountAggregateOutputType> | number
+          }
+        }
+      }
+      PurchasingDeliveryItem: {
+        payload: Prisma.$PurchasingDeliveryItemPayload<ExtArgs>
+        fields: Prisma.PurchasingDeliveryItemFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PurchasingDeliveryItemFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PurchasingDeliveryItemFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>
+          }
+          findFirst: {
+            args: Prisma.PurchasingDeliveryItemFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PurchasingDeliveryItemFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>
+          }
+          findMany: {
+            args: Prisma.PurchasingDeliveryItemFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>[]
+          }
+          create: {
+            args: Prisma.PurchasingDeliveryItemCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>
+          }
+          createMany: {
+            args: Prisma.PurchasingDeliveryItemCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PurchasingDeliveryItemCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>[]
+          }
+          delete: {
+            args: Prisma.PurchasingDeliveryItemDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>
+          }
+          update: {
+            args: Prisma.PurchasingDeliveryItemUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>
+          }
+          deleteMany: {
+            args: Prisma.PurchasingDeliveryItemDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PurchasingDeliveryItemUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.PurchasingDeliveryItemUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PurchasingDeliveryItemPayload>
+          }
+          aggregate: {
+            args: Prisma.PurchasingDeliveryItemAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePurchasingDeliveryItem>
+          }
+          groupBy: {
+            args: Prisma.PurchasingDeliveryItemGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryItemGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PurchasingDeliveryItemCountArgs<ExtArgs>
+            result: $Utils.Optional<PurchasingDeliveryItemCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4658,6 +5389,148 @@ export namespace Prisma {
    */
   export type LoanMonitorReportCountOutputTypeCountEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LoanMonitorReportEntryWhereInput
+  }
+
+
+  /**
+   * Count Type PurchasingCategoryCountOutputType
+   */
+
+  export type PurchasingCategoryCountOutputType = {
+    subCategories: number
+    products: number
+  }
+
+  export type PurchasingCategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    subCategories?: boolean | PurchasingCategoryCountOutputTypeCountSubCategoriesArgs
+    products?: boolean | PurchasingCategoryCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PurchasingCategoryCountOutputType without action
+   */
+  export type PurchasingCategoryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategoryCountOutputType
+     */
+    select?: PurchasingCategoryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingCategoryCountOutputType without action
+   */
+  export type PurchasingCategoryCountOutputTypeCountSubCategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingSubCategoryWhereInput
+  }
+
+  /**
+   * PurchasingCategoryCountOutputType without action
+   */
+  export type PurchasingCategoryCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingProductWhereInput
+  }
+
+
+  /**
+   * Count Type PurchasingSubCategoryCountOutputType
+   */
+
+  export type PurchasingSubCategoryCountOutputType = {
+    products: number
+  }
+
+  export type PurchasingSubCategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    products?: boolean | PurchasingSubCategoryCountOutputTypeCountProductsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PurchasingSubCategoryCountOutputType without action
+   */
+  export type PurchasingSubCategoryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategoryCountOutputType
+     */
+    select?: PurchasingSubCategoryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingSubCategoryCountOutputType without action
+   */
+  export type PurchasingSubCategoryCountOutputTypeCountProductsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingProductWhereInput
+  }
+
+
+  /**
+   * Count Type PurchasingProductCountOutputType
+   */
+
+  export type PurchasingProductCountOutputType = {
+    stocks: number
+    deliveryItems: number
+  }
+
+  export type PurchasingProductCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stocks?: boolean | PurchasingProductCountOutputTypeCountStocksArgs
+    deliveryItems?: boolean | PurchasingProductCountOutputTypeCountDeliveryItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PurchasingProductCountOutputType without action
+   */
+  export type PurchasingProductCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProductCountOutputType
+     */
+    select?: PurchasingProductCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingProductCountOutputType without action
+   */
+  export type PurchasingProductCountOutputTypeCountStocksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingStockWhereInput
+  }
+
+  /**
+   * PurchasingProductCountOutputType without action
+   */
+  export type PurchasingProductCountOutputTypeCountDeliveryItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingDeliveryItemWhereInput
+  }
+
+
+  /**
+   * Count Type PurchasingDeliveryCountOutputType
+   */
+
+  export type PurchasingDeliveryCountOutputType = {
+    items: number
+  }
+
+  export type PurchasingDeliveryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | PurchasingDeliveryCountOutputTypeCountItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PurchasingDeliveryCountOutputType without action
+   */
+  export type PurchasingDeliveryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryCountOutputType
+     */
+    select?: PurchasingDeliveryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingDeliveryCountOutputType without action
+   */
+  export type PurchasingDeliveryCountOutputTypeCountItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingDeliveryItemWhereInput
   }
 
 
@@ -11451,6 +12324,7 @@ export namespace Prisma {
     employer?: boolean | employee$employerArgs<ExtArgs>
     supervisor?: boolean | employee$supervisorArgs<ExtArgs>
     directReports?: boolean | employee$directReportsArgs<ExtArgs>
+    purchasingDeliveryDefault?: boolean | employee$purchasingDeliveryDefaultArgs<ExtArgs>
     attendanceRecords?: boolean | employee$attendanceRecordsArgs<ExtArgs>
     attendancePunches?: boolean | employee$attendancePunchesArgs<ExtArgs>
     officeContacts?: boolean | employee$officeContactsArgs<ExtArgs>
@@ -11552,6 +12426,7 @@ export namespace Prisma {
     employer?: boolean | employee$employerArgs<ExtArgs>
     supervisor?: boolean | employee$supervisorArgs<ExtArgs>
     directReports?: boolean | employee$directReportsArgs<ExtArgs>
+    purchasingDeliveryDefault?: boolean | employee$purchasingDeliveryDefaultArgs<ExtArgs>
     attendanceRecords?: boolean | employee$attendanceRecordsArgs<ExtArgs>
     attendancePunches?: boolean | employee$attendancePunchesArgs<ExtArgs>
     officeContacts?: boolean | employee$officeContactsArgs<ExtArgs>
@@ -11579,6 +12454,7 @@ export namespace Prisma {
       employer: Prisma.$employerPayload<ExtArgs> | null
       supervisor: Prisma.$employeePayload<ExtArgs> | null
       directReports: Prisma.$employeePayload<ExtArgs>[]
+      purchasingDeliveryDefault: Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs> | null
       attendanceRecords: Prisma.$AttendancePayload<ExtArgs>[]
       attendancePunches: Prisma.$AttendancePunchPayload<ExtArgs>[]
       officeContacts: Prisma.$OfficeContactPayload<ExtArgs>[]
@@ -11998,6 +12874,7 @@ export namespace Prisma {
     employer<T extends employee$employerArgs<ExtArgs> = {}>(args?: Subset<T, employee$employerArgs<ExtArgs>>): Prisma__employerClient<$Result.GetResult<Prisma.$employerPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     supervisor<T extends employee$supervisorArgs<ExtArgs> = {}>(args?: Subset<T, employee$supervisorArgs<ExtArgs>>): Prisma__employeeClient<$Result.GetResult<Prisma.$employeePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     directReports<T extends employee$directReportsArgs<ExtArgs> = {}>(args?: Subset<T, employee$directReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$employeePayload<ExtArgs>, T, "findMany"> | Null>
+    purchasingDeliveryDefault<T extends employee$purchasingDeliveryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, employee$purchasingDeliveryDefaultArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     attendanceRecords<T extends employee$attendanceRecordsArgs<ExtArgs> = {}>(args?: Subset<T, employee$attendanceRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttendancePayload<ExtArgs>, T, "findMany"> | Null>
     attendancePunches<T extends employee$attendancePunchesArgs<ExtArgs> = {}>(args?: Subset<T, employee$attendancePunchesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$AttendancePunchPayload<ExtArgs>, T, "findMany"> | Null>
     officeContacts<T extends employee$officeContactsArgs<ExtArgs> = {}>(args?: Subset<T, employee$officeContactsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$OfficeContactPayload<ExtArgs>, T, "findMany"> | Null>
@@ -12442,6 +13319,21 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: EmployeeScalarFieldEnum | EmployeeScalarFieldEnum[]
+  }
+
+  /**
+   * employee.purchasingDeliveryDefault
+   */
+  export type employee$purchasingDeliveryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    where?: PurchasingDeliveryDefaultsWhereInput
   }
 
   /**
@@ -44676,6 +45568,8124 @@ export namespace Prisma {
 
 
   /**
+   * Model PurchasingCategory
+   */
+
+  export type AggregatePurchasingCategory = {
+    _count: PurchasingCategoryCountAggregateOutputType | null
+    _avg: PurchasingCategoryAvgAggregateOutputType | null
+    _sum: PurchasingCategorySumAggregateOutputType | null
+    _min: PurchasingCategoryMinAggregateOutputType | null
+    _max: PurchasingCategoryMaxAggregateOutputType | null
+  }
+
+  export type PurchasingCategoryAvgAggregateOutputType = {
+    id: number | null
+    categoryNumber: number | null
+  }
+
+  export type PurchasingCategorySumAggregateOutputType = {
+    id: number | null
+    categoryNumber: number | null
+  }
+
+  export type PurchasingCategoryMinAggregateOutputType = {
+    id: number | null
+    categoryNumber: number | null
+    inventoryArea: $Enums.PurchasingInventoryArea | null
+    name: string | null
+    code: string | null
+    description: string | null
+    active: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingCategoryMaxAggregateOutputType = {
+    id: number | null
+    categoryNumber: number | null
+    inventoryArea: $Enums.PurchasingInventoryArea | null
+    name: string | null
+    code: string | null
+    description: string | null
+    active: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingCategoryCountAggregateOutputType = {
+    id: number
+    categoryNumber: number
+    inventoryArea: number
+    name: number
+    code: number
+    description: number
+    active: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PurchasingCategoryAvgAggregateInputType = {
+    id?: true
+    categoryNumber?: true
+  }
+
+  export type PurchasingCategorySumAggregateInputType = {
+    id?: true
+    categoryNumber?: true
+  }
+
+  export type PurchasingCategoryMinAggregateInputType = {
+    id?: true
+    categoryNumber?: true
+    inventoryArea?: true
+    name?: true
+    code?: true
+    description?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingCategoryMaxAggregateInputType = {
+    id?: true
+    categoryNumber?: true
+    inventoryArea?: true
+    name?: true
+    code?: true
+    description?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingCategoryCountAggregateInputType = {
+    id?: true
+    categoryNumber?: true
+    inventoryArea?: true
+    name?: true
+    code?: true
+    description?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PurchasingCategoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingCategory to aggregate.
+     */
+    where?: PurchasingCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingCategories to fetch.
+     */
+    orderBy?: PurchasingCategoryOrderByWithRelationInput | PurchasingCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingCategories
+    **/
+    _count?: true | PurchasingCategoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingCategoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingCategorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingCategoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingCategoryMaxAggregateInputType
+  }
+
+  export type GetPurchasingCategoryAggregateType<T extends PurchasingCategoryAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingCategory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingCategory[P]>
+      : GetScalarType<T[P], AggregatePurchasingCategory[P]>
+  }
+
+
+
+
+  export type PurchasingCategoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingCategoryWhereInput
+    orderBy?: PurchasingCategoryOrderByWithAggregationInput | PurchasingCategoryOrderByWithAggregationInput[]
+    by: PurchasingCategoryScalarFieldEnum[] | PurchasingCategoryScalarFieldEnum
+    having?: PurchasingCategoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingCategoryCountAggregateInputType | true
+    _avg?: PurchasingCategoryAvgAggregateInputType
+    _sum?: PurchasingCategorySumAggregateInputType
+    _min?: PurchasingCategoryMinAggregateInputType
+    _max?: PurchasingCategoryMaxAggregateInputType
+  }
+
+  export type PurchasingCategoryGroupByOutputType = {
+    id: number
+    categoryNumber: number
+    inventoryArea: $Enums.PurchasingInventoryArea
+    name: string
+    code: string | null
+    description: string | null
+    active: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: PurchasingCategoryCountAggregateOutputType | null
+    _avg: PurchasingCategoryAvgAggregateOutputType | null
+    _sum: PurchasingCategorySumAggregateOutputType | null
+    _min: PurchasingCategoryMinAggregateOutputType | null
+    _max: PurchasingCategoryMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingCategoryGroupByPayload<T extends PurchasingCategoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingCategoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingCategoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingCategoryGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingCategoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingCategorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    categoryNumber?: boolean
+    inventoryArea?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    subCategories?: boolean | PurchasingCategory$subCategoriesArgs<ExtArgs>
+    products?: boolean | PurchasingCategory$productsArgs<ExtArgs>
+    _count?: boolean | PurchasingCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingCategory"]>
+
+  export type PurchasingCategorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    categoryNumber?: boolean
+    inventoryArea?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["purchasingCategory"]>
+
+  export type PurchasingCategorySelectScalar = {
+    id?: boolean
+    categoryNumber?: boolean
+    inventoryArea?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PurchasingCategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    subCategories?: boolean | PurchasingCategory$subCategoriesArgs<ExtArgs>
+    products?: boolean | PurchasingCategory$productsArgs<ExtArgs>
+    _count?: boolean | PurchasingCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PurchasingCategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $PurchasingCategoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingCategory"
+    objects: {
+      subCategories: Prisma.$PurchasingSubCategoryPayload<ExtArgs>[]
+      products: Prisma.$PurchasingProductPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      categoryNumber: number
+      inventoryArea: $Enums.PurchasingInventoryArea
+      name: string
+      code: string | null
+      description: string | null
+      active: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["purchasingCategory"]>
+    composites: {}
+  }
+
+  type PurchasingCategoryGetPayload<S extends boolean | null | undefined | PurchasingCategoryDefaultArgs> = $Result.GetResult<Prisma.$PurchasingCategoryPayload, S>
+
+  type PurchasingCategoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingCategoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingCategoryCountAggregateInputType | true
+    }
+
+  export interface PurchasingCategoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingCategory'], meta: { name: 'PurchasingCategory' } }
+    /**
+     * Find zero or one PurchasingCategory that matches the filter.
+     * @param {PurchasingCategoryFindUniqueArgs} args - Arguments to find a PurchasingCategory
+     * @example
+     * // Get one PurchasingCategory
+     * const purchasingCategory = await prisma.purchasingCategory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingCategoryFindUniqueArgs>(args: SelectSubset<T, PurchasingCategoryFindUniqueArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingCategory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingCategoryFindUniqueOrThrowArgs} args - Arguments to find a PurchasingCategory
+     * @example
+     * // Get one PurchasingCategory
+     * const purchasingCategory = await prisma.purchasingCategory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingCategoryFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingCategoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingCategory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingCategoryFindFirstArgs} args - Arguments to find a PurchasingCategory
+     * @example
+     * // Get one PurchasingCategory
+     * const purchasingCategory = await prisma.purchasingCategory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingCategoryFindFirstArgs>(args?: SelectSubset<T, PurchasingCategoryFindFirstArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingCategory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingCategoryFindFirstOrThrowArgs} args - Arguments to find a PurchasingCategory
+     * @example
+     * // Get one PurchasingCategory
+     * const purchasingCategory = await prisma.purchasingCategory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingCategoryFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingCategoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingCategoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingCategories
+     * const purchasingCategories = await prisma.purchasingCategory.findMany()
+     * 
+     * // Get first 10 PurchasingCategories
+     * const purchasingCategories = await prisma.purchasingCategory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const purchasingCategoryWithIdOnly = await prisma.purchasingCategory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PurchasingCategoryFindManyArgs>(args?: SelectSubset<T, PurchasingCategoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingCategory.
+     * @param {PurchasingCategoryCreateArgs} args - Arguments to create a PurchasingCategory.
+     * @example
+     * // Create one PurchasingCategory
+     * const PurchasingCategory = await prisma.purchasingCategory.create({
+     *   data: {
+     *     // ... data to create a PurchasingCategory
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingCategoryCreateArgs>(args: SelectSubset<T, PurchasingCategoryCreateArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingCategories.
+     * @param {PurchasingCategoryCreateManyArgs} args - Arguments to create many PurchasingCategories.
+     * @example
+     * // Create many PurchasingCategories
+     * const purchasingCategory = await prisma.purchasingCategory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingCategoryCreateManyArgs>(args?: SelectSubset<T, PurchasingCategoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingCategories and returns the data saved in the database.
+     * @param {PurchasingCategoryCreateManyAndReturnArgs} args - Arguments to create many PurchasingCategories.
+     * @example
+     * // Create many PurchasingCategories
+     * const purchasingCategory = await prisma.purchasingCategory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingCategories and only return the `id`
+     * const purchasingCategoryWithIdOnly = await prisma.purchasingCategory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingCategoryCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingCategoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingCategory.
+     * @param {PurchasingCategoryDeleteArgs} args - Arguments to delete one PurchasingCategory.
+     * @example
+     * // Delete one PurchasingCategory
+     * const PurchasingCategory = await prisma.purchasingCategory.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingCategory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingCategoryDeleteArgs>(args: SelectSubset<T, PurchasingCategoryDeleteArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingCategory.
+     * @param {PurchasingCategoryUpdateArgs} args - Arguments to update one PurchasingCategory.
+     * @example
+     * // Update one PurchasingCategory
+     * const purchasingCategory = await prisma.purchasingCategory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingCategoryUpdateArgs>(args: SelectSubset<T, PurchasingCategoryUpdateArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingCategories.
+     * @param {PurchasingCategoryDeleteManyArgs} args - Arguments to filter PurchasingCategories to delete.
+     * @example
+     * // Delete a few PurchasingCategories
+     * const { count } = await prisma.purchasingCategory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingCategoryDeleteManyArgs>(args?: SelectSubset<T, PurchasingCategoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingCategoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingCategories
+     * const purchasingCategory = await prisma.purchasingCategory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingCategoryUpdateManyArgs>(args: SelectSubset<T, PurchasingCategoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingCategory.
+     * @param {PurchasingCategoryUpsertArgs} args - Arguments to update or create a PurchasingCategory.
+     * @example
+     * // Update or create a PurchasingCategory
+     * const purchasingCategory = await prisma.purchasingCategory.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingCategory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingCategory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingCategoryUpsertArgs>(args: SelectSubset<T, PurchasingCategoryUpsertArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingCategoryCountArgs} args - Arguments to filter PurchasingCategories to count.
+     * @example
+     * // Count the number of PurchasingCategories
+     * const count = await prisma.purchasingCategory.count({
+     *   where: {
+     *     // ... the filter for the PurchasingCategories we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingCategoryCountArgs>(
+      args?: Subset<T, PurchasingCategoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingCategoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingCategoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingCategoryAggregateArgs>(args: Subset<T, PurchasingCategoryAggregateArgs>): Prisma.PrismaPromise<GetPurchasingCategoryAggregateType<T>>
+
+    /**
+     * Group by PurchasingCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingCategoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingCategoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingCategoryGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingCategoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingCategoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingCategoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingCategory model
+   */
+  readonly fields: PurchasingCategoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingCategory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingCategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    subCategories<T extends PurchasingCategory$subCategoriesArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingCategory$subCategoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "findMany"> | Null>
+    products<T extends PurchasingCategory$productsArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingCategory$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingCategory model
+   */ 
+  interface PurchasingCategoryFieldRefs {
+    readonly id: FieldRef<"PurchasingCategory", 'Int'>
+    readonly categoryNumber: FieldRef<"PurchasingCategory", 'Int'>
+    readonly inventoryArea: FieldRef<"PurchasingCategory", 'PurchasingInventoryArea'>
+    readonly name: FieldRef<"PurchasingCategory", 'String'>
+    readonly code: FieldRef<"PurchasingCategory", 'String'>
+    readonly description: FieldRef<"PurchasingCategory", 'String'>
+    readonly active: FieldRef<"PurchasingCategory", 'Boolean'>
+    readonly createdAt: FieldRef<"PurchasingCategory", 'DateTime'>
+    readonly updatedAt: FieldRef<"PurchasingCategory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingCategory findUnique
+   */
+  export type PurchasingCategoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingCategory to fetch.
+     */
+    where: PurchasingCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingCategory findUniqueOrThrow
+   */
+  export type PurchasingCategoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingCategory to fetch.
+     */
+    where: PurchasingCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingCategory findFirst
+   */
+  export type PurchasingCategoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingCategory to fetch.
+     */
+    where?: PurchasingCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingCategories to fetch.
+     */
+    orderBy?: PurchasingCategoryOrderByWithRelationInput | PurchasingCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingCategories.
+     */
+    cursor?: PurchasingCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingCategories.
+     */
+    distinct?: PurchasingCategoryScalarFieldEnum | PurchasingCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingCategory findFirstOrThrow
+   */
+  export type PurchasingCategoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingCategory to fetch.
+     */
+    where?: PurchasingCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingCategories to fetch.
+     */
+    orderBy?: PurchasingCategoryOrderByWithRelationInput | PurchasingCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingCategories.
+     */
+    cursor?: PurchasingCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingCategories.
+     */
+    distinct?: PurchasingCategoryScalarFieldEnum | PurchasingCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingCategory findMany
+   */
+  export type PurchasingCategoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingCategories to fetch.
+     */
+    where?: PurchasingCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingCategories to fetch.
+     */
+    orderBy?: PurchasingCategoryOrderByWithRelationInput | PurchasingCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingCategories.
+     */
+    cursor?: PurchasingCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingCategories.
+     */
+    skip?: number
+    distinct?: PurchasingCategoryScalarFieldEnum | PurchasingCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingCategory create
+   */
+  export type PurchasingCategoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingCategory.
+     */
+    data: XOR<PurchasingCategoryCreateInput, PurchasingCategoryUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingCategory createMany
+   */
+  export type PurchasingCategoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingCategories.
+     */
+    data: PurchasingCategoryCreateManyInput | PurchasingCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingCategory createManyAndReturn
+   */
+  export type PurchasingCategoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingCategories.
+     */
+    data: PurchasingCategoryCreateManyInput | PurchasingCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingCategory update
+   */
+  export type PurchasingCategoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingCategory.
+     */
+    data: XOR<PurchasingCategoryUpdateInput, PurchasingCategoryUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingCategory to update.
+     */
+    where: PurchasingCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingCategory updateMany
+   */
+  export type PurchasingCategoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingCategories.
+     */
+    data: XOR<PurchasingCategoryUpdateManyMutationInput, PurchasingCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingCategories to update
+     */
+    where?: PurchasingCategoryWhereInput
+  }
+
+  /**
+   * PurchasingCategory upsert
+   */
+  export type PurchasingCategoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingCategory to update in case it exists.
+     */
+    where: PurchasingCategoryWhereUniqueInput
+    /**
+     * In case the PurchasingCategory found by the `where` argument doesn't exist, create a new PurchasingCategory with this data.
+     */
+    create: XOR<PurchasingCategoryCreateInput, PurchasingCategoryUncheckedCreateInput>
+    /**
+     * In case the PurchasingCategory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingCategoryUpdateInput, PurchasingCategoryUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingCategory delete
+   */
+  export type PurchasingCategoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+    /**
+     * Filter which PurchasingCategory to delete.
+     */
+    where: PurchasingCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingCategory deleteMany
+   */
+  export type PurchasingCategoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingCategories to delete
+     */
+    where?: PurchasingCategoryWhereInput
+  }
+
+  /**
+   * PurchasingCategory.subCategories
+   */
+  export type PurchasingCategory$subCategoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    where?: PurchasingSubCategoryWhereInput
+    orderBy?: PurchasingSubCategoryOrderByWithRelationInput | PurchasingSubCategoryOrderByWithRelationInput[]
+    cursor?: PurchasingSubCategoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PurchasingSubCategoryScalarFieldEnum | PurchasingSubCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingCategory.products
+   */
+  export type PurchasingCategory$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    where?: PurchasingProductWhereInput
+    orderBy?: PurchasingProductOrderByWithRelationInput | PurchasingProductOrderByWithRelationInput[]
+    cursor?: PurchasingProductWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PurchasingProductScalarFieldEnum | PurchasingProductScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingCategory without action
+   */
+  export type PurchasingCategoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingCategory
+     */
+    select?: PurchasingCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingCategoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PurchasingSubCategory
+   */
+
+  export type AggregatePurchasingSubCategory = {
+    _count: PurchasingSubCategoryCountAggregateOutputType | null
+    _avg: PurchasingSubCategoryAvgAggregateOutputType | null
+    _sum: PurchasingSubCategorySumAggregateOutputType | null
+    _min: PurchasingSubCategoryMinAggregateOutputType | null
+    _max: PurchasingSubCategoryMaxAggregateOutputType | null
+  }
+
+  export type PurchasingSubCategoryAvgAggregateOutputType = {
+    id: number | null
+    categoryId: number | null
+  }
+
+  export type PurchasingSubCategorySumAggregateOutputType = {
+    id: number | null
+    categoryId: number | null
+  }
+
+  export type PurchasingSubCategoryMinAggregateOutputType = {
+    id: number | null
+    inventoryArea: $Enums.PurchasingInventoryArea | null
+    categoryId: number | null
+    name: string | null
+    code: string | null
+    description: string | null
+    active: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingSubCategoryMaxAggregateOutputType = {
+    id: number | null
+    inventoryArea: $Enums.PurchasingInventoryArea | null
+    categoryId: number | null
+    name: string | null
+    code: string | null
+    description: string | null
+    active: boolean | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingSubCategoryCountAggregateOutputType = {
+    id: number
+    inventoryArea: number
+    categoryId: number
+    name: number
+    code: number
+    description: number
+    active: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PurchasingSubCategoryAvgAggregateInputType = {
+    id?: true
+    categoryId?: true
+  }
+
+  export type PurchasingSubCategorySumAggregateInputType = {
+    id?: true
+    categoryId?: true
+  }
+
+  export type PurchasingSubCategoryMinAggregateInputType = {
+    id?: true
+    inventoryArea?: true
+    categoryId?: true
+    name?: true
+    code?: true
+    description?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingSubCategoryMaxAggregateInputType = {
+    id?: true
+    inventoryArea?: true
+    categoryId?: true
+    name?: true
+    code?: true
+    description?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingSubCategoryCountAggregateInputType = {
+    id?: true
+    inventoryArea?: true
+    categoryId?: true
+    name?: true
+    code?: true
+    description?: true
+    active?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PurchasingSubCategoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingSubCategory to aggregate.
+     */
+    where?: PurchasingSubCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingSubCategories to fetch.
+     */
+    orderBy?: PurchasingSubCategoryOrderByWithRelationInput | PurchasingSubCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingSubCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingSubCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingSubCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingSubCategories
+    **/
+    _count?: true | PurchasingSubCategoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingSubCategoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingSubCategorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingSubCategoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingSubCategoryMaxAggregateInputType
+  }
+
+  export type GetPurchasingSubCategoryAggregateType<T extends PurchasingSubCategoryAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingSubCategory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingSubCategory[P]>
+      : GetScalarType<T[P], AggregatePurchasingSubCategory[P]>
+  }
+
+
+
+
+  export type PurchasingSubCategoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingSubCategoryWhereInput
+    orderBy?: PurchasingSubCategoryOrderByWithAggregationInput | PurchasingSubCategoryOrderByWithAggregationInput[]
+    by: PurchasingSubCategoryScalarFieldEnum[] | PurchasingSubCategoryScalarFieldEnum
+    having?: PurchasingSubCategoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingSubCategoryCountAggregateInputType | true
+    _avg?: PurchasingSubCategoryAvgAggregateInputType
+    _sum?: PurchasingSubCategorySumAggregateInputType
+    _min?: PurchasingSubCategoryMinAggregateInputType
+    _max?: PurchasingSubCategoryMaxAggregateInputType
+  }
+
+  export type PurchasingSubCategoryGroupByOutputType = {
+    id: number
+    inventoryArea: $Enums.PurchasingInventoryArea
+    categoryId: number
+    name: string
+    code: string | null
+    description: string | null
+    active: boolean
+    createdAt: Date
+    updatedAt: Date
+    _count: PurchasingSubCategoryCountAggregateOutputType | null
+    _avg: PurchasingSubCategoryAvgAggregateOutputType | null
+    _sum: PurchasingSubCategorySumAggregateOutputType | null
+    _min: PurchasingSubCategoryMinAggregateOutputType | null
+    _max: PurchasingSubCategoryMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingSubCategoryGroupByPayload<T extends PurchasingSubCategoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingSubCategoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingSubCategoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingSubCategoryGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingSubCategoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingSubCategorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    inventoryArea?: boolean
+    categoryId?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+    products?: boolean | PurchasingSubCategory$productsArgs<ExtArgs>
+    _count?: boolean | PurchasingSubCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingSubCategory"]>
+
+  export type PurchasingSubCategorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    inventoryArea?: boolean
+    categoryId?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingSubCategory"]>
+
+  export type PurchasingSubCategorySelectScalar = {
+    id?: boolean
+    inventoryArea?: boolean
+    categoryId?: boolean
+    name?: boolean
+    code?: boolean
+    description?: boolean
+    active?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PurchasingSubCategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+    products?: boolean | PurchasingSubCategory$productsArgs<ExtArgs>
+    _count?: boolean | PurchasingSubCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PurchasingSubCategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+  }
+
+  export type $PurchasingSubCategoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingSubCategory"
+    objects: {
+      category: Prisma.$PurchasingCategoryPayload<ExtArgs>
+      products: Prisma.$PurchasingProductPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      inventoryArea: $Enums.PurchasingInventoryArea
+      categoryId: number
+      name: string
+      code: string | null
+      description: string | null
+      active: boolean
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["purchasingSubCategory"]>
+    composites: {}
+  }
+
+  type PurchasingSubCategoryGetPayload<S extends boolean | null | undefined | PurchasingSubCategoryDefaultArgs> = $Result.GetResult<Prisma.$PurchasingSubCategoryPayload, S>
+
+  type PurchasingSubCategoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingSubCategoryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingSubCategoryCountAggregateInputType | true
+    }
+
+  export interface PurchasingSubCategoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingSubCategory'], meta: { name: 'PurchasingSubCategory' } }
+    /**
+     * Find zero or one PurchasingSubCategory that matches the filter.
+     * @param {PurchasingSubCategoryFindUniqueArgs} args - Arguments to find a PurchasingSubCategory
+     * @example
+     * // Get one PurchasingSubCategory
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingSubCategoryFindUniqueArgs>(args: SelectSubset<T, PurchasingSubCategoryFindUniqueArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingSubCategory that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingSubCategoryFindUniqueOrThrowArgs} args - Arguments to find a PurchasingSubCategory
+     * @example
+     * // Get one PurchasingSubCategory
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingSubCategoryFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingSubCategoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingSubCategory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingSubCategoryFindFirstArgs} args - Arguments to find a PurchasingSubCategory
+     * @example
+     * // Get one PurchasingSubCategory
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingSubCategoryFindFirstArgs>(args?: SelectSubset<T, PurchasingSubCategoryFindFirstArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingSubCategory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingSubCategoryFindFirstOrThrowArgs} args - Arguments to find a PurchasingSubCategory
+     * @example
+     * // Get one PurchasingSubCategory
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingSubCategoryFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingSubCategoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingSubCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingSubCategoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingSubCategories
+     * const purchasingSubCategories = await prisma.purchasingSubCategory.findMany()
+     * 
+     * // Get first 10 PurchasingSubCategories
+     * const purchasingSubCategories = await prisma.purchasingSubCategory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const purchasingSubCategoryWithIdOnly = await prisma.purchasingSubCategory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PurchasingSubCategoryFindManyArgs>(args?: SelectSubset<T, PurchasingSubCategoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingSubCategory.
+     * @param {PurchasingSubCategoryCreateArgs} args - Arguments to create a PurchasingSubCategory.
+     * @example
+     * // Create one PurchasingSubCategory
+     * const PurchasingSubCategory = await prisma.purchasingSubCategory.create({
+     *   data: {
+     *     // ... data to create a PurchasingSubCategory
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingSubCategoryCreateArgs>(args: SelectSubset<T, PurchasingSubCategoryCreateArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingSubCategories.
+     * @param {PurchasingSubCategoryCreateManyArgs} args - Arguments to create many PurchasingSubCategories.
+     * @example
+     * // Create many PurchasingSubCategories
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingSubCategoryCreateManyArgs>(args?: SelectSubset<T, PurchasingSubCategoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingSubCategories and returns the data saved in the database.
+     * @param {PurchasingSubCategoryCreateManyAndReturnArgs} args - Arguments to create many PurchasingSubCategories.
+     * @example
+     * // Create many PurchasingSubCategories
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingSubCategories and only return the `id`
+     * const purchasingSubCategoryWithIdOnly = await prisma.purchasingSubCategory.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingSubCategoryCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingSubCategoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingSubCategory.
+     * @param {PurchasingSubCategoryDeleteArgs} args - Arguments to delete one PurchasingSubCategory.
+     * @example
+     * // Delete one PurchasingSubCategory
+     * const PurchasingSubCategory = await prisma.purchasingSubCategory.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingSubCategory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingSubCategoryDeleteArgs>(args: SelectSubset<T, PurchasingSubCategoryDeleteArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingSubCategory.
+     * @param {PurchasingSubCategoryUpdateArgs} args - Arguments to update one PurchasingSubCategory.
+     * @example
+     * // Update one PurchasingSubCategory
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingSubCategoryUpdateArgs>(args: SelectSubset<T, PurchasingSubCategoryUpdateArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingSubCategories.
+     * @param {PurchasingSubCategoryDeleteManyArgs} args - Arguments to filter PurchasingSubCategories to delete.
+     * @example
+     * // Delete a few PurchasingSubCategories
+     * const { count } = await prisma.purchasingSubCategory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingSubCategoryDeleteManyArgs>(args?: SelectSubset<T, PurchasingSubCategoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingSubCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingSubCategoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingSubCategories
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingSubCategoryUpdateManyArgs>(args: SelectSubset<T, PurchasingSubCategoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingSubCategory.
+     * @param {PurchasingSubCategoryUpsertArgs} args - Arguments to update or create a PurchasingSubCategory.
+     * @example
+     * // Update or create a PurchasingSubCategory
+     * const purchasingSubCategory = await prisma.purchasingSubCategory.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingSubCategory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingSubCategory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingSubCategoryUpsertArgs>(args: SelectSubset<T, PurchasingSubCategoryUpsertArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingSubCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingSubCategoryCountArgs} args - Arguments to filter PurchasingSubCategories to count.
+     * @example
+     * // Count the number of PurchasingSubCategories
+     * const count = await prisma.purchasingSubCategory.count({
+     *   where: {
+     *     // ... the filter for the PurchasingSubCategories we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingSubCategoryCountArgs>(
+      args?: Subset<T, PurchasingSubCategoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingSubCategoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingSubCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingSubCategoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingSubCategoryAggregateArgs>(args: Subset<T, PurchasingSubCategoryAggregateArgs>): Prisma.PrismaPromise<GetPurchasingSubCategoryAggregateType<T>>
+
+    /**
+     * Group by PurchasingSubCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingSubCategoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingSubCategoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingSubCategoryGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingSubCategoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingSubCategoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingSubCategoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingSubCategory model
+   */
+  readonly fields: PurchasingSubCategoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingSubCategory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingSubCategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    category<T extends PurchasingCategoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingCategoryDefaultArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    products<T extends PurchasingSubCategory$productsArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingSubCategory$productsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingSubCategory model
+   */ 
+  interface PurchasingSubCategoryFieldRefs {
+    readonly id: FieldRef<"PurchasingSubCategory", 'Int'>
+    readonly inventoryArea: FieldRef<"PurchasingSubCategory", 'PurchasingInventoryArea'>
+    readonly categoryId: FieldRef<"PurchasingSubCategory", 'Int'>
+    readonly name: FieldRef<"PurchasingSubCategory", 'String'>
+    readonly code: FieldRef<"PurchasingSubCategory", 'String'>
+    readonly description: FieldRef<"PurchasingSubCategory", 'String'>
+    readonly active: FieldRef<"PurchasingSubCategory", 'Boolean'>
+    readonly createdAt: FieldRef<"PurchasingSubCategory", 'DateTime'>
+    readonly updatedAt: FieldRef<"PurchasingSubCategory", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingSubCategory findUnique
+   */
+  export type PurchasingSubCategoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingSubCategory to fetch.
+     */
+    where: PurchasingSubCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingSubCategory findUniqueOrThrow
+   */
+  export type PurchasingSubCategoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingSubCategory to fetch.
+     */
+    where: PurchasingSubCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingSubCategory findFirst
+   */
+  export type PurchasingSubCategoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingSubCategory to fetch.
+     */
+    where?: PurchasingSubCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingSubCategories to fetch.
+     */
+    orderBy?: PurchasingSubCategoryOrderByWithRelationInput | PurchasingSubCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingSubCategories.
+     */
+    cursor?: PurchasingSubCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingSubCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingSubCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingSubCategories.
+     */
+    distinct?: PurchasingSubCategoryScalarFieldEnum | PurchasingSubCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingSubCategory findFirstOrThrow
+   */
+  export type PurchasingSubCategoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingSubCategory to fetch.
+     */
+    where?: PurchasingSubCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingSubCategories to fetch.
+     */
+    orderBy?: PurchasingSubCategoryOrderByWithRelationInput | PurchasingSubCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingSubCategories.
+     */
+    cursor?: PurchasingSubCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingSubCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingSubCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingSubCategories.
+     */
+    distinct?: PurchasingSubCategoryScalarFieldEnum | PurchasingSubCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingSubCategory findMany
+   */
+  export type PurchasingSubCategoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingSubCategories to fetch.
+     */
+    where?: PurchasingSubCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingSubCategories to fetch.
+     */
+    orderBy?: PurchasingSubCategoryOrderByWithRelationInput | PurchasingSubCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingSubCategories.
+     */
+    cursor?: PurchasingSubCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingSubCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingSubCategories.
+     */
+    skip?: number
+    distinct?: PurchasingSubCategoryScalarFieldEnum | PurchasingSubCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingSubCategory create
+   */
+  export type PurchasingSubCategoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingSubCategory.
+     */
+    data: XOR<PurchasingSubCategoryCreateInput, PurchasingSubCategoryUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingSubCategory createMany
+   */
+  export type PurchasingSubCategoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingSubCategories.
+     */
+    data: PurchasingSubCategoryCreateManyInput | PurchasingSubCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingSubCategory createManyAndReturn
+   */
+  export type PurchasingSubCategoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingSubCategories.
+     */
+    data: PurchasingSubCategoryCreateManyInput | PurchasingSubCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingSubCategory update
+   */
+  export type PurchasingSubCategoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingSubCategory.
+     */
+    data: XOR<PurchasingSubCategoryUpdateInput, PurchasingSubCategoryUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingSubCategory to update.
+     */
+    where: PurchasingSubCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingSubCategory updateMany
+   */
+  export type PurchasingSubCategoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingSubCategories.
+     */
+    data: XOR<PurchasingSubCategoryUpdateManyMutationInput, PurchasingSubCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingSubCategories to update
+     */
+    where?: PurchasingSubCategoryWhereInput
+  }
+
+  /**
+   * PurchasingSubCategory upsert
+   */
+  export type PurchasingSubCategoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingSubCategory to update in case it exists.
+     */
+    where: PurchasingSubCategoryWhereUniqueInput
+    /**
+     * In case the PurchasingSubCategory found by the `where` argument doesn't exist, create a new PurchasingSubCategory with this data.
+     */
+    create: XOR<PurchasingSubCategoryCreateInput, PurchasingSubCategoryUncheckedCreateInput>
+    /**
+     * In case the PurchasingSubCategory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingSubCategoryUpdateInput, PurchasingSubCategoryUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingSubCategory delete
+   */
+  export type PurchasingSubCategoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+    /**
+     * Filter which PurchasingSubCategory to delete.
+     */
+    where: PurchasingSubCategoryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingSubCategory deleteMany
+   */
+  export type PurchasingSubCategoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingSubCategories to delete
+     */
+    where?: PurchasingSubCategoryWhereInput
+  }
+
+  /**
+   * PurchasingSubCategory.products
+   */
+  export type PurchasingSubCategory$productsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    where?: PurchasingProductWhereInput
+    orderBy?: PurchasingProductOrderByWithRelationInput | PurchasingProductOrderByWithRelationInput[]
+    cursor?: PurchasingProductWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PurchasingProductScalarFieldEnum | PurchasingProductScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingSubCategory without action
+   */
+  export type PurchasingSubCategoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingSubCategory
+     */
+    select?: PurchasingSubCategorySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingSubCategoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PurchasingProduct
+   */
+
+  export type AggregatePurchasingProduct = {
+    _count: PurchasingProductCountAggregateOutputType | null
+    _avg: PurchasingProductAvgAggregateOutputType | null
+    _sum: PurchasingProductSumAggregateOutputType | null
+    _min: PurchasingProductMinAggregateOutputType | null
+    _max: PurchasingProductMaxAggregateOutputType | null
+  }
+
+  export type PurchasingProductAvgAggregateOutputType = {
+    id: number | null
+    categoryId: number | null
+    subCategoryId: number | null
+    reorderLevel: number | null
+    unitCost: Decimal | null
+  }
+
+  export type PurchasingProductSumAggregateOutputType = {
+    id: number | null
+    categoryId: number | null
+    subCategoryId: number | null
+    reorderLevel: number | null
+    unitCost: Decimal | null
+  }
+
+  export type PurchasingProductMinAggregateOutputType = {
+    id: number | null
+    inventoryArea: $Enums.PurchasingInventoryArea | null
+    sku: string | null
+    name: string | null
+    categoryId: number | null
+    subCategoryId: number | null
+    unit: string | null
+    catalogOnly: boolean | null
+    reorderLevel: number | null
+    unitCost: Decimal | null
+    branch: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingProductMaxAggregateOutputType = {
+    id: number | null
+    inventoryArea: $Enums.PurchasingInventoryArea | null
+    sku: string | null
+    name: string | null
+    categoryId: number | null
+    subCategoryId: number | null
+    unit: string | null
+    catalogOnly: boolean | null
+    reorderLevel: number | null
+    unitCost: Decimal | null
+    branch: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingProductCountAggregateOutputType = {
+    id: number
+    inventoryArea: number
+    sku: number
+    name: number
+    categoryId: number
+    subCategoryId: number
+    unit: number
+    catalogOnly: number
+    reorderLevel: number
+    unitCost: number
+    branch: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PurchasingProductAvgAggregateInputType = {
+    id?: true
+    categoryId?: true
+    subCategoryId?: true
+    reorderLevel?: true
+    unitCost?: true
+  }
+
+  export type PurchasingProductSumAggregateInputType = {
+    id?: true
+    categoryId?: true
+    subCategoryId?: true
+    reorderLevel?: true
+    unitCost?: true
+  }
+
+  export type PurchasingProductMinAggregateInputType = {
+    id?: true
+    inventoryArea?: true
+    sku?: true
+    name?: true
+    categoryId?: true
+    subCategoryId?: true
+    unit?: true
+    catalogOnly?: true
+    reorderLevel?: true
+    unitCost?: true
+    branch?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingProductMaxAggregateInputType = {
+    id?: true
+    inventoryArea?: true
+    sku?: true
+    name?: true
+    categoryId?: true
+    subCategoryId?: true
+    unit?: true
+    catalogOnly?: true
+    reorderLevel?: true
+    unitCost?: true
+    branch?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingProductCountAggregateInputType = {
+    id?: true
+    inventoryArea?: true
+    sku?: true
+    name?: true
+    categoryId?: true
+    subCategoryId?: true
+    unit?: true
+    catalogOnly?: true
+    reorderLevel?: true
+    unitCost?: true
+    branch?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PurchasingProductAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingProduct to aggregate.
+     */
+    where?: PurchasingProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingProducts to fetch.
+     */
+    orderBy?: PurchasingProductOrderByWithRelationInput | PurchasingProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingProducts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingProducts
+    **/
+    _count?: true | PurchasingProductCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingProductAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingProductSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingProductMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingProductMaxAggregateInputType
+  }
+
+  export type GetPurchasingProductAggregateType<T extends PurchasingProductAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingProduct]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingProduct[P]>
+      : GetScalarType<T[P], AggregatePurchasingProduct[P]>
+  }
+
+
+
+
+  export type PurchasingProductGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingProductWhereInput
+    orderBy?: PurchasingProductOrderByWithAggregationInput | PurchasingProductOrderByWithAggregationInput[]
+    by: PurchasingProductScalarFieldEnum[] | PurchasingProductScalarFieldEnum
+    having?: PurchasingProductScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingProductCountAggregateInputType | true
+    _avg?: PurchasingProductAvgAggregateInputType
+    _sum?: PurchasingProductSumAggregateInputType
+    _min?: PurchasingProductMinAggregateInputType
+    _max?: PurchasingProductMaxAggregateInputType
+  }
+
+  export type PurchasingProductGroupByOutputType = {
+    id: number
+    inventoryArea: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    categoryId: number
+    subCategoryId: number
+    unit: string | null
+    catalogOnly: boolean
+    reorderLevel: number
+    unitCost: Decimal | null
+    branch: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PurchasingProductCountAggregateOutputType | null
+    _avg: PurchasingProductAvgAggregateOutputType | null
+    _sum: PurchasingProductSumAggregateOutputType | null
+    _min: PurchasingProductMinAggregateOutputType | null
+    _max: PurchasingProductMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingProductGroupByPayload<T extends PurchasingProductGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingProductGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingProductGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingProductGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingProductGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingProductSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    inventoryArea?: boolean
+    sku?: boolean
+    name?: boolean
+    categoryId?: boolean
+    subCategoryId?: boolean
+    unit?: boolean
+    catalogOnly?: boolean
+    reorderLevel?: boolean
+    unitCost?: boolean
+    branch?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+    subCategory?: boolean | PurchasingSubCategoryDefaultArgs<ExtArgs>
+    stocks?: boolean | PurchasingProduct$stocksArgs<ExtArgs>
+    deliveryItems?: boolean | PurchasingProduct$deliveryItemsArgs<ExtArgs>
+    _count?: boolean | PurchasingProductCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingProduct"]>
+
+  export type PurchasingProductSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    inventoryArea?: boolean
+    sku?: boolean
+    name?: boolean
+    categoryId?: boolean
+    subCategoryId?: boolean
+    unit?: boolean
+    catalogOnly?: boolean
+    reorderLevel?: boolean
+    unitCost?: boolean
+    branch?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+    subCategory?: boolean | PurchasingSubCategoryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingProduct"]>
+
+  export type PurchasingProductSelectScalar = {
+    id?: boolean
+    inventoryArea?: boolean
+    sku?: boolean
+    name?: boolean
+    categoryId?: boolean
+    subCategoryId?: boolean
+    unit?: boolean
+    catalogOnly?: boolean
+    reorderLevel?: boolean
+    unitCost?: boolean
+    branch?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PurchasingProductInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+    subCategory?: boolean | PurchasingSubCategoryDefaultArgs<ExtArgs>
+    stocks?: boolean | PurchasingProduct$stocksArgs<ExtArgs>
+    deliveryItems?: boolean | PurchasingProduct$deliveryItemsArgs<ExtArgs>
+    _count?: boolean | PurchasingProductCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PurchasingProductIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    category?: boolean | PurchasingCategoryDefaultArgs<ExtArgs>
+    subCategory?: boolean | PurchasingSubCategoryDefaultArgs<ExtArgs>
+  }
+
+  export type $PurchasingProductPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingProduct"
+    objects: {
+      category: Prisma.$PurchasingCategoryPayload<ExtArgs>
+      subCategory: Prisma.$PurchasingSubCategoryPayload<ExtArgs>
+      stocks: Prisma.$PurchasingStockPayload<ExtArgs>[]
+      deliveryItems: Prisma.$PurchasingDeliveryItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      inventoryArea: $Enums.PurchasingInventoryArea
+      sku: string
+      name: string
+      categoryId: number
+      subCategoryId: number
+      unit: string | null
+      catalogOnly: boolean
+      reorderLevel: number
+      unitCost: Prisma.Decimal | null
+      branch: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["purchasingProduct"]>
+    composites: {}
+  }
+
+  type PurchasingProductGetPayload<S extends boolean | null | undefined | PurchasingProductDefaultArgs> = $Result.GetResult<Prisma.$PurchasingProductPayload, S>
+
+  type PurchasingProductCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingProductFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingProductCountAggregateInputType | true
+    }
+
+  export interface PurchasingProductDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingProduct'], meta: { name: 'PurchasingProduct' } }
+    /**
+     * Find zero or one PurchasingProduct that matches the filter.
+     * @param {PurchasingProductFindUniqueArgs} args - Arguments to find a PurchasingProduct
+     * @example
+     * // Get one PurchasingProduct
+     * const purchasingProduct = await prisma.purchasingProduct.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingProductFindUniqueArgs>(args: SelectSubset<T, PurchasingProductFindUniqueArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingProduct that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingProductFindUniqueOrThrowArgs} args - Arguments to find a PurchasingProduct
+     * @example
+     * // Get one PurchasingProduct
+     * const purchasingProduct = await prisma.purchasingProduct.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingProductFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingProductFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingProduct that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingProductFindFirstArgs} args - Arguments to find a PurchasingProduct
+     * @example
+     * // Get one PurchasingProduct
+     * const purchasingProduct = await prisma.purchasingProduct.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingProductFindFirstArgs>(args?: SelectSubset<T, PurchasingProductFindFirstArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingProduct that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingProductFindFirstOrThrowArgs} args - Arguments to find a PurchasingProduct
+     * @example
+     * // Get one PurchasingProduct
+     * const purchasingProduct = await prisma.purchasingProduct.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingProductFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingProductFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingProducts that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingProductFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingProducts
+     * const purchasingProducts = await prisma.purchasingProduct.findMany()
+     * 
+     * // Get first 10 PurchasingProducts
+     * const purchasingProducts = await prisma.purchasingProduct.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const purchasingProductWithIdOnly = await prisma.purchasingProduct.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PurchasingProductFindManyArgs>(args?: SelectSubset<T, PurchasingProductFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingProduct.
+     * @param {PurchasingProductCreateArgs} args - Arguments to create a PurchasingProduct.
+     * @example
+     * // Create one PurchasingProduct
+     * const PurchasingProduct = await prisma.purchasingProduct.create({
+     *   data: {
+     *     // ... data to create a PurchasingProduct
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingProductCreateArgs>(args: SelectSubset<T, PurchasingProductCreateArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingProducts.
+     * @param {PurchasingProductCreateManyArgs} args - Arguments to create many PurchasingProducts.
+     * @example
+     * // Create many PurchasingProducts
+     * const purchasingProduct = await prisma.purchasingProduct.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingProductCreateManyArgs>(args?: SelectSubset<T, PurchasingProductCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingProducts and returns the data saved in the database.
+     * @param {PurchasingProductCreateManyAndReturnArgs} args - Arguments to create many PurchasingProducts.
+     * @example
+     * // Create many PurchasingProducts
+     * const purchasingProduct = await prisma.purchasingProduct.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingProducts and only return the `id`
+     * const purchasingProductWithIdOnly = await prisma.purchasingProduct.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingProductCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingProductCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingProduct.
+     * @param {PurchasingProductDeleteArgs} args - Arguments to delete one PurchasingProduct.
+     * @example
+     * // Delete one PurchasingProduct
+     * const PurchasingProduct = await prisma.purchasingProduct.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingProduct
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingProductDeleteArgs>(args: SelectSubset<T, PurchasingProductDeleteArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingProduct.
+     * @param {PurchasingProductUpdateArgs} args - Arguments to update one PurchasingProduct.
+     * @example
+     * // Update one PurchasingProduct
+     * const purchasingProduct = await prisma.purchasingProduct.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingProductUpdateArgs>(args: SelectSubset<T, PurchasingProductUpdateArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingProducts.
+     * @param {PurchasingProductDeleteManyArgs} args - Arguments to filter PurchasingProducts to delete.
+     * @example
+     * // Delete a few PurchasingProducts
+     * const { count } = await prisma.purchasingProduct.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingProductDeleteManyArgs>(args?: SelectSubset<T, PurchasingProductDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingProducts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingProductUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingProducts
+     * const purchasingProduct = await prisma.purchasingProduct.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingProductUpdateManyArgs>(args: SelectSubset<T, PurchasingProductUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingProduct.
+     * @param {PurchasingProductUpsertArgs} args - Arguments to update or create a PurchasingProduct.
+     * @example
+     * // Update or create a PurchasingProduct
+     * const purchasingProduct = await prisma.purchasingProduct.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingProduct
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingProduct we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingProductUpsertArgs>(args: SelectSubset<T, PurchasingProductUpsertArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingProducts.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingProductCountArgs} args - Arguments to filter PurchasingProducts to count.
+     * @example
+     * // Count the number of PurchasingProducts
+     * const count = await prisma.purchasingProduct.count({
+     *   where: {
+     *     // ... the filter for the PurchasingProducts we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingProductCountArgs>(
+      args?: Subset<T, PurchasingProductCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingProductCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingProduct.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingProductAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingProductAggregateArgs>(args: Subset<T, PurchasingProductAggregateArgs>): Prisma.PrismaPromise<GetPurchasingProductAggregateType<T>>
+
+    /**
+     * Group by PurchasingProduct.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingProductGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingProductGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingProductGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingProductGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingProductGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingProductGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingProduct model
+   */
+  readonly fields: PurchasingProductFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingProduct.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingProductClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    category<T extends PurchasingCategoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingCategoryDefaultArgs<ExtArgs>>): Prisma__PurchasingCategoryClient<$Result.GetResult<Prisma.$PurchasingCategoryPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    subCategory<T extends PurchasingSubCategoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingSubCategoryDefaultArgs<ExtArgs>>): Prisma__PurchasingSubCategoryClient<$Result.GetResult<Prisma.$PurchasingSubCategoryPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    stocks<T extends PurchasingProduct$stocksArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingProduct$stocksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "findMany"> | Null>
+    deliveryItems<T extends PurchasingProduct$deliveryItemsArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingProduct$deliveryItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingProduct model
+   */ 
+  interface PurchasingProductFieldRefs {
+    readonly id: FieldRef<"PurchasingProduct", 'Int'>
+    readonly inventoryArea: FieldRef<"PurchasingProduct", 'PurchasingInventoryArea'>
+    readonly sku: FieldRef<"PurchasingProduct", 'String'>
+    readonly name: FieldRef<"PurchasingProduct", 'String'>
+    readonly categoryId: FieldRef<"PurchasingProduct", 'Int'>
+    readonly subCategoryId: FieldRef<"PurchasingProduct", 'Int'>
+    readonly unit: FieldRef<"PurchasingProduct", 'String'>
+    readonly catalogOnly: FieldRef<"PurchasingProduct", 'Boolean'>
+    readonly reorderLevel: FieldRef<"PurchasingProduct", 'Int'>
+    readonly unitCost: FieldRef<"PurchasingProduct", 'Decimal'>
+    readonly branch: FieldRef<"PurchasingProduct", 'String'>
+    readonly createdAt: FieldRef<"PurchasingProduct", 'DateTime'>
+    readonly updatedAt: FieldRef<"PurchasingProduct", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingProduct findUnique
+   */
+  export type PurchasingProductFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingProduct to fetch.
+     */
+    where: PurchasingProductWhereUniqueInput
+  }
+
+  /**
+   * PurchasingProduct findUniqueOrThrow
+   */
+  export type PurchasingProductFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingProduct to fetch.
+     */
+    where: PurchasingProductWhereUniqueInput
+  }
+
+  /**
+   * PurchasingProduct findFirst
+   */
+  export type PurchasingProductFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingProduct to fetch.
+     */
+    where?: PurchasingProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingProducts to fetch.
+     */
+    orderBy?: PurchasingProductOrderByWithRelationInput | PurchasingProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingProducts.
+     */
+    cursor?: PurchasingProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingProducts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingProducts.
+     */
+    distinct?: PurchasingProductScalarFieldEnum | PurchasingProductScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingProduct findFirstOrThrow
+   */
+  export type PurchasingProductFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingProduct to fetch.
+     */
+    where?: PurchasingProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingProducts to fetch.
+     */
+    orderBy?: PurchasingProductOrderByWithRelationInput | PurchasingProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingProducts.
+     */
+    cursor?: PurchasingProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingProducts.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingProducts.
+     */
+    distinct?: PurchasingProductScalarFieldEnum | PurchasingProductScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingProduct findMany
+   */
+  export type PurchasingProductFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingProducts to fetch.
+     */
+    where?: PurchasingProductWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingProducts to fetch.
+     */
+    orderBy?: PurchasingProductOrderByWithRelationInput | PurchasingProductOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingProducts.
+     */
+    cursor?: PurchasingProductWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingProducts from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingProducts.
+     */
+    skip?: number
+    distinct?: PurchasingProductScalarFieldEnum | PurchasingProductScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingProduct create
+   */
+  export type PurchasingProductCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingProduct.
+     */
+    data: XOR<PurchasingProductCreateInput, PurchasingProductUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingProduct createMany
+   */
+  export type PurchasingProductCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingProducts.
+     */
+    data: PurchasingProductCreateManyInput | PurchasingProductCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingProduct createManyAndReturn
+   */
+  export type PurchasingProductCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingProducts.
+     */
+    data: PurchasingProductCreateManyInput | PurchasingProductCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingProduct update
+   */
+  export type PurchasingProductUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingProduct.
+     */
+    data: XOR<PurchasingProductUpdateInput, PurchasingProductUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingProduct to update.
+     */
+    where: PurchasingProductWhereUniqueInput
+  }
+
+  /**
+   * PurchasingProduct updateMany
+   */
+  export type PurchasingProductUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingProducts.
+     */
+    data: XOR<PurchasingProductUpdateManyMutationInput, PurchasingProductUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingProducts to update
+     */
+    where?: PurchasingProductWhereInput
+  }
+
+  /**
+   * PurchasingProduct upsert
+   */
+  export type PurchasingProductUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingProduct to update in case it exists.
+     */
+    where: PurchasingProductWhereUniqueInput
+    /**
+     * In case the PurchasingProduct found by the `where` argument doesn't exist, create a new PurchasingProduct with this data.
+     */
+    create: XOR<PurchasingProductCreateInput, PurchasingProductUncheckedCreateInput>
+    /**
+     * In case the PurchasingProduct was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingProductUpdateInput, PurchasingProductUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingProduct delete
+   */
+  export type PurchasingProductDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+    /**
+     * Filter which PurchasingProduct to delete.
+     */
+    where: PurchasingProductWhereUniqueInput
+  }
+
+  /**
+   * PurchasingProduct deleteMany
+   */
+  export type PurchasingProductDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingProducts to delete
+     */
+    where?: PurchasingProductWhereInput
+  }
+
+  /**
+   * PurchasingProduct.stocks
+   */
+  export type PurchasingProduct$stocksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    where?: PurchasingStockWhereInput
+    orderBy?: PurchasingStockOrderByWithRelationInput | PurchasingStockOrderByWithRelationInput[]
+    cursor?: PurchasingStockWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PurchasingStockScalarFieldEnum | PurchasingStockScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingProduct.deliveryItems
+   */
+  export type PurchasingProduct$deliveryItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    where?: PurchasingDeliveryItemWhereInput
+    orderBy?: PurchasingDeliveryItemOrderByWithRelationInput | PurchasingDeliveryItemOrderByWithRelationInput[]
+    cursor?: PurchasingDeliveryItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PurchasingDeliveryItemScalarFieldEnum | PurchasingDeliveryItemScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingProduct without action
+   */
+  export type PurchasingProductDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingProduct
+     */
+    select?: PurchasingProductSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingProductInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PurchasingStock
+   */
+
+  export type AggregatePurchasingStock = {
+    _count: PurchasingStockCountAggregateOutputType | null
+    _avg: PurchasingStockAvgAggregateOutputType | null
+    _sum: PurchasingStockSumAggregateOutputType | null
+    _min: PurchasingStockMinAggregateOutputType | null
+    _max: PurchasingStockMaxAggregateOutputType | null
+  }
+
+  export type PurchasingStockAvgAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    onHand: number | null
+    reserved: number | null
+  }
+
+  export type PurchasingStockSumAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    onHand: number | null
+    reserved: number | null
+  }
+
+  export type PurchasingStockMinAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    branch: string | null
+    onHand: number | null
+    reserved: number | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingStockMaxAggregateOutputType = {
+    id: number | null
+    productId: number | null
+    branch: string | null
+    onHand: number | null
+    reserved: number | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingStockCountAggregateOutputType = {
+    id: number
+    productId: number
+    branch: number
+    onHand: number
+    reserved: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PurchasingStockAvgAggregateInputType = {
+    id?: true
+    productId?: true
+    onHand?: true
+    reserved?: true
+  }
+
+  export type PurchasingStockSumAggregateInputType = {
+    id?: true
+    productId?: true
+    onHand?: true
+    reserved?: true
+  }
+
+  export type PurchasingStockMinAggregateInputType = {
+    id?: true
+    productId?: true
+    branch?: true
+    onHand?: true
+    reserved?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingStockMaxAggregateInputType = {
+    id?: true
+    productId?: true
+    branch?: true
+    onHand?: true
+    reserved?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingStockCountAggregateInputType = {
+    id?: true
+    productId?: true
+    branch?: true
+    onHand?: true
+    reserved?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PurchasingStockAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingStock to aggregate.
+     */
+    where?: PurchasingStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingStocks to fetch.
+     */
+    orderBy?: PurchasingStockOrderByWithRelationInput | PurchasingStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingStocks
+    **/
+    _count?: true | PurchasingStockCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingStockAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingStockSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingStockMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingStockMaxAggregateInputType
+  }
+
+  export type GetPurchasingStockAggregateType<T extends PurchasingStockAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingStock]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingStock[P]>
+      : GetScalarType<T[P], AggregatePurchasingStock[P]>
+  }
+
+
+
+
+  export type PurchasingStockGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingStockWhereInput
+    orderBy?: PurchasingStockOrderByWithAggregationInput | PurchasingStockOrderByWithAggregationInput[]
+    by: PurchasingStockScalarFieldEnum[] | PurchasingStockScalarFieldEnum
+    having?: PurchasingStockScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingStockCountAggregateInputType | true
+    _avg?: PurchasingStockAvgAggregateInputType
+    _sum?: PurchasingStockSumAggregateInputType
+    _min?: PurchasingStockMinAggregateInputType
+    _max?: PurchasingStockMaxAggregateInputType
+  }
+
+  export type PurchasingStockGroupByOutputType = {
+    id: number
+    productId: number
+    branch: string
+    onHand: number
+    reserved: number
+    updatedAt: Date
+    _count: PurchasingStockCountAggregateOutputType | null
+    _avg: PurchasingStockAvgAggregateOutputType | null
+    _sum: PurchasingStockSumAggregateOutputType | null
+    _min: PurchasingStockMinAggregateOutputType | null
+    _max: PurchasingStockMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingStockGroupByPayload<T extends PurchasingStockGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingStockGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingStockGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingStockGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingStockGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingStockSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    branch?: boolean
+    onHand?: boolean
+    reserved?: boolean
+    updatedAt?: boolean
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingStock"]>
+
+  export type PurchasingStockSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    productId?: boolean
+    branch?: boolean
+    onHand?: boolean
+    reserved?: boolean
+    updatedAt?: boolean
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingStock"]>
+
+  export type PurchasingStockSelectScalar = {
+    id?: boolean
+    productId?: boolean
+    branch?: boolean
+    onHand?: boolean
+    reserved?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PurchasingStockInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }
+  export type PurchasingStockIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }
+
+  export type $PurchasingStockPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingStock"
+    objects: {
+      product: Prisma.$PurchasingProductPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      productId: number
+      branch: string
+      onHand: number
+      reserved: number
+      updatedAt: Date
+    }, ExtArgs["result"]["purchasingStock"]>
+    composites: {}
+  }
+
+  type PurchasingStockGetPayload<S extends boolean | null | undefined | PurchasingStockDefaultArgs> = $Result.GetResult<Prisma.$PurchasingStockPayload, S>
+
+  type PurchasingStockCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingStockFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingStockCountAggregateInputType | true
+    }
+
+  export interface PurchasingStockDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingStock'], meta: { name: 'PurchasingStock' } }
+    /**
+     * Find zero or one PurchasingStock that matches the filter.
+     * @param {PurchasingStockFindUniqueArgs} args - Arguments to find a PurchasingStock
+     * @example
+     * // Get one PurchasingStock
+     * const purchasingStock = await prisma.purchasingStock.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingStockFindUniqueArgs>(args: SelectSubset<T, PurchasingStockFindUniqueArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingStock that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingStockFindUniqueOrThrowArgs} args - Arguments to find a PurchasingStock
+     * @example
+     * // Get one PurchasingStock
+     * const purchasingStock = await prisma.purchasingStock.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingStockFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingStockFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingStock that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingStockFindFirstArgs} args - Arguments to find a PurchasingStock
+     * @example
+     * // Get one PurchasingStock
+     * const purchasingStock = await prisma.purchasingStock.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingStockFindFirstArgs>(args?: SelectSubset<T, PurchasingStockFindFirstArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingStock that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingStockFindFirstOrThrowArgs} args - Arguments to find a PurchasingStock
+     * @example
+     * // Get one PurchasingStock
+     * const purchasingStock = await prisma.purchasingStock.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingStockFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingStockFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingStocks that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingStockFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingStocks
+     * const purchasingStocks = await prisma.purchasingStock.findMany()
+     * 
+     * // Get first 10 PurchasingStocks
+     * const purchasingStocks = await prisma.purchasingStock.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const purchasingStockWithIdOnly = await prisma.purchasingStock.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PurchasingStockFindManyArgs>(args?: SelectSubset<T, PurchasingStockFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingStock.
+     * @param {PurchasingStockCreateArgs} args - Arguments to create a PurchasingStock.
+     * @example
+     * // Create one PurchasingStock
+     * const PurchasingStock = await prisma.purchasingStock.create({
+     *   data: {
+     *     // ... data to create a PurchasingStock
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingStockCreateArgs>(args: SelectSubset<T, PurchasingStockCreateArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingStocks.
+     * @param {PurchasingStockCreateManyArgs} args - Arguments to create many PurchasingStocks.
+     * @example
+     * // Create many PurchasingStocks
+     * const purchasingStock = await prisma.purchasingStock.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingStockCreateManyArgs>(args?: SelectSubset<T, PurchasingStockCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingStocks and returns the data saved in the database.
+     * @param {PurchasingStockCreateManyAndReturnArgs} args - Arguments to create many PurchasingStocks.
+     * @example
+     * // Create many PurchasingStocks
+     * const purchasingStock = await prisma.purchasingStock.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingStocks and only return the `id`
+     * const purchasingStockWithIdOnly = await prisma.purchasingStock.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingStockCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingStockCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingStock.
+     * @param {PurchasingStockDeleteArgs} args - Arguments to delete one PurchasingStock.
+     * @example
+     * // Delete one PurchasingStock
+     * const PurchasingStock = await prisma.purchasingStock.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingStock
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingStockDeleteArgs>(args: SelectSubset<T, PurchasingStockDeleteArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingStock.
+     * @param {PurchasingStockUpdateArgs} args - Arguments to update one PurchasingStock.
+     * @example
+     * // Update one PurchasingStock
+     * const purchasingStock = await prisma.purchasingStock.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingStockUpdateArgs>(args: SelectSubset<T, PurchasingStockUpdateArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingStocks.
+     * @param {PurchasingStockDeleteManyArgs} args - Arguments to filter PurchasingStocks to delete.
+     * @example
+     * // Delete a few PurchasingStocks
+     * const { count } = await prisma.purchasingStock.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingStockDeleteManyArgs>(args?: SelectSubset<T, PurchasingStockDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingStocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingStockUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingStocks
+     * const purchasingStock = await prisma.purchasingStock.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingStockUpdateManyArgs>(args: SelectSubset<T, PurchasingStockUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingStock.
+     * @param {PurchasingStockUpsertArgs} args - Arguments to update or create a PurchasingStock.
+     * @example
+     * // Update or create a PurchasingStock
+     * const purchasingStock = await prisma.purchasingStock.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingStock
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingStock we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingStockUpsertArgs>(args: SelectSubset<T, PurchasingStockUpsertArgs<ExtArgs>>): Prisma__PurchasingStockClient<$Result.GetResult<Prisma.$PurchasingStockPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingStocks.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingStockCountArgs} args - Arguments to filter PurchasingStocks to count.
+     * @example
+     * // Count the number of PurchasingStocks
+     * const count = await prisma.purchasingStock.count({
+     *   where: {
+     *     // ... the filter for the PurchasingStocks we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingStockCountArgs>(
+      args?: Subset<T, PurchasingStockCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingStockCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingStock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingStockAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingStockAggregateArgs>(args: Subset<T, PurchasingStockAggregateArgs>): Prisma.PrismaPromise<GetPurchasingStockAggregateType<T>>
+
+    /**
+     * Group by PurchasingStock.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingStockGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingStockGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingStockGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingStockGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingStockGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingStockGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingStock model
+   */
+  readonly fields: PurchasingStockFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingStock.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingStockClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    product<T extends PurchasingProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingProductDefaultArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingStock model
+   */ 
+  interface PurchasingStockFieldRefs {
+    readonly id: FieldRef<"PurchasingStock", 'Int'>
+    readonly productId: FieldRef<"PurchasingStock", 'Int'>
+    readonly branch: FieldRef<"PurchasingStock", 'String'>
+    readonly onHand: FieldRef<"PurchasingStock", 'Int'>
+    readonly reserved: FieldRef<"PurchasingStock", 'Int'>
+    readonly updatedAt: FieldRef<"PurchasingStock", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingStock findUnique
+   */
+  export type PurchasingStockFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingStock to fetch.
+     */
+    where: PurchasingStockWhereUniqueInput
+  }
+
+  /**
+   * PurchasingStock findUniqueOrThrow
+   */
+  export type PurchasingStockFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingStock to fetch.
+     */
+    where: PurchasingStockWhereUniqueInput
+  }
+
+  /**
+   * PurchasingStock findFirst
+   */
+  export type PurchasingStockFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingStock to fetch.
+     */
+    where?: PurchasingStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingStocks to fetch.
+     */
+    orderBy?: PurchasingStockOrderByWithRelationInput | PurchasingStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingStocks.
+     */
+    cursor?: PurchasingStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingStocks.
+     */
+    distinct?: PurchasingStockScalarFieldEnum | PurchasingStockScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingStock findFirstOrThrow
+   */
+  export type PurchasingStockFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingStock to fetch.
+     */
+    where?: PurchasingStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingStocks to fetch.
+     */
+    orderBy?: PurchasingStockOrderByWithRelationInput | PurchasingStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingStocks.
+     */
+    cursor?: PurchasingStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingStocks.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingStocks.
+     */
+    distinct?: PurchasingStockScalarFieldEnum | PurchasingStockScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingStock findMany
+   */
+  export type PurchasingStockFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingStocks to fetch.
+     */
+    where?: PurchasingStockWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingStocks to fetch.
+     */
+    orderBy?: PurchasingStockOrderByWithRelationInput | PurchasingStockOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingStocks.
+     */
+    cursor?: PurchasingStockWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingStocks from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingStocks.
+     */
+    skip?: number
+    distinct?: PurchasingStockScalarFieldEnum | PurchasingStockScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingStock create
+   */
+  export type PurchasingStockCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingStock.
+     */
+    data: XOR<PurchasingStockCreateInput, PurchasingStockUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingStock createMany
+   */
+  export type PurchasingStockCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingStocks.
+     */
+    data: PurchasingStockCreateManyInput | PurchasingStockCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingStock createManyAndReturn
+   */
+  export type PurchasingStockCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingStocks.
+     */
+    data: PurchasingStockCreateManyInput | PurchasingStockCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingStock update
+   */
+  export type PurchasingStockUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingStock.
+     */
+    data: XOR<PurchasingStockUpdateInput, PurchasingStockUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingStock to update.
+     */
+    where: PurchasingStockWhereUniqueInput
+  }
+
+  /**
+   * PurchasingStock updateMany
+   */
+  export type PurchasingStockUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingStocks.
+     */
+    data: XOR<PurchasingStockUpdateManyMutationInput, PurchasingStockUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingStocks to update
+     */
+    where?: PurchasingStockWhereInput
+  }
+
+  /**
+   * PurchasingStock upsert
+   */
+  export type PurchasingStockUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingStock to update in case it exists.
+     */
+    where: PurchasingStockWhereUniqueInput
+    /**
+     * In case the PurchasingStock found by the `where` argument doesn't exist, create a new PurchasingStock with this data.
+     */
+    create: XOR<PurchasingStockCreateInput, PurchasingStockUncheckedCreateInput>
+    /**
+     * In case the PurchasingStock was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingStockUpdateInput, PurchasingStockUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingStock delete
+   */
+  export type PurchasingStockDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+    /**
+     * Filter which PurchasingStock to delete.
+     */
+    where: PurchasingStockWhereUniqueInput
+  }
+
+  /**
+   * PurchasingStock deleteMany
+   */
+  export type PurchasingStockDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingStocks to delete
+     */
+    where?: PurchasingStockWhereInput
+  }
+
+  /**
+   * PurchasingStock without action
+   */
+  export type PurchasingStockDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingStock
+     */
+    select?: PurchasingStockSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingStockInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PurchasingDeliveryDefaults
+   */
+
+  export type AggregatePurchasingDeliveryDefaults = {
+    _count: PurchasingDeliveryDefaultsCountAggregateOutputType | null
+    _avg: PurchasingDeliveryDefaultsAvgAggregateOutputType | null
+    _sum: PurchasingDeliveryDefaultsSumAggregateOutputType | null
+    _min: PurchasingDeliveryDefaultsMinAggregateOutputType | null
+    _max: PurchasingDeliveryDefaultsMaxAggregateOutputType | null
+  }
+
+  export type PurchasingDeliveryDefaultsAvgAggregateOutputType = {
+    id: number | null
+    defaultDriverEmployeeId: number | null
+  }
+
+  export type PurchasingDeliveryDefaultsSumAggregateOutputType = {
+    id: number | null
+    defaultDriverEmployeeId: number | null
+  }
+
+  export type PurchasingDeliveryDefaultsMinAggregateOutputType = {
+    id: number | null
+    defaultDriverEmployeeId: number | null
+    motorcycleDriverName: string | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingDeliveryDefaultsMaxAggregateOutputType = {
+    id: number | null
+    defaultDriverEmployeeId: number | null
+    motorcycleDriverName: string | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingDeliveryDefaultsCountAggregateOutputType = {
+    id: number
+    defaultDriverEmployeeId: number
+    motorcycleDriverName: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PurchasingDeliveryDefaultsAvgAggregateInputType = {
+    id?: true
+    defaultDriverEmployeeId?: true
+  }
+
+  export type PurchasingDeliveryDefaultsSumAggregateInputType = {
+    id?: true
+    defaultDriverEmployeeId?: true
+  }
+
+  export type PurchasingDeliveryDefaultsMinAggregateInputType = {
+    id?: true
+    defaultDriverEmployeeId?: true
+    motorcycleDriverName?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingDeliveryDefaultsMaxAggregateInputType = {
+    id?: true
+    defaultDriverEmployeeId?: true
+    motorcycleDriverName?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingDeliveryDefaultsCountAggregateInputType = {
+    id?: true
+    defaultDriverEmployeeId?: true
+    motorcycleDriverName?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PurchasingDeliveryDefaultsAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDeliveryDefaults to aggregate.
+     */
+    where?: PurchasingDeliveryDefaultsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryDefaults to fetch.
+     */
+    orderBy?: PurchasingDeliveryDefaultsOrderByWithRelationInput | PurchasingDeliveryDefaultsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingDeliveryDefaultsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryDefaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryDefaults.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingDeliveryDefaults
+    **/
+    _count?: true | PurchasingDeliveryDefaultsCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingDeliveryDefaultsAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingDeliveryDefaultsSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingDeliveryDefaultsMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingDeliveryDefaultsMaxAggregateInputType
+  }
+
+  export type GetPurchasingDeliveryDefaultsAggregateType<T extends PurchasingDeliveryDefaultsAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingDeliveryDefaults]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingDeliveryDefaults[P]>
+      : GetScalarType<T[P], AggregatePurchasingDeliveryDefaults[P]>
+  }
+
+
+
+
+  export type PurchasingDeliveryDefaultsGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingDeliveryDefaultsWhereInput
+    orderBy?: PurchasingDeliveryDefaultsOrderByWithAggregationInput | PurchasingDeliveryDefaultsOrderByWithAggregationInput[]
+    by: PurchasingDeliveryDefaultsScalarFieldEnum[] | PurchasingDeliveryDefaultsScalarFieldEnum
+    having?: PurchasingDeliveryDefaultsScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingDeliveryDefaultsCountAggregateInputType | true
+    _avg?: PurchasingDeliveryDefaultsAvgAggregateInputType
+    _sum?: PurchasingDeliveryDefaultsSumAggregateInputType
+    _min?: PurchasingDeliveryDefaultsMinAggregateInputType
+    _max?: PurchasingDeliveryDefaultsMaxAggregateInputType
+  }
+
+  export type PurchasingDeliveryDefaultsGroupByOutputType = {
+    id: number
+    defaultDriverEmployeeId: number | null
+    motorcycleDriverName: string | null
+    updatedAt: Date
+    _count: PurchasingDeliveryDefaultsCountAggregateOutputType | null
+    _avg: PurchasingDeliveryDefaultsAvgAggregateOutputType | null
+    _sum: PurchasingDeliveryDefaultsSumAggregateOutputType | null
+    _min: PurchasingDeliveryDefaultsMinAggregateOutputType | null
+    _max: PurchasingDeliveryDefaultsMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingDeliveryDefaultsGroupByPayload<T extends PurchasingDeliveryDefaultsGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingDeliveryDefaultsGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingDeliveryDefaultsGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingDeliveryDefaultsGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingDeliveryDefaultsGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingDeliveryDefaultsSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    defaultDriverEmployeeId?: boolean
+    motorcycleDriverName?: boolean
+    updatedAt?: boolean
+    defaultDriver?: boolean | PurchasingDeliveryDefaults$defaultDriverArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingDeliveryDefaults"]>
+
+  export type PurchasingDeliveryDefaultsSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    defaultDriverEmployeeId?: boolean
+    motorcycleDriverName?: boolean
+    updatedAt?: boolean
+    defaultDriver?: boolean | PurchasingDeliveryDefaults$defaultDriverArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingDeliveryDefaults"]>
+
+  export type PurchasingDeliveryDefaultsSelectScalar = {
+    id?: boolean
+    defaultDriverEmployeeId?: boolean
+    motorcycleDriverName?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PurchasingDeliveryDefaultsInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    defaultDriver?: boolean | PurchasingDeliveryDefaults$defaultDriverArgs<ExtArgs>
+  }
+  export type PurchasingDeliveryDefaultsIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    defaultDriver?: boolean | PurchasingDeliveryDefaults$defaultDriverArgs<ExtArgs>
+  }
+
+  export type $PurchasingDeliveryDefaultsPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingDeliveryDefaults"
+    objects: {
+      defaultDriver: Prisma.$employeePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      defaultDriverEmployeeId: number | null
+      motorcycleDriverName: string | null
+      updatedAt: Date
+    }, ExtArgs["result"]["purchasingDeliveryDefaults"]>
+    composites: {}
+  }
+
+  type PurchasingDeliveryDefaultsGetPayload<S extends boolean | null | undefined | PurchasingDeliveryDefaultsDefaultArgs> = $Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload, S>
+
+  type PurchasingDeliveryDefaultsCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingDeliveryDefaultsFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingDeliveryDefaultsCountAggregateInputType | true
+    }
+
+  export interface PurchasingDeliveryDefaultsDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingDeliveryDefaults'], meta: { name: 'PurchasingDeliveryDefaults' } }
+    /**
+     * Find zero or one PurchasingDeliveryDefaults that matches the filter.
+     * @param {PurchasingDeliveryDefaultsFindUniqueArgs} args - Arguments to find a PurchasingDeliveryDefaults
+     * @example
+     * // Get one PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingDeliveryDefaultsFindUniqueArgs>(args: SelectSubset<T, PurchasingDeliveryDefaultsFindUniqueArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingDeliveryDefaults that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingDeliveryDefaultsFindUniqueOrThrowArgs} args - Arguments to find a PurchasingDeliveryDefaults
+     * @example
+     * // Get one PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingDeliveryDefaultsFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingDeliveryDefaultsFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingDeliveryDefaults that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryDefaultsFindFirstArgs} args - Arguments to find a PurchasingDeliveryDefaults
+     * @example
+     * // Get one PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingDeliveryDefaultsFindFirstArgs>(args?: SelectSubset<T, PurchasingDeliveryDefaultsFindFirstArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingDeliveryDefaults that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryDefaultsFindFirstOrThrowArgs} args - Arguments to find a PurchasingDeliveryDefaults
+     * @example
+     * // Get one PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingDeliveryDefaultsFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingDeliveryDefaultsFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingDeliveryDefaults that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryDefaultsFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.findMany()
+     * 
+     * // Get first 10 PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const purchasingDeliveryDefaultsWithIdOnly = await prisma.purchasingDeliveryDefaults.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PurchasingDeliveryDefaultsFindManyArgs>(args?: SelectSubset<T, PurchasingDeliveryDefaultsFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingDeliveryDefaults.
+     * @param {PurchasingDeliveryDefaultsCreateArgs} args - Arguments to create a PurchasingDeliveryDefaults.
+     * @example
+     * // Create one PurchasingDeliveryDefaults
+     * const PurchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.create({
+     *   data: {
+     *     // ... data to create a PurchasingDeliveryDefaults
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingDeliveryDefaultsCreateArgs>(args: SelectSubset<T, PurchasingDeliveryDefaultsCreateArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingDeliveryDefaults.
+     * @param {PurchasingDeliveryDefaultsCreateManyArgs} args - Arguments to create many PurchasingDeliveryDefaults.
+     * @example
+     * // Create many PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingDeliveryDefaultsCreateManyArgs>(args?: SelectSubset<T, PurchasingDeliveryDefaultsCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingDeliveryDefaults and returns the data saved in the database.
+     * @param {PurchasingDeliveryDefaultsCreateManyAndReturnArgs} args - Arguments to create many PurchasingDeliveryDefaults.
+     * @example
+     * // Create many PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingDeliveryDefaults and only return the `id`
+     * const purchasingDeliveryDefaultsWithIdOnly = await prisma.purchasingDeliveryDefaults.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingDeliveryDefaultsCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingDeliveryDefaultsCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingDeliveryDefaults.
+     * @param {PurchasingDeliveryDefaultsDeleteArgs} args - Arguments to delete one PurchasingDeliveryDefaults.
+     * @example
+     * // Delete one PurchasingDeliveryDefaults
+     * const PurchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingDeliveryDefaults
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingDeliveryDefaultsDeleteArgs>(args: SelectSubset<T, PurchasingDeliveryDefaultsDeleteArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingDeliveryDefaults.
+     * @param {PurchasingDeliveryDefaultsUpdateArgs} args - Arguments to update one PurchasingDeliveryDefaults.
+     * @example
+     * // Update one PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingDeliveryDefaultsUpdateArgs>(args: SelectSubset<T, PurchasingDeliveryDefaultsUpdateArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingDeliveryDefaults.
+     * @param {PurchasingDeliveryDefaultsDeleteManyArgs} args - Arguments to filter PurchasingDeliveryDefaults to delete.
+     * @example
+     * // Delete a few PurchasingDeliveryDefaults
+     * const { count } = await prisma.purchasingDeliveryDefaults.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingDeliveryDefaultsDeleteManyArgs>(args?: SelectSubset<T, PurchasingDeliveryDefaultsDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingDeliveryDefaults.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryDefaultsUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingDeliveryDefaultsUpdateManyArgs>(args: SelectSubset<T, PurchasingDeliveryDefaultsUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingDeliveryDefaults.
+     * @param {PurchasingDeliveryDefaultsUpsertArgs} args - Arguments to update or create a PurchasingDeliveryDefaults.
+     * @example
+     * // Update or create a PurchasingDeliveryDefaults
+     * const purchasingDeliveryDefaults = await prisma.purchasingDeliveryDefaults.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingDeliveryDefaults
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingDeliveryDefaults we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingDeliveryDefaultsUpsertArgs>(args: SelectSubset<T, PurchasingDeliveryDefaultsUpsertArgs<ExtArgs>>): Prisma__PurchasingDeliveryDefaultsClient<$Result.GetResult<Prisma.$PurchasingDeliveryDefaultsPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingDeliveryDefaults.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryDefaultsCountArgs} args - Arguments to filter PurchasingDeliveryDefaults to count.
+     * @example
+     * // Count the number of PurchasingDeliveryDefaults
+     * const count = await prisma.purchasingDeliveryDefaults.count({
+     *   where: {
+     *     // ... the filter for the PurchasingDeliveryDefaults we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingDeliveryDefaultsCountArgs>(
+      args?: Subset<T, PurchasingDeliveryDefaultsCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingDeliveryDefaultsCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingDeliveryDefaults.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryDefaultsAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingDeliveryDefaultsAggregateArgs>(args: Subset<T, PurchasingDeliveryDefaultsAggregateArgs>): Prisma.PrismaPromise<GetPurchasingDeliveryDefaultsAggregateType<T>>
+
+    /**
+     * Group by PurchasingDeliveryDefaults.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryDefaultsGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingDeliveryDefaultsGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingDeliveryDefaultsGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingDeliveryDefaultsGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingDeliveryDefaultsGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingDeliveryDefaultsGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingDeliveryDefaults model
+   */
+  readonly fields: PurchasingDeliveryDefaultsFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingDeliveryDefaults.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingDeliveryDefaultsClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    defaultDriver<T extends PurchasingDeliveryDefaults$defaultDriverArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingDeliveryDefaults$defaultDriverArgs<ExtArgs>>): Prisma__employeeClient<$Result.GetResult<Prisma.$employeePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingDeliveryDefaults model
+   */ 
+  interface PurchasingDeliveryDefaultsFieldRefs {
+    readonly id: FieldRef<"PurchasingDeliveryDefaults", 'Int'>
+    readonly defaultDriverEmployeeId: FieldRef<"PurchasingDeliveryDefaults", 'Int'>
+    readonly motorcycleDriverName: FieldRef<"PurchasingDeliveryDefaults", 'String'>
+    readonly updatedAt: FieldRef<"PurchasingDeliveryDefaults", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingDeliveryDefaults findUnique
+   */
+  export type PurchasingDeliveryDefaultsFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryDefaults to fetch.
+     */
+    where: PurchasingDeliveryDefaultsWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryDefaults findUniqueOrThrow
+   */
+  export type PurchasingDeliveryDefaultsFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryDefaults to fetch.
+     */
+    where: PurchasingDeliveryDefaultsWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryDefaults findFirst
+   */
+  export type PurchasingDeliveryDefaultsFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryDefaults to fetch.
+     */
+    where?: PurchasingDeliveryDefaultsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryDefaults to fetch.
+     */
+    orderBy?: PurchasingDeliveryDefaultsOrderByWithRelationInput | PurchasingDeliveryDefaultsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveryDefaults.
+     */
+    cursor?: PurchasingDeliveryDefaultsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryDefaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryDefaults.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveryDefaults.
+     */
+    distinct?: PurchasingDeliveryDefaultsScalarFieldEnum | PurchasingDeliveryDefaultsScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryDefaults findFirstOrThrow
+   */
+  export type PurchasingDeliveryDefaultsFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryDefaults to fetch.
+     */
+    where?: PurchasingDeliveryDefaultsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryDefaults to fetch.
+     */
+    orderBy?: PurchasingDeliveryDefaultsOrderByWithRelationInput | PurchasingDeliveryDefaultsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveryDefaults.
+     */
+    cursor?: PurchasingDeliveryDefaultsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryDefaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryDefaults.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveryDefaults.
+     */
+    distinct?: PurchasingDeliveryDefaultsScalarFieldEnum | PurchasingDeliveryDefaultsScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryDefaults findMany
+   */
+  export type PurchasingDeliveryDefaultsFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryDefaults to fetch.
+     */
+    where?: PurchasingDeliveryDefaultsWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryDefaults to fetch.
+     */
+    orderBy?: PurchasingDeliveryDefaultsOrderByWithRelationInput | PurchasingDeliveryDefaultsOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingDeliveryDefaults.
+     */
+    cursor?: PurchasingDeliveryDefaultsWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryDefaults from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryDefaults.
+     */
+    skip?: number
+    distinct?: PurchasingDeliveryDefaultsScalarFieldEnum | PurchasingDeliveryDefaultsScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryDefaults create
+   */
+  export type PurchasingDeliveryDefaultsCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingDeliveryDefaults.
+     */
+    data: XOR<PurchasingDeliveryDefaultsCreateInput, PurchasingDeliveryDefaultsUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingDeliveryDefaults createMany
+   */
+  export type PurchasingDeliveryDefaultsCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingDeliveryDefaults.
+     */
+    data: PurchasingDeliveryDefaultsCreateManyInput | PurchasingDeliveryDefaultsCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingDeliveryDefaults createManyAndReturn
+   */
+  export type PurchasingDeliveryDefaultsCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingDeliveryDefaults.
+     */
+    data: PurchasingDeliveryDefaultsCreateManyInput | PurchasingDeliveryDefaultsCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingDeliveryDefaults update
+   */
+  export type PurchasingDeliveryDefaultsUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingDeliveryDefaults.
+     */
+    data: XOR<PurchasingDeliveryDefaultsUpdateInput, PurchasingDeliveryDefaultsUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingDeliveryDefaults to update.
+     */
+    where: PurchasingDeliveryDefaultsWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryDefaults updateMany
+   */
+  export type PurchasingDeliveryDefaultsUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingDeliveryDefaults.
+     */
+    data: XOR<PurchasingDeliveryDefaultsUpdateManyMutationInput, PurchasingDeliveryDefaultsUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingDeliveryDefaults to update
+     */
+    where?: PurchasingDeliveryDefaultsWhereInput
+  }
+
+  /**
+   * PurchasingDeliveryDefaults upsert
+   */
+  export type PurchasingDeliveryDefaultsUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingDeliveryDefaults to update in case it exists.
+     */
+    where: PurchasingDeliveryDefaultsWhereUniqueInput
+    /**
+     * In case the PurchasingDeliveryDefaults found by the `where` argument doesn't exist, create a new PurchasingDeliveryDefaults with this data.
+     */
+    create: XOR<PurchasingDeliveryDefaultsCreateInput, PurchasingDeliveryDefaultsUncheckedCreateInput>
+    /**
+     * In case the PurchasingDeliveryDefaults was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingDeliveryDefaultsUpdateInput, PurchasingDeliveryDefaultsUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingDeliveryDefaults delete
+   */
+  export type PurchasingDeliveryDefaultsDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+    /**
+     * Filter which PurchasingDeliveryDefaults to delete.
+     */
+    where: PurchasingDeliveryDefaultsWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryDefaults deleteMany
+   */
+  export type PurchasingDeliveryDefaultsDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDeliveryDefaults to delete
+     */
+    where?: PurchasingDeliveryDefaultsWhereInput
+  }
+
+  /**
+   * PurchasingDeliveryDefaults.defaultDriver
+   */
+  export type PurchasingDeliveryDefaults$defaultDriverArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the employee
+     */
+    select?: employeeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: employeeInclude<ExtArgs> | null
+    where?: employeeWhereInput
+  }
+
+  /**
+   * PurchasingDeliveryDefaults without action
+   */
+  export type PurchasingDeliveryDefaultsDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryDefaults
+     */
+    select?: PurchasingDeliveryDefaultsSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryDefaultsInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PurchasingDeliveryNumberCounter
+   */
+
+  export type AggregatePurchasingDeliveryNumberCounter = {
+    _count: PurchasingDeliveryNumberCounterCountAggregateOutputType | null
+    _avg: PurchasingDeliveryNumberCounterAvgAggregateOutputType | null
+    _sum: PurchasingDeliveryNumberCounterSumAggregateOutputType | null
+    _min: PurchasingDeliveryNumberCounterMinAggregateOutputType | null
+    _max: PurchasingDeliveryNumberCounterMaxAggregateOutputType | null
+  }
+
+  export type PurchasingDeliveryNumberCounterAvgAggregateOutputType = {
+    lastNumber: number | null
+  }
+
+  export type PurchasingDeliveryNumberCounterSumAggregateOutputType = {
+    lastNumber: number | null
+  }
+
+  export type PurchasingDeliveryNumberCounterMinAggregateOutputType = {
+    deliveryDate: Date | null
+    lastNumber: number | null
+  }
+
+  export type PurchasingDeliveryNumberCounterMaxAggregateOutputType = {
+    deliveryDate: Date | null
+    lastNumber: number | null
+  }
+
+  export type PurchasingDeliveryNumberCounterCountAggregateOutputType = {
+    deliveryDate: number
+    lastNumber: number
+    _all: number
+  }
+
+
+  export type PurchasingDeliveryNumberCounterAvgAggregateInputType = {
+    lastNumber?: true
+  }
+
+  export type PurchasingDeliveryNumberCounterSumAggregateInputType = {
+    lastNumber?: true
+  }
+
+  export type PurchasingDeliveryNumberCounterMinAggregateInputType = {
+    deliveryDate?: true
+    lastNumber?: true
+  }
+
+  export type PurchasingDeliveryNumberCounterMaxAggregateInputType = {
+    deliveryDate?: true
+    lastNumber?: true
+  }
+
+  export type PurchasingDeliveryNumberCounterCountAggregateInputType = {
+    deliveryDate?: true
+    lastNumber?: true
+    _all?: true
+  }
+
+  export type PurchasingDeliveryNumberCounterAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDeliveryNumberCounter to aggregate.
+     */
+    where?: PurchasingDeliveryNumberCounterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryNumberCounters to fetch.
+     */
+    orderBy?: PurchasingDeliveryNumberCounterOrderByWithRelationInput | PurchasingDeliveryNumberCounterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingDeliveryNumberCounterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryNumberCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryNumberCounters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingDeliveryNumberCounters
+    **/
+    _count?: true | PurchasingDeliveryNumberCounterCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingDeliveryNumberCounterAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingDeliveryNumberCounterSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingDeliveryNumberCounterMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingDeliveryNumberCounterMaxAggregateInputType
+  }
+
+  export type GetPurchasingDeliveryNumberCounterAggregateType<T extends PurchasingDeliveryNumberCounterAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingDeliveryNumberCounter]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingDeliveryNumberCounter[P]>
+      : GetScalarType<T[P], AggregatePurchasingDeliveryNumberCounter[P]>
+  }
+
+
+
+
+  export type PurchasingDeliveryNumberCounterGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingDeliveryNumberCounterWhereInput
+    orderBy?: PurchasingDeliveryNumberCounterOrderByWithAggregationInput | PurchasingDeliveryNumberCounterOrderByWithAggregationInput[]
+    by: PurchasingDeliveryNumberCounterScalarFieldEnum[] | PurchasingDeliveryNumberCounterScalarFieldEnum
+    having?: PurchasingDeliveryNumberCounterScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingDeliveryNumberCounterCountAggregateInputType | true
+    _avg?: PurchasingDeliveryNumberCounterAvgAggregateInputType
+    _sum?: PurchasingDeliveryNumberCounterSumAggregateInputType
+    _min?: PurchasingDeliveryNumberCounterMinAggregateInputType
+    _max?: PurchasingDeliveryNumberCounterMaxAggregateInputType
+  }
+
+  export type PurchasingDeliveryNumberCounterGroupByOutputType = {
+    deliveryDate: Date
+    lastNumber: number
+    _count: PurchasingDeliveryNumberCounterCountAggregateOutputType | null
+    _avg: PurchasingDeliveryNumberCounterAvgAggregateOutputType | null
+    _sum: PurchasingDeliveryNumberCounterSumAggregateOutputType | null
+    _min: PurchasingDeliveryNumberCounterMinAggregateOutputType | null
+    _max: PurchasingDeliveryNumberCounterMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingDeliveryNumberCounterGroupByPayload<T extends PurchasingDeliveryNumberCounterGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingDeliveryNumberCounterGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingDeliveryNumberCounterGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingDeliveryNumberCounterGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingDeliveryNumberCounterGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingDeliveryNumberCounterSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    deliveryDate?: boolean
+    lastNumber?: boolean
+  }, ExtArgs["result"]["purchasingDeliveryNumberCounter"]>
+
+  export type PurchasingDeliveryNumberCounterSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    deliveryDate?: boolean
+    lastNumber?: boolean
+  }, ExtArgs["result"]["purchasingDeliveryNumberCounter"]>
+
+  export type PurchasingDeliveryNumberCounterSelectScalar = {
+    deliveryDate?: boolean
+    lastNumber?: boolean
+  }
+
+
+  export type $PurchasingDeliveryNumberCounterPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingDeliveryNumberCounter"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      deliveryDate: Date
+      lastNumber: number
+    }, ExtArgs["result"]["purchasingDeliveryNumberCounter"]>
+    composites: {}
+  }
+
+  type PurchasingDeliveryNumberCounterGetPayload<S extends boolean | null | undefined | PurchasingDeliveryNumberCounterDefaultArgs> = $Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload, S>
+
+  type PurchasingDeliveryNumberCounterCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingDeliveryNumberCounterFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingDeliveryNumberCounterCountAggregateInputType | true
+    }
+
+  export interface PurchasingDeliveryNumberCounterDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingDeliveryNumberCounter'], meta: { name: 'PurchasingDeliveryNumberCounter' } }
+    /**
+     * Find zero or one PurchasingDeliveryNumberCounter that matches the filter.
+     * @param {PurchasingDeliveryNumberCounterFindUniqueArgs} args - Arguments to find a PurchasingDeliveryNumberCounter
+     * @example
+     * // Get one PurchasingDeliveryNumberCounter
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingDeliveryNumberCounterFindUniqueArgs>(args: SelectSubset<T, PurchasingDeliveryNumberCounterFindUniqueArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingDeliveryNumberCounter that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingDeliveryNumberCounterFindUniqueOrThrowArgs} args - Arguments to find a PurchasingDeliveryNumberCounter
+     * @example
+     * // Get one PurchasingDeliveryNumberCounter
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingDeliveryNumberCounterFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingDeliveryNumberCounterFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingDeliveryNumberCounter that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryNumberCounterFindFirstArgs} args - Arguments to find a PurchasingDeliveryNumberCounter
+     * @example
+     * // Get one PurchasingDeliveryNumberCounter
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingDeliveryNumberCounterFindFirstArgs>(args?: SelectSubset<T, PurchasingDeliveryNumberCounterFindFirstArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingDeliveryNumberCounter that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryNumberCounterFindFirstOrThrowArgs} args - Arguments to find a PurchasingDeliveryNumberCounter
+     * @example
+     * // Get one PurchasingDeliveryNumberCounter
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingDeliveryNumberCounterFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingDeliveryNumberCounterFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingDeliveryNumberCounters that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryNumberCounterFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingDeliveryNumberCounters
+     * const purchasingDeliveryNumberCounters = await prisma.purchasingDeliveryNumberCounter.findMany()
+     * 
+     * // Get first 10 PurchasingDeliveryNumberCounters
+     * const purchasingDeliveryNumberCounters = await prisma.purchasingDeliveryNumberCounter.findMany({ take: 10 })
+     * 
+     * // Only select the `deliveryDate`
+     * const purchasingDeliveryNumberCounterWithDeliveryDateOnly = await prisma.purchasingDeliveryNumberCounter.findMany({ select: { deliveryDate: true } })
+     * 
+     */
+    findMany<T extends PurchasingDeliveryNumberCounterFindManyArgs>(args?: SelectSubset<T, PurchasingDeliveryNumberCounterFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingDeliveryNumberCounter.
+     * @param {PurchasingDeliveryNumberCounterCreateArgs} args - Arguments to create a PurchasingDeliveryNumberCounter.
+     * @example
+     * // Create one PurchasingDeliveryNumberCounter
+     * const PurchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.create({
+     *   data: {
+     *     // ... data to create a PurchasingDeliveryNumberCounter
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingDeliveryNumberCounterCreateArgs>(args: SelectSubset<T, PurchasingDeliveryNumberCounterCreateArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingDeliveryNumberCounters.
+     * @param {PurchasingDeliveryNumberCounterCreateManyArgs} args - Arguments to create many PurchasingDeliveryNumberCounters.
+     * @example
+     * // Create many PurchasingDeliveryNumberCounters
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingDeliveryNumberCounterCreateManyArgs>(args?: SelectSubset<T, PurchasingDeliveryNumberCounterCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingDeliveryNumberCounters and returns the data saved in the database.
+     * @param {PurchasingDeliveryNumberCounterCreateManyAndReturnArgs} args - Arguments to create many PurchasingDeliveryNumberCounters.
+     * @example
+     * // Create many PurchasingDeliveryNumberCounters
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingDeliveryNumberCounters and only return the `deliveryDate`
+     * const purchasingDeliveryNumberCounterWithDeliveryDateOnly = await prisma.purchasingDeliveryNumberCounter.createManyAndReturn({ 
+     *   select: { deliveryDate: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingDeliveryNumberCounterCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingDeliveryNumberCounterCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingDeliveryNumberCounter.
+     * @param {PurchasingDeliveryNumberCounterDeleteArgs} args - Arguments to delete one PurchasingDeliveryNumberCounter.
+     * @example
+     * // Delete one PurchasingDeliveryNumberCounter
+     * const PurchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingDeliveryNumberCounter
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingDeliveryNumberCounterDeleteArgs>(args: SelectSubset<T, PurchasingDeliveryNumberCounterDeleteArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingDeliveryNumberCounter.
+     * @param {PurchasingDeliveryNumberCounterUpdateArgs} args - Arguments to update one PurchasingDeliveryNumberCounter.
+     * @example
+     * // Update one PurchasingDeliveryNumberCounter
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingDeliveryNumberCounterUpdateArgs>(args: SelectSubset<T, PurchasingDeliveryNumberCounterUpdateArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingDeliveryNumberCounters.
+     * @param {PurchasingDeliveryNumberCounterDeleteManyArgs} args - Arguments to filter PurchasingDeliveryNumberCounters to delete.
+     * @example
+     * // Delete a few PurchasingDeliveryNumberCounters
+     * const { count } = await prisma.purchasingDeliveryNumberCounter.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingDeliveryNumberCounterDeleteManyArgs>(args?: SelectSubset<T, PurchasingDeliveryNumberCounterDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingDeliveryNumberCounters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryNumberCounterUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingDeliveryNumberCounters
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingDeliveryNumberCounterUpdateManyArgs>(args: SelectSubset<T, PurchasingDeliveryNumberCounterUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingDeliveryNumberCounter.
+     * @param {PurchasingDeliveryNumberCounterUpsertArgs} args - Arguments to update or create a PurchasingDeliveryNumberCounter.
+     * @example
+     * // Update or create a PurchasingDeliveryNumberCounter
+     * const purchasingDeliveryNumberCounter = await prisma.purchasingDeliveryNumberCounter.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingDeliveryNumberCounter
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingDeliveryNumberCounter we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingDeliveryNumberCounterUpsertArgs>(args: SelectSubset<T, PurchasingDeliveryNumberCounterUpsertArgs<ExtArgs>>): Prisma__PurchasingDeliveryNumberCounterClient<$Result.GetResult<Prisma.$PurchasingDeliveryNumberCounterPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingDeliveryNumberCounters.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryNumberCounterCountArgs} args - Arguments to filter PurchasingDeliveryNumberCounters to count.
+     * @example
+     * // Count the number of PurchasingDeliveryNumberCounters
+     * const count = await prisma.purchasingDeliveryNumberCounter.count({
+     *   where: {
+     *     // ... the filter for the PurchasingDeliveryNumberCounters we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingDeliveryNumberCounterCountArgs>(
+      args?: Subset<T, PurchasingDeliveryNumberCounterCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingDeliveryNumberCounterCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingDeliveryNumberCounter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryNumberCounterAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingDeliveryNumberCounterAggregateArgs>(args: Subset<T, PurchasingDeliveryNumberCounterAggregateArgs>): Prisma.PrismaPromise<GetPurchasingDeliveryNumberCounterAggregateType<T>>
+
+    /**
+     * Group by PurchasingDeliveryNumberCounter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryNumberCounterGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingDeliveryNumberCounterGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingDeliveryNumberCounterGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingDeliveryNumberCounterGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingDeliveryNumberCounterGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingDeliveryNumberCounterGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingDeliveryNumberCounter model
+   */
+  readonly fields: PurchasingDeliveryNumberCounterFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingDeliveryNumberCounter.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingDeliveryNumberCounterClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingDeliveryNumberCounter model
+   */ 
+  interface PurchasingDeliveryNumberCounterFieldRefs {
+    readonly deliveryDate: FieldRef<"PurchasingDeliveryNumberCounter", 'DateTime'>
+    readonly lastNumber: FieldRef<"PurchasingDeliveryNumberCounter", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingDeliveryNumberCounter findUnique
+   */
+  export type PurchasingDeliveryNumberCounterFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryNumberCounter to fetch.
+     */
+    where: PurchasingDeliveryNumberCounterWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter findUniqueOrThrow
+   */
+  export type PurchasingDeliveryNumberCounterFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryNumberCounter to fetch.
+     */
+    where: PurchasingDeliveryNumberCounterWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter findFirst
+   */
+  export type PurchasingDeliveryNumberCounterFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryNumberCounter to fetch.
+     */
+    where?: PurchasingDeliveryNumberCounterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryNumberCounters to fetch.
+     */
+    orderBy?: PurchasingDeliveryNumberCounterOrderByWithRelationInput | PurchasingDeliveryNumberCounterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveryNumberCounters.
+     */
+    cursor?: PurchasingDeliveryNumberCounterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryNumberCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryNumberCounters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveryNumberCounters.
+     */
+    distinct?: PurchasingDeliveryNumberCounterScalarFieldEnum | PurchasingDeliveryNumberCounterScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter findFirstOrThrow
+   */
+  export type PurchasingDeliveryNumberCounterFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryNumberCounter to fetch.
+     */
+    where?: PurchasingDeliveryNumberCounterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryNumberCounters to fetch.
+     */
+    orderBy?: PurchasingDeliveryNumberCounterOrderByWithRelationInput | PurchasingDeliveryNumberCounterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveryNumberCounters.
+     */
+    cursor?: PurchasingDeliveryNumberCounterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryNumberCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryNumberCounters.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveryNumberCounters.
+     */
+    distinct?: PurchasingDeliveryNumberCounterScalarFieldEnum | PurchasingDeliveryNumberCounterScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter findMany
+   */
+  export type PurchasingDeliveryNumberCounterFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryNumberCounters to fetch.
+     */
+    where?: PurchasingDeliveryNumberCounterWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryNumberCounters to fetch.
+     */
+    orderBy?: PurchasingDeliveryNumberCounterOrderByWithRelationInput | PurchasingDeliveryNumberCounterOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingDeliveryNumberCounters.
+     */
+    cursor?: PurchasingDeliveryNumberCounterWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryNumberCounters from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryNumberCounters.
+     */
+    skip?: number
+    distinct?: PurchasingDeliveryNumberCounterScalarFieldEnum | PurchasingDeliveryNumberCounterScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter create
+   */
+  export type PurchasingDeliveryNumberCounterCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingDeliveryNumberCounter.
+     */
+    data: XOR<PurchasingDeliveryNumberCounterCreateInput, PurchasingDeliveryNumberCounterUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter createMany
+   */
+  export type PurchasingDeliveryNumberCounterCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingDeliveryNumberCounters.
+     */
+    data: PurchasingDeliveryNumberCounterCreateManyInput | PurchasingDeliveryNumberCounterCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter createManyAndReturn
+   */
+  export type PurchasingDeliveryNumberCounterCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingDeliveryNumberCounters.
+     */
+    data: PurchasingDeliveryNumberCounterCreateManyInput | PurchasingDeliveryNumberCounterCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter update
+   */
+  export type PurchasingDeliveryNumberCounterUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingDeliveryNumberCounter.
+     */
+    data: XOR<PurchasingDeliveryNumberCounterUpdateInput, PurchasingDeliveryNumberCounterUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingDeliveryNumberCounter to update.
+     */
+    where: PurchasingDeliveryNumberCounterWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter updateMany
+   */
+  export type PurchasingDeliveryNumberCounterUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingDeliveryNumberCounters.
+     */
+    data: XOR<PurchasingDeliveryNumberCounterUpdateManyMutationInput, PurchasingDeliveryNumberCounterUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingDeliveryNumberCounters to update
+     */
+    where?: PurchasingDeliveryNumberCounterWhereInput
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter upsert
+   */
+  export type PurchasingDeliveryNumberCounterUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingDeliveryNumberCounter to update in case it exists.
+     */
+    where: PurchasingDeliveryNumberCounterWhereUniqueInput
+    /**
+     * In case the PurchasingDeliveryNumberCounter found by the `where` argument doesn't exist, create a new PurchasingDeliveryNumberCounter with this data.
+     */
+    create: XOR<PurchasingDeliveryNumberCounterCreateInput, PurchasingDeliveryNumberCounterUncheckedCreateInput>
+    /**
+     * In case the PurchasingDeliveryNumberCounter was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingDeliveryNumberCounterUpdateInput, PurchasingDeliveryNumberCounterUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter delete
+   */
+  export type PurchasingDeliveryNumberCounterDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+    /**
+     * Filter which PurchasingDeliveryNumberCounter to delete.
+     */
+    where: PurchasingDeliveryNumberCounterWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter deleteMany
+   */
+  export type PurchasingDeliveryNumberCounterDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDeliveryNumberCounters to delete
+     */
+    where?: PurchasingDeliveryNumberCounterWhereInput
+  }
+
+  /**
+   * PurchasingDeliveryNumberCounter without action
+   */
+  export type PurchasingDeliveryNumberCounterDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryNumberCounter
+     */
+    select?: PurchasingDeliveryNumberCounterSelect<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PurchasingDelivery
+   */
+
+  export type AggregatePurchasingDelivery = {
+    _count: PurchasingDeliveryCountAggregateOutputType | null
+    _avg: PurchasingDeliveryAvgAggregateOutputType | null
+    _sum: PurchasingDeliverySumAggregateOutputType | null
+    _min: PurchasingDeliveryMinAggregateOutputType | null
+    _max: PurchasingDeliveryMaxAggregateOutputType | null
+  }
+
+  export type PurchasingDeliveryAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type PurchasingDeliverySumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type PurchasingDeliveryMinAggregateOutputType = {
+    id: number | null
+    deliveryNumber: string | null
+    destinationBranch: string | null
+    deliveryMethod: $Enums.PurchasingDeliveryMethod | null
+    courierDetails: string | null
+    scheduledDate: Date | null
+    status: $Enums.PurchasingDeliveryStatus | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingDeliveryMaxAggregateOutputType = {
+    id: number | null
+    deliveryNumber: string | null
+    destinationBranch: string | null
+    deliveryMethod: $Enums.PurchasingDeliveryMethod | null
+    courierDetails: string | null
+    scheduledDate: Date | null
+    status: $Enums.PurchasingDeliveryStatus | null
+    notes: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type PurchasingDeliveryCountAggregateOutputType = {
+    id: number
+    deliveryNumber: number
+    destinationBranch: number
+    deliveryMethod: number
+    courierDetails: number
+    scheduledDate: number
+    status: number
+    notes: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type PurchasingDeliveryAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type PurchasingDeliverySumAggregateInputType = {
+    id?: true
+  }
+
+  export type PurchasingDeliveryMinAggregateInputType = {
+    id?: true
+    deliveryNumber?: true
+    destinationBranch?: true
+    deliveryMethod?: true
+    courierDetails?: true
+    scheduledDate?: true
+    status?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingDeliveryMaxAggregateInputType = {
+    id?: true
+    deliveryNumber?: true
+    destinationBranch?: true
+    deliveryMethod?: true
+    courierDetails?: true
+    scheduledDate?: true
+    status?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type PurchasingDeliveryCountAggregateInputType = {
+    id?: true
+    deliveryNumber?: true
+    destinationBranch?: true
+    deliveryMethod?: true
+    courierDetails?: true
+    scheduledDate?: true
+    status?: true
+    notes?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type PurchasingDeliveryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDelivery to aggregate.
+     */
+    where?: PurchasingDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveries to fetch.
+     */
+    orderBy?: PurchasingDeliveryOrderByWithRelationInput | PurchasingDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingDeliveries
+    **/
+    _count?: true | PurchasingDeliveryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingDeliveryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingDeliverySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingDeliveryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingDeliveryMaxAggregateInputType
+  }
+
+  export type GetPurchasingDeliveryAggregateType<T extends PurchasingDeliveryAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingDelivery]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingDelivery[P]>
+      : GetScalarType<T[P], AggregatePurchasingDelivery[P]>
+  }
+
+
+
+
+  export type PurchasingDeliveryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingDeliveryWhereInput
+    orderBy?: PurchasingDeliveryOrderByWithAggregationInput | PurchasingDeliveryOrderByWithAggregationInput[]
+    by: PurchasingDeliveryScalarFieldEnum[] | PurchasingDeliveryScalarFieldEnum
+    having?: PurchasingDeliveryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingDeliveryCountAggregateInputType | true
+    _avg?: PurchasingDeliveryAvgAggregateInputType
+    _sum?: PurchasingDeliverySumAggregateInputType
+    _min?: PurchasingDeliveryMinAggregateInputType
+    _max?: PurchasingDeliveryMaxAggregateInputType
+  }
+
+  export type PurchasingDeliveryGroupByOutputType = {
+    id: number
+    deliveryNumber: string
+    destinationBranch: string
+    deliveryMethod: $Enums.PurchasingDeliveryMethod
+    courierDetails: string | null
+    scheduledDate: Date
+    status: $Enums.PurchasingDeliveryStatus
+    notes: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: PurchasingDeliveryCountAggregateOutputType | null
+    _avg: PurchasingDeliveryAvgAggregateOutputType | null
+    _sum: PurchasingDeliverySumAggregateOutputType | null
+    _min: PurchasingDeliveryMinAggregateOutputType | null
+    _max: PurchasingDeliveryMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingDeliveryGroupByPayload<T extends PurchasingDeliveryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingDeliveryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingDeliveryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingDeliveryGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingDeliveryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingDeliverySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    deliveryNumber?: boolean
+    destinationBranch?: boolean
+    deliveryMethod?: boolean
+    courierDetails?: boolean
+    scheduledDate?: boolean
+    status?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    items?: boolean | PurchasingDelivery$itemsArgs<ExtArgs>
+    _count?: boolean | PurchasingDeliveryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingDelivery"]>
+
+  export type PurchasingDeliverySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    deliveryNumber?: boolean
+    destinationBranch?: boolean
+    deliveryMethod?: boolean
+    courierDetails?: boolean
+    scheduledDate?: boolean
+    status?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["purchasingDelivery"]>
+
+  export type PurchasingDeliverySelectScalar = {
+    id?: boolean
+    deliveryNumber?: boolean
+    destinationBranch?: boolean
+    deliveryMethod?: boolean
+    courierDetails?: boolean
+    scheduledDate?: boolean
+    status?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type PurchasingDeliveryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    items?: boolean | PurchasingDelivery$itemsArgs<ExtArgs>
+    _count?: boolean | PurchasingDeliveryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PurchasingDeliveryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $PurchasingDeliveryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingDelivery"
+    objects: {
+      items: Prisma.$PurchasingDeliveryItemPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      deliveryNumber: string
+      destinationBranch: string
+      deliveryMethod: $Enums.PurchasingDeliveryMethod
+      courierDetails: string | null
+      scheduledDate: Date
+      status: $Enums.PurchasingDeliveryStatus
+      notes: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["purchasingDelivery"]>
+    composites: {}
+  }
+
+  type PurchasingDeliveryGetPayload<S extends boolean | null | undefined | PurchasingDeliveryDefaultArgs> = $Result.GetResult<Prisma.$PurchasingDeliveryPayload, S>
+
+  type PurchasingDeliveryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingDeliveryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingDeliveryCountAggregateInputType | true
+    }
+
+  export interface PurchasingDeliveryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingDelivery'], meta: { name: 'PurchasingDelivery' } }
+    /**
+     * Find zero or one PurchasingDelivery that matches the filter.
+     * @param {PurchasingDeliveryFindUniqueArgs} args - Arguments to find a PurchasingDelivery
+     * @example
+     * // Get one PurchasingDelivery
+     * const purchasingDelivery = await prisma.purchasingDelivery.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingDeliveryFindUniqueArgs>(args: SelectSubset<T, PurchasingDeliveryFindUniqueArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingDelivery that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingDeliveryFindUniqueOrThrowArgs} args - Arguments to find a PurchasingDelivery
+     * @example
+     * // Get one PurchasingDelivery
+     * const purchasingDelivery = await prisma.purchasingDelivery.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingDeliveryFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingDeliveryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingDelivery that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryFindFirstArgs} args - Arguments to find a PurchasingDelivery
+     * @example
+     * // Get one PurchasingDelivery
+     * const purchasingDelivery = await prisma.purchasingDelivery.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingDeliveryFindFirstArgs>(args?: SelectSubset<T, PurchasingDeliveryFindFirstArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingDelivery that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryFindFirstOrThrowArgs} args - Arguments to find a PurchasingDelivery
+     * @example
+     * // Get one PurchasingDelivery
+     * const purchasingDelivery = await prisma.purchasingDelivery.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingDeliveryFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingDeliveryFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingDeliveries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingDeliveries
+     * const purchasingDeliveries = await prisma.purchasingDelivery.findMany()
+     * 
+     * // Get first 10 PurchasingDeliveries
+     * const purchasingDeliveries = await prisma.purchasingDelivery.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const purchasingDeliveryWithIdOnly = await prisma.purchasingDelivery.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PurchasingDeliveryFindManyArgs>(args?: SelectSubset<T, PurchasingDeliveryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingDelivery.
+     * @param {PurchasingDeliveryCreateArgs} args - Arguments to create a PurchasingDelivery.
+     * @example
+     * // Create one PurchasingDelivery
+     * const PurchasingDelivery = await prisma.purchasingDelivery.create({
+     *   data: {
+     *     // ... data to create a PurchasingDelivery
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingDeliveryCreateArgs>(args: SelectSubset<T, PurchasingDeliveryCreateArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingDeliveries.
+     * @param {PurchasingDeliveryCreateManyArgs} args - Arguments to create many PurchasingDeliveries.
+     * @example
+     * // Create many PurchasingDeliveries
+     * const purchasingDelivery = await prisma.purchasingDelivery.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingDeliveryCreateManyArgs>(args?: SelectSubset<T, PurchasingDeliveryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingDeliveries and returns the data saved in the database.
+     * @param {PurchasingDeliveryCreateManyAndReturnArgs} args - Arguments to create many PurchasingDeliveries.
+     * @example
+     * // Create many PurchasingDeliveries
+     * const purchasingDelivery = await prisma.purchasingDelivery.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingDeliveries and only return the `id`
+     * const purchasingDeliveryWithIdOnly = await prisma.purchasingDelivery.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingDeliveryCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingDeliveryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingDelivery.
+     * @param {PurchasingDeliveryDeleteArgs} args - Arguments to delete one PurchasingDelivery.
+     * @example
+     * // Delete one PurchasingDelivery
+     * const PurchasingDelivery = await prisma.purchasingDelivery.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingDelivery
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingDeliveryDeleteArgs>(args: SelectSubset<T, PurchasingDeliveryDeleteArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingDelivery.
+     * @param {PurchasingDeliveryUpdateArgs} args - Arguments to update one PurchasingDelivery.
+     * @example
+     * // Update one PurchasingDelivery
+     * const purchasingDelivery = await prisma.purchasingDelivery.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingDeliveryUpdateArgs>(args: SelectSubset<T, PurchasingDeliveryUpdateArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingDeliveries.
+     * @param {PurchasingDeliveryDeleteManyArgs} args - Arguments to filter PurchasingDeliveries to delete.
+     * @example
+     * // Delete a few PurchasingDeliveries
+     * const { count } = await prisma.purchasingDelivery.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingDeliveryDeleteManyArgs>(args?: SelectSubset<T, PurchasingDeliveryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingDeliveries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingDeliveries
+     * const purchasingDelivery = await prisma.purchasingDelivery.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingDeliveryUpdateManyArgs>(args: SelectSubset<T, PurchasingDeliveryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingDelivery.
+     * @param {PurchasingDeliveryUpsertArgs} args - Arguments to update or create a PurchasingDelivery.
+     * @example
+     * // Update or create a PurchasingDelivery
+     * const purchasingDelivery = await prisma.purchasingDelivery.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingDelivery
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingDelivery we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingDeliveryUpsertArgs>(args: SelectSubset<T, PurchasingDeliveryUpsertArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingDeliveries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryCountArgs} args - Arguments to filter PurchasingDeliveries to count.
+     * @example
+     * // Count the number of PurchasingDeliveries
+     * const count = await prisma.purchasingDelivery.count({
+     *   where: {
+     *     // ... the filter for the PurchasingDeliveries we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingDeliveryCountArgs>(
+      args?: Subset<T, PurchasingDeliveryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingDeliveryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingDelivery.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingDeliveryAggregateArgs>(args: Subset<T, PurchasingDeliveryAggregateArgs>): Prisma.PrismaPromise<GetPurchasingDeliveryAggregateType<T>>
+
+    /**
+     * Group by PurchasingDelivery.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingDeliveryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingDeliveryGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingDeliveryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingDeliveryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingDeliveryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingDelivery model
+   */
+  readonly fields: PurchasingDeliveryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingDelivery.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingDeliveryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    items<T extends PurchasingDelivery$itemsArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingDelivery$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingDelivery model
+   */ 
+  interface PurchasingDeliveryFieldRefs {
+    readonly id: FieldRef<"PurchasingDelivery", 'Int'>
+    readonly deliveryNumber: FieldRef<"PurchasingDelivery", 'String'>
+    readonly destinationBranch: FieldRef<"PurchasingDelivery", 'String'>
+    readonly deliveryMethod: FieldRef<"PurchasingDelivery", 'PurchasingDeliveryMethod'>
+    readonly courierDetails: FieldRef<"PurchasingDelivery", 'String'>
+    readonly scheduledDate: FieldRef<"PurchasingDelivery", 'DateTime'>
+    readonly status: FieldRef<"PurchasingDelivery", 'PurchasingDeliveryStatus'>
+    readonly notes: FieldRef<"PurchasingDelivery", 'String'>
+    readonly createdAt: FieldRef<"PurchasingDelivery", 'DateTime'>
+    readonly updatedAt: FieldRef<"PurchasingDelivery", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingDelivery findUnique
+   */
+  export type PurchasingDeliveryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDelivery to fetch.
+     */
+    where: PurchasingDeliveryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDelivery findUniqueOrThrow
+   */
+  export type PurchasingDeliveryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDelivery to fetch.
+     */
+    where: PurchasingDeliveryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDelivery findFirst
+   */
+  export type PurchasingDeliveryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDelivery to fetch.
+     */
+    where?: PurchasingDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveries to fetch.
+     */
+    orderBy?: PurchasingDeliveryOrderByWithRelationInput | PurchasingDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveries.
+     */
+    cursor?: PurchasingDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveries.
+     */
+    distinct?: PurchasingDeliveryScalarFieldEnum | PurchasingDeliveryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDelivery findFirstOrThrow
+   */
+  export type PurchasingDeliveryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDelivery to fetch.
+     */
+    where?: PurchasingDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveries to fetch.
+     */
+    orderBy?: PurchasingDeliveryOrderByWithRelationInput | PurchasingDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveries.
+     */
+    cursor?: PurchasingDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveries.
+     */
+    distinct?: PurchasingDeliveryScalarFieldEnum | PurchasingDeliveryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDelivery findMany
+   */
+  export type PurchasingDeliveryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveries to fetch.
+     */
+    where?: PurchasingDeliveryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveries to fetch.
+     */
+    orderBy?: PurchasingDeliveryOrderByWithRelationInput | PurchasingDeliveryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingDeliveries.
+     */
+    cursor?: PurchasingDeliveryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveries.
+     */
+    skip?: number
+    distinct?: PurchasingDeliveryScalarFieldEnum | PurchasingDeliveryScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDelivery create
+   */
+  export type PurchasingDeliveryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingDelivery.
+     */
+    data: XOR<PurchasingDeliveryCreateInput, PurchasingDeliveryUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingDelivery createMany
+   */
+  export type PurchasingDeliveryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingDeliveries.
+     */
+    data: PurchasingDeliveryCreateManyInput | PurchasingDeliveryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingDelivery createManyAndReturn
+   */
+  export type PurchasingDeliveryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingDeliveries.
+     */
+    data: PurchasingDeliveryCreateManyInput | PurchasingDeliveryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingDelivery update
+   */
+  export type PurchasingDeliveryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingDelivery.
+     */
+    data: XOR<PurchasingDeliveryUpdateInput, PurchasingDeliveryUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingDelivery to update.
+     */
+    where: PurchasingDeliveryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDelivery updateMany
+   */
+  export type PurchasingDeliveryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingDeliveries.
+     */
+    data: XOR<PurchasingDeliveryUpdateManyMutationInput, PurchasingDeliveryUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingDeliveries to update
+     */
+    where?: PurchasingDeliveryWhereInput
+  }
+
+  /**
+   * PurchasingDelivery upsert
+   */
+  export type PurchasingDeliveryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingDelivery to update in case it exists.
+     */
+    where: PurchasingDeliveryWhereUniqueInput
+    /**
+     * In case the PurchasingDelivery found by the `where` argument doesn't exist, create a new PurchasingDelivery with this data.
+     */
+    create: XOR<PurchasingDeliveryCreateInput, PurchasingDeliveryUncheckedCreateInput>
+    /**
+     * In case the PurchasingDelivery was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingDeliveryUpdateInput, PurchasingDeliveryUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingDelivery delete
+   */
+  export type PurchasingDeliveryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+    /**
+     * Filter which PurchasingDelivery to delete.
+     */
+    where: PurchasingDeliveryWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDelivery deleteMany
+   */
+  export type PurchasingDeliveryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDeliveries to delete
+     */
+    where?: PurchasingDeliveryWhereInput
+  }
+
+  /**
+   * PurchasingDelivery.items
+   */
+  export type PurchasingDelivery$itemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    where?: PurchasingDeliveryItemWhereInput
+    orderBy?: PurchasingDeliveryItemOrderByWithRelationInput | PurchasingDeliveryItemOrderByWithRelationInput[]
+    cursor?: PurchasingDeliveryItemWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PurchasingDeliveryItemScalarFieldEnum | PurchasingDeliveryItemScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDelivery without action
+   */
+  export type PurchasingDeliveryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDelivery
+     */
+    select?: PurchasingDeliverySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PurchasingDeliveryItem
+   */
+
+  export type AggregatePurchasingDeliveryItem = {
+    _count: PurchasingDeliveryItemCountAggregateOutputType | null
+    _avg: PurchasingDeliveryItemAvgAggregateOutputType | null
+    _sum: PurchasingDeliveryItemSumAggregateOutputType | null
+    _min: PurchasingDeliveryItemMinAggregateOutputType | null
+    _max: PurchasingDeliveryItemMaxAggregateOutputType | null
+  }
+
+  export type PurchasingDeliveryItemAvgAggregateOutputType = {
+    id: number | null
+    deliveryId: number | null
+    productId: number | null
+    quantity: number | null
+  }
+
+  export type PurchasingDeliveryItemSumAggregateOutputType = {
+    id: number | null
+    deliveryId: number | null
+    productId: number | null
+    quantity: number | null
+  }
+
+  export type PurchasingDeliveryItemMinAggregateOutputType = {
+    id: number | null
+    deliveryId: number | null
+    productId: number | null
+    sourceInventoryArea: $Enums.PurchasingInventoryArea | null
+    sourceBranch: string | null
+    quantity: number | null
+  }
+
+  export type PurchasingDeliveryItemMaxAggregateOutputType = {
+    id: number | null
+    deliveryId: number | null
+    productId: number | null
+    sourceInventoryArea: $Enums.PurchasingInventoryArea | null
+    sourceBranch: string | null
+    quantity: number | null
+  }
+
+  export type PurchasingDeliveryItemCountAggregateOutputType = {
+    id: number
+    deliveryId: number
+    productId: number
+    sourceInventoryArea: number
+    sourceBranch: number
+    quantity: number
+    _all: number
+  }
+
+
+  export type PurchasingDeliveryItemAvgAggregateInputType = {
+    id?: true
+    deliveryId?: true
+    productId?: true
+    quantity?: true
+  }
+
+  export type PurchasingDeliveryItemSumAggregateInputType = {
+    id?: true
+    deliveryId?: true
+    productId?: true
+    quantity?: true
+  }
+
+  export type PurchasingDeliveryItemMinAggregateInputType = {
+    id?: true
+    deliveryId?: true
+    productId?: true
+    sourceInventoryArea?: true
+    sourceBranch?: true
+    quantity?: true
+  }
+
+  export type PurchasingDeliveryItemMaxAggregateInputType = {
+    id?: true
+    deliveryId?: true
+    productId?: true
+    sourceInventoryArea?: true
+    sourceBranch?: true
+    quantity?: true
+  }
+
+  export type PurchasingDeliveryItemCountAggregateInputType = {
+    id?: true
+    deliveryId?: true
+    productId?: true
+    sourceInventoryArea?: true
+    sourceBranch?: true
+    quantity?: true
+    _all?: true
+  }
+
+  export type PurchasingDeliveryItemAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDeliveryItem to aggregate.
+     */
+    where?: PurchasingDeliveryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryItems to fetch.
+     */
+    orderBy?: PurchasingDeliveryItemOrderByWithRelationInput | PurchasingDeliveryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PurchasingDeliveryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PurchasingDeliveryItems
+    **/
+    _count?: true | PurchasingDeliveryItemCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PurchasingDeliveryItemAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PurchasingDeliveryItemSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PurchasingDeliveryItemMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PurchasingDeliveryItemMaxAggregateInputType
+  }
+
+  export type GetPurchasingDeliveryItemAggregateType<T extends PurchasingDeliveryItemAggregateArgs> = {
+        [P in keyof T & keyof AggregatePurchasingDeliveryItem]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePurchasingDeliveryItem[P]>
+      : GetScalarType<T[P], AggregatePurchasingDeliveryItem[P]>
+  }
+
+
+
+
+  export type PurchasingDeliveryItemGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PurchasingDeliveryItemWhereInput
+    orderBy?: PurchasingDeliveryItemOrderByWithAggregationInput | PurchasingDeliveryItemOrderByWithAggregationInput[]
+    by: PurchasingDeliveryItemScalarFieldEnum[] | PurchasingDeliveryItemScalarFieldEnum
+    having?: PurchasingDeliveryItemScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PurchasingDeliveryItemCountAggregateInputType | true
+    _avg?: PurchasingDeliveryItemAvgAggregateInputType
+    _sum?: PurchasingDeliveryItemSumAggregateInputType
+    _min?: PurchasingDeliveryItemMinAggregateInputType
+    _max?: PurchasingDeliveryItemMaxAggregateInputType
+  }
+
+  export type PurchasingDeliveryItemGroupByOutputType = {
+    id: number
+    deliveryId: number
+    productId: number
+    sourceInventoryArea: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+    _count: PurchasingDeliveryItemCountAggregateOutputType | null
+    _avg: PurchasingDeliveryItemAvgAggregateOutputType | null
+    _sum: PurchasingDeliveryItemSumAggregateOutputType | null
+    _min: PurchasingDeliveryItemMinAggregateOutputType | null
+    _max: PurchasingDeliveryItemMaxAggregateOutputType | null
+  }
+
+  type GetPurchasingDeliveryItemGroupByPayload<T extends PurchasingDeliveryItemGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PurchasingDeliveryItemGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PurchasingDeliveryItemGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PurchasingDeliveryItemGroupByOutputType[P]>
+            : GetScalarType<T[P], PurchasingDeliveryItemGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PurchasingDeliveryItemSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    deliveryId?: boolean
+    productId?: boolean
+    sourceInventoryArea?: boolean
+    sourceBranch?: boolean
+    quantity?: boolean
+    delivery?: boolean | PurchasingDeliveryDefaultArgs<ExtArgs>
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingDeliveryItem"]>
+
+  export type PurchasingDeliveryItemSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    deliveryId?: boolean
+    productId?: boolean
+    sourceInventoryArea?: boolean
+    sourceBranch?: boolean
+    quantity?: boolean
+    delivery?: boolean | PurchasingDeliveryDefaultArgs<ExtArgs>
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["purchasingDeliveryItem"]>
+
+  export type PurchasingDeliveryItemSelectScalar = {
+    id?: boolean
+    deliveryId?: boolean
+    productId?: boolean
+    sourceInventoryArea?: boolean
+    sourceBranch?: boolean
+    quantity?: boolean
+  }
+
+  export type PurchasingDeliveryItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    delivery?: boolean | PurchasingDeliveryDefaultArgs<ExtArgs>
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }
+  export type PurchasingDeliveryItemIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    delivery?: boolean | PurchasingDeliveryDefaultArgs<ExtArgs>
+    product?: boolean | PurchasingProductDefaultArgs<ExtArgs>
+  }
+
+  export type $PurchasingDeliveryItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PurchasingDeliveryItem"
+    objects: {
+      delivery: Prisma.$PurchasingDeliveryPayload<ExtArgs>
+      product: Prisma.$PurchasingProductPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      deliveryId: number
+      productId: number
+      sourceInventoryArea: $Enums.PurchasingInventoryArea
+      sourceBranch: string
+      quantity: number
+    }, ExtArgs["result"]["purchasingDeliveryItem"]>
+    composites: {}
+  }
+
+  type PurchasingDeliveryItemGetPayload<S extends boolean | null | undefined | PurchasingDeliveryItemDefaultArgs> = $Result.GetResult<Prisma.$PurchasingDeliveryItemPayload, S>
+
+  type PurchasingDeliveryItemCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<PurchasingDeliveryItemFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: PurchasingDeliveryItemCountAggregateInputType | true
+    }
+
+  export interface PurchasingDeliveryItemDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PurchasingDeliveryItem'], meta: { name: 'PurchasingDeliveryItem' } }
+    /**
+     * Find zero or one PurchasingDeliveryItem that matches the filter.
+     * @param {PurchasingDeliveryItemFindUniqueArgs} args - Arguments to find a PurchasingDeliveryItem
+     * @example
+     * // Get one PurchasingDeliveryItem
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PurchasingDeliveryItemFindUniqueArgs>(args: SelectSubset<T, PurchasingDeliveryItemFindUniqueArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one PurchasingDeliveryItem that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {PurchasingDeliveryItemFindUniqueOrThrowArgs} args - Arguments to find a PurchasingDeliveryItem
+     * @example
+     * // Get one PurchasingDeliveryItem
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PurchasingDeliveryItemFindUniqueOrThrowArgs>(args: SelectSubset<T, PurchasingDeliveryItemFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first PurchasingDeliveryItem that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryItemFindFirstArgs} args - Arguments to find a PurchasingDeliveryItem
+     * @example
+     * // Get one PurchasingDeliveryItem
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PurchasingDeliveryItemFindFirstArgs>(args?: SelectSubset<T, PurchasingDeliveryItemFindFirstArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first PurchasingDeliveryItem that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryItemFindFirstOrThrowArgs} args - Arguments to find a PurchasingDeliveryItem
+     * @example
+     * // Get one PurchasingDeliveryItem
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PurchasingDeliveryItemFindFirstOrThrowArgs>(args?: SelectSubset<T, PurchasingDeliveryItemFindFirstOrThrowArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more PurchasingDeliveryItems that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryItemFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PurchasingDeliveryItems
+     * const purchasingDeliveryItems = await prisma.purchasingDeliveryItem.findMany()
+     * 
+     * // Get first 10 PurchasingDeliveryItems
+     * const purchasingDeliveryItems = await prisma.purchasingDeliveryItem.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const purchasingDeliveryItemWithIdOnly = await prisma.purchasingDeliveryItem.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PurchasingDeliveryItemFindManyArgs>(args?: SelectSubset<T, PurchasingDeliveryItemFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a PurchasingDeliveryItem.
+     * @param {PurchasingDeliveryItemCreateArgs} args - Arguments to create a PurchasingDeliveryItem.
+     * @example
+     * // Create one PurchasingDeliveryItem
+     * const PurchasingDeliveryItem = await prisma.purchasingDeliveryItem.create({
+     *   data: {
+     *     // ... data to create a PurchasingDeliveryItem
+     *   }
+     * })
+     * 
+     */
+    create<T extends PurchasingDeliveryItemCreateArgs>(args: SelectSubset<T, PurchasingDeliveryItemCreateArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many PurchasingDeliveryItems.
+     * @param {PurchasingDeliveryItemCreateManyArgs} args - Arguments to create many PurchasingDeliveryItems.
+     * @example
+     * // Create many PurchasingDeliveryItems
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PurchasingDeliveryItemCreateManyArgs>(args?: SelectSubset<T, PurchasingDeliveryItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PurchasingDeliveryItems and returns the data saved in the database.
+     * @param {PurchasingDeliveryItemCreateManyAndReturnArgs} args - Arguments to create many PurchasingDeliveryItems.
+     * @example
+     * // Create many PurchasingDeliveryItems
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PurchasingDeliveryItems and only return the `id`
+     * const purchasingDeliveryItemWithIdOnly = await prisma.purchasingDeliveryItem.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PurchasingDeliveryItemCreateManyAndReturnArgs>(args?: SelectSubset<T, PurchasingDeliveryItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a PurchasingDeliveryItem.
+     * @param {PurchasingDeliveryItemDeleteArgs} args - Arguments to delete one PurchasingDeliveryItem.
+     * @example
+     * // Delete one PurchasingDeliveryItem
+     * const PurchasingDeliveryItem = await prisma.purchasingDeliveryItem.delete({
+     *   where: {
+     *     // ... filter to delete one PurchasingDeliveryItem
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PurchasingDeliveryItemDeleteArgs>(args: SelectSubset<T, PurchasingDeliveryItemDeleteArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one PurchasingDeliveryItem.
+     * @param {PurchasingDeliveryItemUpdateArgs} args - Arguments to update one PurchasingDeliveryItem.
+     * @example
+     * // Update one PurchasingDeliveryItem
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PurchasingDeliveryItemUpdateArgs>(args: SelectSubset<T, PurchasingDeliveryItemUpdateArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more PurchasingDeliveryItems.
+     * @param {PurchasingDeliveryItemDeleteManyArgs} args - Arguments to filter PurchasingDeliveryItems to delete.
+     * @example
+     * // Delete a few PurchasingDeliveryItems
+     * const { count } = await prisma.purchasingDeliveryItem.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PurchasingDeliveryItemDeleteManyArgs>(args?: SelectSubset<T, PurchasingDeliveryItemDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PurchasingDeliveryItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryItemUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PurchasingDeliveryItems
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PurchasingDeliveryItemUpdateManyArgs>(args: SelectSubset<T, PurchasingDeliveryItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one PurchasingDeliveryItem.
+     * @param {PurchasingDeliveryItemUpsertArgs} args - Arguments to update or create a PurchasingDeliveryItem.
+     * @example
+     * // Update or create a PurchasingDeliveryItem
+     * const purchasingDeliveryItem = await prisma.purchasingDeliveryItem.upsert({
+     *   create: {
+     *     // ... data to create a PurchasingDeliveryItem
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PurchasingDeliveryItem we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PurchasingDeliveryItemUpsertArgs>(args: SelectSubset<T, PurchasingDeliveryItemUpsertArgs<ExtArgs>>): Prisma__PurchasingDeliveryItemClient<$Result.GetResult<Prisma.$PurchasingDeliveryItemPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of PurchasingDeliveryItems.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryItemCountArgs} args - Arguments to filter PurchasingDeliveryItems to count.
+     * @example
+     * // Count the number of PurchasingDeliveryItems
+     * const count = await prisma.purchasingDeliveryItem.count({
+     *   where: {
+     *     // ... the filter for the PurchasingDeliveryItems we want to count
+     *   }
+     * })
+    **/
+    count<T extends PurchasingDeliveryItemCountArgs>(
+      args?: Subset<T, PurchasingDeliveryItemCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PurchasingDeliveryItemCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PurchasingDeliveryItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryItemAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PurchasingDeliveryItemAggregateArgs>(args: Subset<T, PurchasingDeliveryItemAggregateArgs>): Prisma.PrismaPromise<GetPurchasingDeliveryItemAggregateType<T>>
+
+    /**
+     * Group by PurchasingDeliveryItem.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PurchasingDeliveryItemGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PurchasingDeliveryItemGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PurchasingDeliveryItemGroupByArgs['orderBy'] }
+        : { orderBy?: PurchasingDeliveryItemGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PurchasingDeliveryItemGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPurchasingDeliveryItemGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PurchasingDeliveryItem model
+   */
+  readonly fields: PurchasingDeliveryItemFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PurchasingDeliveryItem.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PurchasingDeliveryItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    delivery<T extends PurchasingDeliveryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingDeliveryDefaultArgs<ExtArgs>>): Prisma__PurchasingDeliveryClient<$Result.GetResult<Prisma.$PurchasingDeliveryPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    product<T extends PurchasingProductDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PurchasingProductDefaultArgs<ExtArgs>>): Prisma__PurchasingProductClient<$Result.GetResult<Prisma.$PurchasingProductPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PurchasingDeliveryItem model
+   */ 
+  interface PurchasingDeliveryItemFieldRefs {
+    readonly id: FieldRef<"PurchasingDeliveryItem", 'Int'>
+    readonly deliveryId: FieldRef<"PurchasingDeliveryItem", 'Int'>
+    readonly productId: FieldRef<"PurchasingDeliveryItem", 'Int'>
+    readonly sourceInventoryArea: FieldRef<"PurchasingDeliveryItem", 'PurchasingInventoryArea'>
+    readonly sourceBranch: FieldRef<"PurchasingDeliveryItem", 'String'>
+    readonly quantity: FieldRef<"PurchasingDeliveryItem", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PurchasingDeliveryItem findUnique
+   */
+  export type PurchasingDeliveryItemFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryItem to fetch.
+     */
+    where: PurchasingDeliveryItemWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryItem findUniqueOrThrow
+   */
+  export type PurchasingDeliveryItemFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryItem to fetch.
+     */
+    where: PurchasingDeliveryItemWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryItem findFirst
+   */
+  export type PurchasingDeliveryItemFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryItem to fetch.
+     */
+    where?: PurchasingDeliveryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryItems to fetch.
+     */
+    orderBy?: PurchasingDeliveryItemOrderByWithRelationInput | PurchasingDeliveryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveryItems.
+     */
+    cursor?: PurchasingDeliveryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveryItems.
+     */
+    distinct?: PurchasingDeliveryItemScalarFieldEnum | PurchasingDeliveryItemScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryItem findFirstOrThrow
+   */
+  export type PurchasingDeliveryItemFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryItem to fetch.
+     */
+    where?: PurchasingDeliveryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryItems to fetch.
+     */
+    orderBy?: PurchasingDeliveryItemOrderByWithRelationInput | PurchasingDeliveryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PurchasingDeliveryItems.
+     */
+    cursor?: PurchasingDeliveryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryItems.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PurchasingDeliveryItems.
+     */
+    distinct?: PurchasingDeliveryItemScalarFieldEnum | PurchasingDeliveryItemScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryItem findMany
+   */
+  export type PurchasingDeliveryItemFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * Filter, which PurchasingDeliveryItems to fetch.
+     */
+    where?: PurchasingDeliveryItemWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PurchasingDeliveryItems to fetch.
+     */
+    orderBy?: PurchasingDeliveryItemOrderByWithRelationInput | PurchasingDeliveryItemOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PurchasingDeliveryItems.
+     */
+    cursor?: PurchasingDeliveryItemWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PurchasingDeliveryItems from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PurchasingDeliveryItems.
+     */
+    skip?: number
+    distinct?: PurchasingDeliveryItemScalarFieldEnum | PurchasingDeliveryItemScalarFieldEnum[]
+  }
+
+  /**
+   * PurchasingDeliveryItem create
+   */
+  export type PurchasingDeliveryItemCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PurchasingDeliveryItem.
+     */
+    data: XOR<PurchasingDeliveryItemCreateInput, PurchasingDeliveryItemUncheckedCreateInput>
+  }
+
+  /**
+   * PurchasingDeliveryItem createMany
+   */
+  export type PurchasingDeliveryItemCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PurchasingDeliveryItems.
+     */
+    data: PurchasingDeliveryItemCreateManyInput | PurchasingDeliveryItemCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PurchasingDeliveryItem createManyAndReturn
+   */
+  export type PurchasingDeliveryItemCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many PurchasingDeliveryItems.
+     */
+    data: PurchasingDeliveryItemCreateManyInput | PurchasingDeliveryItemCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PurchasingDeliveryItem update
+   */
+  export type PurchasingDeliveryItemUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PurchasingDeliveryItem.
+     */
+    data: XOR<PurchasingDeliveryItemUpdateInput, PurchasingDeliveryItemUncheckedUpdateInput>
+    /**
+     * Choose, which PurchasingDeliveryItem to update.
+     */
+    where: PurchasingDeliveryItemWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryItem updateMany
+   */
+  export type PurchasingDeliveryItemUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PurchasingDeliveryItems.
+     */
+    data: XOR<PurchasingDeliveryItemUpdateManyMutationInput, PurchasingDeliveryItemUncheckedUpdateManyInput>
+    /**
+     * Filter which PurchasingDeliveryItems to update
+     */
+    where?: PurchasingDeliveryItemWhereInput
+  }
+
+  /**
+   * PurchasingDeliveryItem upsert
+   */
+  export type PurchasingDeliveryItemUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PurchasingDeliveryItem to update in case it exists.
+     */
+    where: PurchasingDeliveryItemWhereUniqueInput
+    /**
+     * In case the PurchasingDeliveryItem found by the `where` argument doesn't exist, create a new PurchasingDeliveryItem with this data.
+     */
+    create: XOR<PurchasingDeliveryItemCreateInput, PurchasingDeliveryItemUncheckedCreateInput>
+    /**
+     * In case the PurchasingDeliveryItem was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PurchasingDeliveryItemUpdateInput, PurchasingDeliveryItemUncheckedUpdateInput>
+  }
+
+  /**
+   * PurchasingDeliveryItem delete
+   */
+  export type PurchasingDeliveryItemDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+    /**
+     * Filter which PurchasingDeliveryItem to delete.
+     */
+    where: PurchasingDeliveryItemWhereUniqueInput
+  }
+
+  /**
+   * PurchasingDeliveryItem deleteMany
+   */
+  export type PurchasingDeliveryItemDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PurchasingDeliveryItems to delete
+     */
+    where?: PurchasingDeliveryItemWhereInput
+  }
+
+  /**
+   * PurchasingDeliveryItem without action
+   */
+  export type PurchasingDeliveryItemDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PurchasingDeliveryItem
+     */
+    select?: PurchasingDeliveryItemSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PurchasingDeliveryItemInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -45358,6 +54368,113 @@ export namespace Prisma {
   export type OfficeContactScalarFieldEnum = (typeof OfficeContactScalarFieldEnum)[keyof typeof OfficeContactScalarFieldEnum]
 
 
+  export const PurchasingCategoryScalarFieldEnum: {
+    id: 'id',
+    categoryNumber: 'categoryNumber',
+    inventoryArea: 'inventoryArea',
+    name: 'name',
+    code: 'code',
+    description: 'description',
+    active: 'active',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PurchasingCategoryScalarFieldEnum = (typeof PurchasingCategoryScalarFieldEnum)[keyof typeof PurchasingCategoryScalarFieldEnum]
+
+
+  export const PurchasingSubCategoryScalarFieldEnum: {
+    id: 'id',
+    inventoryArea: 'inventoryArea',
+    categoryId: 'categoryId',
+    name: 'name',
+    code: 'code',
+    description: 'description',
+    active: 'active',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PurchasingSubCategoryScalarFieldEnum = (typeof PurchasingSubCategoryScalarFieldEnum)[keyof typeof PurchasingSubCategoryScalarFieldEnum]
+
+
+  export const PurchasingProductScalarFieldEnum: {
+    id: 'id',
+    inventoryArea: 'inventoryArea',
+    sku: 'sku',
+    name: 'name',
+    categoryId: 'categoryId',
+    subCategoryId: 'subCategoryId',
+    unit: 'unit',
+    catalogOnly: 'catalogOnly',
+    reorderLevel: 'reorderLevel',
+    unitCost: 'unitCost',
+    branch: 'branch',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PurchasingProductScalarFieldEnum = (typeof PurchasingProductScalarFieldEnum)[keyof typeof PurchasingProductScalarFieldEnum]
+
+
+  export const PurchasingStockScalarFieldEnum: {
+    id: 'id',
+    productId: 'productId',
+    branch: 'branch',
+    onHand: 'onHand',
+    reserved: 'reserved',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PurchasingStockScalarFieldEnum = (typeof PurchasingStockScalarFieldEnum)[keyof typeof PurchasingStockScalarFieldEnum]
+
+
+  export const PurchasingDeliveryDefaultsScalarFieldEnum: {
+    id: 'id',
+    defaultDriverEmployeeId: 'defaultDriverEmployeeId',
+    motorcycleDriverName: 'motorcycleDriverName',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PurchasingDeliveryDefaultsScalarFieldEnum = (typeof PurchasingDeliveryDefaultsScalarFieldEnum)[keyof typeof PurchasingDeliveryDefaultsScalarFieldEnum]
+
+
+  export const PurchasingDeliveryNumberCounterScalarFieldEnum: {
+    deliveryDate: 'deliveryDate',
+    lastNumber: 'lastNumber'
+  };
+
+  export type PurchasingDeliveryNumberCounterScalarFieldEnum = (typeof PurchasingDeliveryNumberCounterScalarFieldEnum)[keyof typeof PurchasingDeliveryNumberCounterScalarFieldEnum]
+
+
+  export const PurchasingDeliveryScalarFieldEnum: {
+    id: 'id',
+    deliveryNumber: 'deliveryNumber',
+    destinationBranch: 'destinationBranch',
+    deliveryMethod: 'deliveryMethod',
+    courierDetails: 'courierDetails',
+    scheduledDate: 'scheduledDate',
+    status: 'status',
+    notes: 'notes',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type PurchasingDeliveryScalarFieldEnum = (typeof PurchasingDeliveryScalarFieldEnum)[keyof typeof PurchasingDeliveryScalarFieldEnum]
+
+
+  export const PurchasingDeliveryItemScalarFieldEnum: {
+    id: 'id',
+    deliveryId: 'deliveryId',
+    productId: 'productId',
+    sourceInventoryArea: 'sourceInventoryArea',
+    sourceBranch: 'sourceBranch',
+    quantity: 'quantity'
+  };
+
+  export type PurchasingDeliveryItemScalarFieldEnum = (typeof PurchasingDeliveryItemScalarFieldEnum)[keyof typeof PurchasingDeliveryItemScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -45520,6 +54637,48 @@ export namespace Prisma {
    * Reference to a field of type 'LoanStatus[]'
    */
   export type ListEnumLoanStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LoanStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PurchasingInventoryArea'
+   */
+  export type EnumPurchasingInventoryAreaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PurchasingInventoryArea'>
+    
+
+
+  /**
+   * Reference to a field of type 'PurchasingInventoryArea[]'
+   */
+  export type ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PurchasingInventoryArea[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PurchasingDeliveryMethod'
+   */
+  export type EnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PurchasingDeliveryMethod'>
+    
+
+
+  /**
+   * Reference to a field of type 'PurchasingDeliveryMethod[]'
+   */
+  export type ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PurchasingDeliveryMethod[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PurchasingDeliveryStatus'
+   */
+  export type EnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PurchasingDeliveryStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PurchasingDeliveryStatus[]'
+   */
+  export type ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PurchasingDeliveryStatus[]'>
     
 
 
@@ -46052,6 +55211,7 @@ export namespace Prisma {
     employer?: XOR<EmployerNullableRelationFilter, employerWhereInput> | null
     supervisor?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
     directReports?: EmployeeListRelationFilter
+    purchasingDeliveryDefault?: XOR<PurchasingDeliveryDefaultsNullableRelationFilter, PurchasingDeliveryDefaultsWhereInput> | null
     attendanceRecords?: AttendanceListRelationFilter
     attendancePunches?: AttendancePunchListRelationFilter
     officeContacts?: OfficeContactListRelationFilter
@@ -46108,6 +55268,7 @@ export namespace Prisma {
     employer?: employerOrderByWithRelationInput
     supervisor?: employeeOrderByWithRelationInput
     directReports?: employeeOrderByRelationAggregateInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsOrderByWithRelationInput
     attendanceRecords?: AttendanceOrderByRelationAggregateInput
     attendancePunches?: AttendancePunchOrderByRelationAggregateInput
     officeContacts?: OfficeContactOrderByRelationAggregateInput
@@ -46167,6 +55328,7 @@ export namespace Prisma {
     employer?: XOR<EmployerNullableRelationFilter, employerWhereInput> | null
     supervisor?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
     directReports?: EmployeeListRelationFilter
+    purchasingDeliveryDefault?: XOR<PurchasingDeliveryDefaultsNullableRelationFilter, PurchasingDeliveryDefaultsWhereInput> | null
     attendanceRecords?: AttendanceListRelationFilter
     attendancePunches?: AttendancePunchListRelationFilter
     officeContacts?: OfficeContactListRelationFilter
@@ -49154,6 +58316,576 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"OfficeContact"> | Date | string
   }
 
+  export type PurchasingCategoryWhereInput = {
+    AND?: PurchasingCategoryWhereInput | PurchasingCategoryWhereInput[]
+    OR?: PurchasingCategoryWhereInput[]
+    NOT?: PurchasingCategoryWhereInput | PurchasingCategoryWhereInput[]
+    id?: IntFilter<"PurchasingCategory"> | number
+    categoryNumber?: IntFilter<"PurchasingCategory"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingCategory"> | $Enums.PurchasingInventoryArea
+    name?: StringFilter<"PurchasingCategory"> | string
+    code?: StringNullableFilter<"PurchasingCategory"> | string | null
+    description?: StringNullableFilter<"PurchasingCategory"> | string | null
+    active?: BoolFilter<"PurchasingCategory"> | boolean
+    createdAt?: DateTimeFilter<"PurchasingCategory"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingCategory"> | Date | string
+    subCategories?: PurchasingSubCategoryListRelationFilter
+    products?: PurchasingProductListRelationFilter
+  }
+
+  export type PurchasingCategoryOrderByWithRelationInput = {
+    id?: SortOrder
+    categoryNumber?: SortOrder
+    inventoryArea?: SortOrder
+    name?: SortOrder
+    code?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    subCategories?: PurchasingSubCategoryOrderByRelationAggregateInput
+    products?: PurchasingProductOrderByRelationAggregateInput
+  }
+
+  export type PurchasingCategoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    categoryNumber?: number
+    inventoryArea_name?: PurchasingCategoryInventoryAreaNameCompoundUniqueInput
+    AND?: PurchasingCategoryWhereInput | PurchasingCategoryWhereInput[]
+    OR?: PurchasingCategoryWhereInput[]
+    NOT?: PurchasingCategoryWhereInput | PurchasingCategoryWhereInput[]
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingCategory"> | $Enums.PurchasingInventoryArea
+    name?: StringFilter<"PurchasingCategory"> | string
+    code?: StringNullableFilter<"PurchasingCategory"> | string | null
+    description?: StringNullableFilter<"PurchasingCategory"> | string | null
+    active?: BoolFilter<"PurchasingCategory"> | boolean
+    createdAt?: DateTimeFilter<"PurchasingCategory"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingCategory"> | Date | string
+    subCategories?: PurchasingSubCategoryListRelationFilter
+    products?: PurchasingProductListRelationFilter
+  }, "id" | "categoryNumber" | "inventoryArea_name">
+
+  export type PurchasingCategoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    categoryNumber?: SortOrder
+    inventoryArea?: SortOrder
+    name?: SortOrder
+    code?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PurchasingCategoryCountOrderByAggregateInput
+    _avg?: PurchasingCategoryAvgOrderByAggregateInput
+    _max?: PurchasingCategoryMaxOrderByAggregateInput
+    _min?: PurchasingCategoryMinOrderByAggregateInput
+    _sum?: PurchasingCategorySumOrderByAggregateInput
+  }
+
+  export type PurchasingCategoryScalarWhereWithAggregatesInput = {
+    AND?: PurchasingCategoryScalarWhereWithAggregatesInput | PurchasingCategoryScalarWhereWithAggregatesInput[]
+    OR?: PurchasingCategoryScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingCategoryScalarWhereWithAggregatesInput | PurchasingCategoryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PurchasingCategory"> | number
+    categoryNumber?: IntWithAggregatesFilter<"PurchasingCategory"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaWithAggregatesFilter<"PurchasingCategory"> | $Enums.PurchasingInventoryArea
+    name?: StringWithAggregatesFilter<"PurchasingCategory"> | string
+    code?: StringNullableWithAggregatesFilter<"PurchasingCategory"> | string | null
+    description?: StringNullableWithAggregatesFilter<"PurchasingCategory"> | string | null
+    active?: BoolWithAggregatesFilter<"PurchasingCategory"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"PurchasingCategory"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PurchasingCategory"> | Date | string
+  }
+
+  export type PurchasingSubCategoryWhereInput = {
+    AND?: PurchasingSubCategoryWhereInput | PurchasingSubCategoryWhereInput[]
+    OR?: PurchasingSubCategoryWhereInput[]
+    NOT?: PurchasingSubCategoryWhereInput | PurchasingSubCategoryWhereInput[]
+    id?: IntFilter<"PurchasingSubCategory"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingSubCategory"> | $Enums.PurchasingInventoryArea
+    categoryId?: IntFilter<"PurchasingSubCategory"> | number
+    name?: StringFilter<"PurchasingSubCategory"> | string
+    code?: StringNullableFilter<"PurchasingSubCategory"> | string | null
+    description?: StringNullableFilter<"PurchasingSubCategory"> | string | null
+    active?: BoolFilter<"PurchasingSubCategory"> | boolean
+    createdAt?: DateTimeFilter<"PurchasingSubCategory"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingSubCategory"> | Date | string
+    category?: XOR<PurchasingCategoryRelationFilter, PurchasingCategoryWhereInput>
+    products?: PurchasingProductListRelationFilter
+  }
+
+  export type PurchasingSubCategoryOrderByWithRelationInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    categoryId?: SortOrder
+    name?: SortOrder
+    code?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    category?: PurchasingCategoryOrderByWithRelationInput
+    products?: PurchasingProductOrderByRelationAggregateInput
+  }
+
+  export type PurchasingSubCategoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    categoryId_name?: PurchasingSubCategoryCategoryIdNameCompoundUniqueInput
+    AND?: PurchasingSubCategoryWhereInput | PurchasingSubCategoryWhereInput[]
+    OR?: PurchasingSubCategoryWhereInput[]
+    NOT?: PurchasingSubCategoryWhereInput | PurchasingSubCategoryWhereInput[]
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingSubCategory"> | $Enums.PurchasingInventoryArea
+    categoryId?: IntFilter<"PurchasingSubCategory"> | number
+    name?: StringFilter<"PurchasingSubCategory"> | string
+    code?: StringNullableFilter<"PurchasingSubCategory"> | string | null
+    description?: StringNullableFilter<"PurchasingSubCategory"> | string | null
+    active?: BoolFilter<"PurchasingSubCategory"> | boolean
+    createdAt?: DateTimeFilter<"PurchasingSubCategory"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingSubCategory"> | Date | string
+    category?: XOR<PurchasingCategoryRelationFilter, PurchasingCategoryWhereInput>
+    products?: PurchasingProductListRelationFilter
+  }, "id" | "categoryId_name">
+
+  export type PurchasingSubCategoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    categoryId?: SortOrder
+    name?: SortOrder
+    code?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PurchasingSubCategoryCountOrderByAggregateInput
+    _avg?: PurchasingSubCategoryAvgOrderByAggregateInput
+    _max?: PurchasingSubCategoryMaxOrderByAggregateInput
+    _min?: PurchasingSubCategoryMinOrderByAggregateInput
+    _sum?: PurchasingSubCategorySumOrderByAggregateInput
+  }
+
+  export type PurchasingSubCategoryScalarWhereWithAggregatesInput = {
+    AND?: PurchasingSubCategoryScalarWhereWithAggregatesInput | PurchasingSubCategoryScalarWhereWithAggregatesInput[]
+    OR?: PurchasingSubCategoryScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingSubCategoryScalarWhereWithAggregatesInput | PurchasingSubCategoryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PurchasingSubCategory"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaWithAggregatesFilter<"PurchasingSubCategory"> | $Enums.PurchasingInventoryArea
+    categoryId?: IntWithAggregatesFilter<"PurchasingSubCategory"> | number
+    name?: StringWithAggregatesFilter<"PurchasingSubCategory"> | string
+    code?: StringNullableWithAggregatesFilter<"PurchasingSubCategory"> | string | null
+    description?: StringNullableWithAggregatesFilter<"PurchasingSubCategory"> | string | null
+    active?: BoolWithAggregatesFilter<"PurchasingSubCategory"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"PurchasingSubCategory"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PurchasingSubCategory"> | Date | string
+  }
+
+  export type PurchasingProductWhereInput = {
+    AND?: PurchasingProductWhereInput | PurchasingProductWhereInput[]
+    OR?: PurchasingProductWhereInput[]
+    NOT?: PurchasingProductWhereInput | PurchasingProductWhereInput[]
+    id?: IntFilter<"PurchasingProduct"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingProduct"> | $Enums.PurchasingInventoryArea
+    sku?: StringFilter<"PurchasingProduct"> | string
+    name?: StringFilter<"PurchasingProduct"> | string
+    categoryId?: IntFilter<"PurchasingProduct"> | number
+    subCategoryId?: IntFilter<"PurchasingProduct"> | number
+    unit?: StringNullableFilter<"PurchasingProduct"> | string | null
+    catalogOnly?: BoolFilter<"PurchasingProduct"> | boolean
+    reorderLevel?: IntFilter<"PurchasingProduct"> | number
+    unitCost?: DecimalNullableFilter<"PurchasingProduct"> | Decimal | DecimalJsLike | number | string | null
+    branch?: StringNullableFilter<"PurchasingProduct"> | string | null
+    createdAt?: DateTimeFilter<"PurchasingProduct"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingProduct"> | Date | string
+    category?: XOR<PurchasingCategoryRelationFilter, PurchasingCategoryWhereInput>
+    subCategory?: XOR<PurchasingSubCategoryRelationFilter, PurchasingSubCategoryWhereInput>
+    stocks?: PurchasingStockListRelationFilter
+    deliveryItems?: PurchasingDeliveryItemListRelationFilter
+  }
+
+  export type PurchasingProductOrderByWithRelationInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    sku?: SortOrder
+    name?: SortOrder
+    categoryId?: SortOrder
+    subCategoryId?: SortOrder
+    unit?: SortOrderInput | SortOrder
+    catalogOnly?: SortOrder
+    reorderLevel?: SortOrder
+    unitCost?: SortOrderInput | SortOrder
+    branch?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    category?: PurchasingCategoryOrderByWithRelationInput
+    subCategory?: PurchasingSubCategoryOrderByWithRelationInput
+    stocks?: PurchasingStockOrderByRelationAggregateInput
+    deliveryItems?: PurchasingDeliveryItemOrderByRelationAggregateInput
+  }
+
+  export type PurchasingProductWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    sku?: string
+    AND?: PurchasingProductWhereInput | PurchasingProductWhereInput[]
+    OR?: PurchasingProductWhereInput[]
+    NOT?: PurchasingProductWhereInput | PurchasingProductWhereInput[]
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingProduct"> | $Enums.PurchasingInventoryArea
+    name?: StringFilter<"PurchasingProduct"> | string
+    categoryId?: IntFilter<"PurchasingProduct"> | number
+    subCategoryId?: IntFilter<"PurchasingProduct"> | number
+    unit?: StringNullableFilter<"PurchasingProduct"> | string | null
+    catalogOnly?: BoolFilter<"PurchasingProduct"> | boolean
+    reorderLevel?: IntFilter<"PurchasingProduct"> | number
+    unitCost?: DecimalNullableFilter<"PurchasingProduct"> | Decimal | DecimalJsLike | number | string | null
+    branch?: StringNullableFilter<"PurchasingProduct"> | string | null
+    createdAt?: DateTimeFilter<"PurchasingProduct"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingProduct"> | Date | string
+    category?: XOR<PurchasingCategoryRelationFilter, PurchasingCategoryWhereInput>
+    subCategory?: XOR<PurchasingSubCategoryRelationFilter, PurchasingSubCategoryWhereInput>
+    stocks?: PurchasingStockListRelationFilter
+    deliveryItems?: PurchasingDeliveryItemListRelationFilter
+  }, "id" | "sku">
+
+  export type PurchasingProductOrderByWithAggregationInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    sku?: SortOrder
+    name?: SortOrder
+    categoryId?: SortOrder
+    subCategoryId?: SortOrder
+    unit?: SortOrderInput | SortOrder
+    catalogOnly?: SortOrder
+    reorderLevel?: SortOrder
+    unitCost?: SortOrderInput | SortOrder
+    branch?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PurchasingProductCountOrderByAggregateInput
+    _avg?: PurchasingProductAvgOrderByAggregateInput
+    _max?: PurchasingProductMaxOrderByAggregateInput
+    _min?: PurchasingProductMinOrderByAggregateInput
+    _sum?: PurchasingProductSumOrderByAggregateInput
+  }
+
+  export type PurchasingProductScalarWhereWithAggregatesInput = {
+    AND?: PurchasingProductScalarWhereWithAggregatesInput | PurchasingProductScalarWhereWithAggregatesInput[]
+    OR?: PurchasingProductScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingProductScalarWhereWithAggregatesInput | PurchasingProductScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PurchasingProduct"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaWithAggregatesFilter<"PurchasingProduct"> | $Enums.PurchasingInventoryArea
+    sku?: StringWithAggregatesFilter<"PurchasingProduct"> | string
+    name?: StringWithAggregatesFilter<"PurchasingProduct"> | string
+    categoryId?: IntWithAggregatesFilter<"PurchasingProduct"> | number
+    subCategoryId?: IntWithAggregatesFilter<"PurchasingProduct"> | number
+    unit?: StringNullableWithAggregatesFilter<"PurchasingProduct"> | string | null
+    catalogOnly?: BoolWithAggregatesFilter<"PurchasingProduct"> | boolean
+    reorderLevel?: IntWithAggregatesFilter<"PurchasingProduct"> | number
+    unitCost?: DecimalNullableWithAggregatesFilter<"PurchasingProduct"> | Decimal | DecimalJsLike | number | string | null
+    branch?: StringNullableWithAggregatesFilter<"PurchasingProduct"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PurchasingProduct"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PurchasingProduct"> | Date | string
+  }
+
+  export type PurchasingStockWhereInput = {
+    AND?: PurchasingStockWhereInput | PurchasingStockWhereInput[]
+    OR?: PurchasingStockWhereInput[]
+    NOT?: PurchasingStockWhereInput | PurchasingStockWhereInput[]
+    id?: IntFilter<"PurchasingStock"> | number
+    productId?: IntFilter<"PurchasingStock"> | number
+    branch?: StringFilter<"PurchasingStock"> | string
+    onHand?: IntFilter<"PurchasingStock"> | number
+    reserved?: IntFilter<"PurchasingStock"> | number
+    updatedAt?: DateTimeFilter<"PurchasingStock"> | Date | string
+    product?: XOR<PurchasingProductRelationFilter, PurchasingProductWhereInput>
+  }
+
+  export type PurchasingStockOrderByWithRelationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    branch?: SortOrder
+    onHand?: SortOrder
+    reserved?: SortOrder
+    updatedAt?: SortOrder
+    product?: PurchasingProductOrderByWithRelationInput
+  }
+
+  export type PurchasingStockWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    productId_branch?: PurchasingStockProductIdBranchCompoundUniqueInput
+    AND?: PurchasingStockWhereInput | PurchasingStockWhereInput[]
+    OR?: PurchasingStockWhereInput[]
+    NOT?: PurchasingStockWhereInput | PurchasingStockWhereInput[]
+    productId?: IntFilter<"PurchasingStock"> | number
+    branch?: StringFilter<"PurchasingStock"> | string
+    onHand?: IntFilter<"PurchasingStock"> | number
+    reserved?: IntFilter<"PurchasingStock"> | number
+    updatedAt?: DateTimeFilter<"PurchasingStock"> | Date | string
+    product?: XOR<PurchasingProductRelationFilter, PurchasingProductWhereInput>
+  }, "id" | "productId_branch">
+
+  export type PurchasingStockOrderByWithAggregationInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    branch?: SortOrder
+    onHand?: SortOrder
+    reserved?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PurchasingStockCountOrderByAggregateInput
+    _avg?: PurchasingStockAvgOrderByAggregateInput
+    _max?: PurchasingStockMaxOrderByAggregateInput
+    _min?: PurchasingStockMinOrderByAggregateInput
+    _sum?: PurchasingStockSumOrderByAggregateInput
+  }
+
+  export type PurchasingStockScalarWhereWithAggregatesInput = {
+    AND?: PurchasingStockScalarWhereWithAggregatesInput | PurchasingStockScalarWhereWithAggregatesInput[]
+    OR?: PurchasingStockScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingStockScalarWhereWithAggregatesInput | PurchasingStockScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PurchasingStock"> | number
+    productId?: IntWithAggregatesFilter<"PurchasingStock"> | number
+    branch?: StringWithAggregatesFilter<"PurchasingStock"> | string
+    onHand?: IntWithAggregatesFilter<"PurchasingStock"> | number
+    reserved?: IntWithAggregatesFilter<"PurchasingStock"> | number
+    updatedAt?: DateTimeWithAggregatesFilter<"PurchasingStock"> | Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsWhereInput = {
+    AND?: PurchasingDeliveryDefaultsWhereInput | PurchasingDeliveryDefaultsWhereInput[]
+    OR?: PurchasingDeliveryDefaultsWhereInput[]
+    NOT?: PurchasingDeliveryDefaultsWhereInput | PurchasingDeliveryDefaultsWhereInput[]
+    id?: IntFilter<"PurchasingDeliveryDefaults"> | number
+    defaultDriverEmployeeId?: IntNullableFilter<"PurchasingDeliveryDefaults"> | number | null
+    motorcycleDriverName?: StringNullableFilter<"PurchasingDeliveryDefaults"> | string | null
+    updatedAt?: DateTimeFilter<"PurchasingDeliveryDefaults"> | Date | string
+    defaultDriver?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
+  }
+
+  export type PurchasingDeliveryDefaultsOrderByWithRelationInput = {
+    id?: SortOrder
+    defaultDriverEmployeeId?: SortOrderInput | SortOrder
+    motorcycleDriverName?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    defaultDriver?: employeeOrderByWithRelationInput
+  }
+
+  export type PurchasingDeliveryDefaultsWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    defaultDriverEmployeeId?: number
+    AND?: PurchasingDeliveryDefaultsWhereInput | PurchasingDeliveryDefaultsWhereInput[]
+    OR?: PurchasingDeliveryDefaultsWhereInput[]
+    NOT?: PurchasingDeliveryDefaultsWhereInput | PurchasingDeliveryDefaultsWhereInput[]
+    motorcycleDriverName?: StringNullableFilter<"PurchasingDeliveryDefaults"> | string | null
+    updatedAt?: DateTimeFilter<"PurchasingDeliveryDefaults"> | Date | string
+    defaultDriver?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
+  }, "id" | "defaultDriverEmployeeId">
+
+  export type PurchasingDeliveryDefaultsOrderByWithAggregationInput = {
+    id?: SortOrder
+    defaultDriverEmployeeId?: SortOrderInput | SortOrder
+    motorcycleDriverName?: SortOrderInput | SortOrder
+    updatedAt?: SortOrder
+    _count?: PurchasingDeliveryDefaultsCountOrderByAggregateInput
+    _avg?: PurchasingDeliveryDefaultsAvgOrderByAggregateInput
+    _max?: PurchasingDeliveryDefaultsMaxOrderByAggregateInput
+    _min?: PurchasingDeliveryDefaultsMinOrderByAggregateInput
+    _sum?: PurchasingDeliveryDefaultsSumOrderByAggregateInput
+  }
+
+  export type PurchasingDeliveryDefaultsScalarWhereWithAggregatesInput = {
+    AND?: PurchasingDeliveryDefaultsScalarWhereWithAggregatesInput | PurchasingDeliveryDefaultsScalarWhereWithAggregatesInput[]
+    OR?: PurchasingDeliveryDefaultsScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingDeliveryDefaultsScalarWhereWithAggregatesInput | PurchasingDeliveryDefaultsScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PurchasingDeliveryDefaults"> | number
+    defaultDriverEmployeeId?: IntNullableWithAggregatesFilter<"PurchasingDeliveryDefaults"> | number | null
+    motorcycleDriverName?: StringNullableWithAggregatesFilter<"PurchasingDeliveryDefaults"> | string | null
+    updatedAt?: DateTimeWithAggregatesFilter<"PurchasingDeliveryDefaults"> | Date | string
+  }
+
+  export type PurchasingDeliveryNumberCounterWhereInput = {
+    AND?: PurchasingDeliveryNumberCounterWhereInput | PurchasingDeliveryNumberCounterWhereInput[]
+    OR?: PurchasingDeliveryNumberCounterWhereInput[]
+    NOT?: PurchasingDeliveryNumberCounterWhereInput | PurchasingDeliveryNumberCounterWhereInput[]
+    deliveryDate?: DateTimeFilter<"PurchasingDeliveryNumberCounter"> | Date | string
+    lastNumber?: IntFilter<"PurchasingDeliveryNumberCounter"> | number
+  }
+
+  export type PurchasingDeliveryNumberCounterOrderByWithRelationInput = {
+    deliveryDate?: SortOrder
+    lastNumber?: SortOrder
+  }
+
+  export type PurchasingDeliveryNumberCounterWhereUniqueInput = Prisma.AtLeast<{
+    deliveryDate?: Date | string
+    AND?: PurchasingDeliveryNumberCounterWhereInput | PurchasingDeliveryNumberCounterWhereInput[]
+    OR?: PurchasingDeliveryNumberCounterWhereInput[]
+    NOT?: PurchasingDeliveryNumberCounterWhereInput | PurchasingDeliveryNumberCounterWhereInput[]
+    lastNumber?: IntFilter<"PurchasingDeliveryNumberCounter"> | number
+  }, "deliveryDate">
+
+  export type PurchasingDeliveryNumberCounterOrderByWithAggregationInput = {
+    deliveryDate?: SortOrder
+    lastNumber?: SortOrder
+    _count?: PurchasingDeliveryNumberCounterCountOrderByAggregateInput
+    _avg?: PurchasingDeliveryNumberCounterAvgOrderByAggregateInput
+    _max?: PurchasingDeliveryNumberCounterMaxOrderByAggregateInput
+    _min?: PurchasingDeliveryNumberCounterMinOrderByAggregateInput
+    _sum?: PurchasingDeliveryNumberCounterSumOrderByAggregateInput
+  }
+
+  export type PurchasingDeliveryNumberCounterScalarWhereWithAggregatesInput = {
+    AND?: PurchasingDeliveryNumberCounterScalarWhereWithAggregatesInput | PurchasingDeliveryNumberCounterScalarWhereWithAggregatesInput[]
+    OR?: PurchasingDeliveryNumberCounterScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingDeliveryNumberCounterScalarWhereWithAggregatesInput | PurchasingDeliveryNumberCounterScalarWhereWithAggregatesInput[]
+    deliveryDate?: DateTimeWithAggregatesFilter<"PurchasingDeliveryNumberCounter"> | Date | string
+    lastNumber?: IntWithAggregatesFilter<"PurchasingDeliveryNumberCounter"> | number
+  }
+
+  export type PurchasingDeliveryWhereInput = {
+    AND?: PurchasingDeliveryWhereInput | PurchasingDeliveryWhereInput[]
+    OR?: PurchasingDeliveryWhereInput[]
+    NOT?: PurchasingDeliveryWhereInput | PurchasingDeliveryWhereInput[]
+    id?: IntFilter<"PurchasingDelivery"> | number
+    deliveryNumber?: StringFilter<"PurchasingDelivery"> | string
+    destinationBranch?: StringFilter<"PurchasingDelivery"> | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFilter<"PurchasingDelivery"> | $Enums.PurchasingDeliveryMethod
+    courierDetails?: StringNullableFilter<"PurchasingDelivery"> | string | null
+    scheduledDate?: DateTimeFilter<"PurchasingDelivery"> | Date | string
+    status?: EnumPurchasingDeliveryStatusFilter<"PurchasingDelivery"> | $Enums.PurchasingDeliveryStatus
+    notes?: StringNullableFilter<"PurchasingDelivery"> | string | null
+    createdAt?: DateTimeFilter<"PurchasingDelivery"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingDelivery"> | Date | string
+    items?: PurchasingDeliveryItemListRelationFilter
+  }
+
+  export type PurchasingDeliveryOrderByWithRelationInput = {
+    id?: SortOrder
+    deliveryNumber?: SortOrder
+    destinationBranch?: SortOrder
+    deliveryMethod?: SortOrder
+    courierDetails?: SortOrderInput | SortOrder
+    scheduledDate?: SortOrder
+    status?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    items?: PurchasingDeliveryItemOrderByRelationAggregateInput
+  }
+
+  export type PurchasingDeliveryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    deliveryNumber?: string
+    AND?: PurchasingDeliveryWhereInput | PurchasingDeliveryWhereInput[]
+    OR?: PurchasingDeliveryWhereInput[]
+    NOT?: PurchasingDeliveryWhereInput | PurchasingDeliveryWhereInput[]
+    destinationBranch?: StringFilter<"PurchasingDelivery"> | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFilter<"PurchasingDelivery"> | $Enums.PurchasingDeliveryMethod
+    courierDetails?: StringNullableFilter<"PurchasingDelivery"> | string | null
+    scheduledDate?: DateTimeFilter<"PurchasingDelivery"> | Date | string
+    status?: EnumPurchasingDeliveryStatusFilter<"PurchasingDelivery"> | $Enums.PurchasingDeliveryStatus
+    notes?: StringNullableFilter<"PurchasingDelivery"> | string | null
+    createdAt?: DateTimeFilter<"PurchasingDelivery"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingDelivery"> | Date | string
+    items?: PurchasingDeliveryItemListRelationFilter
+  }, "id" | "deliveryNumber">
+
+  export type PurchasingDeliveryOrderByWithAggregationInput = {
+    id?: SortOrder
+    deliveryNumber?: SortOrder
+    destinationBranch?: SortOrder
+    deliveryMethod?: SortOrder
+    courierDetails?: SortOrderInput | SortOrder
+    scheduledDate?: SortOrder
+    status?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: PurchasingDeliveryCountOrderByAggregateInput
+    _avg?: PurchasingDeliveryAvgOrderByAggregateInput
+    _max?: PurchasingDeliveryMaxOrderByAggregateInput
+    _min?: PurchasingDeliveryMinOrderByAggregateInput
+    _sum?: PurchasingDeliverySumOrderByAggregateInput
+  }
+
+  export type PurchasingDeliveryScalarWhereWithAggregatesInput = {
+    AND?: PurchasingDeliveryScalarWhereWithAggregatesInput | PurchasingDeliveryScalarWhereWithAggregatesInput[]
+    OR?: PurchasingDeliveryScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingDeliveryScalarWhereWithAggregatesInput | PurchasingDeliveryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PurchasingDelivery"> | number
+    deliveryNumber?: StringWithAggregatesFilter<"PurchasingDelivery"> | string
+    destinationBranch?: StringWithAggregatesFilter<"PurchasingDelivery"> | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodWithAggregatesFilter<"PurchasingDelivery"> | $Enums.PurchasingDeliveryMethod
+    courierDetails?: StringNullableWithAggregatesFilter<"PurchasingDelivery"> | string | null
+    scheduledDate?: DateTimeWithAggregatesFilter<"PurchasingDelivery"> | Date | string
+    status?: EnumPurchasingDeliveryStatusWithAggregatesFilter<"PurchasingDelivery"> | $Enums.PurchasingDeliveryStatus
+    notes?: StringNullableWithAggregatesFilter<"PurchasingDelivery"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"PurchasingDelivery"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"PurchasingDelivery"> | Date | string
+  }
+
+  export type PurchasingDeliveryItemWhereInput = {
+    AND?: PurchasingDeliveryItemWhereInput | PurchasingDeliveryItemWhereInput[]
+    OR?: PurchasingDeliveryItemWhereInput[]
+    NOT?: PurchasingDeliveryItemWhereInput | PurchasingDeliveryItemWhereInput[]
+    id?: IntFilter<"PurchasingDeliveryItem"> | number
+    deliveryId?: IntFilter<"PurchasingDeliveryItem"> | number
+    productId?: IntFilter<"PurchasingDeliveryItem"> | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingDeliveryItem"> | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFilter<"PurchasingDeliveryItem"> | string
+    quantity?: IntFilter<"PurchasingDeliveryItem"> | number
+    delivery?: XOR<PurchasingDeliveryRelationFilter, PurchasingDeliveryWhereInput>
+    product?: XOR<PurchasingProductRelationFilter, PurchasingProductWhereInput>
+  }
+
+  export type PurchasingDeliveryItemOrderByWithRelationInput = {
+    id?: SortOrder
+    deliveryId?: SortOrder
+    productId?: SortOrder
+    sourceInventoryArea?: SortOrder
+    sourceBranch?: SortOrder
+    quantity?: SortOrder
+    delivery?: PurchasingDeliveryOrderByWithRelationInput
+    product?: PurchasingProductOrderByWithRelationInput
+  }
+
+  export type PurchasingDeliveryItemWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    deliveryId_productId_sourceBranch?: PurchasingDeliveryItemDeliveryIdProductIdSourceBranchCompoundUniqueInput
+    AND?: PurchasingDeliveryItemWhereInput | PurchasingDeliveryItemWhereInput[]
+    OR?: PurchasingDeliveryItemWhereInput[]
+    NOT?: PurchasingDeliveryItemWhereInput | PurchasingDeliveryItemWhereInput[]
+    deliveryId?: IntFilter<"PurchasingDeliveryItem"> | number
+    productId?: IntFilter<"PurchasingDeliveryItem"> | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingDeliveryItem"> | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFilter<"PurchasingDeliveryItem"> | string
+    quantity?: IntFilter<"PurchasingDeliveryItem"> | number
+    delivery?: XOR<PurchasingDeliveryRelationFilter, PurchasingDeliveryWhereInput>
+    product?: XOR<PurchasingProductRelationFilter, PurchasingProductWhereInput>
+  }, "id" | "deliveryId_productId_sourceBranch">
+
+  export type PurchasingDeliveryItemOrderByWithAggregationInput = {
+    id?: SortOrder
+    deliveryId?: SortOrder
+    productId?: SortOrder
+    sourceInventoryArea?: SortOrder
+    sourceBranch?: SortOrder
+    quantity?: SortOrder
+    _count?: PurchasingDeliveryItemCountOrderByAggregateInput
+    _avg?: PurchasingDeliveryItemAvgOrderByAggregateInput
+    _max?: PurchasingDeliveryItemMaxOrderByAggregateInput
+    _min?: PurchasingDeliveryItemMinOrderByAggregateInput
+    _sum?: PurchasingDeliveryItemSumOrderByAggregateInput
+  }
+
+  export type PurchasingDeliveryItemScalarWhereWithAggregatesInput = {
+    AND?: PurchasingDeliveryItemScalarWhereWithAggregatesInput | PurchasingDeliveryItemScalarWhereWithAggregatesInput[]
+    OR?: PurchasingDeliveryItemScalarWhereWithAggregatesInput[]
+    NOT?: PurchasingDeliveryItemScalarWhereWithAggregatesInput | PurchasingDeliveryItemScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"PurchasingDeliveryItem"> | number
+    deliveryId?: IntWithAggregatesFilter<"PurchasingDeliveryItem"> | number
+    productId?: IntWithAggregatesFilter<"PurchasingDeliveryItem"> | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaWithAggregatesFilter<"PurchasingDeliveryItem"> | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringWithAggregatesFilter<"PurchasingDeliveryItem"> | string
+    quantity?: IntWithAggregatesFilter<"PurchasingDeliveryItem"> | number
+  }
+
   export type UserCreateInput = {
     email: string
     username?: string | null
@@ -49681,6 +59413,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -49735,6 +59468,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -49788,6 +59522,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -49842,6 +59577,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -53142,6 +62878,584 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type PurchasingCategoryCreateInput = {
+    categoryNumber?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    subCategories?: PurchasingSubCategoryCreateNestedManyWithoutCategoryInput
+    products?: PurchasingProductCreateNestedManyWithoutCategoryInput
+  }
+
+  export type PurchasingCategoryUncheckedCreateInput = {
+    id?: number
+    categoryNumber?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    subCategories?: PurchasingSubCategoryUncheckedCreateNestedManyWithoutCategoryInput
+    products?: PurchasingProductUncheckedCreateNestedManyWithoutCategoryInput
+  }
+
+  export type PurchasingCategoryUpdateInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    subCategories?: PurchasingSubCategoryUpdateManyWithoutCategoryNestedInput
+    products?: PurchasingProductUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type PurchasingCategoryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    categoryNumber?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    subCategories?: PurchasingSubCategoryUncheckedUpdateManyWithoutCategoryNestedInput
+    products?: PurchasingProductUncheckedUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type PurchasingCategoryCreateManyInput = {
+    id?: number
+    categoryNumber?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingCategoryUpdateManyMutationInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingCategoryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    categoryNumber?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingSubCategoryCreateInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: PurchasingCategoryCreateNestedOneWithoutSubCategoriesInput
+    products?: PurchasingProductCreateNestedManyWithoutSubCategoryInput
+  }
+
+  export type PurchasingSubCategoryUncheckedCreateInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    categoryId: number
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: PurchasingProductUncheckedCreateNestedManyWithoutSubCategoryInput
+  }
+
+  export type PurchasingSubCategoryUpdateInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: PurchasingCategoryUpdateOneRequiredWithoutSubCategoriesNestedInput
+    products?: PurchasingProductUpdateManyWithoutSubCategoryNestedInput
+  }
+
+  export type PurchasingSubCategoryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    categoryId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: PurchasingProductUncheckedUpdateManyWithoutSubCategoryNestedInput
+  }
+
+  export type PurchasingSubCategoryCreateManyInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    categoryId: number
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingSubCategoryUpdateManyMutationInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingSubCategoryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    categoryId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingProductCreateInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: PurchasingCategoryCreateNestedOneWithoutProductsInput
+    subCategory: PurchasingSubCategoryCreateNestedOneWithoutProductsInput
+    stocks?: PurchasingStockCreateNestedManyWithoutProductInput
+    deliveryItems?: PurchasingDeliveryItemCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductUncheckedCreateInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    categoryId: number
+    subCategoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stocks?: PurchasingStockUncheckedCreateNestedManyWithoutProductInput
+    deliveryItems?: PurchasingDeliveryItemUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductUpdateInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: PurchasingCategoryUpdateOneRequiredWithoutProductsNestedInput
+    subCategory?: PurchasingSubCategoryUpdateOneRequiredWithoutProductsNestedInput
+    stocks?: PurchasingStockUpdateManyWithoutProductNestedInput
+    deliveryItems?: PurchasingDeliveryItemUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    categoryId?: IntFieldUpdateOperationsInput | number
+    subCategoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stocks?: PurchasingStockUncheckedUpdateManyWithoutProductNestedInput
+    deliveryItems?: PurchasingDeliveryItemUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductCreateManyInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    categoryId: number
+    subCategoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingProductUpdateManyMutationInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingProductUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    categoryId?: IntFieldUpdateOperationsInput | number
+    subCategoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingStockCreateInput = {
+    branch: string
+    onHand?: number
+    reserved?: number
+    updatedAt?: Date | string
+    product: PurchasingProductCreateNestedOneWithoutStocksInput
+  }
+
+  export type PurchasingStockUncheckedCreateInput = {
+    id?: number
+    productId: number
+    branch: string
+    onHand?: number
+    reserved?: number
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingStockUpdateInput = {
+    branch?: StringFieldUpdateOperationsInput | string
+    onHand?: IntFieldUpdateOperationsInput | number
+    reserved?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    product?: PurchasingProductUpdateOneRequiredWithoutStocksNestedInput
+  }
+
+  export type PurchasingStockUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    branch?: StringFieldUpdateOperationsInput | string
+    onHand?: IntFieldUpdateOperationsInput | number
+    reserved?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingStockCreateManyInput = {
+    id?: number
+    productId: number
+    branch: string
+    onHand?: number
+    reserved?: number
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingStockUpdateManyMutationInput = {
+    branch?: StringFieldUpdateOperationsInput | string
+    onHand?: IntFieldUpdateOperationsInput | number
+    reserved?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingStockUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    branch?: StringFieldUpdateOperationsInput | string
+    onHand?: IntFieldUpdateOperationsInput | number
+    reserved?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsCreateInput = {
+    id?: number
+    motorcycleDriverName?: string | null
+    updatedAt?: Date | string
+    defaultDriver?: employeeCreateNestedOneWithoutPurchasingDeliveryDefaultInput
+  }
+
+  export type PurchasingDeliveryDefaultsUncheckedCreateInput = {
+    id?: number
+    defaultDriverEmployeeId?: number | null
+    motorcycleDriverName?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    motorcycleDriverName?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    defaultDriver?: employeeUpdateOneWithoutPurchasingDeliveryDefaultNestedInput
+  }
+
+  export type PurchasingDeliveryDefaultsUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    defaultDriverEmployeeId?: NullableIntFieldUpdateOperationsInput | number | null
+    motorcycleDriverName?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsCreateManyInput = {
+    id?: number
+    defaultDriverEmployeeId?: number | null
+    motorcycleDriverName?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsUpdateManyMutationInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    motorcycleDriverName?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    defaultDriverEmployeeId?: NullableIntFieldUpdateOperationsInput | number | null
+    motorcycleDriverName?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryNumberCounterCreateInput = {
+    deliveryDate: Date | string
+    lastNumber: number
+  }
+
+  export type PurchasingDeliveryNumberCounterUncheckedCreateInput = {
+    deliveryDate: Date | string
+    lastNumber: number
+  }
+
+  export type PurchasingDeliveryNumberCounterUpdateInput = {
+    deliveryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastNumber?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryNumberCounterUncheckedUpdateInput = {
+    deliveryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastNumber?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryNumberCounterCreateManyInput = {
+    deliveryDate: Date | string
+    lastNumber: number
+  }
+
+  export type PurchasingDeliveryNumberCounterUpdateManyMutationInput = {
+    deliveryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastNumber?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryNumberCounterUncheckedUpdateManyInput = {
+    deliveryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    lastNumber?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryCreateInput = {
+    deliveryNumber: string
+    destinationBranch: string
+    deliveryMethod: $Enums.PurchasingDeliveryMethod
+    courierDetails?: string | null
+    scheduledDate: Date | string
+    status?: $Enums.PurchasingDeliveryStatus
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: PurchasingDeliveryItemCreateNestedManyWithoutDeliveryInput
+  }
+
+  export type PurchasingDeliveryUncheckedCreateInput = {
+    id?: number
+    deliveryNumber: string
+    destinationBranch: string
+    deliveryMethod: $Enums.PurchasingDeliveryMethod
+    courierDetails?: string | null
+    scheduledDate: Date | string
+    status?: $Enums.PurchasingDeliveryStatus
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    items?: PurchasingDeliveryItemUncheckedCreateNestedManyWithoutDeliveryInput
+  }
+
+  export type PurchasingDeliveryUpdateInput = {
+    deliveryNumber?: StringFieldUpdateOperationsInput | string
+    destinationBranch?: StringFieldUpdateOperationsInput | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFieldUpdateOperationsInput | $Enums.PurchasingDeliveryMethod
+    courierDetails?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPurchasingDeliveryStatusFieldUpdateOperationsInput | $Enums.PurchasingDeliveryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: PurchasingDeliveryItemUpdateManyWithoutDeliveryNestedInput
+  }
+
+  export type PurchasingDeliveryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    deliveryNumber?: StringFieldUpdateOperationsInput | string
+    destinationBranch?: StringFieldUpdateOperationsInput | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFieldUpdateOperationsInput | $Enums.PurchasingDeliveryMethod
+    courierDetails?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPurchasingDeliveryStatusFieldUpdateOperationsInput | $Enums.PurchasingDeliveryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    items?: PurchasingDeliveryItemUncheckedUpdateManyWithoutDeliveryNestedInput
+  }
+
+  export type PurchasingDeliveryCreateManyInput = {
+    id?: number
+    deliveryNumber: string
+    destinationBranch: string
+    deliveryMethod: $Enums.PurchasingDeliveryMethod
+    courierDetails?: string | null
+    scheduledDate: Date | string
+    status?: $Enums.PurchasingDeliveryStatus
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryUpdateManyMutationInput = {
+    deliveryNumber?: StringFieldUpdateOperationsInput | string
+    destinationBranch?: StringFieldUpdateOperationsInput | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFieldUpdateOperationsInput | $Enums.PurchasingDeliveryMethod
+    courierDetails?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPurchasingDeliveryStatusFieldUpdateOperationsInput | $Enums.PurchasingDeliveryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    deliveryNumber?: StringFieldUpdateOperationsInput | string
+    destinationBranch?: StringFieldUpdateOperationsInput | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFieldUpdateOperationsInput | $Enums.PurchasingDeliveryMethod
+    courierDetails?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPurchasingDeliveryStatusFieldUpdateOperationsInput | $Enums.PurchasingDeliveryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryItemCreateInput = {
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+    delivery: PurchasingDeliveryCreateNestedOneWithoutItemsInput
+    product: PurchasingProductCreateNestedOneWithoutDeliveryItemsInput
+  }
+
+  export type PurchasingDeliveryItemUncheckedCreateInput = {
+    id?: number
+    deliveryId: number
+    productId: number
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+  }
+
+  export type PurchasingDeliveryItemUpdateInput = {
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    delivery?: PurchasingDeliveryUpdateOneRequiredWithoutItemsNestedInput
+    product?: PurchasingProductUpdateOneRequiredWithoutDeliveryItemsNestedInput
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    deliveryId?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryItemCreateManyInput = {
+    id?: number
+    deliveryId: number
+    productId: number
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+  }
+
+  export type PurchasingDeliveryItemUpdateManyMutationInput = {
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    deliveryId?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -53717,6 +64031,11 @@ export namespace Prisma {
     every?: employeeWhereInput
     some?: employeeWhereInput
     none?: employeeWhereInput
+  }
+
+  export type PurchasingDeliveryDefaultsNullableRelationFilter = {
+    is?: PurchasingDeliveryDefaultsWhereInput | null
+    isNot?: PurchasingDeliveryDefaultsWhereInput | null
   }
 
   export type AttendanceListRelationFilter = {
@@ -56218,6 +66537,477 @@ export namespace Prisma {
     employeeId?: SortOrder
   }
 
+  export type EnumPurchasingInventoryAreaFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingInventoryArea | EnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingInventoryAreaFilter<$PrismaModel> | $Enums.PurchasingInventoryArea
+  }
+
+  export type PurchasingSubCategoryListRelationFilter = {
+    every?: PurchasingSubCategoryWhereInput
+    some?: PurchasingSubCategoryWhereInput
+    none?: PurchasingSubCategoryWhereInput
+  }
+
+  export type PurchasingProductListRelationFilter = {
+    every?: PurchasingProductWhereInput
+    some?: PurchasingProductWhereInput
+    none?: PurchasingProductWhereInput
+  }
+
+  export type PurchasingSubCategoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PurchasingProductOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PurchasingCategoryInventoryAreaNameCompoundUniqueInput = {
+    inventoryArea: $Enums.PurchasingInventoryArea
+    name: string
+  }
+
+  export type PurchasingCategoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    categoryNumber?: SortOrder
+    inventoryArea?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingCategoryAvgOrderByAggregateInput = {
+    id?: SortOrder
+    categoryNumber?: SortOrder
+  }
+
+  export type PurchasingCategoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    categoryNumber?: SortOrder
+    inventoryArea?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingCategoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    categoryNumber?: SortOrder
+    inventoryArea?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingCategorySumOrderByAggregateInput = {
+    id?: SortOrder
+    categoryNumber?: SortOrder
+  }
+
+  export type EnumPurchasingInventoryAreaWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingInventoryArea | EnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingInventoryAreaWithAggregatesFilter<$PrismaModel> | $Enums.PurchasingInventoryArea
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPurchasingInventoryAreaFilter<$PrismaModel>
+    _max?: NestedEnumPurchasingInventoryAreaFilter<$PrismaModel>
+  }
+
+  export type PurchasingCategoryRelationFilter = {
+    is?: PurchasingCategoryWhereInput
+    isNot?: PurchasingCategoryWhereInput
+  }
+
+  export type PurchasingSubCategoryCategoryIdNameCompoundUniqueInput = {
+    categoryId: number
+    name: string
+  }
+
+  export type PurchasingSubCategoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    categoryId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingSubCategoryAvgOrderByAggregateInput = {
+    id?: SortOrder
+    categoryId?: SortOrder
+  }
+
+  export type PurchasingSubCategoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    categoryId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingSubCategoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    categoryId?: SortOrder
+    name?: SortOrder
+    code?: SortOrder
+    description?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingSubCategorySumOrderByAggregateInput = {
+    id?: SortOrder
+    categoryId?: SortOrder
+  }
+
+  export type PurchasingSubCategoryRelationFilter = {
+    is?: PurchasingSubCategoryWhereInput
+    isNot?: PurchasingSubCategoryWhereInput
+  }
+
+  export type PurchasingStockListRelationFilter = {
+    every?: PurchasingStockWhereInput
+    some?: PurchasingStockWhereInput
+    none?: PurchasingStockWhereInput
+  }
+
+  export type PurchasingDeliveryItemListRelationFilter = {
+    every?: PurchasingDeliveryItemWhereInput
+    some?: PurchasingDeliveryItemWhereInput
+    none?: PurchasingDeliveryItemWhereInput
+  }
+
+  export type PurchasingStockOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PurchasingDeliveryItemOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PurchasingProductCountOrderByAggregateInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    sku?: SortOrder
+    name?: SortOrder
+    categoryId?: SortOrder
+    subCategoryId?: SortOrder
+    unit?: SortOrder
+    catalogOnly?: SortOrder
+    reorderLevel?: SortOrder
+    unitCost?: SortOrder
+    branch?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingProductAvgOrderByAggregateInput = {
+    id?: SortOrder
+    categoryId?: SortOrder
+    subCategoryId?: SortOrder
+    reorderLevel?: SortOrder
+    unitCost?: SortOrder
+  }
+
+  export type PurchasingProductMaxOrderByAggregateInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    sku?: SortOrder
+    name?: SortOrder
+    categoryId?: SortOrder
+    subCategoryId?: SortOrder
+    unit?: SortOrder
+    catalogOnly?: SortOrder
+    reorderLevel?: SortOrder
+    unitCost?: SortOrder
+    branch?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingProductMinOrderByAggregateInput = {
+    id?: SortOrder
+    inventoryArea?: SortOrder
+    sku?: SortOrder
+    name?: SortOrder
+    categoryId?: SortOrder
+    subCategoryId?: SortOrder
+    unit?: SortOrder
+    catalogOnly?: SortOrder
+    reorderLevel?: SortOrder
+    unitCost?: SortOrder
+    branch?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingProductSumOrderByAggregateInput = {
+    id?: SortOrder
+    categoryId?: SortOrder
+    subCategoryId?: SortOrder
+    reorderLevel?: SortOrder
+    unitCost?: SortOrder
+  }
+
+  export type PurchasingProductRelationFilter = {
+    is?: PurchasingProductWhereInput
+    isNot?: PurchasingProductWhereInput
+  }
+
+  export type PurchasingStockProductIdBranchCompoundUniqueInput = {
+    productId: number
+    branch: string
+  }
+
+  export type PurchasingStockCountOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    branch?: SortOrder
+    onHand?: SortOrder
+    reserved?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingStockAvgOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    onHand?: SortOrder
+    reserved?: SortOrder
+  }
+
+  export type PurchasingStockMaxOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    branch?: SortOrder
+    onHand?: SortOrder
+    reserved?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingStockMinOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    branch?: SortOrder
+    onHand?: SortOrder
+    reserved?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingStockSumOrderByAggregateInput = {
+    id?: SortOrder
+    productId?: SortOrder
+    onHand?: SortOrder
+    reserved?: SortOrder
+  }
+
+  export type PurchasingDeliveryDefaultsCountOrderByAggregateInput = {
+    id?: SortOrder
+    defaultDriverEmployeeId?: SortOrder
+    motorcycleDriverName?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingDeliveryDefaultsAvgOrderByAggregateInput = {
+    id?: SortOrder
+    defaultDriverEmployeeId?: SortOrder
+  }
+
+  export type PurchasingDeliveryDefaultsMaxOrderByAggregateInput = {
+    id?: SortOrder
+    defaultDriverEmployeeId?: SortOrder
+    motorcycleDriverName?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingDeliveryDefaultsMinOrderByAggregateInput = {
+    id?: SortOrder
+    defaultDriverEmployeeId?: SortOrder
+    motorcycleDriverName?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingDeliveryDefaultsSumOrderByAggregateInput = {
+    id?: SortOrder
+    defaultDriverEmployeeId?: SortOrder
+  }
+
+  export type PurchasingDeliveryNumberCounterCountOrderByAggregateInput = {
+    deliveryDate?: SortOrder
+    lastNumber?: SortOrder
+  }
+
+  export type PurchasingDeliveryNumberCounterAvgOrderByAggregateInput = {
+    lastNumber?: SortOrder
+  }
+
+  export type PurchasingDeliveryNumberCounterMaxOrderByAggregateInput = {
+    deliveryDate?: SortOrder
+    lastNumber?: SortOrder
+  }
+
+  export type PurchasingDeliveryNumberCounterMinOrderByAggregateInput = {
+    deliveryDate?: SortOrder
+    lastNumber?: SortOrder
+  }
+
+  export type PurchasingDeliveryNumberCounterSumOrderByAggregateInput = {
+    lastNumber?: SortOrder
+  }
+
+  export type EnumPurchasingDeliveryMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryMethod | EnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryMethodFilter<$PrismaModel> | $Enums.PurchasingDeliveryMethod
+  }
+
+  export type EnumPurchasingDeliveryStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryStatus | EnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryStatusFilter<$PrismaModel> | $Enums.PurchasingDeliveryStatus
+  }
+
+  export type PurchasingDeliveryCountOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryNumber?: SortOrder
+    destinationBranch?: SortOrder
+    deliveryMethod?: SortOrder
+    courierDetails?: SortOrder
+    scheduledDate?: SortOrder
+    status?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingDeliveryAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type PurchasingDeliveryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryNumber?: SortOrder
+    destinationBranch?: SortOrder
+    deliveryMethod?: SortOrder
+    courierDetails?: SortOrder
+    scheduledDate?: SortOrder
+    status?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingDeliveryMinOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryNumber?: SortOrder
+    destinationBranch?: SortOrder
+    deliveryMethod?: SortOrder
+    courierDetails?: SortOrder
+    scheduledDate?: SortOrder
+    status?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type PurchasingDeliverySumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type EnumPurchasingDeliveryMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryMethod | EnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryMethodWithAggregatesFilter<$PrismaModel> | $Enums.PurchasingDeliveryMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPurchasingDeliveryMethodFilter<$PrismaModel>
+    _max?: NestedEnumPurchasingDeliveryMethodFilter<$PrismaModel>
+  }
+
+  export type EnumPurchasingDeliveryStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryStatus | EnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.PurchasingDeliveryStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPurchasingDeliveryStatusFilter<$PrismaModel>
+    _max?: NestedEnumPurchasingDeliveryStatusFilter<$PrismaModel>
+  }
+
+  export type PurchasingDeliveryRelationFilter = {
+    is?: PurchasingDeliveryWhereInput
+    isNot?: PurchasingDeliveryWhereInput
+  }
+
+  export type PurchasingDeliveryItemDeliveryIdProductIdSourceBranchCompoundUniqueInput = {
+    deliveryId: number
+    productId: number
+    sourceBranch: string
+  }
+
+  export type PurchasingDeliveryItemCountOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryId?: SortOrder
+    productId?: SortOrder
+    sourceInventoryArea?: SortOrder
+    sourceBranch?: SortOrder
+    quantity?: SortOrder
+  }
+
+  export type PurchasingDeliveryItemAvgOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryId?: SortOrder
+    productId?: SortOrder
+    quantity?: SortOrder
+  }
+
+  export type PurchasingDeliveryItemMaxOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryId?: SortOrder
+    productId?: SortOrder
+    sourceInventoryArea?: SortOrder
+    sourceBranch?: SortOrder
+    quantity?: SortOrder
+  }
+
+  export type PurchasingDeliveryItemMinOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryId?: SortOrder
+    productId?: SortOrder
+    sourceInventoryArea?: SortOrder
+    sourceBranch?: SortOrder
+    quantity?: SortOrder
+  }
+
+  export type PurchasingDeliveryItemSumOrderByAggregateInput = {
+    id?: SortOrder
+    deliveryId?: SortOrder
+    productId?: SortOrder
+    quantity?: SortOrder
+  }
+
   export type UserCreateaccessiblePagesInput = {
     set: string[]
   }
@@ -56862,6 +67652,12 @@ export namespace Prisma {
     connect?: employeeWhereUniqueInput | employeeWhereUniqueInput[]
   }
 
+  export type PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput = {
+    create?: XOR<PurchasingDeliveryDefaultsCreateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedCreateWithoutDefaultDriverInput>
+    connectOrCreate?: PurchasingDeliveryDefaultsCreateOrConnectWithoutDefaultDriverInput
+    connect?: PurchasingDeliveryDefaultsWhereUniqueInput
+  }
+
   export type AttendanceCreateNestedManyWithoutEmployeeInput = {
     create?: XOR<AttendanceCreateWithoutEmployeeInput, AttendanceUncheckedCreateWithoutEmployeeInput> | AttendanceCreateWithoutEmployeeInput[] | AttendanceUncheckedCreateWithoutEmployeeInput[]
     connectOrCreate?: AttendanceCreateOrConnectWithoutEmployeeInput | AttendanceCreateOrConnectWithoutEmployeeInput[]
@@ -56965,6 +67761,12 @@ export namespace Prisma {
     connectOrCreate?: employeeCreateOrConnectWithoutSupervisorInput | employeeCreateOrConnectWithoutSupervisorInput[]
     createMany?: employeeCreateManySupervisorInputEnvelope
     connect?: employeeWhereUniqueInput | employeeWhereUniqueInput[]
+  }
+
+  export type PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput = {
+    create?: XOR<PurchasingDeliveryDefaultsCreateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedCreateWithoutDefaultDriverInput>
+    connectOrCreate?: PurchasingDeliveryDefaultsCreateOrConnectWithoutDefaultDriverInput
+    connect?: PurchasingDeliveryDefaultsWhereUniqueInput
   }
 
   export type AttendanceUncheckedCreateNestedManyWithoutEmployeeInput = {
@@ -57105,6 +67907,16 @@ export namespace Prisma {
     update?: employeeUpdateWithWhereUniqueWithoutSupervisorInput | employeeUpdateWithWhereUniqueWithoutSupervisorInput[]
     updateMany?: employeeUpdateManyWithWhereWithoutSupervisorInput | employeeUpdateManyWithWhereWithoutSupervisorInput[]
     deleteMany?: employeeScalarWhereInput | employeeScalarWhereInput[]
+  }
+
+  export type PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput = {
+    create?: XOR<PurchasingDeliveryDefaultsCreateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedCreateWithoutDefaultDriverInput>
+    connectOrCreate?: PurchasingDeliveryDefaultsCreateOrConnectWithoutDefaultDriverInput
+    upsert?: PurchasingDeliveryDefaultsUpsertWithoutDefaultDriverInput
+    disconnect?: PurchasingDeliveryDefaultsWhereInput | boolean
+    delete?: PurchasingDeliveryDefaultsWhereInput | boolean
+    connect?: PurchasingDeliveryDefaultsWhereUniqueInput
+    update?: XOR<XOR<PurchasingDeliveryDefaultsUpdateToOneWithWhereWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUpdateWithoutDefaultDriverInput>, PurchasingDeliveryDefaultsUncheckedUpdateWithoutDefaultDriverInput>
   }
 
   export type AttendanceUpdateManyWithoutEmployeeNestedInput = {
@@ -57315,6 +68127,16 @@ export namespace Prisma {
     update?: employeeUpdateWithWhereUniqueWithoutSupervisorInput | employeeUpdateWithWhereUniqueWithoutSupervisorInput[]
     updateMany?: employeeUpdateManyWithWhereWithoutSupervisorInput | employeeUpdateManyWithWhereWithoutSupervisorInput[]
     deleteMany?: employeeScalarWhereInput | employeeScalarWhereInput[]
+  }
+
+  export type PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput = {
+    create?: XOR<PurchasingDeliveryDefaultsCreateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedCreateWithoutDefaultDriverInput>
+    connectOrCreate?: PurchasingDeliveryDefaultsCreateOrConnectWithoutDefaultDriverInput
+    upsert?: PurchasingDeliveryDefaultsUpsertWithoutDefaultDriverInput
+    disconnect?: PurchasingDeliveryDefaultsWhereInput | boolean
+    delete?: PurchasingDeliveryDefaultsWhereInput | boolean
+    connect?: PurchasingDeliveryDefaultsWhereUniqueInput
+    update?: XOR<XOR<PurchasingDeliveryDefaultsUpdateToOneWithWhereWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUpdateWithoutDefaultDriverInput>, PurchasingDeliveryDefaultsUncheckedUpdateWithoutDefaultDriverInput>
   }
 
   export type AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput = {
@@ -59053,6 +69875,370 @@ export namespace Prisma {
     update?: XOR<XOR<employeeUpdateToOneWithWhereWithoutOfficeContactsInput, employeeUpdateWithoutOfficeContactsInput>, employeeUncheckedUpdateWithoutOfficeContactsInput>
   }
 
+  export type PurchasingSubCategoryCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<PurchasingSubCategoryCreateWithoutCategoryInput, PurchasingSubCategoryUncheckedCreateWithoutCategoryInput> | PurchasingSubCategoryCreateWithoutCategoryInput[] | PurchasingSubCategoryUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingSubCategoryCreateOrConnectWithoutCategoryInput | PurchasingSubCategoryCreateOrConnectWithoutCategoryInput[]
+    createMany?: PurchasingSubCategoryCreateManyCategoryInputEnvelope
+    connect?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+  }
+
+  export type PurchasingProductCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<PurchasingProductCreateWithoutCategoryInput, PurchasingProductUncheckedCreateWithoutCategoryInput> | PurchasingProductCreateWithoutCategoryInput[] | PurchasingProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutCategoryInput | PurchasingProductCreateOrConnectWithoutCategoryInput[]
+    createMany?: PurchasingProductCreateManyCategoryInputEnvelope
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+  }
+
+  export type PurchasingSubCategoryUncheckedCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<PurchasingSubCategoryCreateWithoutCategoryInput, PurchasingSubCategoryUncheckedCreateWithoutCategoryInput> | PurchasingSubCategoryCreateWithoutCategoryInput[] | PurchasingSubCategoryUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingSubCategoryCreateOrConnectWithoutCategoryInput | PurchasingSubCategoryCreateOrConnectWithoutCategoryInput[]
+    createMany?: PurchasingSubCategoryCreateManyCategoryInputEnvelope
+    connect?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+  }
+
+  export type PurchasingProductUncheckedCreateNestedManyWithoutCategoryInput = {
+    create?: XOR<PurchasingProductCreateWithoutCategoryInput, PurchasingProductUncheckedCreateWithoutCategoryInput> | PurchasingProductCreateWithoutCategoryInput[] | PurchasingProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutCategoryInput | PurchasingProductCreateOrConnectWithoutCategoryInput[]
+    createMany?: PurchasingProductCreateManyCategoryInputEnvelope
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+  }
+
+  export type EnumPurchasingInventoryAreaFieldUpdateOperationsInput = {
+    set?: $Enums.PurchasingInventoryArea
+  }
+
+  export type PurchasingSubCategoryUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<PurchasingSubCategoryCreateWithoutCategoryInput, PurchasingSubCategoryUncheckedCreateWithoutCategoryInput> | PurchasingSubCategoryCreateWithoutCategoryInput[] | PurchasingSubCategoryUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingSubCategoryCreateOrConnectWithoutCategoryInput | PurchasingSubCategoryCreateOrConnectWithoutCategoryInput[]
+    upsert?: PurchasingSubCategoryUpsertWithWhereUniqueWithoutCategoryInput | PurchasingSubCategoryUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: PurchasingSubCategoryCreateManyCategoryInputEnvelope
+    set?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    disconnect?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    delete?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    connect?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    update?: PurchasingSubCategoryUpdateWithWhereUniqueWithoutCategoryInput | PurchasingSubCategoryUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: PurchasingSubCategoryUpdateManyWithWhereWithoutCategoryInput | PurchasingSubCategoryUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: PurchasingSubCategoryScalarWhereInput | PurchasingSubCategoryScalarWhereInput[]
+  }
+
+  export type PurchasingProductUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<PurchasingProductCreateWithoutCategoryInput, PurchasingProductUncheckedCreateWithoutCategoryInput> | PurchasingProductCreateWithoutCategoryInput[] | PurchasingProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutCategoryInput | PurchasingProductCreateOrConnectWithoutCategoryInput[]
+    upsert?: PurchasingProductUpsertWithWhereUniqueWithoutCategoryInput | PurchasingProductUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: PurchasingProductCreateManyCategoryInputEnvelope
+    set?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    disconnect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    delete?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    update?: PurchasingProductUpdateWithWhereUniqueWithoutCategoryInput | PurchasingProductUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: PurchasingProductUpdateManyWithWhereWithoutCategoryInput | PurchasingProductUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: PurchasingProductScalarWhereInput | PurchasingProductScalarWhereInput[]
+  }
+
+  export type PurchasingSubCategoryUncheckedUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<PurchasingSubCategoryCreateWithoutCategoryInput, PurchasingSubCategoryUncheckedCreateWithoutCategoryInput> | PurchasingSubCategoryCreateWithoutCategoryInput[] | PurchasingSubCategoryUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingSubCategoryCreateOrConnectWithoutCategoryInput | PurchasingSubCategoryCreateOrConnectWithoutCategoryInput[]
+    upsert?: PurchasingSubCategoryUpsertWithWhereUniqueWithoutCategoryInput | PurchasingSubCategoryUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: PurchasingSubCategoryCreateManyCategoryInputEnvelope
+    set?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    disconnect?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    delete?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    connect?: PurchasingSubCategoryWhereUniqueInput | PurchasingSubCategoryWhereUniqueInput[]
+    update?: PurchasingSubCategoryUpdateWithWhereUniqueWithoutCategoryInput | PurchasingSubCategoryUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: PurchasingSubCategoryUpdateManyWithWhereWithoutCategoryInput | PurchasingSubCategoryUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: PurchasingSubCategoryScalarWhereInput | PurchasingSubCategoryScalarWhereInput[]
+  }
+
+  export type PurchasingProductUncheckedUpdateManyWithoutCategoryNestedInput = {
+    create?: XOR<PurchasingProductCreateWithoutCategoryInput, PurchasingProductUncheckedCreateWithoutCategoryInput> | PurchasingProductCreateWithoutCategoryInput[] | PurchasingProductUncheckedCreateWithoutCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutCategoryInput | PurchasingProductCreateOrConnectWithoutCategoryInput[]
+    upsert?: PurchasingProductUpsertWithWhereUniqueWithoutCategoryInput | PurchasingProductUpsertWithWhereUniqueWithoutCategoryInput[]
+    createMany?: PurchasingProductCreateManyCategoryInputEnvelope
+    set?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    disconnect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    delete?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    update?: PurchasingProductUpdateWithWhereUniqueWithoutCategoryInput | PurchasingProductUpdateWithWhereUniqueWithoutCategoryInput[]
+    updateMany?: PurchasingProductUpdateManyWithWhereWithoutCategoryInput | PurchasingProductUpdateManyWithWhereWithoutCategoryInput[]
+    deleteMany?: PurchasingProductScalarWhereInput | PurchasingProductScalarWhereInput[]
+  }
+
+  export type PurchasingCategoryCreateNestedOneWithoutSubCategoriesInput = {
+    create?: XOR<PurchasingCategoryCreateWithoutSubCategoriesInput, PurchasingCategoryUncheckedCreateWithoutSubCategoriesInput>
+    connectOrCreate?: PurchasingCategoryCreateOrConnectWithoutSubCategoriesInput
+    connect?: PurchasingCategoryWhereUniqueInput
+  }
+
+  export type PurchasingProductCreateNestedManyWithoutSubCategoryInput = {
+    create?: XOR<PurchasingProductCreateWithoutSubCategoryInput, PurchasingProductUncheckedCreateWithoutSubCategoryInput> | PurchasingProductCreateWithoutSubCategoryInput[] | PurchasingProductUncheckedCreateWithoutSubCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutSubCategoryInput | PurchasingProductCreateOrConnectWithoutSubCategoryInput[]
+    createMany?: PurchasingProductCreateManySubCategoryInputEnvelope
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+  }
+
+  export type PurchasingProductUncheckedCreateNestedManyWithoutSubCategoryInput = {
+    create?: XOR<PurchasingProductCreateWithoutSubCategoryInput, PurchasingProductUncheckedCreateWithoutSubCategoryInput> | PurchasingProductCreateWithoutSubCategoryInput[] | PurchasingProductUncheckedCreateWithoutSubCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutSubCategoryInput | PurchasingProductCreateOrConnectWithoutSubCategoryInput[]
+    createMany?: PurchasingProductCreateManySubCategoryInputEnvelope
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+  }
+
+  export type PurchasingCategoryUpdateOneRequiredWithoutSubCategoriesNestedInput = {
+    create?: XOR<PurchasingCategoryCreateWithoutSubCategoriesInput, PurchasingCategoryUncheckedCreateWithoutSubCategoriesInput>
+    connectOrCreate?: PurchasingCategoryCreateOrConnectWithoutSubCategoriesInput
+    upsert?: PurchasingCategoryUpsertWithoutSubCategoriesInput
+    connect?: PurchasingCategoryWhereUniqueInput
+    update?: XOR<XOR<PurchasingCategoryUpdateToOneWithWhereWithoutSubCategoriesInput, PurchasingCategoryUpdateWithoutSubCategoriesInput>, PurchasingCategoryUncheckedUpdateWithoutSubCategoriesInput>
+  }
+
+  export type PurchasingProductUpdateManyWithoutSubCategoryNestedInput = {
+    create?: XOR<PurchasingProductCreateWithoutSubCategoryInput, PurchasingProductUncheckedCreateWithoutSubCategoryInput> | PurchasingProductCreateWithoutSubCategoryInput[] | PurchasingProductUncheckedCreateWithoutSubCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutSubCategoryInput | PurchasingProductCreateOrConnectWithoutSubCategoryInput[]
+    upsert?: PurchasingProductUpsertWithWhereUniqueWithoutSubCategoryInput | PurchasingProductUpsertWithWhereUniqueWithoutSubCategoryInput[]
+    createMany?: PurchasingProductCreateManySubCategoryInputEnvelope
+    set?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    disconnect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    delete?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    update?: PurchasingProductUpdateWithWhereUniqueWithoutSubCategoryInput | PurchasingProductUpdateWithWhereUniqueWithoutSubCategoryInput[]
+    updateMany?: PurchasingProductUpdateManyWithWhereWithoutSubCategoryInput | PurchasingProductUpdateManyWithWhereWithoutSubCategoryInput[]
+    deleteMany?: PurchasingProductScalarWhereInput | PurchasingProductScalarWhereInput[]
+  }
+
+  export type PurchasingProductUncheckedUpdateManyWithoutSubCategoryNestedInput = {
+    create?: XOR<PurchasingProductCreateWithoutSubCategoryInput, PurchasingProductUncheckedCreateWithoutSubCategoryInput> | PurchasingProductCreateWithoutSubCategoryInput[] | PurchasingProductUncheckedCreateWithoutSubCategoryInput[]
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutSubCategoryInput | PurchasingProductCreateOrConnectWithoutSubCategoryInput[]
+    upsert?: PurchasingProductUpsertWithWhereUniqueWithoutSubCategoryInput | PurchasingProductUpsertWithWhereUniqueWithoutSubCategoryInput[]
+    createMany?: PurchasingProductCreateManySubCategoryInputEnvelope
+    set?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    disconnect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    delete?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    connect?: PurchasingProductWhereUniqueInput | PurchasingProductWhereUniqueInput[]
+    update?: PurchasingProductUpdateWithWhereUniqueWithoutSubCategoryInput | PurchasingProductUpdateWithWhereUniqueWithoutSubCategoryInput[]
+    updateMany?: PurchasingProductUpdateManyWithWhereWithoutSubCategoryInput | PurchasingProductUpdateManyWithWhereWithoutSubCategoryInput[]
+    deleteMany?: PurchasingProductScalarWhereInput | PurchasingProductScalarWhereInput[]
+  }
+
+  export type PurchasingCategoryCreateNestedOneWithoutProductsInput = {
+    create?: XOR<PurchasingCategoryCreateWithoutProductsInput, PurchasingCategoryUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: PurchasingCategoryCreateOrConnectWithoutProductsInput
+    connect?: PurchasingCategoryWhereUniqueInput
+  }
+
+  export type PurchasingSubCategoryCreateNestedOneWithoutProductsInput = {
+    create?: XOR<PurchasingSubCategoryCreateWithoutProductsInput, PurchasingSubCategoryUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: PurchasingSubCategoryCreateOrConnectWithoutProductsInput
+    connect?: PurchasingSubCategoryWhereUniqueInput
+  }
+
+  export type PurchasingStockCreateNestedManyWithoutProductInput = {
+    create?: XOR<PurchasingStockCreateWithoutProductInput, PurchasingStockUncheckedCreateWithoutProductInput> | PurchasingStockCreateWithoutProductInput[] | PurchasingStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingStockCreateOrConnectWithoutProductInput | PurchasingStockCreateOrConnectWithoutProductInput[]
+    createMany?: PurchasingStockCreateManyProductInputEnvelope
+    connect?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+  }
+
+  export type PurchasingDeliveryItemCreateNestedManyWithoutProductInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutProductInput, PurchasingDeliveryItemUncheckedCreateWithoutProductInput> | PurchasingDeliveryItemCreateWithoutProductInput[] | PurchasingDeliveryItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutProductInput | PurchasingDeliveryItemCreateOrConnectWithoutProductInput[]
+    createMany?: PurchasingDeliveryItemCreateManyProductInputEnvelope
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+  }
+
+  export type PurchasingStockUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<PurchasingStockCreateWithoutProductInput, PurchasingStockUncheckedCreateWithoutProductInput> | PurchasingStockCreateWithoutProductInput[] | PurchasingStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingStockCreateOrConnectWithoutProductInput | PurchasingStockCreateOrConnectWithoutProductInput[]
+    createMany?: PurchasingStockCreateManyProductInputEnvelope
+    connect?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+  }
+
+  export type PurchasingDeliveryItemUncheckedCreateNestedManyWithoutProductInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutProductInput, PurchasingDeliveryItemUncheckedCreateWithoutProductInput> | PurchasingDeliveryItemCreateWithoutProductInput[] | PurchasingDeliveryItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutProductInput | PurchasingDeliveryItemCreateOrConnectWithoutProductInput[]
+    createMany?: PurchasingDeliveryItemCreateManyProductInputEnvelope
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+  }
+
+  export type PurchasingCategoryUpdateOneRequiredWithoutProductsNestedInput = {
+    create?: XOR<PurchasingCategoryCreateWithoutProductsInput, PurchasingCategoryUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: PurchasingCategoryCreateOrConnectWithoutProductsInput
+    upsert?: PurchasingCategoryUpsertWithoutProductsInput
+    connect?: PurchasingCategoryWhereUniqueInput
+    update?: XOR<XOR<PurchasingCategoryUpdateToOneWithWhereWithoutProductsInput, PurchasingCategoryUpdateWithoutProductsInput>, PurchasingCategoryUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type PurchasingSubCategoryUpdateOneRequiredWithoutProductsNestedInput = {
+    create?: XOR<PurchasingSubCategoryCreateWithoutProductsInput, PurchasingSubCategoryUncheckedCreateWithoutProductsInput>
+    connectOrCreate?: PurchasingSubCategoryCreateOrConnectWithoutProductsInput
+    upsert?: PurchasingSubCategoryUpsertWithoutProductsInput
+    connect?: PurchasingSubCategoryWhereUniqueInput
+    update?: XOR<XOR<PurchasingSubCategoryUpdateToOneWithWhereWithoutProductsInput, PurchasingSubCategoryUpdateWithoutProductsInput>, PurchasingSubCategoryUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type PurchasingStockUpdateManyWithoutProductNestedInput = {
+    create?: XOR<PurchasingStockCreateWithoutProductInput, PurchasingStockUncheckedCreateWithoutProductInput> | PurchasingStockCreateWithoutProductInput[] | PurchasingStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingStockCreateOrConnectWithoutProductInput | PurchasingStockCreateOrConnectWithoutProductInput[]
+    upsert?: PurchasingStockUpsertWithWhereUniqueWithoutProductInput | PurchasingStockUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: PurchasingStockCreateManyProductInputEnvelope
+    set?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    disconnect?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    delete?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    connect?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    update?: PurchasingStockUpdateWithWhereUniqueWithoutProductInput | PurchasingStockUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: PurchasingStockUpdateManyWithWhereWithoutProductInput | PurchasingStockUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: PurchasingStockScalarWhereInput | PurchasingStockScalarWhereInput[]
+  }
+
+  export type PurchasingDeliveryItemUpdateManyWithoutProductNestedInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutProductInput, PurchasingDeliveryItemUncheckedCreateWithoutProductInput> | PurchasingDeliveryItemCreateWithoutProductInput[] | PurchasingDeliveryItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutProductInput | PurchasingDeliveryItemCreateOrConnectWithoutProductInput[]
+    upsert?: PurchasingDeliveryItemUpsertWithWhereUniqueWithoutProductInput | PurchasingDeliveryItemUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: PurchasingDeliveryItemCreateManyProductInputEnvelope
+    set?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    disconnect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    delete?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    update?: PurchasingDeliveryItemUpdateWithWhereUniqueWithoutProductInput | PurchasingDeliveryItemUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: PurchasingDeliveryItemUpdateManyWithWhereWithoutProductInput | PurchasingDeliveryItemUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: PurchasingDeliveryItemScalarWhereInput | PurchasingDeliveryItemScalarWhereInput[]
+  }
+
+  export type PurchasingStockUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<PurchasingStockCreateWithoutProductInput, PurchasingStockUncheckedCreateWithoutProductInput> | PurchasingStockCreateWithoutProductInput[] | PurchasingStockUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingStockCreateOrConnectWithoutProductInput | PurchasingStockCreateOrConnectWithoutProductInput[]
+    upsert?: PurchasingStockUpsertWithWhereUniqueWithoutProductInput | PurchasingStockUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: PurchasingStockCreateManyProductInputEnvelope
+    set?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    disconnect?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    delete?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    connect?: PurchasingStockWhereUniqueInput | PurchasingStockWhereUniqueInput[]
+    update?: PurchasingStockUpdateWithWhereUniqueWithoutProductInput | PurchasingStockUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: PurchasingStockUpdateManyWithWhereWithoutProductInput | PurchasingStockUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: PurchasingStockScalarWhereInput | PurchasingStockScalarWhereInput[]
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateManyWithoutProductNestedInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutProductInput, PurchasingDeliveryItemUncheckedCreateWithoutProductInput> | PurchasingDeliveryItemCreateWithoutProductInput[] | PurchasingDeliveryItemUncheckedCreateWithoutProductInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutProductInput | PurchasingDeliveryItemCreateOrConnectWithoutProductInput[]
+    upsert?: PurchasingDeliveryItemUpsertWithWhereUniqueWithoutProductInput | PurchasingDeliveryItemUpsertWithWhereUniqueWithoutProductInput[]
+    createMany?: PurchasingDeliveryItemCreateManyProductInputEnvelope
+    set?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    disconnect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    delete?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    update?: PurchasingDeliveryItemUpdateWithWhereUniqueWithoutProductInput | PurchasingDeliveryItemUpdateWithWhereUniqueWithoutProductInput[]
+    updateMany?: PurchasingDeliveryItemUpdateManyWithWhereWithoutProductInput | PurchasingDeliveryItemUpdateManyWithWhereWithoutProductInput[]
+    deleteMany?: PurchasingDeliveryItemScalarWhereInput | PurchasingDeliveryItemScalarWhereInput[]
+  }
+
+  export type PurchasingProductCreateNestedOneWithoutStocksInput = {
+    create?: XOR<PurchasingProductCreateWithoutStocksInput, PurchasingProductUncheckedCreateWithoutStocksInput>
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutStocksInput
+    connect?: PurchasingProductWhereUniqueInput
+  }
+
+  export type PurchasingProductUpdateOneRequiredWithoutStocksNestedInput = {
+    create?: XOR<PurchasingProductCreateWithoutStocksInput, PurchasingProductUncheckedCreateWithoutStocksInput>
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutStocksInput
+    upsert?: PurchasingProductUpsertWithoutStocksInput
+    connect?: PurchasingProductWhereUniqueInput
+    update?: XOR<XOR<PurchasingProductUpdateToOneWithWhereWithoutStocksInput, PurchasingProductUpdateWithoutStocksInput>, PurchasingProductUncheckedUpdateWithoutStocksInput>
+  }
+
+  export type employeeCreateNestedOneWithoutPurchasingDeliveryDefaultInput = {
+    create?: XOR<employeeCreateWithoutPurchasingDeliveryDefaultInput, employeeUncheckedCreateWithoutPurchasingDeliveryDefaultInput>
+    connectOrCreate?: employeeCreateOrConnectWithoutPurchasingDeliveryDefaultInput
+    connect?: employeeWhereUniqueInput
+  }
+
+  export type employeeUpdateOneWithoutPurchasingDeliveryDefaultNestedInput = {
+    create?: XOR<employeeCreateWithoutPurchasingDeliveryDefaultInput, employeeUncheckedCreateWithoutPurchasingDeliveryDefaultInput>
+    connectOrCreate?: employeeCreateOrConnectWithoutPurchasingDeliveryDefaultInput
+    upsert?: employeeUpsertWithoutPurchasingDeliveryDefaultInput
+    disconnect?: employeeWhereInput | boolean
+    delete?: employeeWhereInput | boolean
+    connect?: employeeWhereUniqueInput
+    update?: XOR<XOR<employeeUpdateToOneWithWhereWithoutPurchasingDeliveryDefaultInput, employeeUpdateWithoutPurchasingDeliveryDefaultInput>, employeeUncheckedUpdateWithoutPurchasingDeliveryDefaultInput>
+  }
+
+  export type PurchasingDeliveryItemCreateNestedManyWithoutDeliveryInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput> | PurchasingDeliveryItemCreateWithoutDeliveryInput[] | PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput | PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput[]
+    createMany?: PurchasingDeliveryItemCreateManyDeliveryInputEnvelope
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+  }
+
+  export type PurchasingDeliveryItemUncheckedCreateNestedManyWithoutDeliveryInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput> | PurchasingDeliveryItemCreateWithoutDeliveryInput[] | PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput | PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput[]
+    createMany?: PurchasingDeliveryItemCreateManyDeliveryInputEnvelope
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+  }
+
+  export type EnumPurchasingDeliveryMethodFieldUpdateOperationsInput = {
+    set?: $Enums.PurchasingDeliveryMethod
+  }
+
+  export type EnumPurchasingDeliveryStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PurchasingDeliveryStatus
+  }
+
+  export type PurchasingDeliveryItemUpdateManyWithoutDeliveryNestedInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput> | PurchasingDeliveryItemCreateWithoutDeliveryInput[] | PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput | PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput[]
+    upsert?: PurchasingDeliveryItemUpsertWithWhereUniqueWithoutDeliveryInput | PurchasingDeliveryItemUpsertWithWhereUniqueWithoutDeliveryInput[]
+    createMany?: PurchasingDeliveryItemCreateManyDeliveryInputEnvelope
+    set?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    disconnect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    delete?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    update?: PurchasingDeliveryItemUpdateWithWhereUniqueWithoutDeliveryInput | PurchasingDeliveryItemUpdateWithWhereUniqueWithoutDeliveryInput[]
+    updateMany?: PurchasingDeliveryItemUpdateManyWithWhereWithoutDeliveryInput | PurchasingDeliveryItemUpdateManyWithWhereWithoutDeliveryInput[]
+    deleteMany?: PurchasingDeliveryItemScalarWhereInput | PurchasingDeliveryItemScalarWhereInput[]
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateManyWithoutDeliveryNestedInput = {
+    create?: XOR<PurchasingDeliveryItemCreateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput> | PurchasingDeliveryItemCreateWithoutDeliveryInput[] | PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput[]
+    connectOrCreate?: PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput | PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput[]
+    upsert?: PurchasingDeliveryItemUpsertWithWhereUniqueWithoutDeliveryInput | PurchasingDeliveryItemUpsertWithWhereUniqueWithoutDeliveryInput[]
+    createMany?: PurchasingDeliveryItemCreateManyDeliveryInputEnvelope
+    set?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    disconnect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    delete?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    connect?: PurchasingDeliveryItemWhereUniqueInput | PurchasingDeliveryItemWhereUniqueInput[]
+    update?: PurchasingDeliveryItemUpdateWithWhereUniqueWithoutDeliveryInput | PurchasingDeliveryItemUpdateWithWhereUniqueWithoutDeliveryInput[]
+    updateMany?: PurchasingDeliveryItemUpdateManyWithWhereWithoutDeliveryInput | PurchasingDeliveryItemUpdateManyWithWhereWithoutDeliveryInput[]
+    deleteMany?: PurchasingDeliveryItemScalarWhereInput | PurchasingDeliveryItemScalarWhereInput[]
+  }
+
+  export type PurchasingDeliveryCreateNestedOneWithoutItemsInput = {
+    create?: XOR<PurchasingDeliveryCreateWithoutItemsInput, PurchasingDeliveryUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: PurchasingDeliveryCreateOrConnectWithoutItemsInput
+    connect?: PurchasingDeliveryWhereUniqueInput
+  }
+
+  export type PurchasingProductCreateNestedOneWithoutDeliveryItemsInput = {
+    create?: XOR<PurchasingProductCreateWithoutDeliveryItemsInput, PurchasingProductUncheckedCreateWithoutDeliveryItemsInput>
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutDeliveryItemsInput
+    connect?: PurchasingProductWhereUniqueInput
+  }
+
+  export type PurchasingDeliveryUpdateOneRequiredWithoutItemsNestedInput = {
+    create?: XOR<PurchasingDeliveryCreateWithoutItemsInput, PurchasingDeliveryUncheckedCreateWithoutItemsInput>
+    connectOrCreate?: PurchasingDeliveryCreateOrConnectWithoutItemsInput
+    upsert?: PurchasingDeliveryUpsertWithoutItemsInput
+    connect?: PurchasingDeliveryWhereUniqueInput
+    update?: XOR<XOR<PurchasingDeliveryUpdateToOneWithWhereWithoutItemsInput, PurchasingDeliveryUpdateWithoutItemsInput>, PurchasingDeliveryUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type PurchasingProductUpdateOneRequiredWithoutDeliveryItemsNestedInput = {
+    create?: XOR<PurchasingProductCreateWithoutDeliveryItemsInput, PurchasingProductUncheckedCreateWithoutDeliveryItemsInput>
+    connectOrCreate?: PurchasingProductCreateOrConnectWithoutDeliveryItemsInput
+    upsert?: PurchasingProductUpsertWithoutDeliveryItemsInput
+    connect?: PurchasingProductWhereUniqueInput
+    update?: XOR<XOR<PurchasingProductUpdateToOneWithWhereWithoutDeliveryItemsInput, PurchasingProductUpdateWithoutDeliveryItemsInput>, PurchasingProductUncheckedUpdateWithoutDeliveryItemsInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -59401,6 +70587,57 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumLoanStatusFilter<$PrismaModel>
     _max?: NestedEnumLoanStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPurchasingInventoryAreaFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingInventoryArea | EnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingInventoryAreaFilter<$PrismaModel> | $Enums.PurchasingInventoryArea
+  }
+
+  export type NestedEnumPurchasingInventoryAreaWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingInventoryArea | EnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingInventoryArea[] | ListEnumPurchasingInventoryAreaFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingInventoryAreaWithAggregatesFilter<$PrismaModel> | $Enums.PurchasingInventoryArea
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPurchasingInventoryAreaFilter<$PrismaModel>
+    _max?: NestedEnumPurchasingInventoryAreaFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPurchasingDeliveryMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryMethod | EnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryMethodFilter<$PrismaModel> | $Enums.PurchasingDeliveryMethod
+  }
+
+  export type NestedEnumPurchasingDeliveryStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryStatus | EnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryStatusFilter<$PrismaModel> | $Enums.PurchasingDeliveryStatus
+  }
+
+  export type NestedEnumPurchasingDeliveryMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryMethod | EnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryMethod[] | ListEnumPurchasingDeliveryMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryMethodWithAggregatesFilter<$PrismaModel> | $Enums.PurchasingDeliveryMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPurchasingDeliveryMethodFilter<$PrismaModel>
+    _max?: NestedEnumPurchasingDeliveryMethodFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPurchasingDeliveryStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PurchasingDeliveryStatus | EnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PurchasingDeliveryStatus[] | ListEnumPurchasingDeliveryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPurchasingDeliveryStatusWithAggregatesFilter<$PrismaModel> | $Enums.PurchasingDeliveryStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPurchasingDeliveryStatusFilter<$PrismaModel>
+    _max?: NestedEnumPurchasingDeliveryStatusFilter<$PrismaModel>
   }
 
   export type PostCreateWithoutAuthorInput = {
@@ -60912,6 +72149,7 @@ export namespace Prisma {
     requirementsBypassed?: boolean
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -60965,6 +72203,7 @@ export namespace Prisma {
     assignedBy?: string | null
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -61022,6 +72261,7 @@ export namespace Prisma {
     requirementsBypassed?: boolean
     employer?: employerCreateNestedOneWithoutEmployeesInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -61075,6 +72315,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -61099,6 +72340,23 @@ export namespace Prisma {
   export type employeeCreateManySupervisorInputEnvelope = {
     data: employeeCreateManySupervisorInput | employeeCreateManySupervisorInput[]
     skipDuplicates?: boolean
+  }
+
+  export type PurchasingDeliveryDefaultsCreateWithoutDefaultDriverInput = {
+    id?: number
+    motorcycleDriverName?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsUncheckedCreateWithoutDefaultDriverInput = {
+    id?: number
+    motorcycleDriverName?: string | null
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsCreateOrConnectWithoutDefaultDriverInput = {
+    where: PurchasingDeliveryDefaultsWhereUniqueInput
+    create: XOR<PurchasingDeliveryDefaultsCreateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedCreateWithoutDefaultDriverInput>
   }
 
   export type AttendanceCreateWithoutEmployeeInput = {
@@ -61737,6 +72995,7 @@ export namespace Prisma {
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -61790,6 +73049,7 @@ export namespace Prisma {
     assignedBy?: NullableStringFieldUpdateOperationsInput | string | null
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -61862,6 +73122,29 @@ export namespace Prisma {
     assignedBy?: StringNullableFilter<"employee"> | string | null
     assignedAt?: DateTimeNullableFilter<"employee"> | Date | string | null
     requirementsBypassed?: BoolFilter<"employee"> | boolean
+  }
+
+  export type PurchasingDeliveryDefaultsUpsertWithoutDefaultDriverInput = {
+    update: XOR<PurchasingDeliveryDefaultsUpdateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedUpdateWithoutDefaultDriverInput>
+    create: XOR<PurchasingDeliveryDefaultsCreateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedCreateWithoutDefaultDriverInput>
+    where?: PurchasingDeliveryDefaultsWhereInput
+  }
+
+  export type PurchasingDeliveryDefaultsUpdateToOneWithWhereWithoutDefaultDriverInput = {
+    where?: PurchasingDeliveryDefaultsWhereInput
+    data: XOR<PurchasingDeliveryDefaultsUpdateWithoutDefaultDriverInput, PurchasingDeliveryDefaultsUncheckedUpdateWithoutDefaultDriverInput>
+  }
+
+  export type PurchasingDeliveryDefaultsUpdateWithoutDefaultDriverInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    motorcycleDriverName?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryDefaultsUncheckedUpdateWithoutDefaultDriverInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    motorcycleDriverName?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type AttendanceUpsertWithWhereUniqueWithoutEmployeeInput = {
@@ -62368,6 +73651,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -62421,6 +73705,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -62520,6 +73805,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -62573,6 +73859,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -62641,6 +73928,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -62694,6 +73982,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -62782,6 +74071,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -62835,6 +74125,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -62913,6 +74204,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -62966,6 +74258,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -63034,6 +74327,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -63087,6 +74381,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -63139,6 +74434,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
     requirements?: EmployeeRequirementCreateNestedManyWithoutEmployeeInput
@@ -63192,6 +74488,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
     requirements?: EmployeeRequirementUncheckedCreateNestedManyWithoutEmployeeInput
@@ -63291,6 +74588,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
     requirements?: EmployeeRequirementUpdateManyWithoutEmployeeNestedInput
@@ -63344,6 +74642,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
     requirements?: EmployeeRequirementUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -63459,6 +74758,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
     requirements?: EmployeeRequirementCreateNestedManyWithoutEmployeeInput
@@ -63512,6 +74812,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
     requirements?: EmployeeRequirementUncheckedCreateNestedManyWithoutEmployeeInput
@@ -63636,6 +74937,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
     requirements?: EmployeeRequirementUpdateManyWithoutEmployeeNestedInput
@@ -63689,6 +74991,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
     requirements?: EmployeeRequirementUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -63808,6 +75111,7 @@ export namespace Prisma {
     requirementsBypassed?: boolean
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -63861,6 +75165,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -64486,6 +75791,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -64539,6 +75845,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -64734,6 +76041,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -64787,6 +76095,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -65220,6 +76529,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -65273,6 +76583,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -65435,6 +76746,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -65488,6 +76800,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -66144,6 +77457,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -66197,6 +77511,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -66351,6 +77666,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -66404,6 +77720,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -66532,6 +77849,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -66585,6 +77903,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -66774,6 +78093,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -66827,6 +78147,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -67396,6 +78717,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -67449,6 +78771,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -67603,6 +78926,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -67656,6 +78980,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -67806,6 +79131,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -67859,6 +79185,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -67997,6 +79324,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -68050,6 +79378,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -68583,6 +79912,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -68636,6 +79966,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -68742,6 +80073,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -68795,6 +80127,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -68917,6 +80250,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
@@ -68970,6 +80304,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
@@ -69066,6 +80401,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -69119,6 +80455,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -69561,6 +80898,7 @@ export namespace Prisma {
     employer?: employerCreateNestedOneWithoutEmployeesInput
     supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
     directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
     requirements?: EmployeeRequirementCreateNestedManyWithoutEmployeeInput
@@ -69614,6 +80952,7 @@ export namespace Prisma {
     assignedAt?: Date | string | null
     requirementsBypassed?: boolean
     directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedCreateNestedOneWithoutDefaultDriverInput
     attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
     attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
     requirements?: EmployeeRequirementUncheckedCreateNestedManyWithoutEmployeeInput
@@ -69682,6 +81021,7 @@ export namespace Prisma {
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     requirements?: EmployeeRequirementUpdateManyWithoutEmployeeNestedInput
@@ -69735,6 +81075,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     requirements?: EmployeeRequirementUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -69748,6 +81089,1006 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployeeNestedInput
     philHealthReportEntries?: PhilHealthReportEntryUncheckedUpdateManyWithoutEmployeeNestedInput
     loans?: LoanUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type PurchasingSubCategoryCreateWithoutCategoryInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: PurchasingProductCreateNestedManyWithoutSubCategoryInput
+  }
+
+  export type PurchasingSubCategoryUncheckedCreateWithoutCategoryInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: PurchasingProductUncheckedCreateNestedManyWithoutSubCategoryInput
+  }
+
+  export type PurchasingSubCategoryCreateOrConnectWithoutCategoryInput = {
+    where: PurchasingSubCategoryWhereUniqueInput
+    create: XOR<PurchasingSubCategoryCreateWithoutCategoryInput, PurchasingSubCategoryUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type PurchasingSubCategoryCreateManyCategoryInputEnvelope = {
+    data: PurchasingSubCategoryCreateManyCategoryInput | PurchasingSubCategoryCreateManyCategoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PurchasingProductCreateWithoutCategoryInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    subCategory: PurchasingSubCategoryCreateNestedOneWithoutProductsInput
+    stocks?: PurchasingStockCreateNestedManyWithoutProductInput
+    deliveryItems?: PurchasingDeliveryItemCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductUncheckedCreateWithoutCategoryInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    subCategoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stocks?: PurchasingStockUncheckedCreateNestedManyWithoutProductInput
+    deliveryItems?: PurchasingDeliveryItemUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductCreateOrConnectWithoutCategoryInput = {
+    where: PurchasingProductWhereUniqueInput
+    create: XOR<PurchasingProductCreateWithoutCategoryInput, PurchasingProductUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type PurchasingProductCreateManyCategoryInputEnvelope = {
+    data: PurchasingProductCreateManyCategoryInput | PurchasingProductCreateManyCategoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PurchasingSubCategoryUpsertWithWhereUniqueWithoutCategoryInput = {
+    where: PurchasingSubCategoryWhereUniqueInput
+    update: XOR<PurchasingSubCategoryUpdateWithoutCategoryInput, PurchasingSubCategoryUncheckedUpdateWithoutCategoryInput>
+    create: XOR<PurchasingSubCategoryCreateWithoutCategoryInput, PurchasingSubCategoryUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type PurchasingSubCategoryUpdateWithWhereUniqueWithoutCategoryInput = {
+    where: PurchasingSubCategoryWhereUniqueInput
+    data: XOR<PurchasingSubCategoryUpdateWithoutCategoryInput, PurchasingSubCategoryUncheckedUpdateWithoutCategoryInput>
+  }
+
+  export type PurchasingSubCategoryUpdateManyWithWhereWithoutCategoryInput = {
+    where: PurchasingSubCategoryScalarWhereInput
+    data: XOR<PurchasingSubCategoryUpdateManyMutationInput, PurchasingSubCategoryUncheckedUpdateManyWithoutCategoryInput>
+  }
+
+  export type PurchasingSubCategoryScalarWhereInput = {
+    AND?: PurchasingSubCategoryScalarWhereInput | PurchasingSubCategoryScalarWhereInput[]
+    OR?: PurchasingSubCategoryScalarWhereInput[]
+    NOT?: PurchasingSubCategoryScalarWhereInput | PurchasingSubCategoryScalarWhereInput[]
+    id?: IntFilter<"PurchasingSubCategory"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingSubCategory"> | $Enums.PurchasingInventoryArea
+    categoryId?: IntFilter<"PurchasingSubCategory"> | number
+    name?: StringFilter<"PurchasingSubCategory"> | string
+    code?: StringNullableFilter<"PurchasingSubCategory"> | string | null
+    description?: StringNullableFilter<"PurchasingSubCategory"> | string | null
+    active?: BoolFilter<"PurchasingSubCategory"> | boolean
+    createdAt?: DateTimeFilter<"PurchasingSubCategory"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingSubCategory"> | Date | string
+  }
+
+  export type PurchasingProductUpsertWithWhereUniqueWithoutCategoryInput = {
+    where: PurchasingProductWhereUniqueInput
+    update: XOR<PurchasingProductUpdateWithoutCategoryInput, PurchasingProductUncheckedUpdateWithoutCategoryInput>
+    create: XOR<PurchasingProductCreateWithoutCategoryInput, PurchasingProductUncheckedCreateWithoutCategoryInput>
+  }
+
+  export type PurchasingProductUpdateWithWhereUniqueWithoutCategoryInput = {
+    where: PurchasingProductWhereUniqueInput
+    data: XOR<PurchasingProductUpdateWithoutCategoryInput, PurchasingProductUncheckedUpdateWithoutCategoryInput>
+  }
+
+  export type PurchasingProductUpdateManyWithWhereWithoutCategoryInput = {
+    where: PurchasingProductScalarWhereInput
+    data: XOR<PurchasingProductUpdateManyMutationInput, PurchasingProductUncheckedUpdateManyWithoutCategoryInput>
+  }
+
+  export type PurchasingProductScalarWhereInput = {
+    AND?: PurchasingProductScalarWhereInput | PurchasingProductScalarWhereInput[]
+    OR?: PurchasingProductScalarWhereInput[]
+    NOT?: PurchasingProductScalarWhereInput | PurchasingProductScalarWhereInput[]
+    id?: IntFilter<"PurchasingProduct"> | number
+    inventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingProduct"> | $Enums.PurchasingInventoryArea
+    sku?: StringFilter<"PurchasingProduct"> | string
+    name?: StringFilter<"PurchasingProduct"> | string
+    categoryId?: IntFilter<"PurchasingProduct"> | number
+    subCategoryId?: IntFilter<"PurchasingProduct"> | number
+    unit?: StringNullableFilter<"PurchasingProduct"> | string | null
+    catalogOnly?: BoolFilter<"PurchasingProduct"> | boolean
+    reorderLevel?: IntFilter<"PurchasingProduct"> | number
+    unitCost?: DecimalNullableFilter<"PurchasingProduct"> | Decimal | DecimalJsLike | number | string | null
+    branch?: StringNullableFilter<"PurchasingProduct"> | string | null
+    createdAt?: DateTimeFilter<"PurchasingProduct"> | Date | string
+    updatedAt?: DateTimeFilter<"PurchasingProduct"> | Date | string
+  }
+
+  export type PurchasingCategoryCreateWithoutSubCategoriesInput = {
+    categoryNumber?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: PurchasingProductCreateNestedManyWithoutCategoryInput
+  }
+
+  export type PurchasingCategoryUncheckedCreateWithoutSubCategoriesInput = {
+    id?: number
+    categoryNumber?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    products?: PurchasingProductUncheckedCreateNestedManyWithoutCategoryInput
+  }
+
+  export type PurchasingCategoryCreateOrConnectWithoutSubCategoriesInput = {
+    where: PurchasingCategoryWhereUniqueInput
+    create: XOR<PurchasingCategoryCreateWithoutSubCategoriesInput, PurchasingCategoryUncheckedCreateWithoutSubCategoriesInput>
+  }
+
+  export type PurchasingProductCreateWithoutSubCategoryInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: PurchasingCategoryCreateNestedOneWithoutProductsInput
+    stocks?: PurchasingStockCreateNestedManyWithoutProductInput
+    deliveryItems?: PurchasingDeliveryItemCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductUncheckedCreateWithoutSubCategoryInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    categoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stocks?: PurchasingStockUncheckedCreateNestedManyWithoutProductInput
+    deliveryItems?: PurchasingDeliveryItemUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductCreateOrConnectWithoutSubCategoryInput = {
+    where: PurchasingProductWhereUniqueInput
+    create: XOR<PurchasingProductCreateWithoutSubCategoryInput, PurchasingProductUncheckedCreateWithoutSubCategoryInput>
+  }
+
+  export type PurchasingProductCreateManySubCategoryInputEnvelope = {
+    data: PurchasingProductCreateManySubCategoryInput | PurchasingProductCreateManySubCategoryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PurchasingCategoryUpsertWithoutSubCategoriesInput = {
+    update: XOR<PurchasingCategoryUpdateWithoutSubCategoriesInput, PurchasingCategoryUncheckedUpdateWithoutSubCategoriesInput>
+    create: XOR<PurchasingCategoryCreateWithoutSubCategoriesInput, PurchasingCategoryUncheckedCreateWithoutSubCategoriesInput>
+    where?: PurchasingCategoryWhereInput
+  }
+
+  export type PurchasingCategoryUpdateToOneWithWhereWithoutSubCategoriesInput = {
+    where?: PurchasingCategoryWhereInput
+    data: XOR<PurchasingCategoryUpdateWithoutSubCategoriesInput, PurchasingCategoryUncheckedUpdateWithoutSubCategoriesInput>
+  }
+
+  export type PurchasingCategoryUpdateWithoutSubCategoriesInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: PurchasingProductUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type PurchasingCategoryUncheckedUpdateWithoutSubCategoriesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    categoryNumber?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: PurchasingProductUncheckedUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type PurchasingProductUpsertWithWhereUniqueWithoutSubCategoryInput = {
+    where: PurchasingProductWhereUniqueInput
+    update: XOR<PurchasingProductUpdateWithoutSubCategoryInput, PurchasingProductUncheckedUpdateWithoutSubCategoryInput>
+    create: XOR<PurchasingProductCreateWithoutSubCategoryInput, PurchasingProductUncheckedCreateWithoutSubCategoryInput>
+  }
+
+  export type PurchasingProductUpdateWithWhereUniqueWithoutSubCategoryInput = {
+    where: PurchasingProductWhereUniqueInput
+    data: XOR<PurchasingProductUpdateWithoutSubCategoryInput, PurchasingProductUncheckedUpdateWithoutSubCategoryInput>
+  }
+
+  export type PurchasingProductUpdateManyWithWhereWithoutSubCategoryInput = {
+    where: PurchasingProductScalarWhereInput
+    data: XOR<PurchasingProductUpdateManyMutationInput, PurchasingProductUncheckedUpdateManyWithoutSubCategoryInput>
+  }
+
+  export type PurchasingCategoryCreateWithoutProductsInput = {
+    categoryNumber?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    subCategories?: PurchasingSubCategoryCreateNestedManyWithoutCategoryInput
+  }
+
+  export type PurchasingCategoryUncheckedCreateWithoutProductsInput = {
+    id?: number
+    categoryNumber?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    subCategories?: PurchasingSubCategoryUncheckedCreateNestedManyWithoutCategoryInput
+  }
+
+  export type PurchasingCategoryCreateOrConnectWithoutProductsInput = {
+    where: PurchasingCategoryWhereUniqueInput
+    create: XOR<PurchasingCategoryCreateWithoutProductsInput, PurchasingCategoryUncheckedCreateWithoutProductsInput>
+  }
+
+  export type PurchasingSubCategoryCreateWithoutProductsInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: PurchasingCategoryCreateNestedOneWithoutSubCategoriesInput
+  }
+
+  export type PurchasingSubCategoryUncheckedCreateWithoutProductsInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    categoryId: number
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingSubCategoryCreateOrConnectWithoutProductsInput = {
+    where: PurchasingSubCategoryWhereUniqueInput
+    create: XOR<PurchasingSubCategoryCreateWithoutProductsInput, PurchasingSubCategoryUncheckedCreateWithoutProductsInput>
+  }
+
+  export type PurchasingStockCreateWithoutProductInput = {
+    branch: string
+    onHand?: number
+    reserved?: number
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingStockUncheckedCreateWithoutProductInput = {
+    id?: number
+    branch: string
+    onHand?: number
+    reserved?: number
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingStockCreateOrConnectWithoutProductInput = {
+    where: PurchasingStockWhereUniqueInput
+    create: XOR<PurchasingStockCreateWithoutProductInput, PurchasingStockUncheckedCreateWithoutProductInput>
+  }
+
+  export type PurchasingStockCreateManyProductInputEnvelope = {
+    data: PurchasingStockCreateManyProductInput | PurchasingStockCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PurchasingDeliveryItemCreateWithoutProductInput = {
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+    delivery: PurchasingDeliveryCreateNestedOneWithoutItemsInput
+  }
+
+  export type PurchasingDeliveryItemUncheckedCreateWithoutProductInput = {
+    id?: number
+    deliveryId: number
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+  }
+
+  export type PurchasingDeliveryItemCreateOrConnectWithoutProductInput = {
+    where: PurchasingDeliveryItemWhereUniqueInput
+    create: XOR<PurchasingDeliveryItemCreateWithoutProductInput, PurchasingDeliveryItemUncheckedCreateWithoutProductInput>
+  }
+
+  export type PurchasingDeliveryItemCreateManyProductInputEnvelope = {
+    data: PurchasingDeliveryItemCreateManyProductInput | PurchasingDeliveryItemCreateManyProductInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PurchasingCategoryUpsertWithoutProductsInput = {
+    update: XOR<PurchasingCategoryUpdateWithoutProductsInput, PurchasingCategoryUncheckedUpdateWithoutProductsInput>
+    create: XOR<PurchasingCategoryCreateWithoutProductsInput, PurchasingCategoryUncheckedCreateWithoutProductsInput>
+    where?: PurchasingCategoryWhereInput
+  }
+
+  export type PurchasingCategoryUpdateToOneWithWhereWithoutProductsInput = {
+    where?: PurchasingCategoryWhereInput
+    data: XOR<PurchasingCategoryUpdateWithoutProductsInput, PurchasingCategoryUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type PurchasingCategoryUpdateWithoutProductsInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    subCategories?: PurchasingSubCategoryUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type PurchasingCategoryUncheckedUpdateWithoutProductsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    categoryNumber?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    subCategories?: PurchasingSubCategoryUncheckedUpdateManyWithoutCategoryNestedInput
+  }
+
+  export type PurchasingSubCategoryUpsertWithoutProductsInput = {
+    update: XOR<PurchasingSubCategoryUpdateWithoutProductsInput, PurchasingSubCategoryUncheckedUpdateWithoutProductsInput>
+    create: XOR<PurchasingSubCategoryCreateWithoutProductsInput, PurchasingSubCategoryUncheckedCreateWithoutProductsInput>
+    where?: PurchasingSubCategoryWhereInput
+  }
+
+  export type PurchasingSubCategoryUpdateToOneWithWhereWithoutProductsInput = {
+    where?: PurchasingSubCategoryWhereInput
+    data: XOR<PurchasingSubCategoryUpdateWithoutProductsInput, PurchasingSubCategoryUncheckedUpdateWithoutProductsInput>
+  }
+
+  export type PurchasingSubCategoryUpdateWithoutProductsInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: PurchasingCategoryUpdateOneRequiredWithoutSubCategoriesNestedInput
+  }
+
+  export type PurchasingSubCategoryUncheckedUpdateWithoutProductsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    categoryId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingStockUpsertWithWhereUniqueWithoutProductInput = {
+    where: PurchasingStockWhereUniqueInput
+    update: XOR<PurchasingStockUpdateWithoutProductInput, PurchasingStockUncheckedUpdateWithoutProductInput>
+    create: XOR<PurchasingStockCreateWithoutProductInput, PurchasingStockUncheckedCreateWithoutProductInput>
+  }
+
+  export type PurchasingStockUpdateWithWhereUniqueWithoutProductInput = {
+    where: PurchasingStockWhereUniqueInput
+    data: XOR<PurchasingStockUpdateWithoutProductInput, PurchasingStockUncheckedUpdateWithoutProductInput>
+  }
+
+  export type PurchasingStockUpdateManyWithWhereWithoutProductInput = {
+    where: PurchasingStockScalarWhereInput
+    data: XOR<PurchasingStockUpdateManyMutationInput, PurchasingStockUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type PurchasingStockScalarWhereInput = {
+    AND?: PurchasingStockScalarWhereInput | PurchasingStockScalarWhereInput[]
+    OR?: PurchasingStockScalarWhereInput[]
+    NOT?: PurchasingStockScalarWhereInput | PurchasingStockScalarWhereInput[]
+    id?: IntFilter<"PurchasingStock"> | number
+    productId?: IntFilter<"PurchasingStock"> | number
+    branch?: StringFilter<"PurchasingStock"> | string
+    onHand?: IntFilter<"PurchasingStock"> | number
+    reserved?: IntFilter<"PurchasingStock"> | number
+    updatedAt?: DateTimeFilter<"PurchasingStock"> | Date | string
+  }
+
+  export type PurchasingDeliveryItemUpsertWithWhereUniqueWithoutProductInput = {
+    where: PurchasingDeliveryItemWhereUniqueInput
+    update: XOR<PurchasingDeliveryItemUpdateWithoutProductInput, PurchasingDeliveryItemUncheckedUpdateWithoutProductInput>
+    create: XOR<PurchasingDeliveryItemCreateWithoutProductInput, PurchasingDeliveryItemUncheckedCreateWithoutProductInput>
+  }
+
+  export type PurchasingDeliveryItemUpdateWithWhereUniqueWithoutProductInput = {
+    where: PurchasingDeliveryItemWhereUniqueInput
+    data: XOR<PurchasingDeliveryItemUpdateWithoutProductInput, PurchasingDeliveryItemUncheckedUpdateWithoutProductInput>
+  }
+
+  export type PurchasingDeliveryItemUpdateManyWithWhereWithoutProductInput = {
+    where: PurchasingDeliveryItemScalarWhereInput
+    data: XOR<PurchasingDeliveryItemUpdateManyMutationInput, PurchasingDeliveryItemUncheckedUpdateManyWithoutProductInput>
+  }
+
+  export type PurchasingDeliveryItemScalarWhereInput = {
+    AND?: PurchasingDeliveryItemScalarWhereInput | PurchasingDeliveryItemScalarWhereInput[]
+    OR?: PurchasingDeliveryItemScalarWhereInput[]
+    NOT?: PurchasingDeliveryItemScalarWhereInput | PurchasingDeliveryItemScalarWhereInput[]
+    id?: IntFilter<"PurchasingDeliveryItem"> | number
+    deliveryId?: IntFilter<"PurchasingDeliveryItem"> | number
+    productId?: IntFilter<"PurchasingDeliveryItem"> | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFilter<"PurchasingDeliveryItem"> | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFilter<"PurchasingDeliveryItem"> | string
+    quantity?: IntFilter<"PurchasingDeliveryItem"> | number
+  }
+
+  export type PurchasingProductCreateWithoutStocksInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: PurchasingCategoryCreateNestedOneWithoutProductsInput
+    subCategory: PurchasingSubCategoryCreateNestedOneWithoutProductsInput
+    deliveryItems?: PurchasingDeliveryItemCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductUncheckedCreateWithoutStocksInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    categoryId: number
+    subCategoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    deliveryItems?: PurchasingDeliveryItemUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductCreateOrConnectWithoutStocksInput = {
+    where: PurchasingProductWhereUniqueInput
+    create: XOR<PurchasingProductCreateWithoutStocksInput, PurchasingProductUncheckedCreateWithoutStocksInput>
+  }
+
+  export type PurchasingProductUpsertWithoutStocksInput = {
+    update: XOR<PurchasingProductUpdateWithoutStocksInput, PurchasingProductUncheckedUpdateWithoutStocksInput>
+    create: XOR<PurchasingProductCreateWithoutStocksInput, PurchasingProductUncheckedCreateWithoutStocksInput>
+    where?: PurchasingProductWhereInput
+  }
+
+  export type PurchasingProductUpdateToOneWithWhereWithoutStocksInput = {
+    where?: PurchasingProductWhereInput
+    data: XOR<PurchasingProductUpdateWithoutStocksInput, PurchasingProductUncheckedUpdateWithoutStocksInput>
+  }
+
+  export type PurchasingProductUpdateWithoutStocksInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: PurchasingCategoryUpdateOneRequiredWithoutProductsNestedInput
+    subCategory?: PurchasingSubCategoryUpdateOneRequiredWithoutProductsNestedInput
+    deliveryItems?: PurchasingDeliveryItemUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductUncheckedUpdateWithoutStocksInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    categoryId?: IntFieldUpdateOperationsInput | number
+    subCategoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    deliveryItems?: PurchasingDeliveryItemUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type employeeCreateWithoutPurchasingDeliveryDefaultInput = {
+    status?: string | null
+    dateStarted?: Date | string | null
+    address?: string | null
+    age?: number | null
+    biometricNo?: string | null
+    branch?: string | null
+    position?: string | null
+    createdAt?: Date | string
+    dateOfBirth?: Date | string | null
+    email?: string | null
+    emergencyAddress?: string | null
+    emergencyName?: string | null
+    emergencyNumber?: string | null
+    emergencyRelation?: string | null
+    employeeCode: string
+    endDate?: Date | string | null
+    firstName: string
+    gender?: string | null
+    jobLevel?: string | null
+    lastName: string
+    maritalStatus?: string | null
+    middleName?: string | null
+    mobileNumber?: string | null
+    pagIbigNumber?: string | null
+    philHealth?: string | null
+    photoUrl?: string | null
+    remarks?: string | null
+    sssNumber?: string | null
+    tinNumber?: string | null
+    updatedAt?: Date | string
+    assignedBy?: string | null
+    assignedAt?: Date | string | null
+    requirementsBypassed?: boolean
+    employer?: employerCreateNestedOneWithoutEmployeesInput
+    supervisor?: employeeCreateNestedOneWithoutDirectReportsInput
+    directReports?: employeeCreateNestedManyWithoutSupervisorInput
+    attendanceRecords?: AttendanceCreateNestedManyWithoutEmployeeInput
+    attendancePunches?: AttendancePunchCreateNestedManyWithoutEmployeeInput
+    officeContacts?: OfficeContactCreateNestedManyWithoutEmployeeInput
+    requirements?: EmployeeRequirementCreateNestedManyWithoutEmployeeInput
+    requirementAttachments?: EmployeeRequirementAttachmentCreateNestedManyWithoutEmployeeInput
+    bdoAccountNumbers?: EmployeeBdoAccountNumberCreateNestedManyWithoutEmployeeInput
+    sssReportEntries?: SssReportEntryCreateNestedManyWithoutEmployeeInput
+    sssLoans?: SssLoanCreateNestedManyWithoutEmployeeInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordCreateNestedManyWithoutEmployeeInput
+    pagibigReportEntries?: PagibigReportEntryCreateNestedManyWithoutEmployeeInput
+    pagibigLoans?: PagibigLoanCreateNestedManyWithoutEmployeeInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployeeInput
+    philHealthReportEntries?: PhilHealthReportEntryCreateNestedManyWithoutEmployeeInput
+    loans?: LoanCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type employeeUncheckedCreateWithoutPurchasingDeliveryDefaultInput = {
+    id?: number
+    status?: string | null
+    dateStarted?: Date | string | null
+    employerId?: number | null
+    address?: string | null
+    age?: number | null
+    biometricNo?: string | null
+    branch?: string | null
+    position?: string | null
+    createdAt?: Date | string
+    dateOfBirth?: Date | string | null
+    email?: string | null
+    emergencyAddress?: string | null
+    emergencyName?: string | null
+    emergencyNumber?: string | null
+    emergencyRelation?: string | null
+    employeeCode: string
+    endDate?: Date | string | null
+    firstName: string
+    gender?: string | null
+    jobLevel?: string | null
+    lastName: string
+    maritalStatus?: string | null
+    middleName?: string | null
+    mobileNumber?: string | null
+    pagIbigNumber?: string | null
+    philHealth?: string | null
+    photoUrl?: string | null
+    remarks?: string | null
+    sssNumber?: string | null
+    tinNumber?: string | null
+    updatedAt?: Date | string
+    supervisorId?: number | null
+    assignedBy?: string | null
+    assignedAt?: Date | string | null
+    requirementsBypassed?: boolean
+    directReports?: employeeUncheckedCreateNestedManyWithoutSupervisorInput
+    attendanceRecords?: AttendanceUncheckedCreateNestedManyWithoutEmployeeInput
+    attendancePunches?: AttendancePunchUncheckedCreateNestedManyWithoutEmployeeInput
+    officeContacts?: OfficeContactUncheckedCreateNestedManyWithoutEmployeeInput
+    requirements?: EmployeeRequirementUncheckedCreateNestedManyWithoutEmployeeInput
+    requirementAttachments?: EmployeeRequirementAttachmentUncheckedCreateNestedManyWithoutEmployeeInput
+    bdoAccountNumbers?: EmployeeBdoAccountNumberUncheckedCreateNestedManyWithoutEmployeeInput
+    sssReportEntries?: SssReportEntryUncheckedCreateNestedManyWithoutEmployeeInput
+    sssLoans?: SssLoanUncheckedCreateNestedManyWithoutEmployeeInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUncheckedCreateNestedManyWithoutEmployeeInput
+    pagibigReportEntries?: PagibigReportEntryUncheckedCreateNestedManyWithoutEmployeeInput
+    pagibigLoans?: PagibigLoanUncheckedCreateNestedManyWithoutEmployeeInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployeeInput
+    philHealthReportEntries?: PhilHealthReportEntryUncheckedCreateNestedManyWithoutEmployeeInput
+    loans?: LoanUncheckedCreateNestedManyWithoutEmployeeInput
+  }
+
+  export type employeeCreateOrConnectWithoutPurchasingDeliveryDefaultInput = {
+    where: employeeWhereUniqueInput
+    create: XOR<employeeCreateWithoutPurchasingDeliveryDefaultInput, employeeUncheckedCreateWithoutPurchasingDeliveryDefaultInput>
+  }
+
+  export type employeeUpsertWithoutPurchasingDeliveryDefaultInput = {
+    update: XOR<employeeUpdateWithoutPurchasingDeliveryDefaultInput, employeeUncheckedUpdateWithoutPurchasingDeliveryDefaultInput>
+    create: XOR<employeeCreateWithoutPurchasingDeliveryDefaultInput, employeeUncheckedCreateWithoutPurchasingDeliveryDefaultInput>
+    where?: employeeWhereInput
+  }
+
+  export type employeeUpdateToOneWithWhereWithoutPurchasingDeliveryDefaultInput = {
+    where?: employeeWhereInput
+    data: XOR<employeeUpdateWithoutPurchasingDeliveryDefaultInput, employeeUncheckedUpdateWithoutPurchasingDeliveryDefaultInput>
+  }
+
+  export type employeeUpdateWithoutPurchasingDeliveryDefaultInput = {
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    dateStarted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    biometricNo?: NullableStringFieldUpdateOperationsInput | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyName?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    firstName?: StringFieldUpdateOperationsInput | string
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    jobLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: StringFieldUpdateOperationsInput | string
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    pagIbigNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    philHealth?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    sssNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    tinNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    assignedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
+    employer?: employerUpdateOneWithoutEmployeesNestedInput
+    supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
+    directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
+    attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
+    officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
+    requirements?: EmployeeRequirementUpdateManyWithoutEmployeeNestedInput
+    requirementAttachments?: EmployeeRequirementAttachmentUpdateManyWithoutEmployeeNestedInput
+    bdoAccountNumbers?: EmployeeBdoAccountNumberUpdateManyWithoutEmployeeNestedInput
+    sssReportEntries?: SssReportEntryUpdateManyWithoutEmployeeNestedInput
+    sssLoans?: SssLoanUpdateManyWithoutEmployeeNestedInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUpdateManyWithoutEmployeeNestedInput
+    pagibigReportEntries?: PagibigReportEntryUpdateManyWithoutEmployeeNestedInput
+    pagibigLoans?: PagibigLoanUpdateManyWithoutEmployeeNestedInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployeeNestedInput
+    philHealthReportEntries?: PhilHealthReportEntryUpdateManyWithoutEmployeeNestedInput
+    loans?: LoanUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type employeeUncheckedUpdateWithoutPurchasingDeliveryDefaultInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    status?: NullableStringFieldUpdateOperationsInput | string | null
+    dateStarted?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    address?: NullableStringFieldUpdateOperationsInput | string | null
+    age?: NullableIntFieldUpdateOperationsInput | number | null
+    biometricNo?: NullableStringFieldUpdateOperationsInput | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    position?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    dateOfBirth?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyName?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    emergencyRelation?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    endDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    firstName?: StringFieldUpdateOperationsInput | string
+    gender?: NullableStringFieldUpdateOperationsInput | string | null
+    jobLevel?: NullableStringFieldUpdateOperationsInput | string | null
+    lastName?: StringFieldUpdateOperationsInput | string
+    maritalStatus?: NullableStringFieldUpdateOperationsInput | string | null
+    middleName?: NullableStringFieldUpdateOperationsInput | string | null
+    mobileNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    pagIbigNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    philHealth?: NullableStringFieldUpdateOperationsInput | string | null
+    photoUrl?: NullableStringFieldUpdateOperationsInput | string | null
+    remarks?: NullableStringFieldUpdateOperationsInput | string | null
+    sssNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    tinNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    supervisorId?: NullableIntFieldUpdateOperationsInput | number | null
+    assignedBy?: NullableStringFieldUpdateOperationsInput | string | null
+    assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
+    directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
+    attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
+    officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
+    requirements?: EmployeeRequirementUncheckedUpdateManyWithoutEmployeeNestedInput
+    requirementAttachments?: EmployeeRequirementAttachmentUncheckedUpdateManyWithoutEmployeeNestedInput
+    bdoAccountNumbers?: EmployeeBdoAccountNumberUncheckedUpdateManyWithoutEmployeeNestedInput
+    sssReportEntries?: SssReportEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+    sssLoans?: SssLoanUncheckedUpdateManyWithoutEmployeeNestedInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUncheckedUpdateManyWithoutEmployeeNestedInput
+    pagibigReportEntries?: PagibigReportEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+    pagibigLoans?: PagibigLoanUncheckedUpdateManyWithoutEmployeeNestedInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployeeNestedInput
+    philHealthReportEntries?: PhilHealthReportEntryUncheckedUpdateManyWithoutEmployeeNestedInput
+    loans?: LoanUncheckedUpdateManyWithoutEmployeeNestedInput
+  }
+
+  export type PurchasingDeliveryItemCreateWithoutDeliveryInput = {
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+    product: PurchasingProductCreateNestedOneWithoutDeliveryItemsInput
+  }
+
+  export type PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput = {
+    id?: number
+    productId: number
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+  }
+
+  export type PurchasingDeliveryItemCreateOrConnectWithoutDeliveryInput = {
+    where: PurchasingDeliveryItemWhereUniqueInput
+    create: XOR<PurchasingDeliveryItemCreateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput>
+  }
+
+  export type PurchasingDeliveryItemCreateManyDeliveryInputEnvelope = {
+    data: PurchasingDeliveryItemCreateManyDeliveryInput | PurchasingDeliveryItemCreateManyDeliveryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PurchasingDeliveryItemUpsertWithWhereUniqueWithoutDeliveryInput = {
+    where: PurchasingDeliveryItemWhereUniqueInput
+    update: XOR<PurchasingDeliveryItemUpdateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedUpdateWithoutDeliveryInput>
+    create: XOR<PurchasingDeliveryItemCreateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedCreateWithoutDeliveryInput>
+  }
+
+  export type PurchasingDeliveryItemUpdateWithWhereUniqueWithoutDeliveryInput = {
+    where: PurchasingDeliveryItemWhereUniqueInput
+    data: XOR<PurchasingDeliveryItemUpdateWithoutDeliveryInput, PurchasingDeliveryItemUncheckedUpdateWithoutDeliveryInput>
+  }
+
+  export type PurchasingDeliveryItemUpdateManyWithWhereWithoutDeliveryInput = {
+    where: PurchasingDeliveryItemScalarWhereInput
+    data: XOR<PurchasingDeliveryItemUpdateManyMutationInput, PurchasingDeliveryItemUncheckedUpdateManyWithoutDeliveryInput>
+  }
+
+  export type PurchasingDeliveryCreateWithoutItemsInput = {
+    deliveryNumber: string
+    destinationBranch: string
+    deliveryMethod: $Enums.PurchasingDeliveryMethod
+    courierDetails?: string | null
+    scheduledDate: Date | string
+    status?: $Enums.PurchasingDeliveryStatus
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryUncheckedCreateWithoutItemsInput = {
+    id?: number
+    deliveryNumber: string
+    destinationBranch: string
+    deliveryMethod: $Enums.PurchasingDeliveryMethod
+    courierDetails?: string | null
+    scheduledDate: Date | string
+    status?: $Enums.PurchasingDeliveryStatus
+    notes?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryCreateOrConnectWithoutItemsInput = {
+    where: PurchasingDeliveryWhereUniqueInput
+    create: XOR<PurchasingDeliveryCreateWithoutItemsInput, PurchasingDeliveryUncheckedCreateWithoutItemsInput>
+  }
+
+  export type PurchasingProductCreateWithoutDeliveryItemsInput = {
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    category: PurchasingCategoryCreateNestedOneWithoutProductsInput
+    subCategory: PurchasingSubCategoryCreateNestedOneWithoutProductsInput
+    stocks?: PurchasingStockCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductUncheckedCreateWithoutDeliveryItemsInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    categoryId: number
+    subCategoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    stocks?: PurchasingStockUncheckedCreateNestedManyWithoutProductInput
+  }
+
+  export type PurchasingProductCreateOrConnectWithoutDeliveryItemsInput = {
+    where: PurchasingProductWhereUniqueInput
+    create: XOR<PurchasingProductCreateWithoutDeliveryItemsInput, PurchasingProductUncheckedCreateWithoutDeliveryItemsInput>
+  }
+
+  export type PurchasingDeliveryUpsertWithoutItemsInput = {
+    update: XOR<PurchasingDeliveryUpdateWithoutItemsInput, PurchasingDeliveryUncheckedUpdateWithoutItemsInput>
+    create: XOR<PurchasingDeliveryCreateWithoutItemsInput, PurchasingDeliveryUncheckedCreateWithoutItemsInput>
+    where?: PurchasingDeliveryWhereInput
+  }
+
+  export type PurchasingDeliveryUpdateToOneWithWhereWithoutItemsInput = {
+    where?: PurchasingDeliveryWhereInput
+    data: XOR<PurchasingDeliveryUpdateWithoutItemsInput, PurchasingDeliveryUncheckedUpdateWithoutItemsInput>
+  }
+
+  export type PurchasingDeliveryUpdateWithoutItemsInput = {
+    deliveryNumber?: StringFieldUpdateOperationsInput | string
+    destinationBranch?: StringFieldUpdateOperationsInput | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFieldUpdateOperationsInput | $Enums.PurchasingDeliveryMethod
+    courierDetails?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPurchasingDeliveryStatusFieldUpdateOperationsInput | $Enums.PurchasingDeliveryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryUncheckedUpdateWithoutItemsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    deliveryNumber?: StringFieldUpdateOperationsInput | string
+    destinationBranch?: StringFieldUpdateOperationsInput | string
+    deliveryMethod?: EnumPurchasingDeliveryMethodFieldUpdateOperationsInput | $Enums.PurchasingDeliveryMethod
+    courierDetails?: NullableStringFieldUpdateOperationsInput | string | null
+    scheduledDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    status?: EnumPurchasingDeliveryStatusFieldUpdateOperationsInput | $Enums.PurchasingDeliveryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingProductUpsertWithoutDeliveryItemsInput = {
+    update: XOR<PurchasingProductUpdateWithoutDeliveryItemsInput, PurchasingProductUncheckedUpdateWithoutDeliveryItemsInput>
+    create: XOR<PurchasingProductCreateWithoutDeliveryItemsInput, PurchasingProductUncheckedCreateWithoutDeliveryItemsInput>
+    where?: PurchasingProductWhereInput
+  }
+
+  export type PurchasingProductUpdateToOneWithWhereWithoutDeliveryItemsInput = {
+    where?: PurchasingProductWhereInput
+    data: XOR<PurchasingProductUpdateWithoutDeliveryItemsInput, PurchasingProductUncheckedUpdateWithoutDeliveryItemsInput>
+  }
+
+  export type PurchasingProductUpdateWithoutDeliveryItemsInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: PurchasingCategoryUpdateOneRequiredWithoutProductsNestedInput
+    subCategory?: PurchasingSubCategoryUpdateOneRequiredWithoutProductsNestedInput
+    stocks?: PurchasingStockUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductUncheckedUpdateWithoutDeliveryItemsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    categoryId?: IntFieldUpdateOperationsInput | number
+    subCategoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stocks?: PurchasingStockUncheckedUpdateManyWithoutProductNestedInput
   }
 
   export type PostCreateManyAuthorInput = {
@@ -70604,6 +82945,7 @@ export namespace Prisma {
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     employer?: employerUpdateOneWithoutEmployeesNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -70657,6 +82999,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -71596,6 +83939,7 @@ export namespace Prisma {
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     supervisor?: employeeUpdateOneWithoutDirectReportsNestedInput
     directReports?: employeeUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUpdateManyWithoutEmployeeNestedInput
@@ -71649,6 +83993,7 @@ export namespace Prisma {
     assignedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     requirementsBypassed?: BoolFieldUpdateOperationsInput | boolean
     directReports?: employeeUncheckedUpdateManyWithoutSupervisorNestedInput
+    purchasingDeliveryDefault?: PurchasingDeliveryDefaultsUncheckedUpdateOneWithoutDefaultDriverNestedInput
     attendanceRecords?: AttendanceUncheckedUpdateManyWithoutEmployeeNestedInput
     attendancePunches?: AttendancePunchUncheckedUpdateManyWithoutEmployeeNestedInput
     officeContacts?: OfficeContactUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -72693,6 +85038,270 @@ export namespace Prisma {
     employerAddress?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
+  export type PurchasingSubCategoryCreateManyCategoryInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    name: string
+    code?: string | null
+    description?: string | null
+    active?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingProductCreateManyCategoryInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    subCategoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingSubCategoryUpdateWithoutCategoryInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: PurchasingProductUpdateManyWithoutSubCategoryNestedInput
+  }
+
+  export type PurchasingSubCategoryUncheckedUpdateWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    products?: PurchasingProductUncheckedUpdateManyWithoutSubCategoryNestedInput
+  }
+
+  export type PurchasingSubCategoryUncheckedUpdateManyWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    name?: StringFieldUpdateOperationsInput | string
+    code?: NullableStringFieldUpdateOperationsInput | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingProductUpdateWithoutCategoryInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    subCategory?: PurchasingSubCategoryUpdateOneRequiredWithoutProductsNestedInput
+    stocks?: PurchasingStockUpdateManyWithoutProductNestedInput
+    deliveryItems?: PurchasingDeliveryItemUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductUncheckedUpdateWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    subCategoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stocks?: PurchasingStockUncheckedUpdateManyWithoutProductNestedInput
+    deliveryItems?: PurchasingDeliveryItemUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductUncheckedUpdateManyWithoutCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    subCategoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingProductCreateManySubCategoryInput = {
+    id?: number
+    inventoryArea?: $Enums.PurchasingInventoryArea
+    sku: string
+    name: string
+    categoryId: number
+    unit?: string | null
+    catalogOnly?: boolean
+    reorderLevel?: number
+    unitCost?: Decimal | DecimalJsLike | number | string | null
+    branch?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingProductUpdateWithoutSubCategoryInput = {
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    category?: PurchasingCategoryUpdateOneRequiredWithoutProductsNestedInput
+    stocks?: PurchasingStockUpdateManyWithoutProductNestedInput
+    deliveryItems?: PurchasingDeliveryItemUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductUncheckedUpdateWithoutSubCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    categoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    stocks?: PurchasingStockUncheckedUpdateManyWithoutProductNestedInput
+    deliveryItems?: PurchasingDeliveryItemUncheckedUpdateManyWithoutProductNestedInput
+  }
+
+  export type PurchasingProductUncheckedUpdateManyWithoutSubCategoryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    inventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sku?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    categoryId?: IntFieldUpdateOperationsInput | number
+    unit?: NullableStringFieldUpdateOperationsInput | string | null
+    catalogOnly?: BoolFieldUpdateOperationsInput | boolean
+    reorderLevel?: IntFieldUpdateOperationsInput | number
+    unitCost?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingStockCreateManyProductInput = {
+    id?: number
+    branch: string
+    onHand?: number
+    reserved?: number
+    updatedAt?: Date | string
+  }
+
+  export type PurchasingDeliveryItemCreateManyProductInput = {
+    id?: number
+    deliveryId: number
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+  }
+
+  export type PurchasingStockUpdateWithoutProductInput = {
+    branch?: StringFieldUpdateOperationsInput | string
+    onHand?: IntFieldUpdateOperationsInput | number
+    reserved?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingStockUncheckedUpdateWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    branch?: StringFieldUpdateOperationsInput | string
+    onHand?: IntFieldUpdateOperationsInput | number
+    reserved?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingStockUncheckedUpdateManyWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    branch?: StringFieldUpdateOperationsInput | string
+    onHand?: IntFieldUpdateOperationsInput | number
+    reserved?: IntFieldUpdateOperationsInput | number
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PurchasingDeliveryItemUpdateWithoutProductInput = {
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    delivery?: PurchasingDeliveryUpdateOneRequiredWithoutItemsNestedInput
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    deliveryId?: IntFieldUpdateOperationsInput | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateManyWithoutProductInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    deliveryId?: IntFieldUpdateOperationsInput | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryItemCreateManyDeliveryInput = {
+    id?: number
+    productId: number
+    sourceInventoryArea?: $Enums.PurchasingInventoryArea
+    sourceBranch: string
+    quantity: number
+  }
+
+  export type PurchasingDeliveryItemUpdateWithoutDeliveryInput = {
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    product?: PurchasingProductUpdateOneRequiredWithoutDeliveryItemsNestedInput
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateWithoutDeliveryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PurchasingDeliveryItemUncheckedUpdateManyWithoutDeliveryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    productId?: IntFieldUpdateOperationsInput | number
+    sourceInventoryArea?: EnumPurchasingInventoryAreaFieldUpdateOperationsInput | $Enums.PurchasingInventoryArea
+    sourceBranch?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+  }
+
 
 
   /**
@@ -72762,6 +85371,22 @@ export namespace Prisma {
      * @deprecated Use LoanMonitorReportCountOutputTypeDefaultArgs instead
      */
     export type LoanMonitorReportCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LoanMonitorReportCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingCategoryCountOutputTypeDefaultArgs instead
+     */
+    export type PurchasingCategoryCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingCategoryCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingSubCategoryCountOutputTypeDefaultArgs instead
+     */
+    export type PurchasingSubCategoryCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingSubCategoryCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingProductCountOutputTypeDefaultArgs instead
+     */
+    export type PurchasingProductCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingProductCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingDeliveryCountOutputTypeDefaultArgs instead
+     */
+    export type PurchasingDeliveryCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingDeliveryCountOutputTypeDefaultArgs<ExtArgs>
     /**
      * @deprecated Use UserDefaultArgs instead
      */
@@ -72906,6 +85531,38 @@ export namespace Prisma {
      * @deprecated Use OfficeContactDefaultArgs instead
      */
     export type OfficeContactArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = OfficeContactDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingCategoryDefaultArgs instead
+     */
+    export type PurchasingCategoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingCategoryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingSubCategoryDefaultArgs instead
+     */
+    export type PurchasingSubCategoryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingSubCategoryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingProductDefaultArgs instead
+     */
+    export type PurchasingProductArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingProductDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingStockDefaultArgs instead
+     */
+    export type PurchasingStockArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingStockDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingDeliveryDefaultsDefaultArgs instead
+     */
+    export type PurchasingDeliveryDefaultsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingDeliveryDefaultsDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingDeliveryNumberCounterDefaultArgs instead
+     */
+    export type PurchasingDeliveryNumberCounterArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingDeliveryNumberCounterDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingDeliveryDefaultArgs instead
+     */
+    export type PurchasingDeliveryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingDeliveryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use PurchasingDeliveryItemDefaultArgs instead
+     */
+    export type PurchasingDeliveryItemArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingDeliveryItemDefaultArgs<ExtArgs>
 
   /**
    * Batch Payload for updateMany & deleteMany & createMany

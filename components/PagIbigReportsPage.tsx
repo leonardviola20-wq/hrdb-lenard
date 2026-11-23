@@ -23,6 +23,7 @@ import { useDeleteReport } from "@/components/pagibig-reports/page/useDeleteRepo
 import { useReportDetailDrillThrough } from "@/components/pagibig-reports/page/useReportDetailDrillThrough";
 import { useSaveAccount } from "@/components/pagibig-reports/page/useSaveAccount";
 import type { ReportDraft } from '@/components/pagibig-reports/shared/types';
+import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
 
 export default function PagIbigReportsPage() {
   return <Suspense fallback={<main className="flex-1 bg-slate-50 p-4 sm:p-6" />}><PagIbigReportsContent /></Suspense>;
@@ -50,6 +51,7 @@ function PagIbigReportsContent() {
     requestRefresh,
   } = usePagibigReportData({ accountYear, paymentsView, selectedEmployerId });
   const [notice, setNotice] = useState("");
+  useAutoDismissNotice(notice, () => setNotice(""));
   const [search, setSearch] = useState("");
   const [memberPage, setMemberPage] = useState(1);
   const [memberStatusFilter, setMemberStatusFilter] = useState<"ALL" | "ACTIVE" | "INACTIVE">("ACTIVE");
@@ -102,13 +104,12 @@ function PagIbigReportsContent() {
   useDismissableMenu(draftsMenuRef, draftsOpen, () => setDraftsOpen(false));
 
   useEffect(() => {
-    if (!notice && !error) return;
+    if (!error) return;
     const timer = window.setTimeout(() => {
-      setNotice("");
       setError("");
     }, 2000);
     return () => window.clearTimeout(timer);
-  }, [notice, error]);
+  }, [error, setError]);
 
   useEffect(() => {
     if (!paymentsView || !selectedEmployerId) return;

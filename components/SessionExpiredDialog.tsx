@@ -34,7 +34,7 @@ export default function SessionExpiredDialog() {
               You have been logged out
             </h2>
             <p className="mt-2 text-sm leading-6 text-slate-700">
-              Your one-hour sign-in session has expired. Please sign in again to continue.
+              Your session has expired or is no longer valid. Please sign in again to continue.
             </p>
           </div>
           <button

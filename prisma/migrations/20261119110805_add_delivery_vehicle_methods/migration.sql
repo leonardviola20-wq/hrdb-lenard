@@ -1,0 +1,3 @@
+ALTER TYPE "PurchasingDeliveryMethod" ADD VALUE 'IN_HOUSE_DRIVER_VAN';
+ALTER TYPE "PurchasingDeliveryMethod" ADD VALUE 'IN_HOUSE_DRIVER_MOTORCYCLE';
+ALTER TYPE "PurchasingDeliveryMethod" ADD VALUE 'IN_HOUSE_DRIVER_CAR';

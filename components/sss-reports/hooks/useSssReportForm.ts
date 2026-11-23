@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { getSssContributionBracketForYear } from "@/lib/sssContributionTable";
+import { getPreviousCalendarMonth } from "@/lib/previousCalendarMonth";
 import { employeeName, loanReportEntryAmount, monthNames } from "../shared/format";
 import type {
   DraftEntry, DraftFormState, Employee, PaymentKind, Report, SssLoan,
@@ -12,6 +13,7 @@ type UseSssReportFormArgs = {
   selectedEmployerId: string;
   currentMonth: number;
   currentYear: number;
+  defaultToPreviousMonth?: boolean;
   reports: Report[];
   employers: EmployerRef[];
   setError: (message: string) => void;
@@ -20,9 +22,16 @@ type UseSssReportFormArgs = {
 
 export type EmployerRef = { id: number; name: string; shortAddress: string | null; longAddress: string | null; sss: string | null; employees: Employee[] };
 
+function contributionPeriodKey(employerId: number | string, year: number | string, month: number | string) {
+  return `${employerId}:${year}:${month}`;
+}
+
 /** Report create/edit form: draft fields, entries, employee/loan picker state and entry mutations. */
 export function useSssReportForm(args: UseSssReportFormArgs) {
-  const { kind, selectedEmployerId, currentMonth, currentYear, reports, employers, setError, setNotice } = args;
+  const { kind, selectedEmployerId, currentMonth, currentYear, defaultToPreviousMonth = false, reports, employers, setError, setNotice } = args;
+  const defaultPeriod = defaultToPreviousMonth
+    ? getPreviousCalendarMonth(currentMonth, currentYear)
+    : { month: currentMonth, year: currentYear };
   const [createOpen, setCreateOpen] = useState(false);
   const [editReport, setEditReport] = useState<Report | null>(null);
   const [preview, setPreview] = useState(false);
@@ -38,8 +47,8 @@ export function useSssReportForm(args: UseSssReportFormArgs) {
   const [loadingPreviousEntries, setLoadingPreviousEntries] = useState(false);
   const [pendingEmployee, setPendingEmployee] = useState<Employee | null>(null);
   const [rangePickerTarget, setRangePickerTarget] = useState<"new" | number | null>(null);
-  const [draft, setDraft] = useState<DraftFormState>({
-    employerId: selectedEmployerId, prn: "", month: String(currentMonth), year: String(currentYear), amountDue: "",
+  const [draft, setDraftState] = useState<DraftFormState>({
+    employerId: selectedEmployerId, prn: "", month: String(defaultPeriod.month), year: String(defaultPeriod.year), amountDue: "",
   });
   const [entries, setEntries] = useState<DraftEntry[]>([]);
 
@@ -88,6 +97,29 @@ export function useSssReportForm(args: UseSssReportFormArgs) {
       .map((report) => report.applicableMonth));
   }, [draft.employerId, draft.year, kind, reports]);
 
+  const existingContributionReportPeriods = useMemo(
+    () => new Set(reports
+      .filter((report) => report.kind === "CONTRIBUTION")
+      .map((report) => contributionPeriodKey(report.employerId, report.applicableYear, report.applicableMonth))),
+    [reports],
+  );
+  const existingContributionReportMonths = useMemo(() => {
+    if (kind !== "CONTRIBUTION" || !draft.employerId) return new Set<number>();
+    return new Set(reports
+      .filter((report) => report.kind === "CONTRIBUTION"
+        && report.employerId === Number(draft.employerId)
+        && report.applicableYear === Number(draft.year))
+      .map((report) => report.applicableMonth));
+  }, [draft.employerId, draft.year, kind, reports]);
+
+  const setDraft = setDraftState;
+  const visibleDraft = useMemo(() => {
+    if (kind !== "CONTRIBUTION" || editReport || !draft.month || !draft.year) return draft;
+    return existingContributionReportPeriods.has(contributionPeriodKey(draft.employerId, draft.year, draft.month))
+      ? { ...draft, month: "" }
+      : draft;
+  }, [draft, editReport, existingContributionReportPeriods, kind]);
+
   const employeeTotal = useCallback((entry: DraftEntry, year: number) => {
     if (kind === "LOAN") return Math.round((Number(entry.loanAmount) || 0) * 100) / 100;
     return getSssContributionBracketForYear(year, Number(entry.monthlySalaryCredit))?.total ?? 0;
@@ -104,7 +136,7 @@ export function useSssReportForm(args: UseSssReportFormArgs) {
 
   const resetReportDraft = () => {
     setEditReport(null);
-    setDraft({ employerId: selectedEmployerId, prn: "", month: String(currentMonth), year: String(currentYear), amountDue: "" });
+    setDraftState({ employerId: selectedEmployerId, prn: "", month: String(defaultPeriod.month), year: String(defaultPeriod.year), amountDue: "" });
     setEntries([]);
     setPendingEmployee(null);
     setPreview(false);
@@ -357,7 +389,7 @@ export function useSssReportForm(args: UseSssReportFormArgs) {
 
   const openReportEdit = (report: Report) => {
     setEditReport(report);
-    setDraft({
+    setDraftState({
       employerId: String(report.employerId),
       prn: report.prn,
       month: String(report.applicableMonth),
@@ -388,9 +420,9 @@ export function useSssReportForm(args: UseSssReportFormArgs) {
     loanEntrySearch, setLoanEntrySearch, selectedMsc, setSelectedMsc,
     employeeSssSearch, setEmployeeSssSearch, contributionEmployees, setContributionEmployees,
     loadingEmployerEmployees, loadingPreviousEntries, pendingEmployee, setPendingEmployee,
-    rangePickerTarget, setRangePickerTarget, draft, setDraft, entries, setEntries,
+    rangePickerTarget, setRangePickerTarget,     draft: visibleDraft, rawDraft: draft, setDraft, entries, setEntries,
     selectedEmployer, chosenEmployeeIds, filteredContributionEmployees, availableLoanEntries,
-    existingLoanReportMonths, employeeTotal, calculatedTotal, amountDue,
+    existingLoanReportMonths, existingContributionReportMonths, employeeTotal, calculatedTotal, amountDue,
     hasLegacyLoanEntries, hasUnconfiguredEntries, isTally,
     selectedContributionEmployee, compensationEmployeeName, pickerEmployees,
     resetReportDraft, openCreate, addSelectedEmployee, selectEmployeeForContribution,

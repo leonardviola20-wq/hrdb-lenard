@@ -4,6 +4,7 @@ import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { ArrowPathIcon, EyeIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import BackButton from "@/components/BackButton";
 import PageHeader from "@/components/PageHeader";
+import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
 
 type Contact = {
   id: number;
@@ -48,6 +49,7 @@ export default function ContactsPage() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState("");
+  useAutoDismissNotice(notice, () => setNotice(""));
   const [loading, setLoading] = useState(true);
   const [addOpen, setAddOpen] = useState(false);
   const [adding, setAdding] = useState(false);

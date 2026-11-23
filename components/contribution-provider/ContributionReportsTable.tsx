@@ -2,6 +2,7 @@
 
 import type { ContributionProvider, ContributionReport } from "./types";
 import ScrollableListTable from "@/components/ScrollableListTable";
+import SssContributionReportsTable from "./SssContributionReportsTable";
 
 const months = [
   "January", "February", "March", "April", "May", "June",
@@ -20,15 +21,32 @@ function date(value: string | null | undefined) {
 }
 
 export default function ContributionReportsTable({
-  provider, reports, onViewReport, compactMobile = false,
+  provider, reports, onViewReport, compactMobile = false, canEditPayments = false,
+  onPayment, onEditReport, onDeleteReport,
 }: {
   provider: ContributionProvider;
   reports: ContributionReport[];
   onViewReport: (report: ContributionReport) => void;
   compactMobile?: boolean;
+  canEditPayments?: boolean;
+  onPayment?: (report: ContributionReport) => void;
+  onEditReport?: (report: ContributionReport) => void;
+  onDeleteReport?: (report: ContributionReport) => void;
 }) {
+  if (provider === "sss") {
+    return <SssContributionReportsTable
+      reports={[...reports].sort((a, b) => b.applicableYear - a.applicableYear || b.applicableMonth - a.applicableMonth)}
+      compactMobile={compactMobile}
+      canEditPayments={canEditPayments}
+      onViewReport={onViewReport}
+      onPayment={onPayment ?? onViewReport}
+      onEditReport={onEditReport ?? onViewReport}
+      onDeleteReport={onDeleteReport ?? onViewReport}
+    />;
+  }
+
   const hiddenOnMobile = compactMobile ? "hidden sm:table-cell" : "";
-  const identifierHeading = provider === "sss" ? "PRN Number" : provider === "pagibig" ? "PIN" : "SPA Number";
+  const identifierHeading = provider === "pagibig" ? "PIN" : "SPA Number";
   const rowCells = (report: ContributionReport) => {
     const period = `${months[report.applicableMonth - 1]} ${report.applicableYear}`;
     const paid = provider === "philhealth" ? Boolean(report.payment) : Boolean(report.payDate);
@@ -59,7 +77,7 @@ export default function ContributionReportsTable({
           </button>
         </>
       ) : period,
-      provider === "sss" ? report.prn || "—" : provider === "pagibig" ? report.pin || "—" : report.payment?.spa || "—",
+      provider === "pagibig" ? report.pin || "—" : report.payment?.spa || "—",
       report.entries.length,
       money(report.amountDue),
       paid ? "Paid" : "Unpaid",

@@ -254,15 +254,15 @@ export async function POST(request: NextRequest) {
     const reportsDb = kind === "LOAN" ? getSssLoanReportsPrisma() : getSssContributionsPrisma();
     const reportId = await nextSssReportId();
     const report = await reportsDb.$transaction(async (transaction) => {
-      if (kind === "LOAN") {
-        const reportPeriodKey = `sss-loan-report:${employerId}:${year}:${month}`;
-        await transaction.$queryRaw`WITH report_period_lock AS MATERIALIZED (SELECT pg_advisory_xact_lock(hashtext(${reportPeriodKey})::bigint)) SELECT TRUE FROM report_period_lock`;
-        const duplicate = await transaction.sssReport.findFirst({
-          where: { kind: "LOAN", employerId, applicableMonth: month, applicableYear: year },
-          select: { id: true },
-        });
-        if (duplicate) throw new Error("SSS_LOAN_REPORT_DUPLICATE");
-      }
+      const reportPeriodKey = kind === "LOAN"
+        ? `sss-loan-report:${employerId}:${year}:${month}`
+        : `sss-contribution-report:${employerId}:${year}:${month}`;
+      await transaction.$queryRaw`WITH report_period_lock AS MATERIALIZED (SELECT pg_advisory_xact_lock(hashtext(${reportPeriodKey})::bigint)) SELECT TRUE FROM report_period_lock`;
+      const duplicate = await transaction.sssReport.findFirst({
+        where: { kind, employerId, applicableMonth: month, applicableYear: year },
+        select: { id: true },
+      });
+      if (duplicate) throw new Error(kind === "LOAN" ? "SSS_LOAN_REPORT_DUPLICATE" : "SSS_CONTRIBUTION_REPORT_DUPLICATE");
       const saved = await transaction.sssReport.create({
         data: {
           id: reportId,
@@ -297,6 +297,9 @@ export async function POST(request: NextRequest) {
     }
     if (error instanceof Error && error.message === "SSS_LOAN_REPORT_DUPLICATE") {
       return NextResponse.json({ error: "A Loan report already exists for this employer and applicable month. Edit the existing report instead." }, { status: 409 });
+    }
+    if (error instanceof Error && error.message === "SSS_CONTRIBUTION_REPORT_DUPLICATE") {
+      return NextResponse.json({ error: "A Contribution report already exists for this employer and applicable month. Edit the existing report instead." }, { status: 409 });
     }
     if (error instanceof Error && (error.message.includes("valid SSS compensation") || error.message.includes("loan entry") || error.message.includes("Loan amount due"))) {
       return NextResponse.json({ error: error.message }, { status: 400 });

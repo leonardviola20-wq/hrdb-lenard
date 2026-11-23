@@ -13,10 +13,12 @@ export function ReportsToolbar(props: {
   refreshingRecords: boolean;
   onResetFilters: () => void;
   onCreate: () => void;
+  createLabel?: string;
+  className?: string;
 }) {
   return (
-    <div className="benefit-report-toolbar border-b border-slate-200 px-4 py-3 sm:px-5">
-      <button type="button" onClick={props.onCreate} className="benefit-report-primary"><PlusIcon className="h-4 w-4" /> Add</button>
+    <div className={`benefit-report-toolbar border-b border-slate-200 px-4 py-3 sm:px-5 ${props.className ?? ""}`}>
+      <button type="button" onClick={props.onCreate} className="benefit-report-primary"><PlusIcon className="h-4 w-4" /> {props.createLabel ?? "Add"}</button>
       <div className="min-w-[180px] flex-1 basis-[260px]">
         <label htmlFor="sss-search" className="sr-only">Search PRN or employer</label>
         <input id="sss-search" value={props.search} onChange={(event) => props.setSearch(event.target.value)} placeholder="Search PRN or employer..." className={inputClass} />

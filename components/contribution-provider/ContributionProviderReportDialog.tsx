@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 import { PrinterIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import type { ContributionEntry, ContributionProvider, ContributionReport } from "./types";
 import ScrollableListTable from "@/components/ScrollableListTable";
@@ -61,10 +62,12 @@ export default function ContributionProviderReportDialog({
   provider,
   report,
   onClose,
+  sssContributionEmployerId,
 }: {
   provider: Provider;
   report: ContributionReport;
   onClose: () => void;
+  sssContributionEmployerId?: string;
 }) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -126,6 +129,26 @@ export default function ContributionProviderReportDialog({
         aria-labelledby="contribution-report-dialog-title"
         className={`flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl ${isSss ? "sss-contribution-report-print-dialog" : ""}`}
       >
+        {isSss && sssContributionEmployerId && (
+          <nav aria-label="Breadcrumb" className="print:hidden flex shrink-0 items-center gap-2 px-4 pt-3 text-sm text-slate-600 sm:px-5">
+            <Link
+              href={`/reports/contributions?provider=sss&employerId=${encodeURIComponent(sssContributionEmployerId)}`}
+              className="font-medium text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              Contribution
+            </Link>
+            <span aria-hidden="true">/</span>
+            <Link
+              href={`/reports/contributions/all?provider=sss&employerId=${encodeURIComponent(sssContributionEmployerId)}`}
+              onClick={onClose}
+              className="font-medium text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              SSS
+            </Link>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page" className="font-medium text-slate-900">View</span>
+          </nav>
+        )}
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-5">
           <div className="min-w-0">
             <h2 id="contribution-report-dialog-title" className="text-lg font-bold text-slate-900">{title}</h2>

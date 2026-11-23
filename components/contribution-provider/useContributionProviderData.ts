@@ -32,9 +32,11 @@ export function useContributionProviderData(
   const [employerError, setEmployerError] = useState("");
   const [selectedEmployerId, setSelectedEmployerId] = useState(initialEmployerId);
   const [reports, setReports] = useState<ContributionReport[]>([]);
+  const [canEditPayments, setCanEditPayments] = useState(false);
   const [employerDetails, setEmployerDetails] = useState<ContributionEmployerDetails | null>(null);
   const [reportsEmployerId, setReportsEmployerId] = useState("");
   const [reportError, setReportError] = useState("");
+  const [reportsRefreshToken, setReportsRefreshToken] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -64,6 +66,19 @@ export function useContributionProviderData(
   }, [initialEmployerId, provider]);
 
   useEffect(() => {
+    if (provider !== "sss") return;
+
+    const refreshReports = () => {
+      setReportError("");
+      setReportsEmployerId("");
+      setReportsRefreshToken((current) => current + 1);
+    };
+
+    window.addEventListener("hrdb-sss-records-updated", refreshReports);
+    return () => window.removeEventListener("hrdb-sss-records-updated", refreshReports);
+  }, [provider]);
+
+  useEffect(() => {
     if (!selectedEmployerId) return;
     const controller = new AbortController();
     const endpoint = provider === "sss"
@@ -78,18 +93,20 @@ export function useContributionProviderData(
           reports?: ContributionReport[];
           error?: string;
           employer?: unknown;
+          canEditPayments?: boolean;
         };
         if (!response.ok) throw new Error(data.error || `Unable to load ${provider} contributions`);
         if (!Array.isArray(data.reports)) throw new Error(`${provider} contribution response is invalid`);
-        return { reports: data.reports, employer: data.employer };
+        return { reports: data.reports, employer: data.employer, canEditPayments: data.canEditPayments === true };
       })
-      .then(({ reports: loadedReports, employer: loadedEmployerDetails }) => {
+      .then(({ reports: loadedReports, employer: loadedEmployerDetails, canEditPayments: canEdit }) => {
         if (controller.signal.aborted) return;
         const normalizedEmployer = normalizeEmployerDetails(provider, loadedEmployerDetails);
         if (!normalizedEmployer || String(normalizedEmployer.id) !== selectedEmployerId) {
           throw new Error("Employer details response is invalid");
         }
         setEmployerDetails(normalizedEmployer);
+        setCanEditPayments(provider === "sss" && canEdit);
         setReports(loadedReports
           .filter((report) => provider !== "pagibig" || report.kind === "CONTRIBUTION")
           .map((report) => provider === "sss" ? {
@@ -120,12 +137,13 @@ export function useContributionProviderData(
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setEmployerDetails(null);
+        setCanEditPayments(false);
         setReports([]);
         setReportsEmployerId(selectedEmployerId);
         setReportError(error instanceof Error ? error.message : `Unable to load ${provider} contributions`);
       });
     return () => controller.abort();
-  }, [provider, selectedEmployerId]);
+  }, [provider, reportsRefreshToken, selectedEmployerId]);
 
   const contributionReports = useMemo(
     () => reports.filter((report) => provider !== "pagibig" || report.kind === "CONTRIBUTION"),
@@ -136,6 +154,7 @@ export function useContributionProviderData(
   const changeEmployer = (employerId: string) => {
     setSelectedEmployerId(employerId);
     setEmployerDetails(null);
+    setCanEditPayments(false);
     setReportsEmployerId("");
     setReportError("");
     onEmployerChange?.(employerId);
@@ -147,6 +166,7 @@ export function useContributionProviderData(
     employerError,
     selectedEmployerId,
     employerDetails,
+    canEditPayments,
     contributionReports,
     reportError,
     reportLoading,
