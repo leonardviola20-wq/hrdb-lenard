@@ -16,91 +16,26 @@ import {
   PlusIcon,
 } from "@heroicons/react/24/outline";
 import { RECURRENCE_OPTIONS, type TaskRecurrence } from "@/lib/taskRecurrence";
+import {
+  dateInputValue,
+  describeRecurrence,
+  emptyTaskForm,
+  type Task,
+  type TaskForm,
+  type TaskPrerequisite,
+  type TaskReschedule,
+} from "@/lib/tasksRecurrence";
 import PageHeader from "@/components/ui/PageHeader";
-
-type Task = {
-  id: number;
-  title: string;
-  description: string | null;
-  status: "PENDING" | "IN_PROGRESS" | "COMPLETED";
-  priority: "LOW" | "MEDIUM" | "HIGH";
-  category: string | null;
-  notes: string | null;
-  recurrence: TaskRecurrence;
-  recurrenceAnchor: string | null;
-  isFlagged: boolean;
-  dueDate: string | null;
-  createdAt: string;
-  rescheduleHistory: TaskReschedule[];
-  prerequisites: TaskPrerequisite[];
-};
-
-type TaskReschedule = {
-  id: number;
-  previousDueDate: string | null;
-  newDueDate: string | null;
-  reason: string;
-  createdAt: string;
-};
-
-type TaskPrerequisite = { id: number; title: string; isCompleted: boolean; createdAt: string };
-
-type TaskForm = {
-  title: string;
-  description: string;
-  priority: Task["priority"];
-  category: string;
-  notes: string;
-  recurrence: TaskRecurrence;
-  repeatDay: string;
-  repeatMonth: string;
-  isFlagged: boolean;
-  dueDate: string;
-};
-
-const emptyForm: TaskForm = {
-  title: "",
-  description: "",
-  priority: "MEDIUM",
-  category: "",
-  notes: "",
-  recurrence: "NONE",
-  repeatDay: "",
-  repeatMonth: "",
-  isFlagged: false,
-  dueDate: "",
-};
 
 const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100";
 
-function dateInputValue(date: Date) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return `${year}-${month}-${day}`;
-}
-
-function describeRecurrence(task: Task) {
-  const anchor = task.recurrenceAnchor ? new Date(task.recurrenceAnchor) : task.dueDate ? new Date(task.dueDate) : null;
-  if (task.recurrence === "NONE") return "Does not repeat";
-  if (task.recurrence === "DAILY") return "Daily";
-  if (task.recurrence === "WEEKLY") {
-    const weekday = anchor ? new Intl.DateTimeFormat("en-US", { weekday: "long", timeZone: "UTC" }).format(anchor) : "same weekday";
-    return `Weekly on ${weekday}`;
-  }
-  if (task.recurrence === "SEMI_MONTHLY") return "Semi-monthly on the 15th and last day";
-  if (task.recurrence === "MONTHLY") return `Monthly on day ${anchor?.getUTCDate() ?? "not set"}`;
-  const month = anchor ? new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" }).format(anchor) : "month not set";
-  return `Yearly on ${month} ${anchor?.getUTCDate() ?? ""}`.trim();
-}
-
 export default function TasksPage() {
   const [tasks, setTasks] = useState<Task[]>([]);
-  const [form, setForm] = useState<TaskForm>(emptyForm);
+  const [form, setForm] = useState<TaskForm>(emptyTaskForm);
   const [editing, setEditing] = useState<Task | null>(null);
   const [viewingTask, setViewingTask] = useState<Task | null>(null);
-  const [editingForm, setEditingForm] = useState<TaskForm>(emptyForm);
+  const [editingForm, setEditingForm] = useState<TaskForm>(emptyTaskForm);
   const [editRescheduleReason, setEditRescheduleReason] = useState("");
   const [postponingTask, setPostponingTask] = useState<Task | null>(null);
   const [postponeDate, setPostponeDate] = useState("");
@@ -205,7 +140,7 @@ export default function TasksPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Unable to create task");
       setTasks((current) => [{ ...data.task, rescheduleHistory: [], prerequisites: [] }, ...current]);
-      setForm(emptyForm);
+      setForm(emptyTaskForm);
       setShowCreateForm(false);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to create task");
@@ -733,7 +668,7 @@ export default function TasksPage() {
             <summary className="cursor-pointer text-sm font-semibold">Reschedule history ({viewingTask.rescheduleHistory.length})</summary>
             <ul className="mt-2 space-y-3">
               {viewingTask.rescheduleHistory.map((entry) => <li key={entry.id} className="border-t border-slate-100 pt-2 text-sm text-slate-600">
-                <p className="font-medium">{entry.previousDueDate ? new Date(entry.previousDueDate).toLocaleDateString() : "No due date"} → {entry.newDueDate ? new Date(entry.newDueDate).toLocaleDateString() : "No due date"}</p>
+                <p className="font-medium">{entry.previousDueDate ? new Date(entry.previousDueDate).toLocaleDateString() : "No due date"} â†’ {entry.newDueDate ? new Date(entry.newDueDate).toLocaleDateString() : "No due date"}</p>
                 <p className="mt-0.5 text-xs">{new Date(entry.createdAt).toLocaleString()}</p>
                 <p className="mt-1 whitespace-pre-wrap">{entry.reason}</p>
               </li>)}
@@ -743,7 +678,7 @@ export default function TasksPage() {
             <h3 className="text-sm font-semibold">Prerequisites</h3>
             <ul className="mt-2 space-y-2">
               {viewingTask.prerequisites.map((prerequisite) => <li key={prerequisite.id} className="flex items-start gap-2 text-sm">
-                <span aria-hidden="true" className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${prerequisite.isCompleted ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>{prerequisite.isCompleted ? "✓" : "•"}</span>
+                <span aria-hidden="true" className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] ${prerequisite.isCompleted ? "bg-emerald-100 text-emerald-700" : "bg-slate-100 text-slate-500"}`}>{prerequisite.isCompleted ? "âœ“" : "â€¢"}</span>
                 <span className={prerequisite.isCompleted ? "text-slate-500 line-through" : "text-slate-800"}>{prerequisite.title}</span>
               </li>)}
             </ul>
@@ -773,7 +708,7 @@ export default function TasksPage() {
                 <summary className="cursor-pointer pt-1 text-sm font-semibold text-slate-700">Reschedule history ({editing.rescheduleHistory.length})</summary>
                 <ul className="mt-2 space-y-2">
                   {editing.rescheduleHistory.map((entry) => <li key={entry.id} className="border-t border-slate-100 pt-2 text-xs text-slate-600">
-                    <p className="font-medium">{entry.previousDueDate ? new Date(entry.previousDueDate).toLocaleDateString() : "No due date"} → {entry.newDueDate ? new Date(entry.newDueDate).toLocaleDateString() : "No due date"} · {new Date(entry.createdAt).toLocaleString()}</p>
+                    <p className="font-medium">{entry.previousDueDate ? new Date(entry.previousDueDate).toLocaleDateString() : "No due date"} â†’ {entry.newDueDate ? new Date(entry.newDueDate).toLocaleDateString() : "No due date"} Â· {new Date(entry.createdAt).toLocaleString()}</p>
                     <p className="mt-1">{entry.reason}</p>
                   </li>)}
                 </ul>
@@ -835,7 +770,7 @@ export default function TasksPage() {
               </li>)}
             </ul>}
             {pendingPrerequisites.length > 0 && <ul className="space-y-1 border-t border-slate-100 pt-2">
-              {pendingPrerequisites.map((title, index) => <li key={`${title}-${index}`} className="text-sm text-slate-600">• {title} <span className="text-xs text-slate-400">(will be added)</span></li>)}
+              {pendingPrerequisites.map((title, index) => <li key={`${title}-${index}`} className="text-sm text-slate-600">â€¢ {title} <span className="text-xs text-slate-400">(will be added)</span></li>)}
             </ul>}
             <div className="flex gap-2">
               <input
