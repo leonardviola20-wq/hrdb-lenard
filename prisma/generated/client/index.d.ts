@@ -189,6 +189,11 @@ export type LoanMonitorReportEntry = $Result.DefaultSelection<Prisma.$LoanMonito
  */
 export type LoanPayment = $Result.DefaultSelection<Prisma.$LoanPaymentPayload>
 /**
+ * Model GrabSale
+ * 
+ */
+export type GrabSale = $Result.DefaultSelection<Prisma.$GrabSalePayload>
+/**
  * Model OfficeContact
  * 
  */
@@ -780,6 +785,16 @@ export class PrismaClient<
   get loanPayment(): Prisma.LoanPaymentDelegate<ExtArgs>;
 
   /**
+   * `prisma.grabSale`: Exposes CRUD operations for the **GrabSale** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more GrabSales
+    * const grabSales = await prisma.grabSale.findMany()
+    * ```
+    */
+  get grabSale(): Prisma.GrabSaleDelegate<ExtArgs>;
+
+  /**
    * `prisma.officeContact`: Exposes CRUD operations for the **OfficeContact** model.
     * Example usage:
     * ```ts
@@ -1344,6 +1359,7 @@ export namespace Prisma {
     LoanMonitorReport: 'LoanMonitorReport',
     LoanMonitorReportEntry: 'LoanMonitorReportEntry',
     LoanPayment: 'LoanPayment',
+    GrabSale: 'GrabSale',
     OfficeContact: 'OfficeContact',
     PurchasingCategory: 'PurchasingCategory',
     PurchasingSubCategory: 'PurchasingSubCategory',
@@ -1368,7 +1384,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "post" | "task" | "taskReschedule" | "taskDependency" | "taskPrerequisiteItem" | "employee" | "employeeRequirement" | "employeeRequirementAttachment" | "employeeBdoAccountNumber" | "employeeCategory" | "attendance" | "attendanceImport" | "attendancePunch" | "employer" | "sssLoan" | "sssReport" | "sssReportEntry" | "importedSssLoanReport" | "importedSssLoanReportEntry" | "sssReportDraft" | "pagibigEmployeeLoan" | "pagibigEmployeeRecord" | "pagibigLoan" | "pagibigReport" | "pagibigReportDraft" | "pagibigReportEntry" | "philHealthEmployeeRecord" | "philHealthReport" | "philHealthReportEntry" | "philHealthPayment" | "loan" | "loanMonitorReport" | "loanMonitorReportEntry" | "loanPayment" | "officeContact" | "purchasingCategory" | "purchasingSubCategory" | "purchasingProduct" | "purchasingStock" | "purchasingDeliveryDefaults" | "purchasingDeliveryNumberCounter" | "purchasingDelivery" | "purchasingDeliveryItem"
+      modelProps: "user" | "post" | "task" | "taskReschedule" | "taskDependency" | "taskPrerequisiteItem" | "employee" | "employeeRequirement" | "employeeRequirementAttachment" | "employeeBdoAccountNumber" | "employeeCategory" | "attendance" | "attendanceImport" | "attendancePunch" | "employer" | "sssLoan" | "sssReport" | "sssReportEntry" | "importedSssLoanReport" | "importedSssLoanReportEntry" | "sssReportDraft" | "pagibigEmployeeLoan" | "pagibigEmployeeRecord" | "pagibigLoan" | "pagibigReport" | "pagibigReportDraft" | "pagibigReportEntry" | "philHealthEmployeeRecord" | "philHealthReport" | "philHealthReportEntry" | "philHealthPayment" | "loan" | "loanMonitorReport" | "loanMonitorReportEntry" | "loanPayment" | "grabSale" | "officeContact" | "purchasingCategory" | "purchasingSubCategory" | "purchasingProduct" | "purchasingStock" | "purchasingDeliveryDefaults" | "purchasingDeliveryNumberCounter" | "purchasingDelivery" | "purchasingDeliveryItem"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3822,6 +3838,76 @@ export namespace Prisma {
           }
         }
       }
+      GrabSale: {
+        payload: Prisma.$GrabSalePayload<ExtArgs>
+        fields: Prisma.GrabSaleFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.GrabSaleFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.GrabSaleFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>
+          }
+          findFirst: {
+            args: Prisma.GrabSaleFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.GrabSaleFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>
+          }
+          findMany: {
+            args: Prisma.GrabSaleFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>[]
+          }
+          create: {
+            args: Prisma.GrabSaleCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>
+          }
+          createMany: {
+            args: Prisma.GrabSaleCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.GrabSaleCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>[]
+          }
+          delete: {
+            args: Prisma.GrabSaleDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>
+          }
+          update: {
+            args: Prisma.GrabSaleUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>
+          }
+          deleteMany: {
+            args: Prisma.GrabSaleDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.GrabSaleUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.GrabSaleUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$GrabSalePayload>
+          }
+          aggregate: {
+            args: Prisma.GrabSaleAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateGrabSale>
+          }
+          groupBy: {
+            args: Prisma.GrabSaleGroupByArgs<ExtArgs>
+            result: $Utils.Optional<GrabSaleGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.GrabSaleCountArgs<ExtArgs>
+            result: $Utils.Optional<GrabSaleCountAggregateOutputType> | number
+          }
+        }
+      }
       OfficeContact: {
         payload: Prisma.$OfficeContactPayload<ExtArgs>
         fields: Prisma.OfficeContactFieldRefs
@@ -4621,6 +4707,7 @@ export namespace Prisma {
     PagibigReportDraft: number
     philHealthReports: number
     loanMonitorReports: number
+    grabSales: number
   }
 
   export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4632,6 +4719,7 @@ export namespace Prisma {
     PagibigReportDraft?: boolean | UserCountOutputTypeCountPagibigReportDraftArgs
     philHealthReports?: boolean | UserCountOutputTypeCountPhilHealthReportsArgs
     loanMonitorReports?: boolean | UserCountOutputTypeCountLoanMonitorReportsArgs
+    grabSales?: boolean | UserCountOutputTypeCountGrabSalesArgs
   }
 
   // Custom InputTypes
@@ -4699,6 +4787,13 @@ export namespace Prisma {
    */
   export type UserCountOutputTypeCountLoanMonitorReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LoanMonitorReportWhereInput
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountGrabSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GrabSaleWhereInput
   }
 
 
@@ -5024,6 +5119,7 @@ export namespace Prisma {
     pagibigReports: number
     philHealthEmployeeRecords: number
     philHealthReports: number
+    grabSales: number
   }
 
   export type EmployerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5036,6 +5132,7 @@ export namespace Prisma {
     pagibigReports?: boolean | EmployerCountOutputTypeCountPagibigReportsArgs
     philHealthEmployeeRecords?: boolean | EmployerCountOutputTypeCountPhilHealthEmployeeRecordsArgs
     philHealthReports?: boolean | EmployerCountOutputTypeCountPhilHealthReportsArgs
+    grabSales?: boolean | EmployerCountOutputTypeCountGrabSalesArgs
   }
 
   // Custom InputTypes
@@ -5110,6 +5207,13 @@ export namespace Prisma {
    */
   export type EmployerCountOutputTypeCountPhilHealthReportsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PhilHealthReportWhereInput
+  }
+
+  /**
+   * EmployerCountOutputType without action
+   */
+  export type EmployerCountOutputTypeCountGrabSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GrabSaleWhereInput
   }
 
 
@@ -5804,6 +5908,7 @@ export namespace Prisma {
     PagibigReportDraft?: boolean | User$PagibigReportDraftArgs<ExtArgs>
     philHealthReports?: boolean | User$philHealthReportsArgs<ExtArgs>
     loanMonitorReports?: boolean | User$loanMonitorReportsArgs<ExtArgs>
+    grabSales?: boolean | User$grabSalesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
@@ -5848,6 +5953,7 @@ export namespace Prisma {
     PagibigReportDraft?: boolean | User$PagibigReportDraftArgs<ExtArgs>
     philHealthReports?: boolean | User$philHealthReportsArgs<ExtArgs>
     loanMonitorReports?: boolean | User$loanMonitorReportsArgs<ExtArgs>
+    grabSales?: boolean | User$grabSalesArgs<ExtArgs>
     _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -5863,6 +5969,7 @@ export namespace Prisma {
       PagibigReportDraft: Prisma.$PagibigReportDraftPayload<ExtArgs>[]
       philHealthReports: Prisma.$PhilHealthReportPayload<ExtArgs>[]
       loanMonitorReports: Prisma.$LoanMonitorReportPayload<ExtArgs>[]
+      grabSales: Prisma.$GrabSalePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -6250,6 +6357,7 @@ export namespace Prisma {
     PagibigReportDraft<T extends User$PagibigReportDraftArgs<ExtArgs> = {}>(args?: Subset<T, User$PagibigReportDraftArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagibigReportDraftPayload<ExtArgs>, T, "findMany"> | Null>
     philHealthReports<T extends User$philHealthReportsArgs<ExtArgs> = {}>(args?: Subset<T, User$philHealthReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PhilHealthReportPayload<ExtArgs>, T, "findMany"> | Null>
     loanMonitorReports<T extends User$loanMonitorReportsArgs<ExtArgs> = {}>(args?: Subset<T, User$loanMonitorReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoanMonitorReportPayload<ExtArgs>, T, "findMany"> | Null>
+    grabSales<T extends User$grabSalesArgs<ExtArgs> = {}>(args?: Subset<T, User$grabSalesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -6763,6 +6871,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LoanMonitorReportScalarFieldEnum | LoanMonitorReportScalarFieldEnum[]
+  }
+
+  /**
+   * User.grabSales
+   */
+  export type User$grabSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    where?: GrabSaleWhereInput
+    orderBy?: GrabSaleOrderByWithRelationInput | GrabSaleOrderByWithRelationInput[]
+    cursor?: GrabSaleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GrabSaleScalarFieldEnum | GrabSaleScalarFieldEnum[]
   }
 
   /**
@@ -21033,6 +21161,7 @@ export namespace Prisma {
     pagibigReports?: boolean | employer$pagibigReportsArgs<ExtArgs>
     philHealthEmployeeRecords?: boolean | employer$philHealthEmployeeRecordsArgs<ExtArgs>
     philHealthReports?: boolean | employer$philHealthReportsArgs<ExtArgs>
+    grabSales?: boolean | employer$grabSalesArgs<ExtArgs>
     _count?: boolean | EmployerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employer"]>
 
@@ -21096,6 +21225,7 @@ export namespace Prisma {
     pagibigReports?: boolean | employer$pagibigReportsArgs<ExtArgs>
     philHealthEmployeeRecords?: boolean | employer$philHealthEmployeeRecordsArgs<ExtArgs>
     philHealthReports?: boolean | employer$philHealthReportsArgs<ExtArgs>
+    grabSales?: boolean | employer$grabSalesArgs<ExtArgs>
     _count?: boolean | EmployerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type employerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -21112,6 +21242,7 @@ export namespace Prisma {
       pagibigReports: Prisma.$PagibigReportPayload<ExtArgs>[]
       philHealthEmployeeRecords: Prisma.$PhilHealthEmployeeRecordPayload<ExtArgs>[]
       philHealthReports: Prisma.$PhilHealthReportPayload<ExtArgs>[]
+      grabSales: Prisma.$GrabSalePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -21509,6 +21640,7 @@ export namespace Prisma {
     pagibigReports<T extends employer$pagibigReportsArgs<ExtArgs> = {}>(args?: Subset<T, employer$pagibigReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PagibigReportPayload<ExtArgs>, T, "findMany"> | Null>
     philHealthEmployeeRecords<T extends employer$philHealthEmployeeRecordsArgs<ExtArgs> = {}>(args?: Subset<T, employer$philHealthEmployeeRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PhilHealthEmployeeRecordPayload<ExtArgs>, T, "findMany"> | Null>
     philHealthReports<T extends employer$philHealthReportsArgs<ExtArgs> = {}>(args?: Subset<T, employer$philHealthReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PhilHealthReportPayload<ExtArgs>, T, "findMany"> | Null>
+    grabSales<T extends employer$grabSalesArgs<ExtArgs> = {}>(args?: Subset<T, employer$grabSalesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -22051,6 +22183,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PhilHealthReportScalarFieldEnum | PhilHealthReportScalarFieldEnum[]
+  }
+
+  /**
+   * employer.grabSales
+   */
+  export type employer$grabSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    where?: GrabSaleWhereInput
+    orderBy?: GrabSaleOrderByWithRelationInput | GrabSaleOrderByWithRelationInput[]
+    cursor?: GrabSaleWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: GrabSaleScalarFieldEnum | GrabSaleScalarFieldEnum[]
   }
 
   /**
@@ -29124,6 +29276,7 @@ export namespace Prisma {
     termEndDate: Date | null
     amount: Decimal | null
     status: string | null
+    certifyingEmployer: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -29139,6 +29292,7 @@ export namespace Prisma {
     termEndDate: Date | null
     amount: Decimal | null
     status: string | null
+    certifyingEmployer: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -29154,6 +29308,7 @@ export namespace Prisma {
     termEndDate: number
     amount: number
     status: number
+    certifyingEmployer: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -29187,6 +29342,7 @@ export namespace Prisma {
     termEndDate?: true
     amount?: true
     status?: true
+    certifyingEmployer?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -29202,6 +29358,7 @@ export namespace Prisma {
     termEndDate?: true
     amount?: true
     status?: true
+    certifyingEmployer?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -29217,6 +29374,7 @@ export namespace Prisma {
     termEndDate?: true
     amount?: true
     status?: true
+    certifyingEmployer?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -29319,6 +29477,7 @@ export namespace Prisma {
     termEndDate: Date
     amount: Decimal | null
     status: string
+    certifyingEmployer: string | null
     createdAt: Date
     updatedAt: Date
     _count: PagibigEmployeeLoanCountAggregateOutputType | null
@@ -29353,6 +29512,7 @@ export namespace Prisma {
     termEndDate?: boolean
     amount?: boolean
     status?: boolean
+    certifyingEmployer?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     employer?: boolean | employerDefaultArgs<ExtArgs>
@@ -29370,6 +29530,7 @@ export namespace Prisma {
     termEndDate?: boolean
     amount?: boolean
     status?: boolean
+    certifyingEmployer?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     employer?: boolean | employerDefaultArgs<ExtArgs>
@@ -29387,6 +29548,7 @@ export namespace Prisma {
     termEndDate?: boolean
     amount?: boolean
     status?: boolean
+    certifyingEmployer?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
@@ -29417,6 +29579,7 @@ export namespace Prisma {
       termEndDate: Date
       amount: Prisma.Decimal | null
       status: string
+      certifyingEmployer: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["pagibigEmployeeLoan"]>
@@ -29824,6 +29987,7 @@ export namespace Prisma {
     readonly termEndDate: FieldRef<"PagibigEmployeeLoan", 'DateTime'>
     readonly amount: FieldRef<"PagibigEmployeeLoan", 'Decimal'>
     readonly status: FieldRef<"PagibigEmployeeLoan", 'String'>
+    readonly certifyingEmployer: FieldRef<"PagibigEmployeeLoan", 'String'>
     readonly createdAt: FieldRef<"PagibigEmployeeLoan", 'DateTime'>
     readonly updatedAt: FieldRef<"PagibigEmployeeLoan", 'DateTime'>
   }
@@ -44462,6 +44626,1185 @@ export namespace Prisma {
 
 
   /**
+   * Model GrabSale
+   */
+
+  export type AggregateGrabSale = {
+    _count: GrabSaleCountAggregateOutputType | null
+    _avg: GrabSaleAvgAggregateOutputType | null
+    _sum: GrabSaleSumAggregateOutputType | null
+    _min: GrabSaleMinAggregateOutputType | null
+    _max: GrabSaleMaxAggregateOutputType | null
+  }
+
+  export type GrabSaleAvgAggregateOutputType = {
+    id: number | null
+    numberOfOrders: number | null
+    orderValue: Decimal | null
+    commission: Decimal | null
+    merchantPromo: Decimal | null
+    earnings: Decimal | null
+    adjustments: Decimal | null
+    totalEarnings: Decimal | null
+    employerId: number | null
+    applicableMonth: number | null
+    applicableYear: number | null
+    createdBy: number | null
+  }
+
+  export type GrabSaleSumAggregateOutputType = {
+    id: number | null
+    numberOfOrders: number | null
+    orderValue: Decimal | null
+    commission: Decimal | null
+    merchantPromo: Decimal | null
+    earnings: Decimal | null
+    adjustments: Decimal | null
+    totalEarnings: Decimal | null
+    employerId: number | null
+    applicableMonth: number | null
+    applicableYear: number | null
+    createdBy: number | null
+  }
+
+  export type GrabSaleMinAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    numberOfOrders: number | null
+    orderValue: Decimal | null
+    commission: Decimal | null
+    merchantPromo: Decimal | null
+    earnings: Decimal | null
+    adjustments: Decimal | null
+    totalEarnings: Decimal | null
+    branch: string | null
+    employerId: number | null
+    applicableMonth: number | null
+    applicableYear: number | null
+    createdBy: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type GrabSaleMaxAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    numberOfOrders: number | null
+    orderValue: Decimal | null
+    commission: Decimal | null
+    merchantPromo: Decimal | null
+    earnings: Decimal | null
+    adjustments: Decimal | null
+    totalEarnings: Decimal | null
+    branch: string | null
+    employerId: number | null
+    applicableMonth: number | null
+    applicableYear: number | null
+    createdBy: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type GrabSaleCountAggregateOutputType = {
+    id: number
+    date: number
+    numberOfOrders: number
+    orderValue: number
+    commission: number
+    merchantPromo: number
+    earnings: number
+    adjustments: number
+    totalEarnings: number
+    branch: number
+    employerId: number
+    applicableMonth: number
+    applicableYear: number
+    createdBy: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type GrabSaleAvgAggregateInputType = {
+    id?: true
+    numberOfOrders?: true
+    orderValue?: true
+    commission?: true
+    merchantPromo?: true
+    earnings?: true
+    adjustments?: true
+    totalEarnings?: true
+    employerId?: true
+    applicableMonth?: true
+    applicableYear?: true
+    createdBy?: true
+  }
+
+  export type GrabSaleSumAggregateInputType = {
+    id?: true
+    numberOfOrders?: true
+    orderValue?: true
+    commission?: true
+    merchantPromo?: true
+    earnings?: true
+    adjustments?: true
+    totalEarnings?: true
+    employerId?: true
+    applicableMonth?: true
+    applicableYear?: true
+    createdBy?: true
+  }
+
+  export type GrabSaleMinAggregateInputType = {
+    id?: true
+    date?: true
+    numberOfOrders?: true
+    orderValue?: true
+    commission?: true
+    merchantPromo?: true
+    earnings?: true
+    adjustments?: true
+    totalEarnings?: true
+    branch?: true
+    employerId?: true
+    applicableMonth?: true
+    applicableYear?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type GrabSaleMaxAggregateInputType = {
+    id?: true
+    date?: true
+    numberOfOrders?: true
+    orderValue?: true
+    commission?: true
+    merchantPromo?: true
+    earnings?: true
+    adjustments?: true
+    totalEarnings?: true
+    branch?: true
+    employerId?: true
+    applicableMonth?: true
+    applicableYear?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type GrabSaleCountAggregateInputType = {
+    id?: true
+    date?: true
+    numberOfOrders?: true
+    orderValue?: true
+    commission?: true
+    merchantPromo?: true
+    earnings?: true
+    adjustments?: true
+    totalEarnings?: true
+    branch?: true
+    employerId?: true
+    applicableMonth?: true
+    applicableYear?: true
+    createdBy?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type GrabSaleAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GrabSale to aggregate.
+     */
+    where?: GrabSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrabSales to fetch.
+     */
+    orderBy?: GrabSaleOrderByWithRelationInput | GrabSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: GrabSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrabSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrabSales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned GrabSales
+    **/
+    _count?: true | GrabSaleCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: GrabSaleAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: GrabSaleSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: GrabSaleMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: GrabSaleMaxAggregateInputType
+  }
+
+  export type GetGrabSaleAggregateType<T extends GrabSaleAggregateArgs> = {
+        [P in keyof T & keyof AggregateGrabSale]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateGrabSale[P]>
+      : GetScalarType<T[P], AggregateGrabSale[P]>
+  }
+
+
+
+
+  export type GrabSaleGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: GrabSaleWhereInput
+    orderBy?: GrabSaleOrderByWithAggregationInput | GrabSaleOrderByWithAggregationInput[]
+    by: GrabSaleScalarFieldEnum[] | GrabSaleScalarFieldEnum
+    having?: GrabSaleScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: GrabSaleCountAggregateInputType | true
+    _avg?: GrabSaleAvgAggregateInputType
+    _sum?: GrabSaleSumAggregateInputType
+    _min?: GrabSaleMinAggregateInputType
+    _max?: GrabSaleMaxAggregateInputType
+  }
+
+  export type GrabSaleGroupByOutputType = {
+    id: number
+    date: Date
+    numberOfOrders: number
+    orderValue: Decimal
+    commission: Decimal
+    merchantPromo: Decimal
+    earnings: Decimal
+    adjustments: Decimal
+    totalEarnings: Decimal
+    branch: string | null
+    employerId: number | null
+    applicableMonth: number
+    applicableYear: number
+    createdBy: number | null
+    createdAt: Date
+    updatedAt: Date
+    _count: GrabSaleCountAggregateOutputType | null
+    _avg: GrabSaleAvgAggregateOutputType | null
+    _sum: GrabSaleSumAggregateOutputType | null
+    _min: GrabSaleMinAggregateOutputType | null
+    _max: GrabSaleMaxAggregateOutputType | null
+  }
+
+  type GetGrabSaleGroupByPayload<T extends GrabSaleGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<GrabSaleGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof GrabSaleGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], GrabSaleGroupByOutputType[P]>
+            : GetScalarType<T[P], GrabSaleGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type GrabSaleSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    numberOfOrders?: boolean
+    orderValue?: boolean
+    commission?: boolean
+    merchantPromo?: boolean
+    earnings?: boolean
+    adjustments?: boolean
+    totalEarnings?: boolean
+    branch?: boolean
+    employerId?: boolean
+    applicableMonth?: boolean
+    applicableYear?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    creator?: boolean | GrabSale$creatorArgs<ExtArgs>
+    employer?: boolean | GrabSale$employerArgs<ExtArgs>
+  }, ExtArgs["result"]["grabSale"]>
+
+  export type GrabSaleSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    numberOfOrders?: boolean
+    orderValue?: boolean
+    commission?: boolean
+    merchantPromo?: boolean
+    earnings?: boolean
+    adjustments?: boolean
+    totalEarnings?: boolean
+    branch?: boolean
+    employerId?: boolean
+    applicableMonth?: boolean
+    applicableYear?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    creator?: boolean | GrabSale$creatorArgs<ExtArgs>
+    employer?: boolean | GrabSale$employerArgs<ExtArgs>
+  }, ExtArgs["result"]["grabSale"]>
+
+  export type GrabSaleSelectScalar = {
+    id?: boolean
+    date?: boolean
+    numberOfOrders?: boolean
+    orderValue?: boolean
+    commission?: boolean
+    merchantPromo?: boolean
+    earnings?: boolean
+    adjustments?: boolean
+    totalEarnings?: boolean
+    branch?: boolean
+    employerId?: boolean
+    applicableMonth?: boolean
+    applicableYear?: boolean
+    createdBy?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type GrabSaleInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    creator?: boolean | GrabSale$creatorArgs<ExtArgs>
+    employer?: boolean | GrabSale$employerArgs<ExtArgs>
+  }
+  export type GrabSaleIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    creator?: boolean | GrabSale$creatorArgs<ExtArgs>
+    employer?: boolean | GrabSale$employerArgs<ExtArgs>
+  }
+
+  export type $GrabSalePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "GrabSale"
+    objects: {
+      creator: Prisma.$UserPayload<ExtArgs> | null
+      employer: Prisma.$employerPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      date: Date
+      numberOfOrders: number
+      orderValue: Prisma.Decimal
+      commission: Prisma.Decimal
+      merchantPromo: Prisma.Decimal
+      earnings: Prisma.Decimal
+      adjustments: Prisma.Decimal
+      totalEarnings: Prisma.Decimal
+      branch: string | null
+      employerId: number | null
+      applicableMonth: number
+      applicableYear: number
+      createdBy: number | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["grabSale"]>
+    composites: {}
+  }
+
+  type GrabSaleGetPayload<S extends boolean | null | undefined | GrabSaleDefaultArgs> = $Result.GetResult<Prisma.$GrabSalePayload, S>
+
+  type GrabSaleCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<GrabSaleFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: GrabSaleCountAggregateInputType | true
+    }
+
+  export interface GrabSaleDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['GrabSale'], meta: { name: 'GrabSale' } }
+    /**
+     * Find zero or one GrabSale that matches the filter.
+     * @param {GrabSaleFindUniqueArgs} args - Arguments to find a GrabSale
+     * @example
+     * // Get one GrabSale
+     * const grabSale = await prisma.grabSale.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends GrabSaleFindUniqueArgs>(args: SelectSubset<T, GrabSaleFindUniqueArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one GrabSale that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {GrabSaleFindUniqueOrThrowArgs} args - Arguments to find a GrabSale
+     * @example
+     * // Get one GrabSale
+     * const grabSale = await prisma.grabSale.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends GrabSaleFindUniqueOrThrowArgs>(args: SelectSubset<T, GrabSaleFindUniqueOrThrowArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first GrabSale that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrabSaleFindFirstArgs} args - Arguments to find a GrabSale
+     * @example
+     * // Get one GrabSale
+     * const grabSale = await prisma.grabSale.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends GrabSaleFindFirstArgs>(args?: SelectSubset<T, GrabSaleFindFirstArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first GrabSale that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrabSaleFindFirstOrThrowArgs} args - Arguments to find a GrabSale
+     * @example
+     * // Get one GrabSale
+     * const grabSale = await prisma.grabSale.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends GrabSaleFindFirstOrThrowArgs>(args?: SelectSubset<T, GrabSaleFindFirstOrThrowArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more GrabSales that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrabSaleFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all GrabSales
+     * const grabSales = await prisma.grabSale.findMany()
+     * 
+     * // Get first 10 GrabSales
+     * const grabSales = await prisma.grabSale.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const grabSaleWithIdOnly = await prisma.grabSale.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends GrabSaleFindManyArgs>(args?: SelectSubset<T, GrabSaleFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a GrabSale.
+     * @param {GrabSaleCreateArgs} args - Arguments to create a GrabSale.
+     * @example
+     * // Create one GrabSale
+     * const GrabSale = await prisma.grabSale.create({
+     *   data: {
+     *     // ... data to create a GrabSale
+     *   }
+     * })
+     * 
+     */
+    create<T extends GrabSaleCreateArgs>(args: SelectSubset<T, GrabSaleCreateArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many GrabSales.
+     * @param {GrabSaleCreateManyArgs} args - Arguments to create many GrabSales.
+     * @example
+     * // Create many GrabSales
+     * const grabSale = await prisma.grabSale.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends GrabSaleCreateManyArgs>(args?: SelectSubset<T, GrabSaleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many GrabSales and returns the data saved in the database.
+     * @param {GrabSaleCreateManyAndReturnArgs} args - Arguments to create many GrabSales.
+     * @example
+     * // Create many GrabSales
+     * const grabSale = await prisma.grabSale.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many GrabSales and only return the `id`
+     * const grabSaleWithIdOnly = await prisma.grabSale.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends GrabSaleCreateManyAndReturnArgs>(args?: SelectSubset<T, GrabSaleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a GrabSale.
+     * @param {GrabSaleDeleteArgs} args - Arguments to delete one GrabSale.
+     * @example
+     * // Delete one GrabSale
+     * const GrabSale = await prisma.grabSale.delete({
+     *   where: {
+     *     // ... filter to delete one GrabSale
+     *   }
+     * })
+     * 
+     */
+    delete<T extends GrabSaleDeleteArgs>(args: SelectSubset<T, GrabSaleDeleteArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one GrabSale.
+     * @param {GrabSaleUpdateArgs} args - Arguments to update one GrabSale.
+     * @example
+     * // Update one GrabSale
+     * const grabSale = await prisma.grabSale.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends GrabSaleUpdateArgs>(args: SelectSubset<T, GrabSaleUpdateArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more GrabSales.
+     * @param {GrabSaleDeleteManyArgs} args - Arguments to filter GrabSales to delete.
+     * @example
+     * // Delete a few GrabSales
+     * const { count } = await prisma.grabSale.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends GrabSaleDeleteManyArgs>(args?: SelectSubset<T, GrabSaleDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more GrabSales.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrabSaleUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many GrabSales
+     * const grabSale = await prisma.grabSale.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends GrabSaleUpdateManyArgs>(args: SelectSubset<T, GrabSaleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one GrabSale.
+     * @param {GrabSaleUpsertArgs} args - Arguments to update or create a GrabSale.
+     * @example
+     * // Update or create a GrabSale
+     * const grabSale = await prisma.grabSale.upsert({
+     *   create: {
+     *     // ... data to create a GrabSale
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the GrabSale we want to update
+     *   }
+     * })
+     */
+    upsert<T extends GrabSaleUpsertArgs>(args: SelectSubset<T, GrabSaleUpsertArgs<ExtArgs>>): Prisma__GrabSaleClient<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of GrabSales.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrabSaleCountArgs} args - Arguments to filter GrabSales to count.
+     * @example
+     * // Count the number of GrabSales
+     * const count = await prisma.grabSale.count({
+     *   where: {
+     *     // ... the filter for the GrabSales we want to count
+     *   }
+     * })
+    **/
+    count<T extends GrabSaleCountArgs>(
+      args?: Subset<T, GrabSaleCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], GrabSaleCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a GrabSale.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrabSaleAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends GrabSaleAggregateArgs>(args: Subset<T, GrabSaleAggregateArgs>): Prisma.PrismaPromise<GetGrabSaleAggregateType<T>>
+
+    /**
+     * Group by GrabSale.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {GrabSaleGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends GrabSaleGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: GrabSaleGroupByArgs['orderBy'] }
+        : { orderBy?: GrabSaleGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, GrabSaleGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetGrabSaleGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the GrabSale model
+   */
+  readonly fields: GrabSaleFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for GrabSale.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__GrabSaleClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    creator<T extends GrabSale$creatorArgs<ExtArgs> = {}>(args?: Subset<T, GrabSale$creatorArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    employer<T extends GrabSale$employerArgs<ExtArgs> = {}>(args?: Subset<T, GrabSale$employerArgs<ExtArgs>>): Prisma__employerClient<$Result.GetResult<Prisma.$employerPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the GrabSale model
+   */ 
+  interface GrabSaleFieldRefs {
+    readonly id: FieldRef<"GrabSale", 'Int'>
+    readonly date: FieldRef<"GrabSale", 'DateTime'>
+    readonly numberOfOrders: FieldRef<"GrabSale", 'Int'>
+    readonly orderValue: FieldRef<"GrabSale", 'Decimal'>
+    readonly commission: FieldRef<"GrabSale", 'Decimal'>
+    readonly merchantPromo: FieldRef<"GrabSale", 'Decimal'>
+    readonly earnings: FieldRef<"GrabSale", 'Decimal'>
+    readonly adjustments: FieldRef<"GrabSale", 'Decimal'>
+    readonly totalEarnings: FieldRef<"GrabSale", 'Decimal'>
+    readonly branch: FieldRef<"GrabSale", 'String'>
+    readonly employerId: FieldRef<"GrabSale", 'Int'>
+    readonly applicableMonth: FieldRef<"GrabSale", 'Int'>
+    readonly applicableYear: FieldRef<"GrabSale", 'Int'>
+    readonly createdBy: FieldRef<"GrabSale", 'Int'>
+    readonly createdAt: FieldRef<"GrabSale", 'DateTime'>
+    readonly updatedAt: FieldRef<"GrabSale", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * GrabSale findUnique
+   */
+  export type GrabSaleFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * Filter, which GrabSale to fetch.
+     */
+    where: GrabSaleWhereUniqueInput
+  }
+
+  /**
+   * GrabSale findUniqueOrThrow
+   */
+  export type GrabSaleFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * Filter, which GrabSale to fetch.
+     */
+    where: GrabSaleWhereUniqueInput
+  }
+
+  /**
+   * GrabSale findFirst
+   */
+  export type GrabSaleFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * Filter, which GrabSale to fetch.
+     */
+    where?: GrabSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrabSales to fetch.
+     */
+    orderBy?: GrabSaleOrderByWithRelationInput | GrabSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GrabSales.
+     */
+    cursor?: GrabSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrabSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrabSales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GrabSales.
+     */
+    distinct?: GrabSaleScalarFieldEnum | GrabSaleScalarFieldEnum[]
+  }
+
+  /**
+   * GrabSale findFirstOrThrow
+   */
+  export type GrabSaleFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * Filter, which GrabSale to fetch.
+     */
+    where?: GrabSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrabSales to fetch.
+     */
+    orderBy?: GrabSaleOrderByWithRelationInput | GrabSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for GrabSales.
+     */
+    cursor?: GrabSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrabSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrabSales.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of GrabSales.
+     */
+    distinct?: GrabSaleScalarFieldEnum | GrabSaleScalarFieldEnum[]
+  }
+
+  /**
+   * GrabSale findMany
+   */
+  export type GrabSaleFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * Filter, which GrabSales to fetch.
+     */
+    where?: GrabSaleWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of GrabSales to fetch.
+     */
+    orderBy?: GrabSaleOrderByWithRelationInput | GrabSaleOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing GrabSales.
+     */
+    cursor?: GrabSaleWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` GrabSales from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` GrabSales.
+     */
+    skip?: number
+    distinct?: GrabSaleScalarFieldEnum | GrabSaleScalarFieldEnum[]
+  }
+
+  /**
+   * GrabSale create
+   */
+  export type GrabSaleCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * The data needed to create a GrabSale.
+     */
+    data: XOR<GrabSaleCreateInput, GrabSaleUncheckedCreateInput>
+  }
+
+  /**
+   * GrabSale createMany
+   */
+  export type GrabSaleCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many GrabSales.
+     */
+    data: GrabSaleCreateManyInput | GrabSaleCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * GrabSale createManyAndReturn
+   */
+  export type GrabSaleCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many GrabSales.
+     */
+    data: GrabSaleCreateManyInput | GrabSaleCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * GrabSale update
+   */
+  export type GrabSaleUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * The data needed to update a GrabSale.
+     */
+    data: XOR<GrabSaleUpdateInput, GrabSaleUncheckedUpdateInput>
+    /**
+     * Choose, which GrabSale to update.
+     */
+    where: GrabSaleWhereUniqueInput
+  }
+
+  /**
+   * GrabSale updateMany
+   */
+  export type GrabSaleUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update GrabSales.
+     */
+    data: XOR<GrabSaleUpdateManyMutationInput, GrabSaleUncheckedUpdateManyInput>
+    /**
+     * Filter which GrabSales to update
+     */
+    where?: GrabSaleWhereInput
+  }
+
+  /**
+   * GrabSale upsert
+   */
+  export type GrabSaleUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * The filter to search for the GrabSale to update in case it exists.
+     */
+    where: GrabSaleWhereUniqueInput
+    /**
+     * In case the GrabSale found by the `where` argument doesn't exist, create a new GrabSale with this data.
+     */
+    create: XOR<GrabSaleCreateInput, GrabSaleUncheckedCreateInput>
+    /**
+     * In case the GrabSale was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<GrabSaleUpdateInput, GrabSaleUncheckedUpdateInput>
+  }
+
+  /**
+   * GrabSale delete
+   */
+  export type GrabSaleDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+    /**
+     * Filter which GrabSale to delete.
+     */
+    where: GrabSaleWhereUniqueInput
+  }
+
+  /**
+   * GrabSale deleteMany
+   */
+  export type GrabSaleDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which GrabSales to delete
+     */
+    where?: GrabSaleWhereInput
+  }
+
+  /**
+   * GrabSale.creator
+   */
+  export type GrabSale$creatorArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the User
+     */
+    select?: UserSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    where?: UserWhereInput
+  }
+
+  /**
+   * GrabSale.employer
+   */
+  export type GrabSale$employerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the employer
+     */
+    select?: employerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: employerInclude<ExtArgs> | null
+    where?: employerWhereInput
+  }
+
+  /**
+   * GrabSale without action
+   */
+  export type GrabSaleDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the GrabSale
+     */
+    select?: GrabSaleSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: GrabSaleInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Model OfficeContact
    */
 
@@ -54098,6 +55441,7 @@ export namespace Prisma {
     termEndDate: 'termEndDate',
     amount: 'amount',
     status: 'status',
+    certifyingEmployer: 'certifyingEmployer',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -54345,6 +55689,28 @@ export namespace Prisma {
   };
 
   export type LoanPaymentScalarFieldEnum = (typeof LoanPaymentScalarFieldEnum)[keyof typeof LoanPaymentScalarFieldEnum]
+
+
+  export const GrabSaleScalarFieldEnum: {
+    id: 'id',
+    date: 'date',
+    numberOfOrders: 'numberOfOrders',
+    orderValue: 'orderValue',
+    commission: 'commission',
+    merchantPromo: 'merchantPromo',
+    earnings: 'earnings',
+    adjustments: 'adjustments',
+    totalEarnings: 'totalEarnings',
+    branch: 'branch',
+    employerId: 'employerId',
+    applicableMonth: 'applicableMonth',
+    applicableYear: 'applicableYear',
+    createdBy: 'createdBy',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type GrabSaleScalarFieldEnum = (typeof GrabSaleScalarFieldEnum)[keyof typeof GrabSaleScalarFieldEnum]
 
 
   export const OfficeContactScalarFieldEnum: {
@@ -54724,6 +56090,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftListRelationFilter
     philHealthReports?: PhilHealthReportListRelationFilter
     loanMonitorReports?: LoanMonitorReportListRelationFilter
+    grabSales?: GrabSaleListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -54748,6 +56115,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftOrderByRelationAggregateInput
     philHealthReports?: PhilHealthReportOrderByRelationAggregateInput
     loanMonitorReports?: LoanMonitorReportOrderByRelationAggregateInput
+    grabSales?: GrabSaleOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -54775,6 +56143,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftListRelationFilter
     philHealthReports?: PhilHealthReportListRelationFilter
     loanMonitorReports?: LoanMonitorReportListRelationFilter
+    grabSales?: GrabSaleListRelationFilter
   }, "id" | "email" | "verificationTokenHash">
 
   export type UserOrderByWithAggregationInput = {
@@ -55967,6 +57336,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportListRelationFilter
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordListRelationFilter
     philHealthReports?: PhilHealthReportListRelationFilter
+    grabSales?: GrabSaleListRelationFilter
   }
 
   export type employerOrderByWithRelationInput = {
@@ -56001,6 +57371,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportOrderByRelationAggregateInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordOrderByRelationAggregateInput
     philHealthReports?: PhilHealthReportOrderByRelationAggregateInput
+    grabSales?: GrabSaleOrderByRelationAggregateInput
   }
 
   export type employerWhereUniqueInput = Prisma.AtLeast<{
@@ -56038,6 +57409,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportListRelationFilter
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordListRelationFilter
     philHealthReports?: PhilHealthReportListRelationFilter
+    grabSales?: GrabSaleListRelationFilter
   }, "id" | "secDti">
 
   export type employerOrderByWithAggregationInput = {
@@ -56842,6 +58214,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     amount?: DecimalNullableFilter<"PagibigEmployeeLoan"> | Decimal | DecimalJsLike | number | string | null
     status?: StringFilter<"PagibigEmployeeLoan"> | string
+    certifyingEmployer?: StringNullableFilter<"PagibigEmployeeLoan"> | string | null
     createdAt?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     updatedAt?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     employer?: XOR<EmployerRelationFilter, employerWhereInput>
@@ -56859,6 +58232,7 @@ export namespace Prisma {
     termEndDate?: SortOrder
     amount?: SortOrderInput | SortOrder
     status?: SortOrder
+    certifyingEmployer?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     employer?: employerOrderByWithRelationInput
@@ -56880,6 +58254,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     amount?: DecimalNullableFilter<"PagibigEmployeeLoan"> | Decimal | DecimalJsLike | number | string | null
     status?: StringFilter<"PagibigEmployeeLoan"> | string
+    certifyingEmployer?: StringNullableFilter<"PagibigEmployeeLoan"> | string | null
     createdAt?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     updatedAt?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     employer?: XOR<EmployerRelationFilter, employerWhereInput>
@@ -56897,6 +58272,7 @@ export namespace Prisma {
     termEndDate?: SortOrder
     amount?: SortOrderInput | SortOrder
     status?: SortOrder
+    certifyingEmployer?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: PagibigEmployeeLoanCountOrderByAggregateInput
@@ -56920,6 +58296,7 @@ export namespace Prisma {
     termEndDate?: DateTimeWithAggregatesFilter<"PagibigEmployeeLoan"> | Date | string
     amount?: DecimalNullableWithAggregatesFilter<"PagibigEmployeeLoan"> | Decimal | DecimalJsLike | number | string | null
     status?: StringWithAggregatesFilter<"PagibigEmployeeLoan"> | string
+    certifyingEmployer?: StringNullableWithAggregatesFilter<"PagibigEmployeeLoan"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"PagibigEmployeeLoan"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"PagibigEmployeeLoan"> | Date | string
   }
@@ -58209,6 +59586,121 @@ export namespace Prisma {
     createdAt?: DateTimeWithAggregatesFilter<"LoanPayment"> | Date | string
   }
 
+  export type GrabSaleWhereInput = {
+    AND?: GrabSaleWhereInput | GrabSaleWhereInput[]
+    OR?: GrabSaleWhereInput[]
+    NOT?: GrabSaleWhereInput | GrabSaleWhereInput[]
+    id?: IntFilter<"GrabSale"> | number
+    date?: DateTimeFilter<"GrabSale"> | Date | string
+    numberOfOrders?: IntFilter<"GrabSale"> | number
+    orderValue?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    branch?: StringNullableFilter<"GrabSale"> | string | null
+    employerId?: IntNullableFilter<"GrabSale"> | number | null
+    applicableMonth?: IntFilter<"GrabSale"> | number
+    applicableYear?: IntFilter<"GrabSale"> | number
+    createdBy?: IntNullableFilter<"GrabSale"> | number | null
+    createdAt?: DateTimeFilter<"GrabSale"> | Date | string
+    updatedAt?: DateTimeFilter<"GrabSale"> | Date | string
+    creator?: XOR<UserNullableRelationFilter, UserWhereInput> | null
+    employer?: XOR<EmployerNullableRelationFilter, employerWhereInput> | null
+  }
+
+  export type GrabSaleOrderByWithRelationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    numberOfOrders?: SortOrder
+    orderValue?: SortOrder
+    commission?: SortOrder
+    merchantPromo?: SortOrder
+    earnings?: SortOrder
+    adjustments?: SortOrder
+    totalEarnings?: SortOrder
+    branch?: SortOrderInput | SortOrder
+    employerId?: SortOrderInput | SortOrder
+    applicableMonth?: SortOrder
+    applicableYear?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    creator?: UserOrderByWithRelationInput
+    employer?: employerOrderByWithRelationInput
+  }
+
+  export type GrabSaleWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: GrabSaleWhereInput | GrabSaleWhereInput[]
+    OR?: GrabSaleWhereInput[]
+    NOT?: GrabSaleWhereInput | GrabSaleWhereInput[]
+    date?: DateTimeFilter<"GrabSale"> | Date | string
+    numberOfOrders?: IntFilter<"GrabSale"> | number
+    orderValue?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    branch?: StringNullableFilter<"GrabSale"> | string | null
+    employerId?: IntNullableFilter<"GrabSale"> | number | null
+    applicableMonth?: IntFilter<"GrabSale"> | number
+    applicableYear?: IntFilter<"GrabSale"> | number
+    createdBy?: IntNullableFilter<"GrabSale"> | number | null
+    createdAt?: DateTimeFilter<"GrabSale"> | Date | string
+    updatedAt?: DateTimeFilter<"GrabSale"> | Date | string
+    creator?: XOR<UserNullableRelationFilter, UserWhereInput> | null
+    employer?: XOR<EmployerNullableRelationFilter, employerWhereInput> | null
+  }, "id">
+
+  export type GrabSaleOrderByWithAggregationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    numberOfOrders?: SortOrder
+    orderValue?: SortOrder
+    commission?: SortOrder
+    merchantPromo?: SortOrder
+    earnings?: SortOrder
+    adjustments?: SortOrder
+    totalEarnings?: SortOrder
+    branch?: SortOrderInput | SortOrder
+    employerId?: SortOrderInput | SortOrder
+    applicableMonth?: SortOrder
+    applicableYear?: SortOrder
+    createdBy?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: GrabSaleCountOrderByAggregateInput
+    _avg?: GrabSaleAvgOrderByAggregateInput
+    _max?: GrabSaleMaxOrderByAggregateInput
+    _min?: GrabSaleMinOrderByAggregateInput
+    _sum?: GrabSaleSumOrderByAggregateInput
+  }
+
+  export type GrabSaleScalarWhereWithAggregatesInput = {
+    AND?: GrabSaleScalarWhereWithAggregatesInput | GrabSaleScalarWhereWithAggregatesInput[]
+    OR?: GrabSaleScalarWhereWithAggregatesInput[]
+    NOT?: GrabSaleScalarWhereWithAggregatesInput | GrabSaleScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"GrabSale"> | number
+    date?: DateTimeWithAggregatesFilter<"GrabSale"> | Date | string
+    numberOfOrders?: IntWithAggregatesFilter<"GrabSale"> | number
+    orderValue?: DecimalWithAggregatesFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    commission?: DecimalWithAggregatesFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalWithAggregatesFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalWithAggregatesFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalWithAggregatesFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalWithAggregatesFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    branch?: StringNullableWithAggregatesFilter<"GrabSale"> | string | null
+    employerId?: IntNullableWithAggregatesFilter<"GrabSale"> | number | null
+    applicableMonth?: IntWithAggregatesFilter<"GrabSale"> | number
+    applicableYear?: IntWithAggregatesFilter<"GrabSale"> | number
+    createdBy?: IntNullableWithAggregatesFilter<"GrabSale"> | number | null
+    createdAt?: DateTimeWithAggregatesFilter<"GrabSale"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"GrabSale"> | Date | string
+  }
+
   export type OfficeContactWhereInput = {
     AND?: OfficeContactWhereInput | OfficeContactWhereInput[]
     OR?: OfficeContactWhereInput[]
@@ -58907,6 +60399,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -58931,6 +60424,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUpdateInput = {
@@ -58954,6 +60448,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -58978,6 +60473,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -60233,6 +61729,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateInput = {
@@ -60267,6 +61764,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUpdateInput = {
@@ -60300,6 +61798,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateInput = {
@@ -60334,6 +61833,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerCreateManyInput = {
@@ -61263,6 +62763,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
     employer: employerCreateNestedOneWithoutPagibigEmployeeLoansInput
@@ -61280,6 +62781,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
   }
@@ -61292,6 +62794,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     employer?: employerUpdateOneRequiredWithoutPagibigEmployeeLoansNestedInput
@@ -61309,6 +62812,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -61324,6 +62828,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
   }
@@ -61336,6 +62841,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -61351,6 +62857,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -62756,6 +64263,134 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type GrabSaleCreateInput = {
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    applicableMonth: number
+    applicableYear: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutGrabSalesInput
+    employer?: employerCreateNestedOneWithoutGrabSalesInput
+  }
+
+  export type GrabSaleUncheckedCreateInput = {
+    id?: number
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    employerId?: number | null
+    applicableMonth: number
+    applicableYear: number
+    createdBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GrabSaleUpdateInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutGrabSalesNestedInput
+    employer?: employerUpdateOneWithoutGrabSalesNestedInput
+  }
+
+  export type GrabSaleUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GrabSaleCreateManyInput = {
+    id?: number
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    employerId?: number | null
+    applicableMonth: number
+    applicableYear: number
+    createdBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GrabSaleUpdateManyMutationInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GrabSaleUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type OfficeContactCreateInput = {
     companyName: string
     contactName: string
@@ -63580,6 +65215,12 @@ export namespace Prisma {
     none?: LoanMonitorReportWhereInput
   }
 
+  export type GrabSaleListRelationFilter = {
+    every?: GrabSaleWhereInput
+    some?: GrabSaleWhereInput
+    none?: GrabSaleWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
@@ -63614,6 +65255,10 @@ export namespace Prisma {
   }
 
   export type LoanMonitorReportOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type GrabSaleOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -65449,6 +67094,7 @@ export namespace Prisma {
     termEndDate?: SortOrder
     amount?: SortOrder
     status?: SortOrder
+    certifyingEmployer?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -65472,6 +67118,7 @@ export namespace Prisma {
     termEndDate?: SortOrder
     amount?: SortOrder
     status?: SortOrder
+    certifyingEmployer?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -65487,6 +67134,7 @@ export namespace Prisma {
     termEndDate?: SortOrder
     amount?: SortOrder
     status?: SortOrder
+    certifyingEmployer?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -66473,6 +68121,93 @@ export namespace Prisma {
     amountPaid?: SortOrder
   }
 
+  export type GrabSaleCountOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    numberOfOrders?: SortOrder
+    orderValue?: SortOrder
+    commission?: SortOrder
+    merchantPromo?: SortOrder
+    earnings?: SortOrder
+    adjustments?: SortOrder
+    totalEarnings?: SortOrder
+    branch?: SortOrder
+    employerId?: SortOrder
+    applicableMonth?: SortOrder
+    applicableYear?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GrabSaleAvgOrderByAggregateInput = {
+    id?: SortOrder
+    numberOfOrders?: SortOrder
+    orderValue?: SortOrder
+    commission?: SortOrder
+    merchantPromo?: SortOrder
+    earnings?: SortOrder
+    adjustments?: SortOrder
+    totalEarnings?: SortOrder
+    employerId?: SortOrder
+    applicableMonth?: SortOrder
+    applicableYear?: SortOrder
+    createdBy?: SortOrder
+  }
+
+  export type GrabSaleMaxOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    numberOfOrders?: SortOrder
+    orderValue?: SortOrder
+    commission?: SortOrder
+    merchantPromo?: SortOrder
+    earnings?: SortOrder
+    adjustments?: SortOrder
+    totalEarnings?: SortOrder
+    branch?: SortOrder
+    employerId?: SortOrder
+    applicableMonth?: SortOrder
+    applicableYear?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GrabSaleMinOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    numberOfOrders?: SortOrder
+    orderValue?: SortOrder
+    commission?: SortOrder
+    merchantPromo?: SortOrder
+    earnings?: SortOrder
+    adjustments?: SortOrder
+    totalEarnings?: SortOrder
+    branch?: SortOrder
+    employerId?: SortOrder
+    applicableMonth?: SortOrder
+    applicableYear?: SortOrder
+    createdBy?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type GrabSaleSumOrderByAggregateInput = {
+    id?: SortOrder
+    numberOfOrders?: SortOrder
+    orderValue?: SortOrder
+    commission?: SortOrder
+    merchantPromo?: SortOrder
+    earnings?: SortOrder
+    adjustments?: SortOrder
+    totalEarnings?: SortOrder
+    employerId?: SortOrder
+    applicableMonth?: SortOrder
+    applicableYear?: SortOrder
+    createdBy?: SortOrder
+  }
+
   export type OfficeContactCountOrderByAggregateInput = {
     id?: SortOrder
     employeeId?: SortOrder
@@ -67068,6 +68803,13 @@ export namespace Prisma {
     connect?: LoanMonitorReportWhereUniqueInput | LoanMonitorReportWhereUniqueInput[]
   }
 
+  export type GrabSaleCreateNestedManyWithoutCreatorInput = {
+    create?: XOR<GrabSaleCreateWithoutCreatorInput, GrabSaleUncheckedCreateWithoutCreatorInput> | GrabSaleCreateWithoutCreatorInput[] | GrabSaleUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutCreatorInput | GrabSaleCreateOrConnectWithoutCreatorInput[]
+    createMany?: GrabSaleCreateManyCreatorInputEnvelope
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+  }
+
   export type PostUncheckedCreateNestedManyWithoutAuthorInput = {
     create?: XOR<PostCreateWithoutAuthorInput, PostUncheckedCreateWithoutAuthorInput> | PostCreateWithoutAuthorInput[] | PostUncheckedCreateWithoutAuthorInput[]
     connectOrCreate?: PostCreateOrConnectWithoutAuthorInput | PostCreateOrConnectWithoutAuthorInput[]
@@ -67122,6 +68864,13 @@ export namespace Prisma {
     connectOrCreate?: LoanMonitorReportCreateOrConnectWithoutCreatorInput | LoanMonitorReportCreateOrConnectWithoutCreatorInput[]
     createMany?: LoanMonitorReportCreateManyCreatorInputEnvelope
     connect?: LoanMonitorReportWhereUniqueInput | LoanMonitorReportWhereUniqueInput[]
+  }
+
+  export type GrabSaleUncheckedCreateNestedManyWithoutCreatorInput = {
+    create?: XOR<GrabSaleCreateWithoutCreatorInput, GrabSaleUncheckedCreateWithoutCreatorInput> | GrabSaleCreateWithoutCreatorInput[] | GrabSaleUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutCreatorInput | GrabSaleCreateOrConnectWithoutCreatorInput[]
+    createMany?: GrabSaleCreateManyCreatorInputEnvelope
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -67261,6 +69010,20 @@ export namespace Prisma {
     deleteMany?: LoanMonitorReportScalarWhereInput | LoanMonitorReportScalarWhereInput[]
   }
 
+  export type GrabSaleUpdateManyWithoutCreatorNestedInput = {
+    create?: XOR<GrabSaleCreateWithoutCreatorInput, GrabSaleUncheckedCreateWithoutCreatorInput> | GrabSaleCreateWithoutCreatorInput[] | GrabSaleUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutCreatorInput | GrabSaleCreateOrConnectWithoutCreatorInput[]
+    upsert?: GrabSaleUpsertWithWhereUniqueWithoutCreatorInput | GrabSaleUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: GrabSaleCreateManyCreatorInputEnvelope
+    set?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    disconnect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    delete?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    update?: GrabSaleUpdateWithWhereUniqueWithoutCreatorInput | GrabSaleUpdateWithWhereUniqueWithoutCreatorInput[]
+    updateMany?: GrabSaleUpdateManyWithWhereWithoutCreatorInput | GrabSaleUpdateManyWithWhereWithoutCreatorInput[]
+    deleteMany?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -67379,6 +69142,20 @@ export namespace Prisma {
     update?: LoanMonitorReportUpdateWithWhereUniqueWithoutCreatorInput | LoanMonitorReportUpdateWithWhereUniqueWithoutCreatorInput[]
     updateMany?: LoanMonitorReportUpdateManyWithWhereWithoutCreatorInput | LoanMonitorReportUpdateManyWithWhereWithoutCreatorInput[]
     deleteMany?: LoanMonitorReportScalarWhereInput | LoanMonitorReportScalarWhereInput[]
+  }
+
+  export type GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput = {
+    create?: XOR<GrabSaleCreateWithoutCreatorInput, GrabSaleUncheckedCreateWithoutCreatorInput> | GrabSaleCreateWithoutCreatorInput[] | GrabSaleUncheckedCreateWithoutCreatorInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutCreatorInput | GrabSaleCreateOrConnectWithoutCreatorInput[]
+    upsert?: GrabSaleUpsertWithWhereUniqueWithoutCreatorInput | GrabSaleUpsertWithWhereUniqueWithoutCreatorInput[]
+    createMany?: GrabSaleCreateManyCreatorInputEnvelope
+    set?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    disconnect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    delete?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    update?: GrabSaleUpdateWithWhereUniqueWithoutCreatorInput | GrabSaleUpdateWithWhereUniqueWithoutCreatorInput[]
+    updateMany?: GrabSaleUpdateManyWithWhereWithoutCreatorInput | GrabSaleUpdateManyWithWhereWithoutCreatorInput[]
+    deleteMany?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutPostsInput = {
@@ -68640,6 +70417,13 @@ export namespace Prisma {
     connect?: PhilHealthReportWhereUniqueInput | PhilHealthReportWhereUniqueInput[]
   }
 
+  export type GrabSaleCreateNestedManyWithoutEmployerInput = {
+    create?: XOR<GrabSaleCreateWithoutEmployerInput, GrabSaleUncheckedCreateWithoutEmployerInput> | GrabSaleCreateWithoutEmployerInput[] | GrabSaleUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutEmployerInput | GrabSaleCreateOrConnectWithoutEmployerInput[]
+    createMany?: GrabSaleCreateManyEmployerInputEnvelope
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+  }
+
   export type employeeUncheckedCreateNestedManyWithoutEmployerInput = {
     create?: XOR<employeeCreateWithoutEmployerInput, employeeUncheckedCreateWithoutEmployerInput> | employeeCreateWithoutEmployerInput[] | employeeUncheckedCreateWithoutEmployerInput[]
     connectOrCreate?: employeeCreateOrConnectWithoutEmployerInput | employeeCreateOrConnectWithoutEmployerInput[]
@@ -68701,6 +70485,13 @@ export namespace Prisma {
     connectOrCreate?: PhilHealthReportCreateOrConnectWithoutEmployerInput | PhilHealthReportCreateOrConnectWithoutEmployerInput[]
     createMany?: PhilHealthReportCreateManyEmployerInputEnvelope
     connect?: PhilHealthReportWhereUniqueInput | PhilHealthReportWhereUniqueInput[]
+  }
+
+  export type GrabSaleUncheckedCreateNestedManyWithoutEmployerInput = {
+    create?: XOR<GrabSaleCreateWithoutEmployerInput, GrabSaleUncheckedCreateWithoutEmployerInput> | GrabSaleCreateWithoutEmployerInput[] | GrabSaleUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutEmployerInput | GrabSaleCreateOrConnectWithoutEmployerInput[]
+    createMany?: GrabSaleCreateManyEmployerInputEnvelope
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
   }
 
   export type employeeUpdateManyWithoutEmployerNestedInput = {
@@ -68829,6 +70620,20 @@ export namespace Prisma {
     deleteMany?: PhilHealthReportScalarWhereInput | PhilHealthReportScalarWhereInput[]
   }
 
+  export type GrabSaleUpdateManyWithoutEmployerNestedInput = {
+    create?: XOR<GrabSaleCreateWithoutEmployerInput, GrabSaleUncheckedCreateWithoutEmployerInput> | GrabSaleCreateWithoutEmployerInput[] | GrabSaleUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutEmployerInput | GrabSaleCreateOrConnectWithoutEmployerInput[]
+    upsert?: GrabSaleUpsertWithWhereUniqueWithoutEmployerInput | GrabSaleUpsertWithWhereUniqueWithoutEmployerInput[]
+    createMany?: GrabSaleCreateManyEmployerInputEnvelope
+    set?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    disconnect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    delete?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    update?: GrabSaleUpdateWithWhereUniqueWithoutEmployerInput | GrabSaleUpdateWithWhereUniqueWithoutEmployerInput[]
+    updateMany?: GrabSaleUpdateManyWithWhereWithoutEmployerInput | GrabSaleUpdateManyWithWhereWithoutEmployerInput[]
+    deleteMany?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
+  }
+
   export type employeeUncheckedUpdateManyWithoutEmployerNestedInput = {
     create?: XOR<employeeCreateWithoutEmployerInput, employeeUncheckedCreateWithoutEmployerInput> | employeeCreateWithoutEmployerInput[] | employeeUncheckedCreateWithoutEmployerInput[]
     connectOrCreate?: employeeCreateOrConnectWithoutEmployerInput | employeeCreateOrConnectWithoutEmployerInput[]
@@ -68953,6 +70758,20 @@ export namespace Prisma {
     update?: PhilHealthReportUpdateWithWhereUniqueWithoutEmployerInput | PhilHealthReportUpdateWithWhereUniqueWithoutEmployerInput[]
     updateMany?: PhilHealthReportUpdateManyWithWhereWithoutEmployerInput | PhilHealthReportUpdateManyWithWhereWithoutEmployerInput[]
     deleteMany?: PhilHealthReportScalarWhereInput | PhilHealthReportScalarWhereInput[]
+  }
+
+  export type GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput = {
+    create?: XOR<GrabSaleCreateWithoutEmployerInput, GrabSaleUncheckedCreateWithoutEmployerInput> | GrabSaleCreateWithoutEmployerInput[] | GrabSaleUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: GrabSaleCreateOrConnectWithoutEmployerInput | GrabSaleCreateOrConnectWithoutEmployerInput[]
+    upsert?: GrabSaleUpsertWithWhereUniqueWithoutEmployerInput | GrabSaleUpsertWithWhereUniqueWithoutEmployerInput[]
+    createMany?: GrabSaleCreateManyEmployerInputEnvelope
+    set?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    disconnect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    delete?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+    update?: GrabSaleUpdateWithWhereUniqueWithoutEmployerInput | GrabSaleUpdateWithWhereUniqueWithoutEmployerInput[]
+    updateMany?: GrabSaleUpdateManyWithWhereWithoutEmployerInput | GrabSaleUpdateManyWithWhereWithoutEmployerInput[]
+    deleteMany?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
   }
 
   export type employerCreateNestedOneWithoutSssLoansInput = {
@@ -69857,6 +71676,38 @@ export namespace Prisma {
     upsert?: LoanUpsertWithoutPaymentsInput
     connect?: LoanWhereUniqueInput
     update?: XOR<XOR<LoanUpdateToOneWithWhereWithoutPaymentsInput, LoanUpdateWithoutPaymentsInput>, LoanUncheckedUpdateWithoutPaymentsInput>
+  }
+
+  export type UserCreateNestedOneWithoutGrabSalesInput = {
+    create?: XOR<UserCreateWithoutGrabSalesInput, UserUncheckedCreateWithoutGrabSalesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutGrabSalesInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type employerCreateNestedOneWithoutGrabSalesInput = {
+    create?: XOR<employerCreateWithoutGrabSalesInput, employerUncheckedCreateWithoutGrabSalesInput>
+    connectOrCreate?: employerCreateOrConnectWithoutGrabSalesInput
+    connect?: employerWhereUniqueInput
+  }
+
+  export type UserUpdateOneWithoutGrabSalesNestedInput = {
+    create?: XOR<UserCreateWithoutGrabSalesInput, UserUncheckedCreateWithoutGrabSalesInput>
+    connectOrCreate?: UserCreateOrConnectWithoutGrabSalesInput
+    upsert?: UserUpsertWithoutGrabSalesInput
+    disconnect?: UserWhereInput | boolean
+    delete?: UserWhereInput | boolean
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutGrabSalesInput, UserUpdateWithoutGrabSalesInput>, UserUncheckedUpdateWithoutGrabSalesInput>
+  }
+
+  export type employerUpdateOneWithoutGrabSalesNestedInput = {
+    create?: XOR<employerCreateWithoutGrabSalesInput, employerUncheckedCreateWithoutGrabSalesInput>
+    connectOrCreate?: employerCreateOrConnectWithoutGrabSalesInput
+    upsert?: employerUpsertWithoutGrabSalesInput
+    disconnect?: employerWhereInput | boolean
+    delete?: employerWhereInput | boolean
+    connect?: employerWhereUniqueInput
+    update?: XOR<XOR<employerUpdateToOneWithWhereWithoutGrabSalesInput, employerUpdateWithoutGrabSalesInput>, employerUncheckedUpdateWithoutGrabSalesInput>
   }
 
   export type employeeCreateNestedOneWithoutOfficeContactsInput = {
@@ -70975,6 +72826,51 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type GrabSaleCreateWithoutCreatorInput = {
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    applicableMonth: number
+    applicableYear: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employer?: employerCreateNestedOneWithoutGrabSalesInput
+  }
+
+  export type GrabSaleUncheckedCreateWithoutCreatorInput = {
+    id?: number
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    employerId?: number | null
+    applicableMonth: number
+    applicableYear: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GrabSaleCreateOrConnectWithoutCreatorInput = {
+    where: GrabSaleWhereUniqueInput
+    create: XOR<GrabSaleCreateWithoutCreatorInput, GrabSaleUncheckedCreateWithoutCreatorInput>
+  }
+
+  export type GrabSaleCreateManyCreatorInputEnvelope = {
+    data: GrabSaleCreateManyCreatorInput | GrabSaleCreateManyCreatorInput[]
+    skipDuplicates?: boolean
+  }
+
   export type PostUpsertWithWhereUniqueWithoutAuthorInput = {
     where: PostWhereUniqueInput
     update: XOR<PostUpdateWithoutAuthorInput, PostUncheckedUpdateWithoutAuthorInput>
@@ -71257,6 +73153,44 @@ export namespace Prisma {
     createdAt?: DateTimeFilter<"LoanMonitorReport"> | Date | string
   }
 
+  export type GrabSaleUpsertWithWhereUniqueWithoutCreatorInput = {
+    where: GrabSaleWhereUniqueInput
+    update: XOR<GrabSaleUpdateWithoutCreatorInput, GrabSaleUncheckedUpdateWithoutCreatorInput>
+    create: XOR<GrabSaleCreateWithoutCreatorInput, GrabSaleUncheckedCreateWithoutCreatorInput>
+  }
+
+  export type GrabSaleUpdateWithWhereUniqueWithoutCreatorInput = {
+    where: GrabSaleWhereUniqueInput
+    data: XOR<GrabSaleUpdateWithoutCreatorInput, GrabSaleUncheckedUpdateWithoutCreatorInput>
+  }
+
+  export type GrabSaleUpdateManyWithWhereWithoutCreatorInput = {
+    where: GrabSaleScalarWhereInput
+    data: XOR<GrabSaleUpdateManyMutationInput, GrabSaleUncheckedUpdateManyWithoutCreatorInput>
+  }
+
+  export type GrabSaleScalarWhereInput = {
+    AND?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
+    OR?: GrabSaleScalarWhereInput[]
+    NOT?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
+    id?: IntFilter<"GrabSale"> | number
+    date?: DateTimeFilter<"GrabSale"> | Date | string
+    numberOfOrders?: IntFilter<"GrabSale"> | number
+    orderValue?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFilter<"GrabSale"> | Decimal | DecimalJsLike | number | string
+    branch?: StringNullableFilter<"GrabSale"> | string | null
+    employerId?: IntNullableFilter<"GrabSale"> | number | null
+    applicableMonth?: IntFilter<"GrabSale"> | number
+    applicableYear?: IntFilter<"GrabSale"> | number
+    createdBy?: IntNullableFilter<"GrabSale"> | number | null
+    createdAt?: DateTimeFilter<"GrabSale"> | Date | string
+    updatedAt?: DateTimeFilter<"GrabSale"> | Date | string
+  }
+
   export type UserCreateWithoutPostsInput = {
     email: string
     username?: string | null
@@ -71277,6 +73211,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutPostsInput = {
@@ -71300,6 +73235,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutPostsInput = {
@@ -71338,6 +73274,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPostsInput = {
@@ -71361,6 +73298,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserCreateWithoutTasksInput = {
@@ -71383,6 +73321,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutTasksInput = {
@@ -71406,6 +73345,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutTasksInput = {
@@ -71530,6 +73470,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutTasksInput = {
@@ -71553,6 +73494,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type TaskRescheduleUpsertWithWhereUniqueWithoutTaskInput = {
@@ -72073,6 +74015,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutEmployeesInput = {
@@ -72106,6 +74049,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutEmployeesInput = {
@@ -72913,6 +74857,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutEmployeesInput = {
@@ -72946,6 +74891,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employeeUpsertWithoutDirectReportsInput = {
@@ -75298,6 +77244,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
     PagibigEmployeeRecord: PagibigEmployeeRecordCreateNestedOneWithoutPagibigEmployeeLoanInput
@@ -75313,6 +77260,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
   }
@@ -75522,6 +77470,51 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type GrabSaleCreateWithoutEmployerInput = {
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    applicableMonth: number
+    applicableYear: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    creator?: UserCreateNestedOneWithoutGrabSalesInput
+  }
+
+  export type GrabSaleUncheckedCreateWithoutEmployerInput = {
+    id?: number
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    applicableMonth: number
+    applicableYear: number
+    createdBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GrabSaleCreateOrConnectWithoutEmployerInput = {
+    where: GrabSaleWhereUniqueInput
+    create: XOR<GrabSaleCreateWithoutEmployerInput, GrabSaleUncheckedCreateWithoutEmployerInput>
+  }
+
+  export type GrabSaleCreateManyEmployerInputEnvelope = {
+    data: GrabSaleCreateManyEmployerInput | GrabSaleCreateManyEmployerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type employeeUpsertWithWhereUniqueWithoutEmployerInput = {
     where: employeeWhereUniqueInput
     update: XOR<employeeUpdateWithoutEmployerInput, employeeUncheckedUpdateWithoutEmployerInput>
@@ -75600,6 +77593,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     amount?: DecimalNullableFilter<"PagibigEmployeeLoan"> | Decimal | DecimalJsLike | number | string | null
     status?: StringFilter<"PagibigEmployeeLoan"> | string
+    certifyingEmployer?: StringNullableFilter<"PagibigEmployeeLoan"> | string | null
     createdAt?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
     updatedAt?: DateTimeFilter<"PagibigEmployeeLoan"> | Date | string
   }
@@ -75684,6 +77678,22 @@ export namespace Prisma {
     data: XOR<PhilHealthReportUpdateManyMutationInput, PhilHealthReportUncheckedUpdateManyWithoutEmployerInput>
   }
 
+  export type GrabSaleUpsertWithWhereUniqueWithoutEmployerInput = {
+    where: GrabSaleWhereUniqueInput
+    update: XOR<GrabSaleUpdateWithoutEmployerInput, GrabSaleUncheckedUpdateWithoutEmployerInput>
+    create: XOR<GrabSaleCreateWithoutEmployerInput, GrabSaleUncheckedCreateWithoutEmployerInput>
+  }
+
+  export type GrabSaleUpdateWithWhereUniqueWithoutEmployerInput = {
+    where: GrabSaleWhereUniqueInput
+    data: XOR<GrabSaleUpdateWithoutEmployerInput, GrabSaleUncheckedUpdateWithoutEmployerInput>
+  }
+
+  export type GrabSaleUpdateManyWithWhereWithoutEmployerInput = {
+    where: GrabSaleScalarWhereInput
+    data: XOR<GrabSaleUpdateManyMutationInput, GrabSaleUncheckedUpdateManyWithoutEmployerInput>
+  }
+
   export type employerCreateWithoutSssLoansInput = {
     name: string
     company?: string | null
@@ -75714,6 +77724,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutSssLoansInput = {
@@ -75747,6 +77758,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutSssLoansInput = {
@@ -75958,6 +77970,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutSssLoansInput = {
@@ -75991,6 +78004,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employeeUpsertWithoutSssLoansInput = {
@@ -76157,6 +78171,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutSssReportsInput = {
@@ -76190,6 +78205,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutSssReportsInput = {
@@ -76217,6 +78233,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutSssReportsInput = {
@@ -76240,6 +78257,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutSssReportsInput = {
@@ -76339,6 +78357,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutSssReportsInput = {
@@ -76372,6 +78391,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type UserUpsertWithoutSssReportsInput = {
@@ -76405,6 +78425,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSssReportsInput = {
@@ -76428,6 +78449,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type SssReportEntryUpsertWithWhereUniqueWithoutReportInput = {
@@ -77081,6 +79103,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutSssReportDraftsInput = {
@@ -77104,6 +79127,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutSssReportDraftsInput = {
@@ -77142,6 +79166,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutSssReportDraftsInput = {
@@ -77165,6 +79190,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type employerCreateWithoutPagibigEmployeeLoansInput = {
@@ -77197,6 +79223,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigEmployeeLoansInput = {
@@ -77230,6 +79257,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigEmployeeLoansInput = {
@@ -77310,6 +79338,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigEmployeeLoansInput = {
@@ -77343,6 +79372,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type PagibigEmployeeRecordUpsertWithoutPagibigEmployeeLoanInput = {
@@ -77391,6 +79421,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
     employer: employerCreateNestedOneWithoutPagibigEmployeeLoansInput
@@ -77406,6 +79437,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
   }
@@ -77562,6 +79594,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigEmployeeRecordsInput = {
@@ -77595,6 +79628,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigEmployeeRecordsInput = {
@@ -77777,6 +79811,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigEmployeeRecordsInput = {
@@ -77810,6 +79845,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employeeCreateWithoutPagibigLoansInput = {
@@ -77954,6 +79990,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigLoansInput = {
@@ -77987,6 +80024,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigLoansInput = {
@@ -78204,6 +80242,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigLoansInput = {
@@ -78237,6 +80276,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type PagibigReportEntryUpsertWithWhereUniqueWithoutPagibigLoanInput = {
@@ -78275,6 +80315,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutPagibigReportInput = {
@@ -78298,6 +80339,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutPagibigReportInput = {
@@ -78335,6 +80377,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigReportsInput = {
@@ -78368,6 +80411,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigReportsInput = {
@@ -78457,6 +80501,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPagibigReportInput = {
@@ -78480,6 +80525,7 @@ export namespace Prisma {
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type employerUpsertWithoutPagibigReportsInput = {
@@ -78523,6 +80569,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigReportsInput = {
@@ -78556,6 +80603,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type PagibigReportEntryUpsertWithWhereUniqueWithoutPagibigReportInput = {
@@ -78594,6 +80642,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutPagibigReportDraftInput = {
@@ -78617,6 +80666,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutPagibigReportDraftInput = {
@@ -78655,6 +80705,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPagibigReportDraftInput = {
@@ -78678,6 +80729,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type employeeCreateWithoutPagibigReportEntriesInput = {
@@ -79236,6 +81288,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanCreateNestedManyWithoutEmployerInput
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPhilHealthEmployeeRecordsInput = {
@@ -79269,6 +81322,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUncheckedCreateNestedManyWithoutEmployerInput
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPhilHealthEmployeeRecordsInput = {
@@ -79435,6 +81489,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUpdateManyWithoutEmployerNestedInput
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPhilHealthEmployeeRecordsInput = {
@@ -79468,6 +81523,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUncheckedUpdateManyWithoutEmployerNestedInput
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerCreateWithoutPhilHealthReportsInput = {
@@ -79500,6 +81556,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanCreateNestedManyWithoutEmployerInput
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPhilHealthReportsInput = {
@@ -79533,6 +81590,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUncheckedCreateNestedManyWithoutEmployerInput
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPhilHealthReportsInput = {
@@ -79560,6 +81618,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportCreateNestedManyWithoutUserInput
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutPhilHealthReportsInput = {
@@ -79583,6 +81642,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUncheckedCreateNestedManyWithoutUserInput
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutPhilHealthReportsInput = {
@@ -79694,6 +81754,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUpdateManyWithoutEmployerNestedInput
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPhilHealthReportsInput = {
@@ -79727,6 +81788,7 @@ export namespace Prisma {
     pagibigLoans?: PagibigLoanUncheckedUpdateManyWithoutEmployerNestedInput
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type UserUpsertWithoutPhilHealthReportsInput = {
@@ -79760,6 +81822,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUpdateManyWithoutUserNestedInput
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutPhilHealthReportsInput = {
@@ -79783,6 +81846,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUncheckedUpdateManyWithoutUserNestedInput
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type PhilHealthReportEntryUpsertWithWhereUniqueWithoutReportInput = {
@@ -80520,6 +82584,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportCreateNestedManyWithoutUserInput
     PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleCreateNestedManyWithoutCreatorInput
   }
 
   export type UserUncheckedCreateWithoutLoanMonitorReportsInput = {
@@ -80543,6 +82608,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUncheckedCreateNestedManyWithoutUserInput
     PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutCreatorInput
   }
 
   export type UserCreateOrConnectWithoutLoanMonitorReportsInput = {
@@ -80629,6 +82695,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUpdateManyWithoutUserNestedInput
     PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutCreatorNestedInput
   }
 
   export type UserUncheckedUpdateWithoutLoanMonitorReportsInput = {
@@ -80652,6 +82719,7 @@ export namespace Prisma {
     PagibigReport?: PagibigReportUncheckedUpdateManyWithoutUserNestedInput
     PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutCreatorNestedInput
   }
 
   export type LoanMonitorReportEntryUpsertWithWhereUniqueWithoutReportInput = {
@@ -80859,6 +82927,266 @@ export namespace Prisma {
     status?: EnumLoanStatusFieldUpdateOperationsInput | $Enums.LoanStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserCreateWithoutGrabSalesInput = {
+    email: string
+    username?: string | null
+    name?: string | null
+    password: string
+    role?: string
+    canAccessEmployees?: boolean
+    accessiblePages?: UserCreateaccessiblePagesInput | string[]
+    emailVerified?: boolean
+    verificationTokenHash?: string | null
+    verificationTokenExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: PostCreateNestedManyWithoutAuthorInput
+    tasks?: TaskCreateNestedManyWithoutUserInput
+    sssReportDrafts?: SssReportDraftCreateNestedManyWithoutCreatorInput
+    sssReports?: SssReportCreateNestedManyWithoutCreatorInput
+    PagibigReport?: PagibigReportCreateNestedManyWithoutUserInput
+    PagibigReportDraft?: PagibigReportDraftCreateNestedManyWithoutUserInput
+    philHealthReports?: PhilHealthReportCreateNestedManyWithoutCreatorInput
+    loanMonitorReports?: LoanMonitorReportCreateNestedManyWithoutCreatorInput
+  }
+
+  export type UserUncheckedCreateWithoutGrabSalesInput = {
+    id?: number
+    email: string
+    username?: string | null
+    name?: string | null
+    password: string
+    role?: string
+    canAccessEmployees?: boolean
+    accessiblePages?: UserCreateaccessiblePagesInput | string[]
+    emailVerified?: boolean
+    verificationTokenHash?: string | null
+    verificationTokenExpires?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    posts?: PostUncheckedCreateNestedManyWithoutAuthorInput
+    tasks?: TaskUncheckedCreateNestedManyWithoutUserInput
+    sssReportDrafts?: SssReportDraftUncheckedCreateNestedManyWithoutCreatorInput
+    sssReports?: SssReportUncheckedCreateNestedManyWithoutCreatorInput
+    PagibigReport?: PagibigReportUncheckedCreateNestedManyWithoutUserInput
+    PagibigReportDraft?: PagibigReportDraftUncheckedCreateNestedManyWithoutUserInput
+    philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutCreatorInput
+    loanMonitorReports?: LoanMonitorReportUncheckedCreateNestedManyWithoutCreatorInput
+  }
+
+  export type UserCreateOrConnectWithoutGrabSalesInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutGrabSalesInput, UserUncheckedCreateWithoutGrabSalesInput>
+  }
+
+  export type employerCreateWithoutGrabSalesInput = {
+    name: string
+    company?: string | null
+    branches?: string | null
+    status?: string
+    email?: string | null
+    contactNumber?: string | null
+    branchStatus?: string
+    president?: string | null
+    longAddress?: string | null
+    shortAddress?: string | null
+    logo?: string | null
+    secDti?: string | null
+    secDtiRegistrationDate?: Date | string | null
+    tin?: string | null
+    tinRegistrationDate?: Date | string | null
+    sss?: string | null
+    sssRegistrationDate?: Date | string | null
+    hdmf?: string | null
+    hdmfRegistrationDate?: Date | string | null
+    phic?: string | null
+    phicRegistrationDate?: Date | string | null
+    employees?: employeeCreateNestedManyWithoutEmployerInput
+    sssReports?: SssReportCreateNestedManyWithoutEmployerInput
+    sssLoans?: SssLoanCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordCreateNestedManyWithoutEmployerInput
+    pagibigLoans?: PagibigLoanCreateNestedManyWithoutEmployerInput
+    pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
+    philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+  }
+
+  export type employerUncheckedCreateWithoutGrabSalesInput = {
+    id?: number
+    name: string
+    company?: string | null
+    branches?: string | null
+    status?: string
+    email?: string | null
+    contactNumber?: string | null
+    branchStatus?: string
+    president?: string | null
+    longAddress?: string | null
+    shortAddress?: string | null
+    logo?: string | null
+    secDti?: string | null
+    secDtiRegistrationDate?: Date | string | null
+    tin?: string | null
+    tinRegistrationDate?: Date | string | null
+    sss?: string | null
+    sssRegistrationDate?: Date | string | null
+    hdmf?: string | null
+    hdmfRegistrationDate?: Date | string | null
+    phic?: string | null
+    phicRegistrationDate?: Date | string | null
+    employees?: employeeUncheckedCreateNestedManyWithoutEmployerInput
+    sssReports?: SssReportUncheckedCreateNestedManyWithoutEmployerInput
+    sssLoans?: SssLoanUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigLoans?: PagibigLoanUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
+    philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+  }
+
+  export type employerCreateOrConnectWithoutGrabSalesInput = {
+    where: employerWhereUniqueInput
+    create: XOR<employerCreateWithoutGrabSalesInput, employerUncheckedCreateWithoutGrabSalesInput>
+  }
+
+  export type UserUpsertWithoutGrabSalesInput = {
+    update: XOR<UserUpdateWithoutGrabSalesInput, UserUncheckedUpdateWithoutGrabSalesInput>
+    create: XOR<UserCreateWithoutGrabSalesInput, UserUncheckedCreateWithoutGrabSalesInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutGrabSalesInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutGrabSalesInput, UserUncheckedUpdateWithoutGrabSalesInput>
+  }
+
+  export type UserUpdateWithoutGrabSalesInput = {
+    email?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    canAccessEmployees?: BoolFieldUpdateOperationsInput | boolean
+    accessiblePages?: UserUpdateaccessiblePagesInput | string[]
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    verificationTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: PostUpdateManyWithoutAuthorNestedInput
+    tasks?: TaskUpdateManyWithoutUserNestedInput
+    sssReportDrafts?: SssReportDraftUpdateManyWithoutCreatorNestedInput
+    sssReports?: SssReportUpdateManyWithoutCreatorNestedInput
+    PagibigReport?: PagibigReportUpdateManyWithoutUserNestedInput
+    PagibigReportDraft?: PagibigReportDraftUpdateManyWithoutUserNestedInput
+    philHealthReports?: PhilHealthReportUpdateManyWithoutCreatorNestedInput
+    loanMonitorReports?: LoanMonitorReportUpdateManyWithoutCreatorNestedInput
+  }
+
+  export type UserUncheckedUpdateWithoutGrabSalesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    email?: StringFieldUpdateOperationsInput | string
+    username?: NullableStringFieldUpdateOperationsInput | string | null
+    name?: NullableStringFieldUpdateOperationsInput | string | null
+    password?: StringFieldUpdateOperationsInput | string
+    role?: StringFieldUpdateOperationsInput | string
+    canAccessEmployees?: BoolFieldUpdateOperationsInput | boolean
+    accessiblePages?: UserUpdateaccessiblePagesInput | string[]
+    emailVerified?: BoolFieldUpdateOperationsInput | boolean
+    verificationTokenHash?: NullableStringFieldUpdateOperationsInput | string | null
+    verificationTokenExpires?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    posts?: PostUncheckedUpdateManyWithoutAuthorNestedInput
+    tasks?: TaskUncheckedUpdateManyWithoutUserNestedInput
+    sssReportDrafts?: SssReportDraftUncheckedUpdateManyWithoutCreatorNestedInput
+    sssReports?: SssReportUncheckedUpdateManyWithoutCreatorNestedInput
+    PagibigReport?: PagibigReportUncheckedUpdateManyWithoutUserNestedInput
+    PagibigReportDraft?: PagibigReportDraftUncheckedUpdateManyWithoutUserNestedInput
+    philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutCreatorNestedInput
+    loanMonitorReports?: LoanMonitorReportUncheckedUpdateManyWithoutCreatorNestedInput
+  }
+
+  export type employerUpsertWithoutGrabSalesInput = {
+    update: XOR<employerUpdateWithoutGrabSalesInput, employerUncheckedUpdateWithoutGrabSalesInput>
+    create: XOR<employerCreateWithoutGrabSalesInput, employerUncheckedCreateWithoutGrabSalesInput>
+    where?: employerWhereInput
+  }
+
+  export type employerUpdateToOneWithWhereWithoutGrabSalesInput = {
+    where?: employerWhereInput
+    data: XOR<employerUpdateWithoutGrabSalesInput, employerUncheckedUpdateWithoutGrabSalesInput>
+  }
+
+  export type employerUpdateWithoutGrabSalesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
+    branches?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    contactNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    branchStatus?: StringFieldUpdateOperationsInput | string
+    president?: NullableStringFieldUpdateOperationsInput | string | null
+    longAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    shortAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    secDti?: NullableStringFieldUpdateOperationsInput | string | null
+    secDtiRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tin?: NullableStringFieldUpdateOperationsInput | string | null
+    tinRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sss?: NullableStringFieldUpdateOperationsInput | string | null
+    sssRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hdmf?: NullableStringFieldUpdateOperationsInput | string | null
+    hdmfRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phic?: NullableStringFieldUpdateOperationsInput | string | null
+    phicRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: employeeUpdateManyWithoutEmployerNestedInput
+    sssReports?: SssReportUpdateManyWithoutEmployerNestedInput
+    sssLoans?: SssLoanUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUpdateManyWithoutEmployerNestedInput
+    pagibigLoans?: PagibigLoanUpdateManyWithoutEmployerNestedInput
+    pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
+    philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+  }
+
+  export type employerUncheckedUpdateWithoutGrabSalesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
+    branches?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    contactNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    branchStatus?: StringFieldUpdateOperationsInput | string
+    president?: NullableStringFieldUpdateOperationsInput | string | null
+    longAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    shortAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    secDti?: NullableStringFieldUpdateOperationsInput | string | null
+    secDtiRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tin?: NullableStringFieldUpdateOperationsInput | string | null
+    tinRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sss?: NullableStringFieldUpdateOperationsInput | string | null
+    sssRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hdmf?: NullableStringFieldUpdateOperationsInput | string | null
+    hdmfRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phic?: NullableStringFieldUpdateOperationsInput | string | null
+    phicRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: employeeUncheckedUpdateManyWithoutEmployerNestedInput
+    sssReports?: SssReportUncheckedUpdateManyWithoutEmployerNestedInput
+    sssLoans?: SssLoanUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigLoans?: PagibigLoanUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
+    philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employeeCreateWithoutOfficeContactsInput = {
@@ -82213,6 +84541,24 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type GrabSaleCreateManyCreatorInput = {
+    id?: number
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    employerId?: number | null
+    applicableMonth: number
+    applicableYear: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
   export type PostUpdateWithoutAuthorInput = {
     title?: StringFieldUpdateOperationsInput | string
     content?: NullableStringFieldUpdateOperationsInput | string | null
@@ -82588,6 +84934,59 @@ export namespace Prisma {
     paymentBranch?: NullableStringFieldUpdateOperationsInput | string | null
     transactionReference?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GrabSaleUpdateWithoutCreatorInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employer?: employerUpdateOneWithoutGrabSalesNestedInput
+  }
+
+  export type GrabSaleUncheckedUpdateWithoutCreatorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GrabSaleUncheckedUpdateManyWithoutCreatorInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type TaskRescheduleCreateManyTaskInput = {
@@ -83829,6 +86228,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
   }
@@ -83898,6 +86298,24 @@ export namespace Prisma {
     applicableMonth: number
     applicableYear: number
     amountDue: Decimal | DecimalJsLike | number | string
+    createdBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type GrabSaleCreateManyEmployerInput = {
+    id?: number
+    date: Date | string
+    numberOfOrders: number
+    orderValue: Decimal | DecimalJsLike | number | string
+    commission: Decimal | DecimalJsLike | number | string
+    merchantPromo: Decimal | DecimalJsLike | number | string
+    earnings: Decimal | DecimalJsLike | number | string
+    adjustments: Decimal | DecimalJsLike | number | string
+    totalEarnings: Decimal | DecimalJsLike | number | string
+    branch?: string | null
+    applicableMonth: number
+    applicableYear: number
     createdBy?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
@@ -84172,6 +86590,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     PagibigEmployeeRecord?: PagibigEmployeeRecordUpdateOneRequiredWithoutPagibigEmployeeLoanNestedInput
@@ -84187,6 +86606,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -84201,6 +86621,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -84415,6 +86836,59 @@ export namespace Prisma {
     applicableMonth?: IntFieldUpdateOperationsInput | number
     applicableYear?: IntFieldUpdateOperationsInput | number
     amountDue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    createdBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GrabSaleUpdateWithoutEmployerInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    creator?: UserUpdateOneWithoutGrabSalesNestedInput
+  }
+
+  export type GrabSaleUncheckedUpdateWithoutEmployerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
+    createdBy?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type GrabSaleUncheckedUpdateManyWithoutEmployerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    numberOfOrders?: IntFieldUpdateOperationsInput | number
+    orderValue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commission?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    merchantPromo?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    earnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    adjustments?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalEarnings?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    branch?: NullableStringFieldUpdateOperationsInput | string | null
+    applicableMonth?: IntFieldUpdateOperationsInput | number
+    applicableYear?: IntFieldUpdateOperationsInput | number
     createdBy?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -84680,6 +87154,7 @@ export namespace Prisma {
     termEndDate: Date | string
     amount?: Decimal | DecimalJsLike | number | string | null
     status?: string
+    certifyingEmployer?: string | null
     createdAt?: Date | string
     updatedAt: Date | string
   }
@@ -84692,6 +87167,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     employer?: employerUpdateOneRequiredWithoutPagibigEmployeeLoansNestedInput
@@ -84707,6 +87183,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -84721,6 +87198,7 @@ export namespace Prisma {
     termEndDate?: DateTimeFieldUpdateOperationsInput | Date | string
     amount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     status?: StringFieldUpdateOperationsInput | string
+    certifyingEmployer?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -85527,6 +88005,10 @@ export namespace Prisma {
      * @deprecated Use LoanPaymentDefaultArgs instead
      */
     export type LoanPaymentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LoanPaymentDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use GrabSaleDefaultArgs instead
+     */
+    export type GrabSaleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GrabSaleDefaultArgs<ExtArgs>
     /**
      * @deprecated Use OfficeContactDefaultArgs instead
      */

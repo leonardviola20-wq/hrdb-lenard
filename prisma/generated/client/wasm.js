@@ -458,6 +458,7 @@ exports.Prisma.PagibigEmployeeLoanScalarFieldEnum = {
   termEndDate: 'termEndDate',
   amount: 'amount',
   status: 'status',
+  certifyingEmployer: 'certifyingEmployer',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };
@@ -665,6 +666,25 @@ exports.Prisma.LoanPaymentScalarFieldEnum = {
   createdAt: 'createdAt'
 };
 
+exports.Prisma.GrabSaleScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  numberOfOrders: 'numberOfOrders',
+  orderValue: 'orderValue',
+  commission: 'commission',
+  merchantPromo: 'merchantPromo',
+  earnings: 'earnings',
+  adjustments: 'adjustments',
+  totalEarnings: 'totalEarnings',
+  branch: 'branch',
+  employerId: 'employerId',
+  applicableMonth: 'applicableMonth',
+  applicableYear: 'applicableYear',
+  createdBy: 'createdBy',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.OfficeContactScalarFieldEnum = {
   id: 'id',
   employeeId: 'employeeId',
@@ -863,6 +883,7 @@ exports.Prisma.ModelName = {
   LoanMonitorReport: 'LoanMonitorReport',
   LoanMonitorReportEntry: 'LoanMonitorReportEntry',
   LoanPayment: 'LoanPayment',
+  GrabSale: 'GrabSale',
   OfficeContact: 'OfficeContact',
   PurchasingCategory: 'PurchasingCategory',
   PurchasingSubCategory: 'PurchasingSubCategory',

@@ -30,6 +30,7 @@ model User {
   PagibigReportDraft       PagibigReportDraft[]
   philHealthReports        PhilHealthReport[]
   loanMonitorReports       LoanMonitorReport[]
+  grabSales                GrabSale[]
 }
 
 model Post {
@@ -298,6 +299,7 @@ model employer {
   pagibigReports            PagibigReport[]
   philHealthEmployeeRecords PhilHealthEmployeeRecord[]
   philHealthReports         PhilHealthReport[]
+  grabSales                 GrabSale[]
 }
 
 model SssLoan {
@@ -463,6 +465,7 @@ model PagibigEmployeeLoan {
   termEndDate           DateTime              @db.Date
   amount                Decimal?              @db.Decimal(12, 2)
   status                String                @default("INACTIVE")
+  certifyingEmployer    String?
   createdAt             DateTime              @default(now())
   updatedAt             DateTime
   employer              employer              @relation(fields: [employerId], references: [id])
@@ -748,6 +751,32 @@ model LoanPayment {
   loan            Loan     @relation(fields: [loanId], references: [id], onDelete: Cascade)
 
   @@index([loanId, paymentDate])
+}
+
+model GrabSale {
+  id              Int       @id @default(autoincrement())
+  date            DateTime  @db.Date
+  numberOfOrders  Int
+  orderValue      Decimal   @db.Decimal(12, 2)
+  commission      Decimal   @db.Decimal(12, 2)
+  merchantPromo   Decimal   @db.Decimal(12, 2)
+  earnings        Decimal   @db.Decimal(12, 2)
+  adjustments     Decimal   @db.Decimal(12, 2)
+  totalEarnings   Decimal   @db.Decimal(12, 2)
+  branch          String?
+  employerId      Int?
+  applicableMonth Int
+  applicableYear  Int
+  createdBy       Int?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+  creator         User?     @relation(fields: [createdBy], references: [id], onDelete: SetNull)
+  employer        employer? @relation(fields: [employerId], references: [id], onDelete: SetNull)
+
+  @@index([applicableYear, applicableMonth])
+  @@index([employerId])
+  @@index([branch])
+  @@index([date])
 }
 
 model OfficeContact {
