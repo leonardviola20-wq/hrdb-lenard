@@ -11,6 +11,7 @@ import {
   DocumentChartBarIcon,
   IdentificationIcon,
   Cog6ToothIcon,
+  ShoppingBagIcon,
   ShoppingCartIcon,
   Squares2X2Icon,
   UserCircleIcon,
@@ -56,6 +57,7 @@ const navigation = [
   { label: "Contacts", href: "/contacts", icon: IdentificationIcon },
   { label: "Employers", href: "/employers", icon: BriefcaseIcon },
   { label: "Purchasing", href: "/purchasing", icon: ShoppingCartIcon },
+  { label: "Grab Sales", href: "/grab-sales", icon: ShoppingBagIcon },
 ];
 
 const reportNavigation = [
