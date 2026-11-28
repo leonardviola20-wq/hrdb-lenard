@@ -1,4 +1,4 @@
-import type { Report } from "@/components/pagibig-reports/shared/types";
+import type { Report } from "@/components/pagibig/contributions/pagibig-reports/shared/types";
 
 export type PagibigReportView = "PIF" | "MANUAL";
 

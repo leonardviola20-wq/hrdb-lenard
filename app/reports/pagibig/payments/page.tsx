@@ -1,4 +1,4 @@
-import PagIbigReportsPage from "@/components/PagIbigReportsPage";
+import PagIbigReportsPage from "@/components/pagibig/contributions/PagIbigReportsPage";
 
 export default function Page() {
   // Payments are still served by the shared PagIbigReportsPage (?view=payments).
