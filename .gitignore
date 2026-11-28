@@ -43,6 +43,9 @@ next-env.d.ts
 
 # local database dumps (contain production data)
 *.dump
+*.sql.gz
+/backups/
+hrdb_*.sql
 
 # generated reporting database clients
 /prisma/generated/sss-contributions/
