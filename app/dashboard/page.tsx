@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AcademicCapIcon, ArrowPathIcon, BriefcaseIcon, BuildingOffice2Icon, BuildingStorefrontIcon, CakeIcon, CalendarDaysIcon, ChartBarIcon, ChevronLeftIcon, ChevronRightIcon, ClipboardDocumentListIcon, DocumentChartBarIcon, EyeIcon, FlagIcon, IdentificationIcon, UserGroupIcon, UserMinusIcon, UserPlusIcon, UsersIcon, PlusIcon } from "@heroicons/react/24/outline";
+import { birthdayCountdown, firstNameOnly, formatBirthDate, nameInitials } from "@/lib/dashboardReminders";
 
 type Task = {
   status: "PENDING" | "IN_PROGRESS" | "COMPLETED";
@@ -264,13 +265,9 @@ export default function DashboardPage() {
                 style={{ gridAutoColumns: "180px", scrollbarWidth: "none" }}
               >
                 {reminders.birthdayReminders.map((birthday) => {
-                  const firstName = birthday.firstName.trim().split(/\s+/)[0] || birthday.firstName;
+                  const firstName = firstNameOnly(birthday.firstName);
                   const isBirthdayToday = birthday.daysUntil === 0;
-                  const countdown = birthday.daysUntil === 0
-                    ? "Today"
-                    : birthday.daysUntil >= 7
-                      ? `In ${Math.ceil(birthday.daysUntil / 7)}w`
-                      : `In ${birthday.daysUntil}d`;
+                  const countdown = birthdayCountdown(birthday.daysUntil);
 
                   return (
                     <article
@@ -297,7 +294,7 @@ export default function DashboardPage() {
                         {countdown}
                       </time>
                       <time dateTime={birthday.birthDate} className="mt-1 text-[11px] text-gray-500">
-                        {new Date(birthday.birthDate).toLocaleDateString("en-US", { month: "short", day: "2-digit", timeZone: "UTC" })}
+                        {formatBirthDate(birthday.birthDate)}
                       </time>
                     </article>
                   );
@@ -315,7 +312,7 @@ export default function DashboardPage() {
                         <img key={`${birthday.firstName}-${birthday.lastName}-${birthday.date}`} src={birthday.photoUrl} alt="" className="h-8 w-8 rounded-full border-2 border-white object-cover" />
                       ) : (
                         <span key={`${birthday.firstName}-${birthday.lastName}-${birthday.date}`} className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-blue-100 text-[10px] font-semibold text-blue-700">
-                          {`${birthday.firstName.trim()[0] || ""}${birthday.lastName.trim()[0] || ""}`.toUpperCase()}
+                          {nameInitials(birthday.firstName, birthday.lastName)}
                         </span>
                       )
                     ))}
