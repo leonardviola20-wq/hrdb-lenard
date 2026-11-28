@@ -260,3 +260,26 @@
 - Prisma's client entrypoint and bundled runtime do dynamic fs reads; Turbopack traced the whole project into every server bundle.
 - scripts/turbopack-ignore-generated-prisma.mjs patches ./prisma/generated/{client,sss-reports,sss-loans} with turbopackIgnore hints. It runs after every generate (prebuild, dev predev, postinstall). Keep it wired in package.json.
 - next.config.ts sets turbopack.ignoreIssue for prisma/generated and outputFileTracingIncludes prisma/generated/** so .nft.json traces always ship the generated clients. Do not add prisma/** to outputFileTracingExcludes (it can delete the generated clients from the trace on Linux).
+
+## Component layout is agency-first (2026-11-28)
+- `components/` is organised by government agency: `sss/` (contributions, loans, reports), `pagibig/` (contributions, loans), `philhealth/` (contributions only — PhilHealth has no loan programme).
+- Layout-level code is in `components/app-shell/` (`AppShell` was `Sidebar.tsx`), primitives in `components/ui/`, and only genuine multi-provider dispatchers remain in `components/contribution-provider/`. `components/loans/` is the provider-neutral shell.
+- Every component file carries its agency prefix (`SssLoanReportTable`, `PagIbigLoansPage`, `PhilHealthReportsPage`). No loose files directly under `components/`.
+- See the "Repository layout" section at the top of `TECHNICAL.md`.
+
+## Pure page logic belongs in lib/ with tests (2026-11-28)
+- Business rules used by pages go in `lib/<feature>.ts` with a sibling `.test.ts` run by `npm run test` (tsx --test). Component tests use `vitest` separately.
+- Added this session: `employeeDirectoryFormat`, `attendanceReport`, `tasksRecurrence`, `dashboardReminders`, `contactsDirectory` (+45 tests, suite now 297).
+- Page state/data fetching goes in route-private `_hooks/` (e.g. `app/employees/_hooks/useEmployeeDirectory.ts`, which owns the module-level directory cache).
+- `lib/` has 64 modules; 43 tested, 21 not (list is in `TECHNICAL.md`).
+
+## Traps worth remembering
+- `app/employees/page.tsx` has its own **filter-aware** `profileHref` (adds status/employer/branch). `lib/employeeDirectoryFormat.ts` exports `employeeFileHref` for the plain route — do not confuse them.
+- `lib/taskRecurrence.ts` already owns the `TaskRecurrence` type; `lib/tasksRecurrence.ts` re-exports it. Do not redefine it.
+- `describeRecurrence` uses UTC for weekday/month names, deliberately.
+- **PowerShell `Set-Content`/`Out-File` adds a UTF-8 BOM** and has twice corrupted a source file's first bytes plus mangled regex quoting. Use Node scripts or the edit tool for file rewrites; verify with the first 3 bytes.
+
+## Unfinished work
+- Five route pages still exceed the ~150-line guideline (employees 970, tasks 776, dashboard 476, attendance 462, contacts 421). Shrinking them further needs a JSX/component rewrite, not more extraction.
+- **None of this session's page changes were visually verified** — `tsc` + 297 tests pass but nothing was clicked through. Verify `/employees`, `/attendance` sorting, `/tasks` recurrence labels, `/dashboard` birthday cards, `/contacts` search and multi-phone.
+- Neon migration stays parked in `NEON-MIGRATION-PENDING.md`. Purchasing module is a live feature — leave it alone.

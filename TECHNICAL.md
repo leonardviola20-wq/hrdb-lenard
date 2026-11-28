@@ -1,5 +1,63 @@
 # Technical Notes
 
+## Repository layout (2026-11-28)
+
+The component directory is organised **by government agency first**, then by capability. A file's name identifies its agency, so nothing needs to be guessed from context.
+
+```text
+components/
+├── sss/                          SSS contributions + loans + reports
+│   ├── contributions/            SssContribution*, useSssContributionData, sssContributionCreateIntent
+│   ├── loans/                    SssHistoricalLoan*, SssLoanReport*, SssLoanTable*, useSssLoanReportPanel
+│   └── reports/                  SssReportsPage + dialogs/ hooks/ page/ shared/ tables/
+├── pagibig/                      Pag-IBIG contributions + loans
+│   ├── contributions/            PagIbigReportsPage + pagibig-reports/
+│   └── loans/                    PagIbigLoansPage, EmployeePagIbigLoansPage
+├── philhealth/contributions/     PhilHealthReportsPage + philhealth-reports/ (no loans: PhilHealth has none)
+├── app-shell/                    rendered by the root layout on every route
+│   AppShell (was Sidebar.tsx), SessionIdleController, SessionExpiredDialog, AppNavigationHistoryTracker
+├── ui/                           primitives with no business logic
+│   PageHeader, BackButton, ScrollableListTable, HistoryBackLink
+├── contribution-provider/        the only multi-provider dispatchers + EmployerProviderLauncher
+├── loans/                        provider-neutral loan shell (Loan, LoanPayment, shared tables)
+└── attendance/ employees/ dashboard/ contacts/ tasks/ reports-dashboard/ chat/ purchasing/ grab-sales/
+```
+
+Rules that follow from this:
+
+- **Agency code goes under its agency folder.** Shared dispatchers that genuinely branch on provider (`ContributionReportsTable`, `ContributionPaymentSummary`, `ContributionLanding`, `types`) stay in `contribution-provider/`.
+- **Layout-level components go in `app-shell/`**, never in an agency folder or `ui/`.
+- **`ui/` holds primitives only** — no business logic, no data access.
+- `components/` has no loose files; every component lives in a folder.
+
+### Pure logic lives in `lib/`, with tests
+
+Business rules used by pages are extracted into `lib/` modules so they can be unit tested without rendering React. `npm run test` runs every `lib/**/*.test.ts` through `tsx --test`; component tests run through `vitest`.
+
+| Module | Responsibility | Tests |
+|---|---|---|
+| `employeeDirectoryFormat.ts` | mobile/date formatting, `calculateAge` (injectable `today`), `employeeFileHref` | 11 |
+| `attendanceReport.ts` | `sortAttendanceRows`, local date helpers, `formatTime`, saved-range storage | 8 |
+| `tasksRecurrence.ts` | `describeRecurrence`, task/TaskForm types, `emptyTaskForm` | 8 |
+| `dashboardReminders.ts` | birthday countdown wording, initials, `formatBirthDate` | 9 |
+| `contactsDirectory.ts` | `filterContacts`, `serializePhones`/`parsePhones`, `secondaryCategories` | 9 |
+
+Page-specific state and data fetching live in route-private `_hooks/` (e.g. `app/employees/_hooks/useEmployeeDirectory.ts`, which also owns the module-level directory cache that keeps filters and data alive across client navigation).
+
+**`lib/` currently holds 64 modules; 43 of them have a sibling `.test.ts`.** The 21 without tests are listed here so future work knows where coverage is still missing: `assignedBy`, `auth`, `chatApi`, `csv`, `employeePayload`, `employeeRequirementAccess`, `employeeRequirementAttachments`, `employeeRequirements`, `employeeStatus`, `loanReportGeneration`, `pagibigReportSerialization`, `prisma`, `registrations`, `sssContributionAnalyticsPrisma`, `sssLoanTypes`, `sssReportAccess`, `sssReportDatabaseUrl`, `sssReportIds`, `sssReportPrisma`, `taskRecurrence`, `users`.
+
+### Known size debt
+
+`.clinerules` asks for components under ~150 lines. Five route pages still exceed that and were **not** split, because pure-logic extraction alone cannot shrink JSX tied to 15–27 state values — that needs a component rewrite, which is unfinished work:
+
+| Page | Lines |
+|---|---|
+| `app/employees/page.tsx` | 970 |
+| `app/tasks/page.tsx` | 776 |
+| `app/attendance/page.tsx` | 462 |
+| `app/dashboard/page.tsx` | 476 |
+| `app/contacts/page.tsx` | 421 |
+
 ## SSS Reports navigation and database migration status
 
 Fresh direct SSS Contribution New reports default Applicable Month and Applicable Year to the previous calendar month, including the January-to-December year rollover. This default is limited to the direct `Generate Contribution Report` create flow; resumed drafts, edits, Loan reports, and other contribution entry points retain their stored or existing defaults.
