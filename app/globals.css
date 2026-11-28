@@ -276,6 +276,195 @@ body {
   display: none;
 }
 
+.grab-sales-print-report {
+  display: none;
+}
+
+@media print {
+  /* Deterministic print layout: every element outside the report subtree is removed
+     from the flow; every ancestor of the report collapses to a plain block.
+     html/body keep the same reset so no shell chrome adds height.
+     NOTE: `:has()` only matches ancestors, so descendants of the overlay must be
+     excluded explicitly — otherwise the whole report content is hidden and the
+     print preview comes up blank. */
+  body:has(#grab-sales-print-overlay) *:not(#grab-sales-print-overlay):not(:has(#grab-sales-print-overlay)):not(#grab-sales-print-overlay *) {
+    display: none !important;
+  }
+
+  body:has(#grab-sales-print-overlay) :has(#grab-sales-print-overlay) {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+    float: none !important;
+  }
+
+  html:has(#grab-sales-print-overlay),
+  body:has(#grab-sales-print-overlay) {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #grab-sales-print-overlay {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 100% !important;
+    background: white !important;
+    color: black !important;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 9pt;
+    box-sizing: border-box;
+    break-after: avoid-page;
+  }
+
+  /* One page per covered calendar month: each month section starts on a fresh
+     sheet. Edge/Chromium honors break-inside:avoid for page separation more
+     reliably than break-after on wrappers, so both are set. */
+  .grab-sales-print-month-page {
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid-page;
+  }
+
+  .grab-sales-print-month-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+    break-inside: auto;
+  }
+
+  /* Fit the report on a single Letter page; leave the page margin to the print dialog
+     so a user-adjusted margin applies cleanly. */
+  @page {
+    size: letter portrait;
+  }
+
+  .grab-sales-print-table thead,
+  .grab-sales-print-table tfoot {
+    display: table-row-group;
+  }
+
+  .grab-sales-print-table thead th {
+    height: 24px;
+  }
+
+  .grab-sales-print-header {
+    margin-bottom: 10px;
+    border-bottom: 2px solid black;
+    padding-bottom: 6px;
+  }
+
+  .grab-sales-print-header h1 {
+    font-size: 14pt;
+    font-weight: bold;
+    margin: 0;
+  }
+
+  .grab-sales-print-period {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 2px 0;
+  }
+
+  .grab-sales-print-meta {
+    font-size: 9pt;
+    margin: 1px 0;
+  }
+
+  .grab-sales-print-month-label {
+    margin-top: 8px;
+    font-size: 8pt;
+    font-style: italic;
+  }
+
+  .grab-sales-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8pt;
+    table-layout: fixed;
+  }
+
+  .grab-sales-print-table th,
+  .grab-sales-print-table td {
+    border: 1px solid #444;
+    padding: 2px 5px;
+    text-align: left;
+    word-wrap: break-word;
+    overflow: hidden;
+  }
+
+  .grab-sales-print-table thead th {
+    background: #eee !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    font-weight: bold;
+  }
+
+  .grab-sales-print-table tr {
+    break-inside: avoid;
+  }
+
+  .grab-sales-print-table tbody tr:nth-child(even) {
+    background: #f3f4f6;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .grab-sales-print-table .grab-sales-print-col-num {
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .grab-sales-print-table .grab-sales-print-col-money {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .grab-sales-print-col-total {
+    font-weight: bold;
+  }
+
+  .grab-sales-print-table .grab-sales-print-total-label {
+    font-weight: bold;
+    text-align: left;
+  }
+
+  /* Branch comparison sheet: a wide metric column and four narrow numeric ones,
+     so the two branch labels can never squeeze each other out. */
+  .grab-sales-print-comparison-table .grab-sales-print-comparison-col-metric {
+    width: 30%;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  .grab-sales-print-comparison-table td:first-child {
+    font-weight: bold;
+  }
+
+  .grab-sales-print-empty {
+    display: none;
+  }
+
+  .grab-sales-print-footnote {
+    margin-top: 6px;
+    font-size: 7pt;
+    font-style: italic;
+    break-inside: avoid;
+    page-break-after: avoid;
+  }
+}
+
 @media print {
   @page {
     margin: 0.5in 0.25in;

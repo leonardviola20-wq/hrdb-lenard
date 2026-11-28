@@ -8,6 +8,7 @@ export const PAGE_ACCESS_OPTIONS = [
   { href: "/contacts", label: "Contacts" },
   { href: "/employers", label: "Employers" },
   { href: "/purchasing", label: "Purchasing" },
+  { href: "/grab-sales", label: "Grab Sales" },
   { href: "/settings", label: "Account Settings" },
 ] as const;
 
