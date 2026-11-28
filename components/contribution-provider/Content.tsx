@@ -15,6 +15,11 @@ import {
 import type { ContributionProvider, ContributionReport } from "@/components/contribution-provider/types";
 import ContributionReportDialog from "@/components/philhealth-reports/dialogs/ContributionReportDialog";
 import ContributionProviderReportDialog from "@/components/contribution-provider/ContributionProviderReportDialog";
+import { SssListPaymentDialog } from "@/components/sss-reports/dialogs/ListPaymentDialog";
+import { SssListReportEditDialog } from "@/components/sss-reports/dialogs/ListReportEditDialog";
+import { contributionReportAsReport, paymentFormForReport } from "@/components/sss-reports/routines/listReportAdapter";
+import type { PaymentFormState, Report } from "@/components/sss-reports/shared/types";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 export default function ContributionProviderContent({
   provider,
@@ -44,6 +49,13 @@ export default function ContributionProviderContent({
     getCreateIntentServerSnapshot,
   );
   const [viewedReport, setViewedReport] = useState<ContributionReport | null>(null);
+  const [paymentReport, setPaymentReport] = useState<ContributionReport | null>(null);
+  const [paymentForm, setPaymentForm] = useState<PaymentFormState>({ amountPaid: "", paymentType: "", payDate: "", sssBranch: "", transactionReference: "" });
+  const [actionError, setActionError] = useState("");
+  const [actionNotice, setActionNotice] = useState("");
+  const [editReportRow, setEditReportRow] = useState<ContributionReport | null>(null);
+  const [editReport, setEditReport] = useState<Report | null>(null);
+  useAutoDismissNotice(actionNotice, () => setActionNotice(""));
   const [statusFilter, setStatusFilter] = useState<"all" | "paid" | "unpaid">("all");
   const [yearFilter, setYearFilter] = useState("all");
   const availableYears = useMemo(
@@ -63,6 +75,20 @@ export default function ContributionProviderContent({
   const providerBreadcrumb = provider === "sss" ? "SSS" : provider === "pagibig" ? "PagIBIG" : "PhilHealth";
   const openSssReportAction = (action: "payment" | "edit" | "delete", report: ContributionReport) => {
     if (provider !== "sss") return;
+    if (action === "payment") {
+      setActionError("");
+      setPaymentForm(paymentFormForReport(report));
+      setPaymentReport(report);
+      setEditReportRow(report);
+      setEditReport(contributionReportAsReport(report));
+      return;
+    }
+    if (action === "edit") {
+      setActionError("");
+      setEditReportRow(report);
+      setEditReport(contributionReportAsReport(report));
+      return;
+    }
     const params = new URLSearchParams({
       employerId: data.selectedEmployerId,
       kind: "CONTRIBUTION",
@@ -98,7 +124,6 @@ export default function ContributionProviderContent({
 
   return (
     <>
-
       {allReportsMode && (
         <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-sm text-slate-600">
           <Link
@@ -155,6 +180,36 @@ export default function ContributionProviderContent({
           onClose={() => setViewedReport(null)}
           sssContributionEmployerId={allReportsMode && provider === "sss" ? data.selectedEmployerId : undefined}
         />
+      )}
+      {provider === "sss" && paymentReport && (
+        <SssListPaymentDialog
+          report={paymentReport}
+          paymentForm={paymentForm}
+          setPaymentForm={setPaymentForm}
+          saving={false}
+          error={actionError}
+          refreshSssRecords={data.refreshReports}
+          setError={setActionError}
+          setNotice={setActionNotice}
+          onSaved={() => { setActionNotice("Payment details saved."); setPaymentReport(null); }}
+          onClose={() => { setActionError(""); setPaymentReport(null); }}
+        />
+      )}
+      {provider === "sss" && editReportRow && (
+        <SssListReportEditDialog
+          row={editReportRow}
+          report={editReport ?? undefined}
+          refreshSssRecords={data.refreshReports}
+          setNotice={setActionNotice}
+          onSaved={() => { setActionNotice("The SSS report was updated."); setEditReportRow(null); setEditReport(null); }}
+          onClose={() => { setEditReportRow(null); setEditReport(null); }}
+        />
+      )}
+      {actionNotice && (
+        <div role="status" className="fixed inset-x-4 bottom-5 z-[100] mx-auto max-w-lg rounded-lg border border-emerald-200 bg-white px-4 py-3 text-sm font-medium text-emerald-900 shadow-xl">
+          <span>{actionNotice}</span>
+          <button type="button" onClick={() => setActionNotice("")} className="ml-3 shrink-0 font-semibold text-emerald-800 underline underline-offset-2">Dismiss</button>
+        </div>
       )}
     </>
   );
