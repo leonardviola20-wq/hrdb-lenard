@@ -1,8 +1,8 @@
 "use client";
 
 import { useMemo } from "react";
-import type { Employee, Report } from "@/components/philhealth-reports/shared/types";
-import { fullName, period } from "@/components/philhealth-reports/shared/format";
+import type { Employee, Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { fullName, period } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
 
 export function usePhilHealthReportView({
   employees,

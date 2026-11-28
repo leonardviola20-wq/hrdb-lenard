@@ -2,9 +2,9 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import type { Employee, Employer, Report } from "@/components/philhealth-reports/shared/types";
+import type { Employee, Employer, Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
 import { getPhilHealthShares } from "@/lib/philHealthReportTotals";
-import { money } from "@/components/philhealth-reports/shared/format";
+import { money } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
 
 export function usePhilHealthReportForm({
   employerId,

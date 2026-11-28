@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import type { Employee, Employer, Report } from "@/components/philhealth-reports/shared/types";
+import type { Employee, Employer, Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
 
 export function usePhilHealthReportData({
   employerId,

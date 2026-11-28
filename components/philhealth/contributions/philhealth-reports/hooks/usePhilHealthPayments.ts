@@ -1,8 +1,8 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { Employer, Payment, PaymentForm, Report } from "@/components/philhealth-reports/shared/types";
-import { period } from "@/components/philhealth-reports/shared/format";
+import type { Employer, Payment, PaymentForm, Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { period } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
 
 const emptyPaymentForm = (report: Report, employer: Employer | null): PaymentForm => ({
   payorName: report.payment?.payorName ?? employer?.name ?? "",

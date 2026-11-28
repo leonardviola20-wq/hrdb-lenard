@@ -2,9 +2,9 @@
 
 import type { FormEventHandler } from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
-import type { Employee } from "@/components/philhealth-reports/shared/types";
-import { fullName, money, period } from "@/components/philhealth-reports/shared/format";
-import { inputClass, labelClass, months } from "@/components/philhealth-reports/shared/constants";
+import type { Employee } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { fullName, money, period } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
+import { inputClass, labelClass, months } from "@/components/philhealth/contributions/philhealth-reports/shared/constants";
 
 type ReportGenerationDialogProps = {
   open: boolean;

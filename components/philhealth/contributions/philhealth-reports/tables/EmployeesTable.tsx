@@ -1,8 +1,8 @@
 "use client";
 
-import type { Employee } from "@/components/philhealth-reports/shared/types";
-import { fullName, money } from "@/components/philhealth-reports/shared/format";
-import { employeePageSize } from "@/components/philhealth-reports/shared/constants";
+import type { Employee } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { fullName, money } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
+import { employeePageSize } from "@/components/philhealth/contributions/philhealth-reports/shared/constants";
 
 type EmployeesTableProps = {
   visibleEmployees: Employee[];

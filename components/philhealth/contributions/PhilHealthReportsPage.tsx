@@ -4,28 +4,28 @@ import { Suspense, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ArrowPathIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import BackButton from "@/components/BackButton";
+import BackButton from "@/components/ui/BackButton";
 // Hooks
-import { usePhilHealthReportData } from "@/components/philhealth-reports/hooks/usePhilHealthReportData";
-import { usePhilHealthReportForm } from "@/components/philhealth-reports/hooks/usePhilHealthReportForm";
-import { usePhilHealthPayments } from "@/components/philhealth-reports/hooks/usePhilHealthPayments";
-import { usePhilHealthAccountForm } from "@/components/philhealth-reports/hooks/usePhilHealthAccountForm";
-import { usePhilHealthReportView } from "@/components/philhealth-reports/hooks/usePhilHealthReportView";
+import { usePhilHealthReportData } from "@/components/philhealth/contributions/philhealth-reports/hooks/usePhilHealthReportData";
+import { usePhilHealthReportForm } from "@/components/philhealth/contributions/philhealth-reports/hooks/usePhilHealthReportForm";
+import { usePhilHealthPayments } from "@/components/philhealth/contributions/philhealth-reports/hooks/usePhilHealthPayments";
+import { usePhilHealthAccountForm } from "@/components/philhealth/contributions/philhealth-reports/hooks/usePhilHealthAccountForm";
+import { usePhilHealthReportView } from "@/components/philhealth/contributions/philhealth-reports/hooks/usePhilHealthReportView";
 // Tables
-import { EmployeesTable } from "@/components/philhealth-reports/tables/EmployeesTable";
-import { ReportsTable } from "@/components/philhealth-reports/tables/ReportsTable";
-import { PhilHealthReportDetails } from "@/components/philhealth-reports/tables/PhilHealthReportDetails";
+import { EmployeesTable } from "@/components/philhealth/contributions/philhealth-reports/tables/EmployeesTable";
+import { ReportsTable } from "@/components/philhealth/contributions/philhealth-reports/tables/ReportsTable";
+import { PhilHealthReportDetails } from "@/components/philhealth/contributions/philhealth-reports/tables/PhilHealthReportDetails";
 // Dialogs
-import { AccountFormDialog } from "@/components/philhealth-reports/dialogs/AccountFormDialog";
-import { ReportGenerationDialog } from "@/components/philhealth-reports/dialogs/ReportGenerationDialog";
-import { PaymentDialog } from "@/components/philhealth-reports/dialogs/PaymentDialog";
-import { DeleteReportDialog } from "@/components/philhealth-reports/dialogs/DeleteReportDialog";
+import { AccountFormDialog } from "@/components/philhealth/contributions/philhealth-reports/dialogs/AccountFormDialog";
+import { ReportGenerationDialog } from "@/components/philhealth/contributions/philhealth-reports/dialogs/ReportGenerationDialog";
+import { PaymentDialog } from "@/components/philhealth/contributions/philhealth-reports/dialogs/PaymentDialog";
+import { DeleteReportDialog } from "@/components/philhealth/contributions/philhealth-reports/dialogs/DeleteReportDialog";
 // Shared + routines
-import { inputClass, reportPageSize as REPORT_PAGE_SIZE } from "@/components/philhealth-reports/shared/constants";
-import type { Report } from "@/components/philhealth-reports/shared/types";
-import { deleteReportRequest, savePaymentRequest } from "@/components/philhealth-reports/routines/reportActions";
-import { useDismissableMenu } from "@/components/sss-reports/shared/useDismissableMenu";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import { inputClass, reportPageSize as REPORT_PAGE_SIZE } from "@/components/philhealth/contributions/philhealth-reports/shared/constants";
+import type { Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { deleteReportRequest, savePaymentRequest } from "@/components/philhealth/contributions/philhealth-reports/routines/reportActions";
+import { useDismissableMenu } from "@/components/sss/reports/shared/useDismissableMenu";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 export default function PhilHealthReportsPage() {
   return <Suspense fallback={<main className="min-h-0 flex-1 bg-slate-50 p-4 sm:p-6" />}><PhilHealthReportsContent /></Suspense>;

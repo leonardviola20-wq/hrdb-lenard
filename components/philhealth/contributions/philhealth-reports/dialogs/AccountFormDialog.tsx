@@ -5,9 +5,9 @@ import {
   ChevronDownIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
-import type { Employee, Employer } from "@/components/philhealth-reports/shared/types";
-import { employeeNameWithBoldFirstName } from "@/components/philhealth-reports/shared/format";
-import { inputClass, labelClass } from "@/components/philhealth-reports/shared/constants";
+import type { Employee, Employer } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { employeeNameWithBoldFirstName } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
+import { inputClass, labelClass } from "@/components/philhealth/contributions/philhealth-reports/shared/constants";
 
 type AccountFormDialogProps = {
   open: boolean;

@@ -2,9 +2,9 @@
 
 import type { FormEventHandler } from "react";
 import { BanknotesIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import type { PaymentForm, Report } from "@/components/philhealth-reports/shared/types";
-import { money, period } from "@/components/philhealth-reports/shared/format";
-import { inputClass, labelClass } from "@/components/philhealth-reports/shared/constants";
+import type { PaymentForm, Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { money, period } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
+import { inputClass, labelClass } from "@/components/philhealth/contributions/philhealth-reports/shared/constants";
 
 type PaymentDialogProps = {
   open: boolean;

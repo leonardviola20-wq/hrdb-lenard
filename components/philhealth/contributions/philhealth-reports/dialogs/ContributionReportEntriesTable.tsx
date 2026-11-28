@@ -1,7 +1,7 @@
 "use client";
 
 import { money } from "@/lib/philHealthReportHelpers";
-import ScrollableListTable from "@/components/ScrollableListTable";
+import ScrollableListTable from "@/components/ui/ScrollableListTable";
 
 type EntryRow = {
   id: number;

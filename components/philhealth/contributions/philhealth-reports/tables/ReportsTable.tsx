@@ -1,8 +1,8 @@
 "use client";
 
 import { EyeIcon, EllipsisVerticalIcon, TrashIcon, BanknotesIcon } from "@heroicons/react/24/outline";
-import type { Report } from "@/components/philhealth-reports/shared/types";
-import { money, period } from "@/components/philhealth-reports/shared/format";
+import type { Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import { money, period } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
 
 type ReportsTableProps = {
   displayedReports: Report[];

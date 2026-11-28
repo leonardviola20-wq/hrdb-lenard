@@ -1,8 +1,8 @@
 "use client";
 
-import type { Report } from "@/components/philhealth-reports/shared/types";
+import type { Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
 import { TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { period } from "@/components/philhealth-reports/shared/format";
+import { period } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
 
 type DeleteReportDialogProps = {
   open: boolean;
