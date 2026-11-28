@@ -1,7 +1,7 @@
 import { ChatBubbleLeftRightIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import type { FormEvent, ReactNode, RefObject } from "react";
 import type { DirectMessage, OnlineUser } from "@/lib/directChatClient";
-import BackButton from "@/components/BackButton";
+import BackButton from "@/components/ui/BackButton";
 import { ChatMessageComposer } from "./ChatMessageComposer";
 import { ChatMessageList } from "./ChatMessageList";
 

@@ -2,7 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowsRightLeftIcon, ChevronDownIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 type InventoryArea = "STOCKROOM" | "COMMISSARY";
 type CategoryAreaFilter = InventoryArea | "ALL";

@@ -13,7 +13,7 @@ import {
   subscribeToSssContributionCreateIntent,
 } from "@/components/sss/contributions/sssContributionCreateIntent";
 import type { ContributionProvider, ContributionReport } from "@/components/contribution-provider/types";
-import ContributionReportDialog from "@/components/philhealth-reports/dialogs/ContributionReportDialog";
+import ContributionReportDialog from "@/components/philhealth/contributions/philhealth-reports/dialogs/ContributionReportDialog";
 import ContributionProviderReportDialog from "@/components/sss/contributions/SssContributionReportDialog";
 import { SssListPaymentDialog } from "@/components/sss/reports/dialogs/ListPaymentDialog";
 import { SssListReportEditDialog } from "@/components/sss/reports/dialogs/ListReportEditDialog";

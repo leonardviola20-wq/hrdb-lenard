@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import type { EditorForm } from "../types";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 /** Per-card edit mode (update flow only). One card is edited at a time. */
 export function useCardEditing(

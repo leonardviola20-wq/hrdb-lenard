@@ -1,4 +1,4 @@
-import ReportsDashboardAnalyticsCard from "@/components/ReportsDashboardAnalyticsCard";
+import ReportsDashboardAnalyticsCard from "@/components/reports-dashboard/ReportsDashboardAnalyticsCard";
 
 export default function ReportsDashboardPage() {
   return (

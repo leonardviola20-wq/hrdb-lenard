@@ -3,7 +3,7 @@
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import { EyeIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import Image from "next/image";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 import {
   convertPurchasingQuantityToBaseUnits,
   formatPurchasingStockQuantity,

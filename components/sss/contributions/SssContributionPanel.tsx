@@ -1,6 +1,6 @@
 "use client";
 
-import ContributionEmployerPicker from "@/components/philhealth-reports/shared/ContributionEmployerPicker";
+import ContributionEmployerPicker from "@/components/philhealth/contributions/philhealth-reports/shared/ContributionEmployerPicker";
 import ContributionReportsTable from "@/components/contribution-provider/ContributionReportsTable";
 import type { ContributionProvider, ContributionReport, Employer } from "@/components/contribution-provider/types";
 

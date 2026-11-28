@@ -2,7 +2,7 @@
 
 import { ArrowUpTrayIcon } from "@heroicons/react/24/outline";
 import { activeStatuses, type EditorForm } from "../types";
-import BackButton from "@/components/BackButton";
+import BackButton from "@/components/ui/BackButton";
 
 type EditorHeaderProps = {
   form: EditorForm;

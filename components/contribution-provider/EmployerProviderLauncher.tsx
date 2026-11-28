@@ -10,7 +10,7 @@ import {
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { ChevronDownIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
-import { clearSssContributionCreateIntent, startSssContributionCreateIntent } from "@/components/contribution-provider/sssContributionCreateIntent";
+import { clearSssContributionCreateIntent, startSssContributionCreateIntent } from "@/components/sss/contributions/sssContributionCreateIntent";
 
 type Employer = { id: number; name: string };
 type ProviderOption = { label: string; href: string; provider?: string };

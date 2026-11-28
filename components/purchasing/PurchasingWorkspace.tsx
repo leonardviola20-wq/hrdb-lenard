@@ -4,7 +4,7 @@ import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import { MagnifyingGlassIcon, PencilSquareIcon, PlusIcon, TrashIcon, TruckIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { getPurchasingAggregateAvailableStock, getPurchasingAvailableStock, getPurchasingProductDeletionBlockReason, getPurchasingTotalOnHand } from "@/lib/purchasingInventory";
 import { formatPurchasingStockQuantity, generatePurchasingSku, isPurchasingAssignedLocation, MAX_PURCHASING_QUANTITY, PURCHASING_ASSIGNED_LOCATIONS, PURCHASING_PIECES_PER_CASE, PURCHASING_UNITS, type PurchasingStockUpdateAction } from "@/lib/purchasingProductInput";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 type SubCategory = { id: number; categoryId: number; name: string; code: string | null; active: boolean };
 type Category = { id: number; name: string; code: string | null; description: string | null; active: boolean; subCategories: SubCategory[] };
