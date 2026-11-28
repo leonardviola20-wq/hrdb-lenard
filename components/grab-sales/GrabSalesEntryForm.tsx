@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { computeGrabSaleMoney, type GrabSaleEntry, type GrabSaleEntryInput } from "@/lib/grab-sales";
+import { computeGrabSaleMoney, GRAB_SALES_BRANCHES, type GrabSaleEntry, type GrabSaleEntryInput } from "@/lib/grab-sales";
 
 type SaveResult = { ok: true } | { ok: false; error?: string };
 const fieldClass =
   "h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
-const BRANCHES = ["Greenhills", "Shangri-la", "Arya 2", "Magnolia", "Yasuo"] as const;
 
 function todayLocal(): string {
   const d = new Date();
@@ -102,7 +101,7 @@ export function GrabSalesEntryForm({ onClose, onSave, defaultBranch, employerId,
             className={fieldClass}
           >
             <option value="">Select a branch (optional)</option>
-            {BRANCHES.map((branchOption) => (
+            {GRAB_SALES_BRANCHES.map((branchOption) => (
               <option key={branchOption} value={branchOption}>
                 {branchOption}
               </option>

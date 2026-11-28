@@ -12,23 +12,9 @@ import { GrabSalesToolbar } from "@/components/grab-sales/GrabSalesToolbar";
 import type { GrabSalesComparisonView } from "@/components/grab-sales/_hooks/useGrabSalesComparison";
 import PurchasingPageHeader from "@/components/purchasing/PurchasingPageHeader";
 import { getGrabSaleRefreshFilters, resolveGrabSalePrintAddress, type GrabSaleEntry } from "@/lib/grab-sales";
+import { defaultGrabSalesComparisonView } from "@/lib/grabSalesDates";
 
 type GrabSalesView = "entries" | "compare";
-
-function pageLastDay(year: number, month: number): string {
-  return `${year}-${String(month).padStart(2, "0")}-${String(new Date(year, month, 0).getDate()).padStart(2, "0")}`;
-}
-
-/** Comparison defaults follow the entries filters: the selected branch vs Shangri-la, over the selected month. */
-function defaultComparisonView(branch: string, month: number | null, year: number): GrabSalesComparisonView {
-  const others = ["Greenhills", "Shangri-la", "Arya 2", "Magnolia", "Yasuo"].filter(
-    (candidate) => candidate !== branch,
-  );
-  const period = month === null
-    ? { start: `${year}-01-01`, end: `${year}-12-31` }
-    : { start: `${year}-${String(month).padStart(2, "0")}-01`, end: pageLastDay(year, month) };
-  return { branchA: branch || others[0], branchB: others[0], period };
-}
 
 export default function GrabSalesPage() {
   const [month, setMonth] = useState<number | null>(new Date().getMonth() + 1);
@@ -39,7 +25,7 @@ export default function GrabSalesPage() {
   const [editingEntry, setEditingEntry] = useState<GrabSaleEntry | null>(null);
   const [view, setView] = useState<GrabSalesView>("entries");
   const [comparisonView, setComparisonView] = useState<GrabSalesComparisonView>(() =>
-    defaultComparisonView("Shangri-la", new Date().getMonth() + 1, new Date().getFullYear()),
+    defaultGrabSalesComparisonView("Shangri-la", new Date().getMonth() + 1, new Date().getFullYear()),
   );
 
   const {
@@ -99,7 +85,7 @@ export default function GrabSalesPage() {
   // once, so the two views start from the same scope but stay independent later.
   const openView = (next: GrabSalesView) => {
     if (next === "compare" && view !== "compare") {
-      setComparisonView(defaultComparisonView(branch, month, year));
+      setComparisonView(defaultGrabSalesComparisonView(branch, month, year));
     }
     setView(next);
   };

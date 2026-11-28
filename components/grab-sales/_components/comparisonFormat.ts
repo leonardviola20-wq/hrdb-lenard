@@ -23,8 +23,6 @@ export function changeLabel(changePct: number | null): { text: string; tone: str
   };
 }
 
-/** Last calendar day of a month, as a date-only string (`2026-02` → `2026-02-28`). */
-export function monthLastDay(year: number, month: number): string {
-  const day = new Date(year, month, 0).getDate();
-  return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-}
+/** Last calendar day of a month, as a date-only string (`2026-02` → `2026-02-28`).
+ * Re-exported from lib/grabSalesDates so there is a single implementation. */
+export { monthLastDay } from "@/lib/grabSalesDates";

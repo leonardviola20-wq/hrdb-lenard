@@ -8,6 +8,7 @@ import {
   sumGrabSaleEntries,
   type GrabSaleEntry,
 } from "@/lib/grab-sales";
+import { monthLastDay } from "@/lib/grabSalesDates";
 
 export type GrabSalesPrintScopeChoice = "monthly" | "yearly";
 
@@ -42,10 +43,6 @@ function money(value: number): string {
 }
 
 const MONTH_ABBREVIATIONS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] as const;
-
-function monthLastDay(year: number, month: number): string {
-  return `${year}-${String(month).padStart(2, "0")}-${String(new Date(year, month, 0).getDate()).padStart(2, "0")}`;
-}
 
 function defaultPeriod(scope: GrabSalesPrintScopeChoice, month: number | null, year: number) {
   if (scope === "yearly" || month === null) {
