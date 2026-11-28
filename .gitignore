@@ -51,3 +51,7 @@ hrdb_*.sql
 /prisma/generated/sss-contributions/
 /prisma/generated/sss-loans/
 /prisma/generated/sss-reports/
+
+# ad-hoc debugging scripts
+/scripts/check-*.mjs
+/scripts/manual-check-*.mjs
