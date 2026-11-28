@@ -9,6 +9,16 @@ import { parseCsv, toCsv } from "@/lib/csv";
 import { JOB_LEVELS } from "@/lib/employeePayload";
 import { employeeProfileHref, matchesEmployeeStatus, sortNavigableEmployees } from "@/lib/employeeNavigation";
 import { countEmployeesMissingRequirements } from "@/lib/employeeRequirements";
+import {
+  calculateAge,
+  csvDate,
+  displayDate,
+  displayJoinedDate,
+  displayMobile,
+  formatDigits,
+  formatLabel,
+  formatMobile,
+} from "@/lib/employeeDirectoryFormat";
 
 type Employee = {
   id: number;
@@ -92,50 +102,6 @@ function readPhoto(file: File, onPhoto: (value: string) => void, onError: (value
   reader.readAsDataURL(file);
 }
 
-function formatDigits(value: string, groups: number[]) {
-  const digits = value.replace(/\D/g, "").slice(0, groups.reduce((sum, size) => sum + size, 0));
-  let offset = 0;
-  return groups.map((size) => {
-    const part = digits.slice(offset, offset + size);
-    offset += size;
-    return part;
-  }).filter(Boolean).join("-");
-}
-
-function formatMobile(value: string) {
-  const digits = value.replace(/\D/g, "").slice(0, 11);
-  return [digits.slice(0, 4), digits.slice(4, 7), digits.slice(7, 11)].filter(Boolean).join(" ");
-}
-
-function displayMobile(value: string | null) {
-  return value ? formatMobile(value) : "Not set";
-}
-
-function formatLabel(value: string) {
-  return value.replace(/([A-Z])/g, " $1").replace(/^./, (letter) => letter.toUpperCase());
-}
-
-function calculateAge(dateOfBirth: string | null) {
-  if (!dateOfBirth) return null;
-  const birthDate = new Date(`${dateOfBirth.slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(birthDate.getTime())) return null;
-  const today = new Date();
-  let age = today.getFullYear() - birthDate.getFullYear();
-  if (today < new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate())) age -= 1;
-  return Math.max(0, age);
-}
-
-function displayDate(value: string | null) {
-  return value ? new Date(value).toLocaleDateString() : "Not set";
-}
-
-function displayJoinedDate(value: string | null) {
-  if (!value) return "Not set";
-  const date = new Date(`${value.slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return "Not set";
-  return new Intl.DateTimeFormat("en-US", { month: "short", day: "2-digit", year: "numeric" }).format(date);
-}
-
 function ViewSection({ title, children }: { title: string; children: React.ReactNode }) {
   return <section className="rounded-lg border border-gray-200 bg-gray-50 p-4"><h3 className="mb-3 border-b border-gray-200 pb-2 text-sm font-semibold text-gray-900">{title}</h3><dl className="grid gap-3 text-sm sm:grid-cols-2">{children}</dl></section>;
 }
@@ -150,10 +116,6 @@ const statuses = ["Trainee", "Regular", "Contractual", "No Contract", "End of co
 const activeEmployeeStatuses = ["Regular", "Contractual", "Trainee", "Leave"];
 
 const employeeCsvHeaders = ["firstName", "middleName", "lastName", "dateOfBirth", "age", "maritalStatus", "gender", "mobileNumber", "email", "address", "emergencyName", "emergencyNumber", "emergencyRelation", "emergencyAddress", "biometricNo", "employer", "status", "dateStarted", "endDate", "sssNumber", "pagIbigNumber", "philHealth", "tinNumber", "remarks", "branch", "position"];
-
-function csvDate(value: string | null) {
-  return value ? value.slice(0, 10) : "";
-}
 
 function EmployeesPageContent() {
   const router = useRouter();
