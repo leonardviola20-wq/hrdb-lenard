@@ -41,10 +41,11 @@ Business rules used by pages are extracted into `lib/` modules so they can be un
 | `tasksRecurrence.ts` | `describeRecurrence`, task/TaskForm types, `emptyTaskForm` | 8 |
 | `dashboardReminders.ts` | birthday countdown wording, initials, `formatBirthDate` | 9 |
 | `contactsDirectory.ts` | `filterContacts`, `serializePhones`/`parsePhones`, `secondaryCategories` | 9 |
+| `grabSalesDates.ts` | `monthLastDay`, `monthRange`, `yearRange`, `isDateOnly`, comparison-view default | 11 |
 
 Page-specific state and data fetching live in route-private `_hooks/` (e.g. `app/employees/_hooks/useEmployeeDirectory.ts`, which also owns the module-level directory cache that keeps filters and data alive across client navigation).
 
-**`lib/` currently holds 64 modules; 43 of them have a sibling `.test.ts`.** The 21 without tests are listed here so future work knows where coverage is still missing: `assignedBy`, `auth`, `chatApi`, `csv`, `employeePayload`, `employeeRequirementAccess`, `employeeRequirementAttachments`, `employeeRequirements`, `employeeStatus`, `loanReportGeneration`, `pagibigReportSerialization`, `prisma`, `registrations`, `sssContributionAnalyticsPrisma`, `sssLoanTypes`, `sssReportAccess`, `sssReportDatabaseUrl`, `sssReportIds`, `sssReportPrisma`, `taskRecurrence`, `users`.
+**`lib/` currently holds 65 modules; 44 of them have a sibling `.test.ts`.** The 21 without tests are listed here so future work knows where coverage is still missing: `assignedBy`, `auth`, `chatApi`, `csv`, `employeePayload`, `employeeRequirementAccess`, `employeeRequirementAttachments`, `employeeRequirements`, `employeeStatus`, `loanReportGeneration`, `pagibigReportSerialization`, `prisma`, `registrations`, `sssContributionAnalyticsPrisma`, `sssLoanTypes`, `sssReportAccess`, `sssReportDatabaseUrl`, `sssReportIds`, `sssReportPrisma`, `taskRecurrence`, `users`.
 
 ### Known size debt
 
