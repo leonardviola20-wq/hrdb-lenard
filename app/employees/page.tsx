@@ -19,45 +19,16 @@ import {
   formatLabel,
   formatMobile,
 } from "@/lib/employeeDirectoryFormat";
+import {
+  clearEmployeeDirectoryCache,
+  setEmployeeDirectoryCache,
+  setEmployeeDirectoryFilters,
+  useEmployeeDirectory,
+  type DirectoryEmployee,
+  type DirectoryEmployer,
+  type EmployeeDirectoryFilters,
+} from "@/app/employees/_hooks/useEmployeeDirectory";
 
-type Employee = {
-  id: number;
-  firstName: string;
-  middleName: string | null;
-  lastName: string;
-  dateOfBirth: string | null;
-  age: number | null;
-  maritalStatus: string | null;
-  gender: string | null;
-  address: string | null;
-  emergencyName: string | null;
-  emergencyNumber: string | null;
-  emergencyRelation: string | null;
-  emergencyAddress: string | null;
-  biometricNo: string | null;
-  dateStarted: string | null;
-  endDate: string | null;
-  sssNumber: string | null;
-  pagIbigNumber: string | null;
-  philHealth: string | null;
-  tinNumber: string | null;
-  remarks: string | null;
-  status: string | null;
-  email: string | null;
-  mobileNumber: string | null;
-  branch: string | null;
-  position: string | null;
-  jobLevel: string | null;
-  supervisorId: number | null;
-  photoUrl: string | null;
-  requirementsBypassed: boolean;
-  requirements: { requirementKey: string }[];
-  bdoAccountNumbers: { id: number }[];
-  assignedBy: string | null;
-  assignedAt: string | null;
-  employer: { id: number; name: string; company: string | null } | null;
-};
-type Employer = { id: number; name: string; company: string | null };
 type CsvSaveFilePicker = (this: Window, options: {
   suggestedName: string;
   types: { description: string; accept: Record<string, string[]> }[];
@@ -68,22 +39,8 @@ type CsvSaveFilePicker = (this: Window, options: {
   }>;
 }>;
 
-let employeeDirectoryCache: Employee[] | null = null;
-
-type EmployeeDirectoryFilters = {
-  query: string;
-  statusFilter: string;
-  employerFilter: string;
-  branchFilter: string;
-};
-
-// Survives client-side navigation so returning from add/update keeps the user's filters.
-let employeeDirectoryFilters: EmployeeDirectoryFilters = {
-  query: "",
-  statusFilter: "ACTIVE",
-  employerFilter: "",
-  branchFilter: "",
-};
+type Employee = DirectoryEmployee;
+type Employer = DirectoryEmployer;
 
 function readPhoto(file: File, onPhoto: (value: string) => void, onError: (value: string) => void) {
   if (!file.type.startsWith("image/")) {
@@ -121,9 +78,6 @@ function EmployeesPageContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const clearSearchOnLoad = searchParams.get("clearSearch") === "1";
-  const [employees, setEmployees] = useState<Employee[]>(() => employeeDirectoryCache ?? []);
-  const [loading, setLoading] = useState(() => employeeDirectoryCache === null);
-  const [query, setQuery] = useState(clearSearchOnLoad ? "" : employeeDirectoryFilters.query);
   const clearAdvancedFiltersRef = useRef(false);
   const statusFilter = searchParams.get("status") || "ACTIVE";
   const employerFilter = searchParams.get("employer") || "";
@@ -138,10 +92,10 @@ function EmployeesPageContent() {
   const [transferBranch, setTransferBranch] = useState("");
   const [transferEmployerId, setTransferEmployerId] = useState("");
   const [isTransferring, setIsTransferring] = useState(false);
-  const [message, setMessage] = useState("");
-  const [showFirstEmployeePrompt, setShowFirstEmployeePrompt] = useState(false);
   const [employers, setEmployers] = useState<Employer[]>([]);
   const [configuredBranches, setConfiguredBranches] = useState<string[]>(branches);
+  const { employees, setEmployees, loading, setLoading, query, setQuery, message, setMessage, showFirstEmployeePrompt, setShowFirstEmployeePrompt, isAdmin, canDeleteEmployees } =
+    useEmployeeDirectory({ clearSearchOnLoad });
   const [selectedEmployee, setSelectedEmployee] = useState<Employee | null>(null);
   const [editing, setEditing] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -149,12 +103,10 @@ function EmployeesPageContent() {
   const [notice, setNotice] = useState("");
   const [importing, setImporting] = useState(false);
   const [exporting, setExporting] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [canDeleteEmployees, setCanDeleteEmployees] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
-    employeeDirectoryFilters = { query, statusFilter, employerFilter, branchFilter };
+    setEmployeeDirectoryFilters({ query, statusFilter, employerFilter, branchFilter });
     const params = new URLSearchParams(searchParams.toString());
     params.delete("clearSearch");
     if (clearAdvancedFiltersRef.current) {
@@ -172,68 +124,6 @@ function EmployeesPageContent() {
       router.replace(nextUrl, { scroll: false });
     }
   }, [query, statusFilter, employerFilter, branchFilter, router, searchParams]);
-
-  useEffect(() => {
-    let active = true;
-    const loadingStartedAt = Date.now();
-
-    fetch("/api/employees")
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Unable to load employees");
-        if (active) {
-          employeeDirectoryCache = data.employees;
-          setEmployees(data.employees);
-          setShowFirstEmployeePrompt(data.employees.length === 0);
-        }
-      })
-      .catch((error: Error) => {
-        if (active && employeeDirectoryCache === null) setMessage(error.message);
-      })
-      .finally(() => {
-        const remainingLoadingTime = employeeDirectoryCache === null
-          ? Math.max(0, 600 - (Date.now() - loadingStartedAt))
-          : 0;
-        window.setTimeout(() => {
-          if (active) setLoading(false);
-        }, remainingLoadingTime);
-      });
-    fetch("/api/employers")
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Unable to load employers");
-        if (active) setEmployers(data.employers);
-      })
-      .catch((error: Error) => {
-        if (active) setMessage(error.message);
-      });
-    fetch("/api/management/categories")
-      .then(async (response) => {
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.error || "Unable to load employee categories");
-        const categories = Array.isArray(data.categories) ? data.categories : [];
-        const branchNames = categories
-          .filter((category: { type?: unknown; name?: unknown; active?: unknown }) => category.type === "BRANCH" && category.active === true && typeof category.name === "string")
-          .map((category: { name: string }) => category.name);
-        if (active) setConfiguredBranches(branchNames.length > 0 ? branchNames : branches);
-      })
-      .catch((error: Error) => {
-        console.warn("Unable to load employee branch categories:", error);
-        if (active) setMessage(error.message);
-      });
-    fetch("/api/me")
-      .then(async (response) => {
-        if (!response.ok) return;
-        const data = await response.json();
-        setIsAdmin(data.user?.role === "ADMIN");
-        setCanDeleteEmployees(data.user?.role === "ADMIN" || data.user?.role === "SUPER_USER");
-      })
-      .catch(() => {});
-
-    return () => {
-      active = false;
-    };
-  }, []);
 
   const updateNavigationFilters = (next: Partial<Pick<EmployeeDirectoryFilters, "statusFilter" | "employerFilter" | "branchFilter">>) => {
     const params = new URLSearchParams(searchParams.toString());
@@ -341,7 +231,7 @@ function EmployeesPageContent() {
       if (!response.ok) throw new Error(data.error || "Unable to delete employee");
       setEmployees((current) => {
         const remaining = current.filter((item) => item.id !== employee.id);
-        employeeDirectoryCache = remaining;
+        setEmployeeDirectoryCache(remaining);
         return remaining;
       });
       setSelectedCardId(null);
@@ -377,7 +267,7 @@ function EmployeesPageContent() {
       const refreshed = await fetch("/api/employees");
       const refreshedData = await refreshed.json();
       if (!refreshed.ok) throw new Error(refreshedData.error || "Unable to reload employees");
-      employeeDirectoryCache = refreshedData.employees;
+      setEmployeeDirectoryCache(refreshedData.employees);
       setEmployees(refreshedData.employees);
       setSelectedEmployeeIds(new Set());
       setEmployeeSelectionMode(false);
@@ -385,7 +275,7 @@ function EmployeesPageContent() {
       setTransferEmployerId("");
       setNotice(`Transferred ${transferredCount} employee${transferredCount === 1 ? "" : "s"}.`);
     } catch (error) {
-      if (transferredCount > 0) employeeDirectoryCache = null;
+      if (transferredCount > 0) clearEmployeeDirectoryCache();
       setMessage(transferredCount > 0
         ? `Transferred ${transferredCount} employees, but the directory could not be refreshed. Reload the page to see the updated assignments.`
         : error instanceof Error ? error.message : "Unable to transfer employees");
@@ -498,7 +388,7 @@ function EmployeesPageContent() {
       const refreshed = await fetch("/api/employees");
       if (refreshed.ok) {
         const refreshedData = await refreshed.json();
-        employeeDirectoryCache = refreshedData.employees;
+        setEmployeeDirectoryCache(refreshedData.employees);
         setEmployees(refreshedData.employees);
         setShowFirstEmployeePrompt(refreshedData.employees.length === 0);
       }
@@ -967,7 +857,7 @@ function EmployeesPageContent() {
                   if (!response.ok) throw new Error(data.error || "Unable to update employee");
                   setEmployees((current) => {
                     const updatedEmployees = current.map((item) => item.id === data.employee.id ? data.employee : item);
-                    employeeDirectoryCache = updatedEmployees;
+                    setEmployeeDirectoryCache(updatedEmployees);
                     return updatedEmployees;
                   });
                   setSelectedEmployee(null);
