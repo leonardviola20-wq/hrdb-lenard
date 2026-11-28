@@ -75,4 +75,36 @@ describe("SessionIdleController", () => {
     expect(screen.queryByRole("alertdialog")).toBeNull();
     expect(onSessionExpired).not.toHaveBeenCalled();
   });
+
+  it("pauses the idle logout while the print dialog is open and resumes after", async () => {
+    render(<SessionIdleController onSessionExpired={onSessionExpired} />);
+
+    // Simulate the browser opening the print dialog (no input events fire then).
+    fireEvent(window, new Event("beforeprint"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS * 3);
+    });
+    expect(onSessionExpired).not.toHaveBeenCalled();
+
+    // Dialog closes → the idle clock resumes from the time the print ended.
+    fireEvent(window, new Event("afterprint"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(SESSION_WARNING_THRESHOLD_MS);
+    });
+    expect(screen.getByRole("alertdialog")).toBeTruthy();
+    expect(onSessionExpired).not.toHaveBeenCalled();
+  });
+
+  it("does not show the idle warning while the print dialog is open", async () => {
+    render(<SessionIdleController onSessionExpired={onSessionExpired} />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(SESSION_WARNING_THRESHOLD_MS - 5000);
+    });
+    fireEvent(window, new Event("beforeprint"));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(10_000);
+    });
+    expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
 });

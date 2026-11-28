@@ -30,6 +30,29 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
   const expiredRef = useRef(false);
   const [showWarning, setShowWarning] = useState(false);
   const [renewalError, setRenewalError] = useState("");
+  const printDialogOpenRef = useRef(false);
+
+  // While the browser print dialog is open (or a print snapshot is being
+  // taken), no input events fire and the idle clock would otherwise expire the
+  // session mid-print. Pausing the idle check keeps the user signed in until
+  // the print finishes.
+  useEffect(() => {
+    const onBeforePrint = () => {
+      printDialogOpenRef.current = true;
+      setShowWarning(false);
+    };
+    const onAfterPrint = () => {
+      printDialogOpenRef.current = false;
+      lastActivityAtRef.current = Math.max(lastActivityAtRef.current, Date.now());
+    };
+    window.addEventListener("beforeprint", onBeforePrint);
+    window.addEventListener("afterprint", onAfterPrint);
+    return () => {
+      window.removeEventListener("beforeprint", onBeforePrint);
+      window.removeEventListener("afterprint", onAfterPrint);
+      printDialogOpenRef.current = false;
+    };
+  }, []);
 
   const renewSession = useCallback(async () => {
     const now = Date.now();
@@ -106,6 +129,7 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
     };
 
     const checkIdleState = () => {
+      if (printDialogOpenRef.current) return;
       const phase = getSessionIdlePhase(lastActivityAtRef.current, Date.now());
       setShowWarning(phase === "warning");
       if (phase === "expired" && !expiredRef.current) {
