@@ -2,7 +2,7 @@
 
 import type { ContributionProvider, ContributionReport } from "./types";
 import ScrollableListTable from "@/components/ui/ScrollableListTable";
-import SssContributionReportsTable from "@/components/sss/contributions/SssReportsTable";
+import SssContributionReportsTable from "@/components/sss/contributions/SssContributionReportsTable";
 
 const months = [
   "January", "February", "March", "April", "May", "June",

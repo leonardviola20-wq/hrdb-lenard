@@ -1,5 +1,5 @@
 import PageHeader from "@/components/ui/PageHeader";
-import ProviderLoansToolbar from "@/components/sss/loans/ProviderLoansToolbar";
+import ProviderLoansToolbar from "@/components/sss/loans/SssProviderLoansToolbar";
 
 type Props = {
   provider: "SSS" | "PAGIBIG";

@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import SssReportsPage from "@/components/SssReportsPage";
+import SssReportsPage from "@/components/sss/reports/SssReportsPage";
 
 export default function Page() {
   return (

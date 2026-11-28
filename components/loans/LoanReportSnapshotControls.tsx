@@ -1,7 +1,7 @@
 "use client";
 
 import type { LoanReportRow, LoanRow } from "@/app/actions/loans";
-import LoanReportAddAccountPicker from "@/components/sss/loans/ReportAddAccountPicker";
+import LoanReportAddAccountPicker from "@/components/sss/loans/SssLoanReportAddAccountPicker";
 import type { SnapshotEditorEntry } from "./loanReportSnapshotEditorTypes";
 
 type Props = {

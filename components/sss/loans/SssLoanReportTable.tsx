@@ -8,7 +8,7 @@ import {
 } from "@/lib/loanReportDisplay";
 import ScrollableListTable from "@/components/ui/ScrollableListTable";
 import { peso } from "@/components/loans/shared/format";
-import LoanReportActionsMenu from "./ReportActionsMenu";
+import LoanReportActionsMenu from "./SssLoanReportActionsMenu";
 
 type Props = {
   reports: LoanReportRow[];

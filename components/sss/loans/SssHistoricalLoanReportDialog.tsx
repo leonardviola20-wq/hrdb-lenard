@@ -5,7 +5,7 @@ import type { HistoricalSssLoanReport } from "@/app/actions/loans";
 import {
   formatHistoricalSssMoney,
   formatHistoricalSssPeriod,
-} from "@/components/sss/loans/historicalReportFormat";
+} from "@/components/sss/loans/sssHistoricalReportFormat";
 
 function Detail({ label, value }: { label: string; value: string | null }) {
   return (

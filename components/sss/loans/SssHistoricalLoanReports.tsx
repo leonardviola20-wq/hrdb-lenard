@@ -4,12 +4,12 @@ import { useMemo, useState } from "react";
 import { EyeIcon } from "@heroicons/react/24/outline";
 import type { HistoricalSssLoanReport } from "@/app/actions/loans";
 import ScrollableListTable from "@/components/ui/ScrollableListTable";
-import HistoricalSssLoanReportDialog from "@/components/sss/loans/HistoricalLoanReportDialog";
-import HistoricalSssLoanPaymentsCompact from "@/components/sss/loans/HistoricalLoanPaymentsCompact";
+import HistoricalSssLoanReportDialog from "@/components/sss/loans/SssHistoricalLoanReportDialog";
+import HistoricalSssLoanPaymentsCompact from "@/components/sss/loans/SssHistoricalLoanPaymentsCompact";
 import {
   formatHistoricalSssMoney,
   formatHistoricalSssPeriod,
-} from "@/components/sss/loans/historicalReportFormat";
+} from "@/components/sss/loans/sssHistoricalReportFormat";
 
 const filterClass = "h-9 w-full rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-900";
 

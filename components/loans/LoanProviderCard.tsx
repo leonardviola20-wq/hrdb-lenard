@@ -12,7 +12,7 @@ import type {
 } from "@/app/actions/loans";
 import ScrollableListTable from "@/components/ui/ScrollableListTable";
 import { peso } from "@/components/loans/shared/format";
-import LoanReportPanel from "@/components/sss/loans/ReportPanel";
+import LoanReportPanel from "@/components/sss/loans/SssLoanReportPanel";
 import LoanReportsSection from "@/components/loans/LoanReportsSection";
 import {
   filterLoanReportsByProvider,

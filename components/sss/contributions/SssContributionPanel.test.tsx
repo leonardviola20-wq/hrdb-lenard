@@ -1,6 +1,6 @@
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import ContributionProviderPanel from "./Panel";
+import ContributionProviderPanel from "./SssContributionPanel";
 import type { ContributionProvider } from "@/components/contribution-provider/types";
 
 afterEach(cleanup);

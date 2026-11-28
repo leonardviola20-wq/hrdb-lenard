@@ -2,8 +2,8 @@
 
 import { useState, type ReactNode } from "react";
 import type { LoanRow } from "@/app/actions/loans";
-import LoanTableData from "@/components/sss/loans/LoanTableData";
-import LoanTableToolbar from "@/components/sss/loans/LoanTableToolbar";
+import LoanTableData from "@/components/sss/loans/SssLoanTableData";
+import LoanTableToolbar from "@/components/sss/loans/SssLoanTableToolbar";
 
 export default function LoanTable({
   provider,

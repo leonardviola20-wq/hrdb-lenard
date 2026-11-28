@@ -1,7 +1,7 @@
 "use client";
 
 import type { LoanReportRow } from "@/app/actions/loans";
-import LoanReportTable from "@/components/sss/loans/ReportTable";
+import LoanReportTable from "@/components/sss/loans/SssLoanReportTable";
 
 export default function LoanReportList({
   reports,

@@ -4,7 +4,7 @@ import type { HistoricalSssLoanReport } from "@/app/actions/loans";
 import {
   formatHistoricalSssMoney,
   formatHistoricalSssPeriod,
-} from "@/components/sss/loans/historicalReportFormat";
+} from "@/components/sss/loans/sssHistoricalReportFormat";
 
 export default function HistoricalSssLoanPaymentsCompact({
   reports,

@@ -3,7 +3,7 @@ import {
   getPostedLoanReports,
 } from "@/app/actions/loans";
 import { requirePostedLoanReportsSession } from "@/app/loans/loadLoansData";
-import HistoricalSssLoanReports from "@/components/sss/loans/HistoricalLoanReports";
+import HistoricalSssLoanReports from "@/components/sss/loans/SssHistoricalLoanReports";
 import LoanReportsSection from "@/components/loans/LoanReportsSection";
 import PageHeader from "@/components/ui/PageHeader";
 

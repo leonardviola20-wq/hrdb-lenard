@@ -6,7 +6,7 @@ import LoanReportPanelControls from "@/components/loans/LoanReportPanelControls"
 import LoanReportPanelFooter from "@/components/loans/LoanReportPanelFooter";
 import LoanReportPanelHeader from "@/components/loans/LoanReportPanelHeader";
 import LoanReportSelectionTable from "@/components/loans/LoanReportSelectionTable";
-import useLoanReportPanel from "@/components/sss/loans/useReportPanel";
+import useLoanReportPanel from "@/components/sss/loans/useSssLoanReportPanel";
 
 type Props = {
   provider?: LoanRow["provider"];

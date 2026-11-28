@@ -5,7 +5,7 @@ import {
   clearSssContributionCreateIntent,
   hasSssContributionCreateIntent,
   startSssContributionCreateIntent,
-} from "@/components/sss/contributions/createIntent";
+} from "@/components/sss/contributions/sssContributionCreateIntent";
 
 function installSessionStorage() {
   const values = new Map<string, string>();

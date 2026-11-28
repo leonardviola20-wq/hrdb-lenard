@@ -10,8 +10,8 @@ import {
   updateLoanReportPaymentDetails,
 } from "@/app/actions/loans";
 import LoanReportList from "@/components/loans/LoanReportList";
-import HistoricalSssLoanReportDialog from "@/components/sss/loans/HistoricalLoanReportDialog";
-import LoanReportSnapshotEditor from "@/components/sss/loans/ReportSnapshotEditor";
+import HistoricalSssLoanReportDialog from "@/components/sss/loans/SssHistoricalLoanReportDialog";
+import LoanReportSnapshotEditor from "@/components/sss/loans/SssLoanReportSnapshotEditor";
 import { peso } from "@/components/loans/shared/format";
 import {
   formatLoanReportBillingMonth,

@@ -3,18 +3,18 @@
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import SssReportsPage from "@/components/SssReportsPage";
-import ContributionProviderPanel from "@/components/sss/contributions/Panel";
-import { useContributionProviderData } from "@/components/sss/contributions/useContributionData";
+import SssReportsPage from "@/components/sss/reports/SssReportsPage";
+import ContributionProviderPanel from "@/components/sss/contributions/SssContributionPanel";
+import { useContributionProviderData } from "@/components/sss/contributions/useSssContributionData";
 import {
   activateSssContributionCreateIntent,
   clearSssContributionCreateIntent,
   hasSssContributionCreateIntent,
   subscribeToSssContributionCreateIntent,
-} from "@/components/sss/contributions/createIntent";
+} from "@/components/sss/contributions/sssContributionCreateIntent";
 import type { ContributionProvider, ContributionReport } from "@/components/contribution-provider/types";
 import ContributionReportDialog from "@/components/philhealth-reports/dialogs/ContributionReportDialog";
-import ContributionProviderReportDialog from "@/components/sss/contributions/ReportDialog";
+import ContributionProviderReportDialog from "@/components/sss/contributions/SssContributionReportDialog";
 import { SssListPaymentDialog } from "@/components/sss/reports/dialogs/ListPaymentDialog";
 import { SssListReportEditDialog } from "@/components/sss/reports/dialogs/ListReportEditDialog";
 import { contributionReportAsReport, paymentFormForReport } from "@/components/sss/reports/routines/listReportAdapter";

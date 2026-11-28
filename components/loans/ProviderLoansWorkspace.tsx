@@ -2,11 +2,11 @@
 
 import type { GenerateLoanReportInput, HistoricalSssLoanReport, LoanReportRow, LoanRow } from "@/app/actions/loans";
 import ProviderLoansHeader from "@/components/loans/ProviderLoansHeader";
-import HistoricalSssLoanReports from "@/components/sss/loans/HistoricalLoanReports";
-import LoanReportPanel from "@/components/sss/loans/ReportPanel";
+import HistoricalSssLoanReports from "@/components/sss/loans/SssHistoricalLoanReports";
+import LoanReportPanel from "@/components/sss/loans/SssLoanReportPanel";
 import LoanTable from "@/components/loans/LoanTable";
 import LoanToast from "@/components/loans/LoanToast";
-import ProviderLoansToolbar from "@/components/sss/loans/ProviderLoansToolbar";
+import ProviderLoansToolbar from "@/components/sss/loans/SssProviderLoansToolbar";
 
 export default function ProviderLoansWorkspace({
   provider,
