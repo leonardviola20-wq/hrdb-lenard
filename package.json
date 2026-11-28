@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "predev": "npm run prisma:generate:sss",
-    "prebuild": "npm run prisma:generate:sss",
+    "prebuild": "node scripts/check-port-free.mjs && npm run prisma:generate:sss",
     "build": "next build",
     "start": "next start",
     "test": "tsx --test \"lib/**/*.test.ts\"",

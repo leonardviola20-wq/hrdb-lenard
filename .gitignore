@@ -52,6 +52,8 @@ hrdb_*.sql
 /prisma/generated/sss-loans/
 /prisma/generated/sss-reports/
 
-# ad-hoc debugging scripts
-/scripts/check-*.mjs
+# ad-hoc debugging scripts (keep scripts/check-port-free.mjs, which prebuild depends on)
+/scripts/check-grab-sale*.mjs
+/scripts/check-monthly-rows.mjs
+/scripts/check-print-sections.mjs
 /scripts/manual-check-*.mjs
