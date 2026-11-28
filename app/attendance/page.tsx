@@ -4,6 +4,18 @@ import { type ChangeEvent, useCallback, useEffect, useRef, useState } from "reac
 import { ArrowDownTrayIcon, ArrowPathIcon, ArrowUpTrayIcon, CheckCircleIcon, ChevronDownIcon, ChevronUpDownIcon, ChevronUpIcon, EyeIcon, PrinterIcon, TrashIcon } from "@heroicons/react/24/outline";
 import AttendancePrintReport, { AttendancePrintAllReport, attendanceMinutes } from "@/components/attendance/AttendancePrintReport";
 import PageHeader from "@/components/ui/PageHeader";
+import {
+  formatTime,
+  isDateText,
+  localDateValue,
+  localMonthStart,
+  readSavedRange,
+  saveSavedRange,
+  sortAttendanceRows,
+  type AttendanceListRow,
+  type AttendanceSort,
+  type AttendanceSortColumn,
+} from "@/lib/attendanceReport";
 
 type Punch = { time: string; deviceNumber: string; branch: string };
 type AttendanceEmployee = {
@@ -19,96 +31,12 @@ type AttendanceEmployee = {
   employer: { name: string; company: string | null } | null;
   attendance: { date: string; timeIn: string | null; timeOut: string | null; punches: Punch[] } | null;
 };
-type AttendanceListRow = AttendanceEmployee & { totalMinutes: number | null; hasPunches: boolean };
-type AttendanceSortColumn = "name" | "biometricNo" | "branch" | "position" | "employer" | "totalMinutes";
-type AttendanceSort = { column: AttendanceSortColumn; direction: "asc" | "desc" };
-
-function sortAttendanceRows(rows: AttendanceListRow[], sort: AttendanceSort) {
-  const direction = sort.direction === "asc" ? 1 : -1;
-  const compareText = (left: string | null | undefined, right: string | null | undefined) => {
-    const a = left?.trim() || "";
-    const b = right?.trim() || "";
-    if (!a && !b) return 0;
-    if (!a) return 1;
-    if (!b) return -1;
-    return a.localeCompare(b, undefined, { numeric: true, sensitivity: "base" }) * direction;
-  };
-
-  return [...rows].sort((a, b) => {
-    let result = 0;
-    if (sort.column === "name") {
-      result = compareText(`${a.firstName} ${a.middleName || ""} ${a.lastName}`, `${b.firstName} ${b.middleName || ""} ${b.lastName}`);
-    } else if (sort.column === "biometricNo") {
-      result = compareText(a.biometricNo, b.biometricNo);
-    } else if (sort.column === "branch") {
-      result = compareText(a.branch, b.branch);
-    } else if (sort.column === "position") {
-      result = compareText(a.position, b.position);
-    } else if (sort.column === "employer") {
-      result = compareText(a.employer?.name, b.employer?.name);
-    } else if (a.totalMinutes === null || b.totalMinutes === null) {
-      result = a.totalMinutes === b.totalMinutes ? 0 : a.totalMinutes === null ? 1 : -1;
-    } else {
-      result = (a.totalMinutes - b.totalMinutes) * direction;
-    }
-
-    if (result !== 0) return result;
-    return `${a.lastName} ${a.firstName}`.localeCompare(`${b.lastName} ${b.firstName}`, undefined, { sensitivity: "base" });
-  });
-}
 
 const inputClass = "rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
 
 // Shared column tracks so the list header and its rows can never drift apart.
 const GRID_COLS = "sm:grid-cols-3 xl:grid-cols-[repeat(5,minmax(0,1fr))_110px_32px_40px]";
 const GRID_ROW = `grid grid-cols-1 items-center gap-x-4 px-3 sm:px-4 ${GRID_COLS}`;
-
-function localDateValue(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-
-function localMonthStart(date = new Date()) {
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-01`;
-}
-
-const RANGE_STORAGE_KEY = "hrdb-attendance-range";
-
-type SavedRange = { from: string; to: string; active: boolean };
-
-function isDateText(value: unknown): value is string {
-  return typeof value === "string" && value.length === 10 && !Number.isNaN(new Date(`${value}T00:00:00`).getTime());
-}
-
-// The date range survives sign-out/restart so returning users see their last report.
-function readSavedRange(): SavedRange | null {
-  if (typeof window === "undefined") return null;
-  try {
-    const raw = window.localStorage.getItem(RANGE_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as Partial<SavedRange>;
-    if (!isDateText(parsed.from) || !isDateText(parsed.to) || parsed.from > parsed.to) return null;
-    return { from: parsed.from, to: parsed.to, active: Boolean(parsed.active) };
-  } catch {
-    return null;
-  }
-}
-
-function saveSavedRange(from: string, to: string, active: boolean) {
-  if (typeof window === "undefined") return;
-  try {
-    window.localStorage.setItem(RANGE_STORAGE_KEY, JSON.stringify({ from, to, active }));
-  } catch {
-    // Storage may be unavailable (private mode); the page still works without it.
-  }
-}
-
-function formatTime(value: string | null) {
-  if (!value) return "—";
-  const [hourText, minute] = value.split(":");
-  const hour = Number(hourText);
-  return `${hour % 12 || 12}:${minute} ${hour < 12 ? "AM" : "PM"}`;
-}
-
 
 export default function AttendancePage() {
   const [date, setDate] = useState(() => localDateValue());
