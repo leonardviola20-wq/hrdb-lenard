@@ -4,6 +4,7 @@ import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { CheckIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import BackButton from "@/components/BackButton";
 import PageHeader from "@/components/PageHeader";
+import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
 
 type CategoryType = "BRANCH" | "POSITION" | "EMPLOYMENT_STATUS";
 type EmployeeCategory = { id: number; type: CategoryType; name: string; active: boolean };
@@ -27,6 +28,7 @@ export function SystemConfigurationContent({ hidePageHeader = false }: { hidePag
   const [editName, setEditName] = useState("");
   const [message, setMessage] = useState("");
   const [notice, setNotice] = useState("");
+  useAutoDismissNotice(notice, () => setNotice(""));
 
   const loadCategories = useCallback(async () => {
     const response = await fetch("/api/management/categories");

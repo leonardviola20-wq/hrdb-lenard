@@ -2,6 +2,7 @@
 
 import { useCallback, useState } from "react";
 import type { EditorForm } from "../types";
+import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
 
 /** Per-card edit mode (update flow only). One card is edited at a time. */
 export function useCardEditing(
@@ -15,6 +16,7 @@ export function useCardEditing(
   /** Values captured when a card's edit was started, so Cancel can undo field changes. */
   const [cardBackup, setCardBackup] = useState<Partial<EditorForm> | null>(null);
   const [cardNotice, setCardNotice] = useState("");
+  useAutoDismissNotice(cardNotice, () => setCardNotice(""));
 
   const startCardEdit = useCallback((cardKey: string, fields: (keyof EditorForm)[]) => {
     setForm((current) => {

@@ -14,6 +14,7 @@ export function ReportFields(props: {
   draft: DraftFormState;
   setDraft: Dispatch<SetStateAction<DraftFormState>>;
   existingLoanReportMonths: Set<number>;
+  existingContributionReportMonths: Set<number>;
   currentYear: number;
   clearError: () => void;
   clearEntries: () => void;
@@ -32,14 +33,26 @@ export function ReportFields(props: {
       </Field>
       <div className="grid gap-4 sm:col-span-2 sm:grid-cols-3 lg:col-span-3">
         <Field label="Applicable Month" required>
-          <select value={props.draft.month} onChange={(event) => { update({ month: event.target.value }); props.clearError(); }} className={inputClass}>
+          <select
+            required={props.kind === "CONTRIBUTION"}
+            value={props.draft.month}
+            onChange={(event) => { update({ month: event.target.value }); props.clearError(); }}
+            className={inputClass}
+          >
+            {props.kind === "CONTRIBUTION" && <option value="">Select an available month</option>}
             {monthNames.map((month, index) => {
               const monthNumber = index + 1;
-              const unavailable = !props.editReport && props.existingLoanReportMonths.has(monthNumber);
-              return <option key={month} value={String(monthNumber)} disabled={unavailable}>{month}{unavailable ? " (Paid)" : ""}</option>;
+              const unavailable = !props.editReport && (props.kind === "LOAN"
+                ? props.existingLoanReportMonths.has(monthNumber)
+                : props.existingContributionReportMonths.has(monthNumber));
+              const unavailableLabel = props.kind === "LOAN" ? " (Paid)" : " (Report exists)";
+              return <option key={month} value={String(monthNumber)} disabled={unavailable}>{month}{unavailable ? unavailableLabel : ""}</option>;
             })}
           </select>
           {props.kind === "LOAN" && !props.editReport && <p className="mt-1 text-xs text-slate-500">Months marked “Paid” are unavailable for this employer and year.</p>}
+          {props.kind === "CONTRIBUTION" && !props.editReport && props.existingContributionReportMonths.size === 12
+            ? <p role="status" className="mt-1 text-xs text-amber-700">No months are available for this employer and year. Choose another year or edit an existing report.</p>
+            : props.kind === "CONTRIBUTION" && !props.editReport && <p className="mt-1 text-xs text-slate-500">Months marked “Report exists” are unavailable for this employer and year.</p>}
         </Field>
         <Field label="Applicable Year" required>
           <select value={props.draft.year} onChange={(event) => { update({ year: event.target.value }); props.clearError(); }} className={inputClass}>

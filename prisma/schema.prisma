@@ -140,6 +140,7 @@ model employee {
   employer                  employer?                       @relation(fields: [employerId], references: [id])
   supervisor                employee?                       @relation("EmployeeSupervisor", fields: [supervisorId], references: [id], onDelete: SetNull)
   directReports             employee[]                      @relation("EmployeeSupervisor")
+  purchasingDeliveryDefault PurchasingDeliveryDefaults?     @relation("PurchasingDefaultDriver")
   attendanceRecords         Attendance[]
   attendancePunches         AttendancePunch[]
   officeContacts            OfficeContact[]
@@ -380,7 +381,7 @@ model SssReportEntry {
 }
 
 model ImportedSssLoanReport {
-  sourceReportId       Int                              @id
+  sourceReportId       Int                          @id
   sourceKind           String
   sourceEmployerId     Int
   employerName         String
@@ -389,16 +390,16 @@ model ImportedSssLoanReport {
   prn                  String
   applicableMonth      Int
   applicableYear       Int
-  amountDue            Decimal                          @db.Decimal(12, 2)
-  amountPaid           Decimal?                         @db.Decimal(12, 2)
+  amountDue            Decimal                      @db.Decimal(12, 2)
+  amountPaid           Decimal?                     @db.Decimal(12, 2)
   paymentType          String?
-  payDate              DateTime?                        @db.Date
+  payDate              DateTime?                    @db.Date
   sssBranch            String?
   transactionReference String?
   sourceCreatedBy      Int?
-  sourceCreatedAt      DateTime                         @db.Timestamp(3)
-  sourceUpdatedAt      DateTime                         @db.Timestamp(3)
-  importedAt           DateTime                         @default(now())
+  sourceCreatedAt      DateTime                     @db.Timestamp(3)
+  sourceUpdatedAt      DateTime                     @db.Timestamp(3)
+  importedAt           DateTime                     @default(now())
   entries              ImportedSssLoanReportEntry[]
 
   @@index([sourceEmployerId, applicableYear, applicableMonth])
@@ -406,26 +407,26 @@ model ImportedSssLoanReport {
 }
 
 model ImportedSssLoanReportEntry {
-  sourceEntryId              Int                    @id
-  sourceReportId             Int
-  sourceEmployeeId           Int?
-  employeeName               String
-  employeeCode               String
-  employeeSssNumber          String?
-  sourceSssLoanId            Int?
-  loanAccountNumber          String?
-  sourceEmployeeEmployerId   Int?
-  employeeEmployerName       String?
-  salaryRange                String?
-  monthlySalaryCredit        Decimal?               @db.Decimal(12, 2)
-  employeeSs                 Decimal                @db.Decimal(12, 2)
-  employerSs                 Decimal                @db.Decimal(12, 2)
-  employeeMpf                Decimal                @db.Decimal(12, 2)
-  employerMpf                Decimal                @db.Decimal(12, 2)
-  ec                         Decimal                @db.Decimal(12, 2)
-  loanAmount                 Decimal                @db.Decimal(12, 2)
-  totalAmount                Decimal                @db.Decimal(12, 2)
-  report                     ImportedSssLoanReport  @relation(fields: [sourceReportId], references: [sourceReportId], onDelete: Cascade)
+  sourceEntryId            Int                   @id
+  sourceReportId           Int
+  sourceEmployeeId         Int?
+  employeeName             String
+  employeeCode             String
+  employeeSssNumber        String?
+  sourceSssLoanId          Int?
+  loanAccountNumber        String?
+  sourceEmployeeEmployerId Int?
+  employeeEmployerName     String?
+  salaryRange              String?
+  monthlySalaryCredit      Decimal?              @db.Decimal(12, 2)
+  employeeSs               Decimal               @db.Decimal(12, 2)
+  employerSs               Decimal               @db.Decimal(12, 2)
+  employeeMpf              Decimal               @db.Decimal(12, 2)
+  employerMpf              Decimal               @db.Decimal(12, 2)
+  ec                       Decimal               @db.Decimal(12, 2)
+  loanAmount               Decimal               @db.Decimal(12, 2)
+  totalAmount              Decimal               @db.Decimal(12, 2)
+  report                   ImportedSssLoanReport @relation(fields: [sourceReportId], references: [sourceReportId], onDelete: Cascade)
 
   @@index([sourceReportId])
   @@index([loanAccountNumber])
@@ -770,4 +771,140 @@ model OfficeContact {
   @@index([category, active])
   @@index([companyName])
   @@index([employeeId])
+}
+
+enum PurchasingDeliveryMethod {
+  IN_HOUSE_FLEET
+  IN_HOUSE_DRIVER_VAN
+  IN_HOUSE_DRIVER_MOTORCYCLE
+  IN_HOUSE_DRIVER_CAR
+  THIRD_PARTY_COURIER
+  BRANCH_PICKUP
+  DIRECT_SUPPLIER
+}
+
+enum PurchasingDeliveryStatus {
+  PENDING
+  IN_TRANSIT
+  DELIVERED
+  CANCELLED
+}
+
+enum PurchasingInventoryArea {
+  STOCKROOM
+  COMMISSARY
+}
+
+model PurchasingCategory {
+  id             Int                     @id @default(autoincrement())
+  categoryNumber Int                     @unique @default(autoincrement())
+  inventoryArea  PurchasingInventoryArea @default(STOCKROOM)
+  name           String
+  code           String?
+  description    String?
+  active         Boolean                 @default(true)
+  createdAt      DateTime                @default(now())
+  updatedAt      DateTime                @updatedAt
+  subCategories  PurchasingSubCategory[]
+  products       PurchasingProduct[]
+
+  @@unique([inventoryArea, name])
+  @@index([inventoryArea, active, name])
+}
+
+model PurchasingSubCategory {
+  id            Int                     @id @default(autoincrement())
+  inventoryArea PurchasingInventoryArea @default(STOCKROOM)
+  categoryId    Int
+  name          String
+  code          String?
+  description   String?
+  active        Boolean                 @default(true)
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  category      PurchasingCategory      @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  products      PurchasingProduct[]
+
+  @@unique([categoryId, name])
+  @@index([categoryId, active, name])
+}
+
+model PurchasingProduct {
+  id            Int                      @id @default(autoincrement())
+  inventoryArea PurchasingInventoryArea  @default(STOCKROOM)
+  sku           String                   @unique
+  name          String
+  categoryId    Int
+  subCategoryId Int
+  unit          String?
+  catalogOnly   Boolean                  @default(false)
+  reorderLevel  Int                      @default(0)
+  unitCost      Decimal?                 @db.Decimal(12, 2)
+  branch        String?
+  createdAt     DateTime                 @default(now())
+  updatedAt     DateTime                 @updatedAt
+  category      PurchasingCategory       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  subCategory   PurchasingSubCategory    @relation(fields: [subCategoryId], references: [id], onDelete: Restrict)
+  stocks        PurchasingStock[]
+  deliveryItems PurchasingDeliveryItem[]
+
+  @@index([categoryId, subCategoryId])
+  @@index([branch, name])
+}
+
+model PurchasingStock {
+  id        Int               @id @default(autoincrement())
+  productId Int
+  branch    String
+  onHand    Int               @default(0)
+  reserved  Int               @default(0)
+  updatedAt DateTime          @updatedAt
+  product   PurchasingProduct @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, branch])
+  @@index([branch])
+}
+
+model PurchasingDeliveryDefaults {
+  id                     Int       @id @default(1)
+  defaultDriverEmployeeId Int?      @unique
+  motorcycleDriverName   String?
+  updatedAt              DateTime  @updatedAt
+  defaultDriver          employee? @relation("PurchasingDefaultDriver", fields: [defaultDriverEmployeeId], references: [id], onDelete: SetNull)
+}
+
+model PurchasingDeliveryNumberCounter {
+  deliveryDate DateTime @id @db.Date
+  lastNumber   Int
+}
+
+model PurchasingDelivery {
+  id                Int                      @id @default(autoincrement())
+  deliveryNumber    String                   @unique
+  destinationBranch String
+  deliveryMethod    PurchasingDeliveryMethod
+  courierDetails    String?
+  scheduledDate     DateTime                 @db.Date
+  status            PurchasingDeliveryStatus @default(PENDING)
+  notes             String?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+  items             PurchasingDeliveryItem[]
+
+  @@index([status, scheduledDate])
+  @@index([destinationBranch, status])
+}
+
+model PurchasingDeliveryItem {
+  id                  Int                     @id @default(autoincrement())
+  deliveryId          Int
+  productId           Int
+  sourceInventoryArea PurchasingInventoryArea @default(STOCKROOM)
+  sourceBranch        String
+  quantity            Int
+  delivery            PurchasingDelivery      @relation(fields: [deliveryId], references: [id], onDelete: Cascade)
+  product             PurchasingProduct       @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([deliveryId, productId, sourceBranch])
+  @@index([productId])
 }

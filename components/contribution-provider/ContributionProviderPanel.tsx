@@ -26,6 +26,10 @@ type Props = {
   reportError: string;
   reportLoading: boolean;
   onViewReport: (report: ContributionReport) => void;
+  canEditPayments?: boolean;
+  onPayment?: (report: ContributionReport) => void;
+  onEditReport?: (report: ContributionReport) => void;
+  onDeleteReport?: (report: ContributionReport) => void;
   statusFilter: "all" | "paid" | "unpaid";
   yearFilter: string;
   availableYears: number[];
@@ -35,10 +39,16 @@ type Props = {
 
 export default function ContributionProviderPanel({
   provider, allReportsMode, employers, employersLoading, employerError, selectedEmployerId, onEmployerChange,
-  reports, reportError, reportLoading, onViewReport,
+  reports, reportError, reportLoading, onViewReport, canEditPayments = false,
+  onPayment = onViewReport, onEditReport = onViewReport, onDeleteReport = onViewReport,
   statusFilter, yearFilter, availableYears, onStatusFilterChange, onYearFilterChange,
 }: Props) {
   const providerLabel = providerLabels[provider];
+  const isSssAllReports = allReportsMode && provider === "sss";
+  const filterSelectClassName = `h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200 ${
+    isSssAllReports ? "w-full min-w-0 sm:w-auto sm:min-w-36" : "min-w-36"
+  }`;
+
   return (
     <section aria-label={`${providerLabel} reports`} className="mt-5">
       <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
@@ -75,29 +85,36 @@ export default function ContributionProviderPanel({
             </div>
           </div>
         ) : (
-          <div className="flex flex-wrap items-end gap-3 border-b border-slate-200 pb-4">
-            <div>
-              <label htmlFor="contribution-status-filter" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Payment status</label>
+          <div className={isSssAllReports
+            ? "grid grid-cols-2 items-end gap-3 border-b border-slate-200 pb-4 sm:flex sm:flex-wrap"
+            : "flex flex-wrap items-end gap-3 border-b border-slate-200 pb-4"}
+          >
+            <div className={isSssAllReports ? "min-w-0" : ""}>
+              <label htmlFor="contribution-status-filter" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                {provider === "sss" ? "Status" : "Payment status"}
+              </label>
               <select
                 id="contribution-status-filter"
                 value={statusFilter}
                 onChange={(event) => onStatusFilterChange(event.target.value as "all" | "paid" | "unpaid")}
-                className="h-10 min-w-36 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className={filterSelectClassName}
               >
-                <option value="all">All statuses</option>
+                <option value="all">{provider === "sss" ? "All" : "All statuses"}</option>
                 <option value="paid">Paid</option>
-                <option value="unpaid">Unpaid</option>
+                <option value="unpaid">{provider === "sss" ? "Pending" : "Unpaid"}</option>
               </select>
             </div>
-            <div>
-              <label htmlFor="contribution-year-filter" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">Applicable year</label>
+            <div className={isSssAllReports ? "min-w-0" : ""}>
+              <label htmlFor="contribution-year-filter" className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-600">
+                {provider === "sss" ? "Year" : "Applicable year"}
+              </label>
               <select
                 id="contribution-year-filter"
                 value={yearFilter}
                 onChange={(event) => onYearFilterChange(event.target.value)}
-                className="h-10 min-w-36 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"
+                className={filterSelectClassName}
               >
-                <option value="all">All years</option>
+                <option value="all">{provider === "sss" ? "All" : "All years"}</option>
                 {availableYears.map((year) => <option key={year} value={String(year)}>{year}</option>)}
               </select>
             </div>
@@ -117,6 +134,10 @@ export default function ContributionProviderPanel({
                 reports={reports}
                 onViewReport={onViewReport}
                 compactMobile={allReportsMode}
+                canEditPayments={provider === "sss" && canEditPayments}
+                onPayment={onPayment}
+                onEditReport={onEditReport}
+                onDeleteReport={onDeleteReport}
               /></div>
         )}
       </div>

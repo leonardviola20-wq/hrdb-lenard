@@ -25,6 +25,7 @@ import { inputClass, reportPageSize as REPORT_PAGE_SIZE } from "@/components/phi
 import type { Report } from "@/components/philhealth-reports/shared/types";
 import { deleteReportRequest, savePaymentRequest } from "@/components/philhealth-reports/routines/reportActions";
 import { useDismissableMenu } from "@/components/sss-reports/shared/useDismissableMenu";
+import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
 
 export default function PhilHealthReportsPage() {
   return <Suspense fallback={<main className="min-h-0 flex-1 bg-slate-50 p-4 sm:p-6" />}><PhilHealthReportsContent /></Suspense>;
@@ -41,6 +42,7 @@ function PhilHealthReportsContent() {
   const { employer, setEmployer, employees, setEmployees, reports, canEditPayments, loadedContext, loading, error, setError, requestRefresh } = data;
 
   const [notice, setNotice] = useState("");
+  useAutoDismissNotice(notice, () => setNotice(""));
   const [deleteReportTarget, setDeleteReportTarget] = useState<Report | null>(null);
   const [paymentSavedOpen, setPaymentSavedOpen] = useState(false);
   const [viewReport, setViewReport] = useState<Report | null>(null);

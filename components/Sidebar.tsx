@@ -11,15 +11,17 @@ import {
   DocumentChartBarIcon,
   IdentificationIcon,
   Cog6ToothIcon,
+  ShoppingCartIcon,
   Squares2X2Icon,
   UserCircleIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AppNavigationHistoryTracker } from "@/components/AppNavigationHistoryTracker";
 import { DirectMessageWidget } from "@/components/chat/DirectMessageWidget";
+import { SessionIdleController } from "@/components/SessionIdleController";
 import { resetAppRouteHistory } from "@/lib/appNavigationHistory";
 import { DEFAULT_PAGE_ACCESS, type PageAccessHref } from "@/lib/pageAccess";
 
@@ -53,6 +55,7 @@ const navigation = [
   { label: "Reports", href: "/reports", accessHref: "/reports/sss", icon: DocumentChartBarIcon },
   { label: "Contacts", href: "/contacts", icon: IdentificationIcon },
   { label: "Employers", href: "/employers", icon: BriefcaseIcon },
+  { label: "Purchasing", href: "/purchasing", icon: ShoppingCartIcon },
 ];
 
 const reportNavigation = [
@@ -338,6 +341,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
   const publicRoute = pathname === "/" || pathname === "/login" || pathname === "/register";
   const isLoansDashboard = pathname === "/loans";
   const isSssLoansPage = pathname === "/loans/sss";
@@ -353,6 +357,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const dateTimeValue = currentDateTime?.toISOString();
   const dateLabel = currentDateTime?.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
   const timeLabel = currentDateTime?.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const handleIdleSessionExpired = useCallback(async () => {
+    await chatPresenceCleanupRef.current?.();
+    try {
+      const response = await fetch("/api/logout", { method: "POST" });
+      if (!response.ok) throw new Error("Unable to clear the expired session.");
+    } catch (error) {
+      console.error("Idle logout cleanup failed:", error);
+    }
+    window.dispatchEvent(new Event("hrdb-clear-employee-profile-cache"));
+    resetAppRouteHistory();
+    router.push("/login?reason=session-expired");
+    router.refresh();
+  }, [router]);
 
   useEffect(() => {
     const updateDateTime = () => setCurrentDateTime(new Date());
@@ -529,6 +546,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
       {canUseChat && <DirectMessageWidget />}
+      {user && <SessionIdleController onSessionExpired={handleIdleSessionExpired} />}
     </>
   );
 }

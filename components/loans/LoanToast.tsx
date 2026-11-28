@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
 
 export default function LoanToast({
   message,
@@ -9,10 +9,7 @@ export default function LoanToast({
   message: string;
   onDismiss: () => void;
 }) {
-  useEffect(() => {
-    const timeoutId = window.setTimeout(onDismiss, 3000);
-    return () => window.clearTimeout(timeoutId);
-  }, [message, onDismiss]);
+  useAutoDismissNotice(message, onDismiss);
 
   return (
     <div

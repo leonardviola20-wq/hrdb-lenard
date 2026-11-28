@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
-import jwt from "jsonwebtoken";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
+import { createSessionToken, SESSION_COOKIE_NAME, sessionCookieOptions } from "@/lib/auth";
 
 export async function POST(req: Request) {
   try {
@@ -71,7 +71,7 @@ export async function POST(req: Request) {
     };
 
     // Sign JWT
-    const token = jwt.sign(payload, process.env.JWT_SECRET!, { expiresIn: "1h" });
+    const token = createSessionToken(payload);
 
     // Send cookie + role
     const response = NextResponse.json({
@@ -79,12 +79,7 @@ export async function POST(req: Request) {
       role: user.role
     });
 
-    response.cookies.set("token", token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production", // only force secure in prod
-      sameSite: "strict",
-      path: "/"
-    });
+    response.cookies.set(SESSION_COOKIE_NAME, token, sessionCookieOptions());
 
     return response;
   } catch (err) {

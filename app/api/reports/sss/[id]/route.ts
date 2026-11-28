@@ -28,6 +28,8 @@ function formatEmployeeName(employee: { firstName: string; middleName: string | 
   return `${employee.lastName}, ${employee.firstName}${middleInitial ? ` ${middleInitial.toLocaleUpperCase()}.` : ""}`;
 }
 
+
+
 export async function PUT(request: NextRequest, { params }: RouteContext) {
   const access = await authorizeSssReports(request);
   if (access.error) return access.error;
