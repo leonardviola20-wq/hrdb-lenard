@@ -1,5 +1,5 @@
 import { peso } from "@/components/loans/shared/format";
-import BackButton from "@/components/BackButton";
+import BackButton from "@/components/ui/BackButton";
 
 type Props = {
   selectedCount: number;

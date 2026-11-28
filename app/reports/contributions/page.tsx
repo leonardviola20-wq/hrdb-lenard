@@ -1,4 +1,4 @@
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 import ContributionLanding from "@/components/contribution-provider/ContributionLanding";
 
 type ContributionProvider = "sss" | "pagibig" | "philhealth";

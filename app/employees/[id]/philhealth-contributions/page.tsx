@@ -3,8 +3,8 @@
 import { useParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { ListBulletIcon, Squares2X2Icon } from "@heroicons/react/24/outline";
-import BackButton from "@/components/BackButton";
-import PageHeader from "@/components/PageHeader";
+import BackButton from "@/components/ui/BackButton";
+import PageHeader from "@/components/ui/PageHeader";
 import type {
   PhilHealthContributionHistoryEntry,
   PhilHealthContributionHistoryMonth,

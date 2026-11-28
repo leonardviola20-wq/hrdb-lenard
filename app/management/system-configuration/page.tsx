@@ -2,9 +2,9 @@
 
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { CheckIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import BackButton from "@/components/BackButton";
-import PageHeader from "@/components/PageHeader";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import BackButton from "@/components/ui/BackButton";
+import PageHeader from "@/components/ui/PageHeader";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 type CategoryType = "BRANCH" | "POSITION" | "EMPLOYMENT_STATUS";
 type EmployeeCategory = { id: number; type: CategoryType; name: string; active: boolean };

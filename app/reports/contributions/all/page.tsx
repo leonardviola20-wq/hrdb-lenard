@@ -1,5 +1,5 @@
 import Link from "next/link";
-import ContributionProviderContent from "@/components/ContributionProviderContent";
+import ContributionProviderContent from "@/components/sss/contributions/Content";
 import type { ContributionProvider } from "@/components/contribution-provider/types";
 
 type SearchParams = Promise<{

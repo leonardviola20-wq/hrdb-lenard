@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 import EmployerProviderLauncher from "@/components/EmployerProviderLauncher";
 import type {
   GenerateLoanReportInput,

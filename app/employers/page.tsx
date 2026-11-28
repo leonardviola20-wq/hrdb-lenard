@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { EyeIcon, PencilSquareIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 
 type Employer = {
   id: number;

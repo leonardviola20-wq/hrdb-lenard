@@ -2,9 +2,9 @@
 
 import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { ArrowPathIcon, EyeIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
-import BackButton from "@/components/BackButton";
-import PageHeader from "@/components/PageHeader";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import BackButton from "@/components/ui/BackButton";
+import PageHeader from "@/components/ui/PageHeader";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 type Contact = {
   id: number;

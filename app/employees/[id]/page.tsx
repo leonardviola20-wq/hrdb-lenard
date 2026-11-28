@@ -16,7 +16,7 @@ import {
   isSingleEmployee,
   type EmployeeRequirementKey,
 } from "@/lib/employeeRequirements";
-import BackButton from "@/components/BackButton";
+import BackButton from "@/components/ui/BackButton";
 import {
   employeeDirectoryHref,
   employeeProfileTabHref,

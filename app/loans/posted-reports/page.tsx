@@ -3,9 +3,9 @@ import {
   getPostedLoanReports,
 } from "@/app/actions/loans";
 import { requirePostedLoanReportsSession } from "@/app/loans/loadLoansData";
-import HistoricalSssLoanReports from "@/components/loans/HistoricalSssLoanReports";
+import HistoricalSssLoanReports from "@/components/sss/loans/HistoricalLoanReports";
 import LoanReportsSection from "@/components/loans/LoanReportsSection";
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 
 export const dynamic = "force-dynamic";
 

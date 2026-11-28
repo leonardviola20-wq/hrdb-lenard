@@ -3,7 +3,7 @@
 import { type ChangeEvent, useCallback, useEffect, useRef, useState } from "react";
 import { ArrowDownTrayIcon, ArrowPathIcon, ArrowUpTrayIcon, CheckCircleIcon, ChevronDownIcon, ChevronUpDownIcon, ChevronUpIcon, EyeIcon, PrinterIcon, TrashIcon } from "@heroicons/react/24/outline";
 import AttendancePrintReport, { AttendancePrintAllReport, attendanceMinutes } from "@/components/AttendancePrintReport";
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 
 type Punch = { time: string; deviceNumber: string; branch: string };
 type AttendanceEmployee = {

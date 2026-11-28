@@ -16,7 +16,7 @@ import {
   PlusIcon,
 } from "@heroicons/react/24/outline";
 import { RECURRENCE_OPTIONS, type TaskRecurrence } from "@/lib/taskRecurrence";
-import PageHeader from "@/components/PageHeader";
+import PageHeader from "@/components/ui/PageHeader";
 
 type Task = {
   id: number;

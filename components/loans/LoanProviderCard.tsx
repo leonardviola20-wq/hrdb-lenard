@@ -10,9 +10,9 @@ import type {
   LoanReportRow,
   LoanRow,
 } from "@/app/actions/loans";
-import ScrollableListTable from "@/components/ScrollableListTable";
+import ScrollableListTable from "@/components/ui/ScrollableListTable";
 import { peso } from "@/components/loans/shared/format";
-import LoanReportPanel from "@/components/loans/LoanReportPanel";
+import LoanReportPanel from "@/components/sss/loans/ReportPanel";
 import LoanReportsSection from "@/components/loans/LoanReportsSection";
 import {
   filterLoanReportsByProvider,

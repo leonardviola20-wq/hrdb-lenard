@@ -1,6 +1,6 @@
 "use client";
 
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 export default function LoanToast({
   message,

@@ -3,8 +3,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { PAGE_ACCESS_OPTIONS, type PageAccessHref } from "@/lib/pageAccess";
-import PageHeader from "@/components/PageHeader";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import PageHeader from "@/components/ui/PageHeader";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 type AdminUser = {
   id: number;

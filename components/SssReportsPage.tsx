@@ -1,38 +1,38 @@
-"use client";
+﻿"use client";
 
 import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent as ReactFormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import PageHeader from "@/components/ui/PageHeader";
 import BackButton from "@/components/ui/BackButton";
-import { useSssReportData, useSssDraftPersistence } from "./sss-reports/hooks/useSssReportData";
-import { useSssLoanManagement } from "./sss-reports/hooks/useSssLoanManagement";
-import { useSssReportForm } from "./sss-reports/hooks/useSssReportForm";
-import { CompensationRangePicker } from "./sss-reports/shared/CompensationRangePicker";
-import { ReportDeleteDialog, ContributionTableDialog } from "./sss-reports/dialogs/ReportDialogs";
-import { LoanReportDialog, LoanListDialog, LoanFormModal, LoanDeleteDialog } from "./sss-reports/dialogs/LoanDialogs";
-import { EmployeeEntryPicker } from "./sss-reports/shared/EmployeeEntryPicker";
-import { dateOnly } from "./sss-reports/shared/format";
-import { ReportPreview } from "./sss-reports/tables/ReportsTables";
-import type { PaymentFormState, Report, SssLoan, SssReportDraft } from "./sss-reports/shared/types";
+import { useSssReportData, useSssDraftPersistence } from "@/components/sss/reports/hooks/useSssReportData";
+import { useSssLoanManagement } from "@/components/sss/reports/hooks/useSssLoanManagement";
+import { useSssReportForm } from "@/components/sss/reports/hooks/useSssReportForm";
+import { CompensationRangePicker } from "@/components/sss/reports/shared/CompensationRangePicker";
+import { ReportDeleteDialog, ContributionTableDialog } from "@/components/sss/reports/dialogs/ReportDialogs";
+import { LoanReportDialog, LoanListDialog, LoanFormModal, LoanDeleteDialog } from "@/components/sss/reports/dialogs/LoanDialogs";
+import { EmployeeEntryPicker } from "@/components/sss/reports/shared/EmployeeEntryPicker";
+import { dateOnly } from "@/components/sss/reports/shared/format";
+import { ReportPreview } from "@/components/sss/reports/tables/ReportsTables";
+import type { PaymentFormState, Report, SssLoan, SssReportDraft } from "@/components/sss/reports/shared/types";
 // Components
-import { ReportsPanelHeading } from "./sss-reports/page/ReportsPanelHeading";
-import { ReportsToolbar } from "./sss-reports/page/ReportsToolbar";
-import { AnnualReportsTable } from "./sss-reports/tables/AnnualReportsTable";
-import { CreateReportModal } from "./sss-reports/dialogs/CreateReportModal";
-import { CreateReportDialogFooter } from "./sss-reports/dialogs/CreateReportDialogFooter";
-import { ReportFields } from "./sss-reports/dialogs/ReportFields";
-import { EmployeeEntriesSection } from "./sss-reports/dialogs/EmployeeEntriesSection";
-import { ViewReportModal } from "./sss-reports/dialogs/ViewReportModal";
-import { PaymentDialogWrapper } from "./sss-reports/dialogs/PaymentDialog";
+import { ReportsPanelHeading } from "@/components/sss/reports/page/ReportsPanelHeading";
+import { ReportsToolbar } from "@/components/sss/reports/page/ReportsToolbar";
+import { AnnualReportsTable } from "@/components/sss/reports/tables/AnnualReportsTable";
+import { CreateReportModal } from "@/components/sss/reports/dialogs/CreateReportModal";
+import { CreateReportDialogFooter } from "@/components/sss/reports/dialogs/CreateReportDialogFooter";
+import { ReportFields } from "@/components/sss/reports/dialogs/ReportFields";
+import { EmployeeEntriesSection } from "@/components/sss/reports/dialogs/EmployeeEntriesSection";
+import { ViewReportModal } from "@/components/sss/reports/dialogs/ViewReportModal";
+import { PaymentDialogWrapper } from "@/components/sss/reports/dialogs/PaymentDialog";
 // Hooks
-import { useReportDebouncedAutoSave } from "./sss-reports/hooks/useReportDebouncedAutoSave";
-import { usePopoverMenu } from "./sss-reports/hooks/usePopoverMenu";
+import { useReportDebouncedAutoSave } from "@/components/sss/reports/hooks/useReportDebouncedAutoSave";
+import { usePopoverMenu } from "@/components/sss/reports/hooks/usePopoverMenu";
 // Routines
-import { filterLoanRecords, filterActiveLoanReportLoans } from "./sss-reports/routines/loanFilters";
-import { handleLoanMenuAction } from "./sss-reports/routines/loanMenuAction";
-import { deleteReport as deleteReportRoutine, deleteReportDraft as deleteReportDraftRoutine, resumeReportDraft as resumeReportDraftRoutine, saveReportRequest, savePaymentRequest } from "./sss-reports/routines/reportCrud";
-import { draftHasContent, validateDraftFields } from "./sss-reports/routines/draftGuard";
+import { filterLoanRecords, filterActiveLoanReportLoans } from "@/components/sss/reports/routines/loanFilters";
+import { handleLoanMenuAction } from "@/components/sss/reports/routines/loanMenuAction";
+import { deleteReport as deleteReportRoutine, deleteReportDraft as deleteReportDraftRoutine, resumeReportDraft as resumeReportDraftRoutine, saveReportRequest, savePaymentRequest } from "@/components/sss/reports/routines/reportCrud";
+import { draftHasContent, validateDraftFields } from "@/components/sss/reports/routines/draftGuard";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 export default function SssReportsPage({
@@ -300,7 +300,7 @@ function SssReportsContent({
     setPaymentForm({
       amountPaid: report.amountPaid ?? report.amountDue,
       paymentType: report.paymentType ?? "",
-      payDate: dateOnly(report.payDate) === "—" ? "" : dateOnly(report.payDate),
+      payDate: dateOnly(report.payDate) === "â€”" ? "" : dateOnly(report.payDate),
       sssBranch: report.sssBranch ?? "",
       transactionReference: report.transactionReference ?? "",
     });
