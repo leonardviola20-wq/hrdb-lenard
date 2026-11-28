@@ -4,6 +4,12 @@ import { type FormEvent, useEffect, useMemo, useState } from "react";
 import { ArrowPathIcon, EyeIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import BackButton from "@/components/ui/BackButton";
 import PageHeader from "@/components/ui/PageHeader";
+import {
+  filterContacts,
+  parsePhones,
+  secondaryCategories,
+  serializePhones,
+} from "@/lib/contactsDirectory";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 type Contact = {
@@ -119,27 +125,12 @@ export default function ContactsPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const additionalCategories = [...new Set(contacts.map((contact) => contact.category))]
-    .filter((item) => !primaryCategories.includes(item))
-    .sort((a, b) => a.localeCompare(b));
+  const additionalCategories = secondaryCategories([...new Set(contacts.map((contact) => contact.category))]);
   const categories = [...primaryCategories, ...additionalCategories];
-  const filteredContacts = useMemo(() => {
-    const search = query.trim().toLowerCase();
-    return contacts.filter((contact) => {
-      const matchesCategory = !selectedCategory || contact.category === selectedCategory;
-      const matchesSearch =
-        !search ||
-        contact.companyName.toLowerCase().includes(search) ||
-        contact.contactName.toLowerCase().includes(search) ||
-        (contact.services || "").toLowerCase().includes(search) ||
-        (contact.email || "").toLowerCase().includes(search) ||
-        (contact.phone || "").toLowerCase().includes(search) ||
-        (contact.address || "").toLowerCase().includes(search) ||
-        (contact.branch || "").toLowerCase().includes(search) ||
-        `${contact.employee?.firstName || ""} ${contact.employee?.lastName || ""}`.toLowerCase().includes(search);
-      return matchesCategory && matchesSearch;
-    });
-  }, [contacts, query, selectedCategory]);
+  const filteredContacts = useMemo(
+    () => filterContacts(contacts, query, selectedCategory),
+    [contacts, query, selectedCategory],
+  );
   const sortedContacts = useMemo(() => [...filteredContacts].sort((a, b) => {
     return a.contactName.localeCompare(b.contactName);
   }), [filteredContacts]);
@@ -154,7 +145,7 @@ export default function ContactsPage() {
       const response = await fetch(isUpdating ? `/api/contacts/${editingContactId}` : "/api/contacts", {
         method: isUpdating ? "PATCH" : "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...draft, phone: phones.map((p) => p.trim()).filter(Boolean).join(", ") || null }),
+        body: JSON.stringify({ ...draft, phone: serializePhones(phones) }),
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || `Unable to ${isUpdating ? "update" : "add"} contact`);
@@ -179,7 +170,7 @@ export default function ContactsPage() {
     setMessage("");
     setNotice("");
     setEditingContactId(contact.id);
-    setPhones(contact.phone ? contact.phone.split(",").map((p) => p.trim()).filter(Boolean) : [""]);
+    setPhones(parsePhones(contact.phone));
     setDraft({
       companyName: contact.companyName,
       contactName: contact.contactName,
