@@ -1,7 +1,7 @@
 "use client";
 
 import type { PaymentKind, Report } from "../shared/types";
-import BackButton from "@/components/BackButton";
+import BackButton from "@/components/ui/BackButton";
 
 /** Subcomponent: footer buttons of the create/edit report modal. */
 export function CreateReportDialogFooter(props: {

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ContributionEmployerDetails, ContributionProvider, ContributionReport, Employer } from "./types";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -37,6 +37,14 @@ export function useContributionProviderData(
   const [reportsEmployerId, setReportsEmployerId] = useState("");
   const [reportError, setReportError] = useState("");
   const [reportsRefreshToken, setReportsRefreshToken] = useState(0);
+  const reportsRefreshWaiterRef = useRef<(() => void) | null>(null);
+  const refreshReports = useCallback((): Promise<void> => new Promise<void>((resolve) => {
+    reportsRefreshWaiterRef.current?.();
+    reportsRefreshWaiterRef.current = resolve;
+    setReportError("");
+    setReportsEmployerId("");
+    setReportsRefreshToken((current) => current + 1);
+  }), []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -68,15 +76,10 @@ export function useContributionProviderData(
   useEffect(() => {
     if (provider !== "sss") return;
 
-    const refreshReports = () => {
-      setReportError("");
-      setReportsEmployerId("");
-      setReportsRefreshToken((current) => current + 1);
-    };
-
-    window.addEventListener("hrdb-sss-records-updated", refreshReports);
-    return () => window.removeEventListener("hrdb-sss-records-updated", refreshReports);
-  }, [provider]);
+    const handleUpdated = () => { void refreshReports(); };
+    window.addEventListener("hrdb-sss-records-updated", handleUpdated);
+    return () => window.removeEventListener("hrdb-sss-records-updated", handleUpdated);
+  }, [provider, refreshReports]);
 
   useEffect(() => {
     if (!selectedEmployerId) return;
@@ -133,6 +136,8 @@ export function useContributionProviderData(
           } : report));
         setReportsEmployerId(selectedEmployerId);
         setReportError("");
+        reportsRefreshWaiterRef.current?.();
+        reportsRefreshWaiterRef.current = null;
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
@@ -141,6 +146,8 @@ export function useContributionProviderData(
         setReports([]);
         setReportsEmployerId(selectedEmployerId);
         setReportError(error instanceof Error ? error.message : `Unable to load ${provider} contributions`);
+        reportsRefreshWaiterRef.current?.();
+        reportsRefreshWaiterRef.current = null;
       });
     return () => controller.abort();
   }, [provider, reportsRefreshToken, selectedEmployerId]);
@@ -171,5 +178,6 @@ export function useContributionProviderData(
     reportError,
     reportLoading,
     changeEmployer,
+    refreshReports,
   };
 }

@@ -3,8 +3,8 @@
 import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent as ReactFormEvent } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import PageHeader from "@/components/PageHeader";
-import BackButton from "@/components/BackButton";
+import PageHeader from "@/components/ui/PageHeader";
+import BackButton from "@/components/ui/BackButton";
 import { useSssReportData, useSssDraftPersistence } from "./sss-reports/hooks/useSssReportData";
 import { useSssLoanManagement } from "./sss-reports/hooks/useSssLoanManagement";
 import { useSssReportForm } from "./sss-reports/hooks/useSssReportForm";
@@ -33,7 +33,7 @@ import { filterLoanRecords, filterActiveLoanReportLoans } from "./sss-reports/ro
 import { handleLoanMenuAction } from "./sss-reports/routines/loanMenuAction";
 import { deleteReport as deleteReportRoutine, deleteReportDraft as deleteReportDraftRoutine, resumeReportDraft as resumeReportDraftRoutine, saveReportRequest, savePaymentRequest } from "./sss-reports/routines/reportCrud";
 import { draftHasContent, validateDraftFields } from "./sss-reports/routines/draftGuard";
-import { useAutoDismissNotice } from "@/components/useAutoDismissNotice";
+import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 export default function SssReportsPage({
   directCreateMode = false,

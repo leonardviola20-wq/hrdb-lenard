@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import { EyeIcon } from "@heroicons/react/24/outline";
 import type { HistoricalSssLoanReport } from "@/app/actions/loans";
-import ScrollableListTable from "@/components/ScrollableListTable";
+import ScrollableListTable from "@/components/ui/ScrollableListTable";
 import HistoricalSssLoanReportDialog from "@/components/loans/HistoricalSssLoanReportDialog";
 import HistoricalSssLoanPaymentsCompact from "@/components/loans/HistoricalSssLoanPaymentsCompact";
 import {

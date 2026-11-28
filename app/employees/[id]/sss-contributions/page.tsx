@@ -3,8 +3,8 @@
 import { useParams } from "next/navigation";
 import { Fragment, useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { EyeIcon, InformationCircleIcon, ListBulletIcon, PencilSquareIcon, Squares2X2Icon, XMarkIcon } from "@heroicons/react/24/outline";
-import BackButton from "@/components/BackButton";
-import PageHeader from "@/components/PageHeader";
+import BackButton from "@/components/ui/BackButton";
+import PageHeader from "@/components/ui/PageHeader";
 import { buildSssContributionMatrix, type SssContributionHistory } from "@/lib/sssContributionHistory";
 import { getSssLoanFirstAmortizationDate, parseSssLoanDateOnly } from "@/lib/sssLoanBalance";
 import { getSssLoanTypeLabel, isSssLoanType, sssLoanTypes } from "@/lib/sssLoanTypes";

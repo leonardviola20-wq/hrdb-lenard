@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { PrinterIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import type { ContributionEntry, ContributionProvider, ContributionReport } from "./types";
-import ScrollableListTable from "@/components/ScrollableListTable";
+import ScrollableListTable from "@/components/ui/ScrollableListTable";
 
 type Provider = Exclude<ContributionProvider, "philhealth">;
 

@@ -16,7 +16,7 @@ import {
 } from "@/lib/sssLoanTypes";
 import { isSssLoanStatus } from "@/lib/sssLoanStatus";
 import { getSssLoanFirstAmortizationDate, parseSssLoanDateOnly } from "@/lib/sssLoanBalance";
-import BackButton from "@/components/BackButton";
+import BackButton from "@/components/ui/BackButton";
 
 export function LoanReportDialog({
   activeLoanReport, filteredLoans, activeLoanReportFilter, setActiveLoanReportFilter, currentMonth, currentYear, onClose,

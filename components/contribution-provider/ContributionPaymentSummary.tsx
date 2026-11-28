@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import ScrollableListTable from "@/components/ScrollableListTable";
+import ScrollableListTable from "@/components/ui/ScrollableListTable";
 
 type Provider = "sss" | "pagibig" | "philhealth";
 type Payment = { applicableMonth: number; applicableYear: number; payDate: string; amountPaid: string; amountDue?: string };

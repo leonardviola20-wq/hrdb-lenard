@@ -1,7 +1,7 @@
 "use client";
 
 import type { ContributionProvider, ContributionReport } from "./types";
-import ScrollableListTable from "@/components/ScrollableListTable";
+import ScrollableListTable from "@/components/ui/ScrollableListTable";
 import SssContributionReportsTable from "./SssContributionReportsTable";
 
 const months = [

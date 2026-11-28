@@ -88,6 +88,31 @@ export async function resumeReportDraft(
   return true;
 }
 
+/** Routine: PATCH payment details for a report row on the Contribution / SSS list. Returns success. */
+export async function recordListPaymentRequest(
+  reportId: number,
+  paymentForm: Record<string, string>,
+  deps: { refreshSssRecords: () => Promise<void> } & MessageSetter,
+): Promise<boolean> {
+  deps.setError("");
+  try {
+    const response = await fetch(`/api/reports/sss/${reportId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(paymentForm),
+    });
+    const responseData = await response.json().catch(() => null);
+    if (!response.ok) throw new Error(responseData?.error || "Unable to save payment details");
+    await deps.refreshSssRecords();
+    window.dispatchEvent(new Event("hrdb-sss-records-updated"));
+    deps.setNotice("Payment details saved.");
+    return true;
+  } catch (saveError) {
+    deps.setError(saveError instanceof Error ? saveError.message : "Unable to save payment details");
+    return false;
+  }
+}
+
 /** Routine: DELETE a saved draft from the Saved Drafts menu. */
 export async function deleteReportDraft(
   savedDraft: { id: number },

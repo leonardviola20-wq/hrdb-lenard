@@ -39,10 +39,10 @@ export default function SssContributionRowActions({
           </button>
           {open && (
             <div role="group" aria-label="Contribution report actions" className="absolute right-0 z-30 mt-1 flex min-w-10 flex-col rounded-lg border-slate-200 bg-white p-1 shadow-lg">
-              <button type="button" onClick={() => closeAndRun(onPayment)} aria-label={report.payDate ? "Edit payment" : "Add payment"} title={report.payDate ? "Edit payment" : "Add payment"} className={actionButtonClass}>
+              <button type="button" onClick={() => closeAndRun(onPayment)} aria-label={report.payDate ? "Edit payment" : "Record Payment"} title={report.payDate ? "Edit payment" : "Record Payment"} className={actionButtonClass}>
                 <BanknotesIcon aria-hidden="true" className="h-4 w-4" />
               </button>
-              <button type="button" onClick={() => closeAndRun(onEdit)} aria-label="Edit report" title="Edit report" className={actionButtonClass}>
+              <button type="button" onClick={() => closeAndRun(onEdit)} aria-label="Edit SSS Report" title="Edit SSS Report" className={actionButtonClass}>
                 <PencilSquareIcon aria-hidden="true" className="h-4 w-4" />
               </button>
               <button type="button" onClick={() => closeAndRun(onDelete)} aria-label="Delete report" title="Delete report" className={`${actionButtonClass} text-rose-700 hover:bg-rose-50`}>
@@ -53,7 +53,7 @@ export default function SssContributionRowActions({
         </div>
       )}
       {!canEditPayments && !report.payDate && (
-        <button type="button" onClick={onPayment} aria-label="Add payment" title="Add payment" className={`${actionButtonClass} border-slate-300 bg-white`}>
+        <button type="button" onClick={onPayment} aria-label="Record Payment" title="Record Payment" className={`${actionButtonClass} border-slate-300 bg-white`}>
           <BanknotesIcon aria-hidden="true" className="h-4 w-4" />
         </button>
       )}

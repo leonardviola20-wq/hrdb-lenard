@@ -1,6 +1,6 @@
 "use client";
 
-import ScrollableListTable from "@/components/ScrollableListTable";
+import ScrollableListTable from "@/components/ui/ScrollableListTable";
 import type { ContributionReport } from "./types";
 import SssContributionRowActions from "./SssContributionRowActions";
 
