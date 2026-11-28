@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
-import { AppShell } from "@/components/Sidebar";
-import SessionExpiredDialog from "@/components/SessionExpiredDialog";
+import { AppShell } from "@/components/app-shell/AppShell";
+import SessionExpiredDialog from "@/components/app-shell/SessionExpiredDialog";
 import "./globals.css";
 
 const geistSans = Geist({

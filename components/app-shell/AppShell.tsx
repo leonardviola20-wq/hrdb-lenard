@@ -20,9 +20,9 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AppNavigationHistoryTracker } from "@/components/AppNavigationHistoryTracker";
+import { AppNavigationHistoryTracker } from "@/components/app-shell/AppNavigationHistoryTracker";
 import { DirectMessageWidget } from "@/components/chat/DirectMessageWidget";
-import { SessionIdleController } from "@/components/SessionIdleController";
+import { SessionIdleController } from "@/components/app-shell/SessionIdleController";
 import { resetAppRouteHistory } from "@/lib/appNavigationHistory";
 import { DEFAULT_PAGE_ACCESS, type PageAccessHref } from "@/lib/pageAccess";
 
