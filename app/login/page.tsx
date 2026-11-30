@@ -113,8 +113,10 @@ export default function AuthPage() {
                 <input
                   type="email"
                   placeholder="Email"
+                  autoComplete="email"
                   className="w-full border border-gray-500 p-2 rounded 
                   placeholder-gray-500 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-400"
+                  value={form.email}
                   onChange={e => setForm({ ...form, email: e.target.value })}
                 />
 
@@ -123,8 +125,10 @@ export default function AuthPage() {
                   <input
                     type={showPassword ? "text" : "password"}
                     placeholder="Password"
+                    autoComplete="current-password"
                     className="w-full border border-gray-500 p-2 rounded 
                   placeholder-gray-500 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-400"
+                    value={form.password}
                     onChange={e => setForm({ ...form, password: e.target.value })}
                   />
                   <button
@@ -164,13 +168,16 @@ export default function AuthPage() {
         placeholder="Username"
         className="w-full border border-gray-500 p-2 rounded 
         placeholder-gray-500 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-400"
+        value={form.username}
         onChange={e => setForm({ ...form, username: e.target.value })}
       />
       <input
         type="email"
         placeholder="Email"
+        autoComplete="email"
         className="w-full border border-gray-500 p-2 rounded 
         placeholder-gray-500 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-400"
+        value={form.email}
         onChange={e => setForm({ ...form, email: e.target.value })}
       />
 
@@ -179,8 +186,10 @@ export default function AuthPage() {
                   <input
                     type={showRegisterPassword ? "text" : "password"}
                     placeholder="Password"
+                    autoComplete="new-password"
                     className="w-full border border-gray-500 p-2 rounded 
                     placeholder-gray-500 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-400"
+                    value={form.password}
                     onChange={e => setForm({ ...form, password: e.target.value })}
                   />
                   <button
@@ -201,8 +210,10 @@ export default function AuthPage() {
                   <input
                     type={showConfirmPassword ? "text" : "password"}
                     placeholder="Confirm Password"
+                    autoComplete="new-password"
                     className="w-full border border-gray-500 p-2 rounded 
                     placeholder-gray-500 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-400"
+                    value={form.confirmPassword}
                     onChange={e => setForm({ ...form, confirmPassword: e.target.value })}
                   />
                   <button
