@@ -24,7 +24,7 @@ export function SssListReportEditDialog({
   onSaved,
   onClose,
 }: {
-  row: ContributionReport;
+  row?: ContributionReport;
   report?: Report;
   refreshSssRecords: () => Promise<void>;
   setNotice: (message: string) => void;
@@ -37,7 +37,7 @@ export function SssListReportEditDialog({
   const [saving, setSaving] = useState(false);
   const [preview, setPreview] = useState(false);
   const [contributionTableOpen, setContributionTableOpen] = useState(false);
-  const initialReport = useRef<Report>((report ?? contributionReportAsReport(row)));
+  const initialReport = useRef<Report>((report ?? (row ? contributionReportAsReport(row) : null)) as Report);
   const openedRef = useRef(false);
 
   const form = useSssReportForm({

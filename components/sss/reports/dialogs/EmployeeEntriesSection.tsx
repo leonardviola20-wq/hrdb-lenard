@@ -29,8 +29,8 @@ export function EmployeeEntriesSection(props: {
 }) {
   const disableAddButtons = !props.hasEmployer || props.loadingEmployerEmployees || props.loadingPreviousEntries || props.hasLegacyLoanEntries;
   return (
-    <section className="mt-5 flex max-h-[58dvh] min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200">
-      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-slate-50 px-4 py-3">
+    <section className="mt-5 flex max-h-[58dvh] min-h-0 flex-col overflow-hidden border-t border-slate-200">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-slate-200 py-3">
         <div>
           <h3 className="text-sm font-bold text-slate-800">Employee Entries</h3>
           <p className="mt-0.5 text-xs text-slate-500">{props.kind === "CONTRIBUTION" ? "Add employees of any status from the full database." : "Add current-month active loan accounts for this employer. Past-due active accounts are available in Add Entry; future loans and inactive employees are excluded."}</p>
@@ -51,8 +51,7 @@ export function EmployeeEntriesSection(props: {
         removeEntry={props.removeEntry}
         setRangePickerTarget={props.setRangePickerTarget}
       />
-      <div className="sticky bottom-0 z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3 text-sm">
-        <button type="button" onClick={props.onOpenContributionTable} className="text-xs font-semibold text-blue-700 hover:underline">Open official contribution table</button>
+      <div className="sticky bottom-0 z-20 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-white py-3 text-sm">
         <div className="flex flex-wrap gap-x-5 gap-y-1 text-slate-700">
           <span>{props.kind === "LOAN" ? "Loan Accounts" : "Employees"}: <strong className="text-slate-950">{props.entries.length}</strong></span>
           <span>Calculated total: <strong className="text-slate-950">{formatMoney(props.calculatedTotal)}</strong></span>

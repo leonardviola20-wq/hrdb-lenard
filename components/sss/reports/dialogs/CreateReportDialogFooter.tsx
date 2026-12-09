@@ -18,12 +18,16 @@ export function CreateReportDialogFooter(props: {
   onBackToEdit: () => void;
   onSaveReport: () => void;
   onStartPreview: () => void;
+  /** Direct-create renders the contribution-table link above the form instead of in this footer. */
+  showContributionTableLink?: boolean;
 }) {
   const savingLabel = props.editReport ? "Updating..." : "Saving...";
   const confirmLabel = props.editReport ? "Update Report" : "Save Report";
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:px-7">
-      <button type="button" onClick={props.onOpenContributionTable} className="text-xs font-semibold text-blue-700 hover:underline">Contribution table · Effective Jan 2025</button>
+      {props.showContributionTableLink !== false && (
+        <button type="button" onClick={props.onOpenContributionTable} className="text-xs font-semibold text-blue-700 hover:underline">Contribution table · Effective Jan 2025</button>
+      )}
       <div className="ml-auto flex flex-wrap justify-end gap-2">
         <button type="button" onClick={props.onClose} className="h-10 rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
         {!props.editReport && <button type="button" disabled={props.saving || !props.prnTrimmed} onClick={props.onSaveDraft} className="h-10 rounded-lg border border-amber-300 bg-white px-4 text-sm font-semibold text-amber-800 hover:bg-amber-50 disabled:opacity-50">{props.draftId ? "Update Draft" : "Save Draft"}</button>}

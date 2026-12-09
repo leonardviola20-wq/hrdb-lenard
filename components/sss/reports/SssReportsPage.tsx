@@ -2,6 +2,7 @@
 
 import { Suspense, useCallback, useEffect, useRef, useState, type FormEvent as ReactFormEvent } from "react";
 import Link from "next/link";
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import PageHeader from "@/components/ui/PageHeader";
 import BackButton from "@/components/ui/BackButton";
@@ -34,6 +35,7 @@ import { handleLoanMenuAction } from "@/components/sss/reports/routines/loanMenu
 import { deleteReport as deleteReportRoutine, deleteReportDraft as deleteReportDraftRoutine, resumeReportDraft as resumeReportDraftRoutine, saveReportRequest, savePaymentRequest } from "@/components/sss/reports/routines/reportCrud";
 import { draftHasContent, validateDraftFields } from "@/components/sss/reports/routines/draftGuard";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
+import { PAYMENTS_HOME_HREF, sssPaymentsListHref, withQuery } from "@/lib/payments";
 
 export default function SssReportsPage({
   directCreateMode = false,
@@ -283,10 +285,7 @@ function SssReportsContent({
         if (isActionPage && !editReport && kind === "CONTRIBUTION") {
           setCreateIntentActive(false);
           if (onDirectCreateExit) exitDirectCreate = true;
-          else {
-            const params = new URLSearchParams({ provider: "sss", employerId: String(employer.id) });
-            router.push(`/reports/contributions/all?${params.toString()}`);
-          }
+          else router.push(sssPaymentsListHref(String(employer.id), "CONTRIBUTION"));
         }
       }
     } finally {
@@ -404,12 +403,13 @@ function SssReportsContent({
       onBackToEdit={() => setPreview(false)}
       onSaveReport={() => void saveReport()}
       onStartPreview={() => setPreview(true)}
+      showContributionTableLink={!isDirectCreatePage}
     />
   );
   const createReportContent = (
     <>
-      {error && <div role="alert" className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
-      {draftSaveStatus !== "idle" && <p role="status" className="mb-4 text-xs font-medium text-slate-500">{draftSaveStatus === "saving" ? "Saving draft..." : "Draft saved automatically."}</p>}
+      {error && <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
+      {draftSaveStatus !== "idle" && <p role="status" className="text-right text-xs font-medium text-slate-500">{draftSaveStatus === "saving" ? "Saving draft..." : "Draft saved automatically."}</p>}
       {!preview ? <>
         <ReportFields
           kind={kind}
@@ -420,9 +420,17 @@ function SssReportsContent({
           existingLoanReportMonths={existingLoanReportMonths}
           existingContributionReportMonths={existingContributionReportMonths}
           currentYear={currentYear}
+          employer={isDirectCreatePage ? selectedEmployer : undefined}
           clearError={() => setError("")}
           clearEntries={() => setEntries([])}
         />
+        {/* Table links sit directly below the PRN / period / amount row. */}
+        {isDirectCreatePage && (
+          <div className="flex flex-wrap items-center gap-4 text-xs">
+            <button type="button" onClick={() => loans.setContributionTableOpen(true)} className="font-semibold text-blue-700 hover:underline">SSS contribution table · Effective Jan 2025</button>
+            <button type="button" onClick={() => loans.openLoans(Boolean(selectedEmployer))} className="font-semibold text-blue-700 hover:underline">SSS loans</button>
+          </div>
+        )}
         <EmployeeEntriesSection
           kind={kind}
           draft={draft}
@@ -454,12 +462,12 @@ function SssReportsContent({
         <PageHeader
           title="SSS Reports"
           subtitle="Monitor SSS employer contributions and loan payments."
-          leadingContent={directCreateMode ? undefined : <BackButton fallbackHref="/reports" label="Back to Reports dashboard" />}
+          leadingContent={directCreateMode ? undefined : <BackButton fallbackHref="/payments" label="Back to Payments" />}
         />
         <section className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
           <h2 className="text-lg font-bold text-slate-900">Select an employer</h2>
-          <p className="mt-1 text-sm text-slate-600">Choose an employer from the Reports dashboard before opening SSS reports.</p>
-          <Link href="/reports" className="mt-4 inline-flex h-10 items-center rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800">Choose employer</Link>
+          <p className="mt-1 text-sm text-slate-600">Choose an employer from the Payments page before opening SSS reports.</p>
+          <Link href="/payments" className="mt-4 inline-flex h-10 items-center rounded-lg bg-blue-700 px-4 text-sm font-semibold text-white transition hover:bg-blue-800">Choose employer</Link>
         </section>
       </PageContainer>
     );
@@ -468,34 +476,41 @@ function SssReportsContent({
   return (
     <PageContainer className={`min-h-[calc(100dvh-8rem)] overflow-x-clip ${isDirectCreatePage ? "p-0" : "p-4 sm:p-6 lg:p-8"} ${isDirectCreatePage ? "" : "benefit-report-page"}`}>
       {isDirectCreatePage && (
-        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-sm text-slate-600">
+        <nav aria-label="Breadcrumb" className="mb-1 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600">
           <Link
-            href={`/reports/contributions?provider=sss&employerId=${encodeURIComponent(selectedEmployerId)}`}
-            className="font-medium text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            href={PAYMENTS_HOME_HREF}
+            className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
-            Contribution
+            Payments
           </Link>
-          <span aria-hidden="true">/</span>
+          <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
           <Link
-            href={`/reports/contributions/all?provider=sss&employerId=${encodeURIComponent(selectedEmployerId)}`}
-            className="font-medium text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            href={withQuery(PAYMENTS_HOME_HREF, { employerId: selectedEmployerId })}
+            className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            Employer
+          </Link>
+          <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
+          <Link
+            href={sssPaymentsListHref(selectedEmployerId, "CONTRIBUTION")}
+            className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             SSS
           </Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page" className="font-medium text-slate-900">New</span>
+          <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
+          <span aria-current="page" className="text-slate-900">New</span>
         </nav>
       )}
       {isDirectCreatePage ? (
-        <header className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-          <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">{pageTitle}</h1>
-          <p className="mt-1 text-sm text-slate-700">{pageSubtitle}</p>
+        <header className="page-header-surface mb-4 border-b border-slate-200 pb-4">
+          <h1 className="benefit-report-title">{pageTitle}</h1>
+          <p className="mt-1 text-xs text-slate-700">{pageSubtitle}</p>
         </header>
       ) : (
         <PageHeader
           title={pageTitle}
           subtitle={pageSubtitle}
-          leadingContent={directCreateMode ? undefined : <BackButton fallbackHref={`/reports?employerId=${encodeURIComponent(selectedEmployerId)}`} label="Back to Reports dashboard" />}
+          leadingContent={directCreateMode ? undefined : <BackButton fallbackHref={`/payments?employerId=${encodeURIComponent(selectedEmployerId)}`} label="Back to Payments" />}
         />
       )}
       {!isDirectCreatePage && <div className="mx-auto w-full max-w-none space-y-3">
@@ -542,13 +557,13 @@ function SssReportsContent({
       </div>}
 
       {isDirectCreatePage && (
-        <section aria-label="Generate Contribution Report form" className="benefit-report-panel flex min-w-0 flex-col overflow-hidden">
+        <section aria-label="Generate Contribution Report form" className="flex min-w-0 flex-col">
           {createOpen
             ? <>
-                <div className="min-w-0 space-y-4 p-4 sm:p-5">{createReportContent}</div>
+                <div className="min-w-0 space-y-4 pb-4">{createReportContent}</div>
                 {createReportFooter}
               </>
-            : <p role="status" className="p-4 text-sm text-slate-700">Loading contribution report form...</p>}
+            : <p role="status" className="pb-4 text-sm text-slate-700">Loading contribution report form...</p>}
         </section>
       )}
 
