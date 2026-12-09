@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation";
+import { redirectToPayments, type LegacySearchParams } from "../../_redirect";
 
-export default function PhilhealthContributionsPage() {
-  redirect("/reports/contributions?provider=philhealth");
+export default async function ReportsContributionsPhilhealthRedirectPage({ searchParams }: { searchParams: LegacySearchParams }) {
+  await redirectToPayments("/reports/contributions/philhealth", searchParams);
+  return null;
 }

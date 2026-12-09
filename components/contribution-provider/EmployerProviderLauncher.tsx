@@ -37,7 +37,7 @@ function ProviderActions({
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
-  const viewHref = `/reports/contributions/all?${new URLSearchParams({ provider, employerId })}`;
+  const viewHref = `/payments/contributions/all?${new URLSearchParams({ provider, employerId })}`;
 
   useEffect(() => {
     if (!open) return;

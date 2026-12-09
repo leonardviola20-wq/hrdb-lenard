@@ -105,7 +105,7 @@ function PagIbigLoansContent() {
     <div className="pagibig-loans-print-root flex h-[calc(100dvh-7.5rem)] min-h-[24rem] w-full flex-col gap-3 overflow-hidden bg-gray-50 p-4 sm:p-6 md:h-[calc(100dvh-7.75rem)]">
       <div className="flex min-h-0 flex-1 flex-col gap-4">
         <div className="flex items-center gap-3">
-          <BackButton fallbackHref="/reports/pagibig" label="Back to PagIBIG reports" />
+          <BackButton fallbackHref="/payments/pagibig" label="Back to PagIBIG payments" />
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Pag-IBIG Employee Loans</h1>
           </div>

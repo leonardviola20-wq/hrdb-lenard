@@ -11,7 +11,7 @@ export async function GET(request: NextRequest) {
     if (request.nextUrl.searchParams.get("summary") === "1") {
       const employers = await prisma.employer.findMany({
         orderBy: { name: "asc" },
-        select: { id: true, name: true },
+        select: { id: true, name: true, shortAddress: true, longAddress: true, sss: true, hdmf: true, phic: true },
       });
       return NextResponse.json({ employers }, { headers: { "Cache-Control": "private, no-store" } });
     }

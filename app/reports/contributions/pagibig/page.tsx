@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation";
+import { redirectToPayments, type LegacySearchParams } from "../../_redirect";
 
-export default function PagIbigContributionsPage() {
-  redirect("/reports/contributions?provider=pagibig");
+export default async function ReportsContributionsPagibigRedirectPage({ searchParams }: { searchParams: LegacySearchParams }) {
+  await redirectToPayments("/reports/contributions/pagibig", searchParams);
+  return null;
 }

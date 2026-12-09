@@ -1,5 +1,6 @@
-import PagIbigLoansPage from "@/components/pagibig/loans/PagIbigLoansPage";
+import { redirectToPayments, type LegacySearchParams } from "../../_redirect";
 
-export default function Page() {
-  return <PagIbigLoansPage />;
+export default async function ReportsPagibigLoansRedirectPage({ searchParams }: { searchParams: LegacySearchParams }) {
+  await redirectToPayments("/reports/pagibig/loans", searchParams);
+  return null;
 }

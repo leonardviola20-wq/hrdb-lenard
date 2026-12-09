@@ -35,7 +35,7 @@ export default function ContributionProviderSummary({
       {cards.map(({ key, label, metric }) => (
         <article key={key} className={`min-w-0 rounded-lg border-2 ${details.accent} ${details.tint} p-2.5 shadow-sm`}>
           <h4 className="min-h-8 text-xs font-semibold leading-4 text-slate-700">{label}</h4>
-          <p className="mt-1 break-all text-base font-bold tabular-nums text-slate-950">
+          <p className="mt-1 text-sm font-bold tabular-nums text-slate-950 sm:text-base">
             {formatCurrency(metric.paid)}
           </p>
           <p className="mt-1 text-[11px] leading-4 text-slate-600">

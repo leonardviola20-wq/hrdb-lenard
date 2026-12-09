@@ -1,7 +1,6 @@
-import PagIbigReportsPage from "@/components/pagibig/contributions/PagIbigReportsPage";
+import { redirectToPayments, type LegacySearchParams } from "../../_redirect";
 
-export default function Page() {
-  // Payments are still served by the shared PagIbigReportsPage (?view=payments).
-  // This route is a stepping stone toward a dedicated PagIbigPaymentsPage.
-  return <PagIbigReportsPage />;
+export default async function ReportsPagibigPaymentsRedirectPage({ searchParams }: { searchParams: LegacySearchParams }) {
+  await redirectToPayments("/reports/pagibig/payments", searchParams);
+  return null;
 }

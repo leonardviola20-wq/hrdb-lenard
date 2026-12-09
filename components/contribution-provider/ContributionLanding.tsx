@@ -6,9 +6,9 @@ import ContributionPaymentSummary from "./ContributionPaymentSummary";
 import type { ContributionProvider } from "./types";
 
 const providers = [
-  { label: "SSS", href: "/reports/contributions", provider: "sss" },
-  { label: "PagIBIG", href: "/reports/contributions", provider: "pagibig" },
-  { label: "PhilHealth", href: "/reports/contributions", provider: "philhealth" },
+  { label: "SSS", href: "/payments/contributions", provider: "sss" },
+  { label: "PagIBIG", href: "/payments/contributions", provider: "pagibig" },
+  { label: "PhilHealth", href: "/payments/contributions", provider: "philhealth" },
 ];
 
 export default function ContributionLanding({

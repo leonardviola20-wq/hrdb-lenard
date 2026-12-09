@@ -31,6 +31,13 @@ export async function GET(request: NextRequest) {
     }
     const employerDetails = { id: employer.id, name: employer.name, pagibigNumber: employer.hdmf, address: employer.longAddress || employer.shortAddress };
 
+    if (request.nextUrl.searchParams.get("view") === "summary") {
+      const reports = await prisma.pagibigReport.findMany({
+        where: { employerId },
+        select: { id: true, kind: true, manual: true, applicableMonth: true, applicableYear: true, amountDue: true, amountPaid: true, payDate: true },
+      });
+      return NextResponse.json({ reports }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     if (request.nextUrl.searchParams.get("view") === "payments") {
       const payments = await prisma.pagibigReport.findMany({
         where: { employerId, kind: "CONTRIBUTION", payDate: { not: null }, amountPaid: { not: null } },

@@ -33,6 +33,18 @@ export async function GET(request: NextRequest) {
       providerNumber: employer.phic,
       address: employer.longAddress || employer.shortAddress,
     };
+    if (request.nextUrl.searchParams.get("view") === "summary") {
+      const reports = await prisma.philHealthReport.findMany({
+        where: { employerId },
+        select: {
+          id: true, applicableMonth: true, applicableYear: true, amountDue: true,
+          payment: {
+            select: { transactionDate: true, amountPaid: true },
+          },
+        },
+      });
+      return NextResponse.json({ reports }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     if (request.nextUrl.searchParams.get("view") === "payments") {
       const payments = await prisma.philHealthReport.findMany({
         where: { employerId, payment: { isNot: null } },

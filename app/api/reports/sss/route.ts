@@ -53,6 +53,13 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Select an employer to load SSS reports" }, { status: 400 });
   }
   try {
+    if (request.nextUrl.searchParams.get("view") === "summary") {
+      const reports = await getSssContributionsPrisma().sssReport.findMany({
+        where: { employerId, kind: "CONTRIBUTION" },
+        select: { id: true, applicableMonth: true, applicableYear: true, amountDue: true, amountPaid: true, payDate: true },
+      });
+      return NextResponse.json({ reports }, { headers: { "Cache-Control": "private, no-store" } });
+    }
     if (request.nextUrl.searchParams.get("view") === "payments") {
       const kind = request.nextUrl.searchParams.get("kind");
       if (kind !== "CONTRIBUTION" && kind !== "LOAN") {

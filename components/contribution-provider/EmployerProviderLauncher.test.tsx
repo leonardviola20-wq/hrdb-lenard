@@ -13,9 +13,9 @@ describe("EmployerProviderLauncher responsive provider actions", () => {
     render(
       <EmployerProviderLauncher
         providers={[
-          { label: "SSS", href: "/reports/contributions", provider: "sss" },
-          { label: "PagIBIG", href: "/reports/contributions", provider: "pagibig" },
-          { label: "PhilHealth", href: "/reports/contributions", provider: "philhealth" },
+          { label: "SSS", href: "/payments/contributions", provider: "sss" },
+          { label: "PagIBIG", href: "/payments/contributions", provider: "pagibig" },
+          { label: "PhilHealth", href: "/payments/contributions", provider: "philhealth" },
         ]}
         employers={[{ id: 2, name: "Example Employer" }]}
         initialEmployerId="2"
@@ -46,7 +46,7 @@ describe("EmployerProviderLauncher responsive provider actions", () => {
     const onEmployerChange = vi.fn();
     render(
       <EmployerProviderLauncher
-        providers={[{ label: "SSS", href: "/reports/contributions", provider: "sss" }]}
+        providers={[{ label: "SSS", href: "/payments/contributions", provider: "sss" }]}
         employers={[
           { id: 2, name: "Example Employer" },
           { id: 3, name: "Second Employer" },
@@ -95,7 +95,7 @@ describe("EmployerProviderLauncher responsive provider actions", () => {
   it("closes the employer list on Escape and outside pointer interaction", () => {
     render(
       <EmployerProviderLauncher
-        providers={[{ label: "SSS", href: "/reports/contributions", provider: "sss" }]}
+        providers={[{ label: "SSS", href: "/payments/contributions", provider: "sss" }]}
         employers={[{ id: 2, name: "Example Employer" }]}
         initialEmployerId="2"
         vertical
@@ -121,7 +121,7 @@ describe("EmployerProviderLauncher responsive provider actions", () => {
   it("keeps the empty employer status and disables its picker", () => {
     render(
       <EmployerProviderLauncher
-        providers={[{ label: "SSS", href: "/reports/contributions", provider: "sss" }]}
+        providers={[{ label: "SSS", href: "/payments/contributions", provider: "sss" }]}
         employers={[]}
         vertical
         responsiveProviderLayout

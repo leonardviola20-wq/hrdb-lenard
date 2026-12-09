@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { ChevronRightIcon } from "@heroicons/react/24/outline";
+import { useRouter, useSearchParams } from "next/navigation";
 import SssReportsPage from "@/components/sss/reports/SssReportsPage";
 import ContributionProviderPanel from "@/components/sss/contributions/SssContributionPanel";
 import { useContributionProviderData } from "@/components/sss/contributions/useSssContributionData";
@@ -13,6 +14,7 @@ import {
   subscribeToSssContributionCreateIntent,
 } from "@/components/sss/contributions/sssContributionCreateIntent";
 import type { ContributionProvider, ContributionReport } from "@/components/contribution-provider/types";
+import { PAYMENTS_HOME_HREF, sssPaymentsListHref, withQuery } from "@/lib/payments";
 import ContributionReportDialog from "@/components/philhealth/contributions/philhealth-reports/dialogs/ContributionReportDialog";
 import ContributionProviderReportDialog from "@/components/sss/contributions/SssContributionReportDialog";
 import { SssListPaymentDialog } from "@/components/sss/reports/dialogs/ListPaymentDialog";
@@ -34,6 +36,8 @@ export default function ContributionProviderContent({
 }) {
   const data = useContributionProviderData(provider, initialEmployerId, onEmployerChange);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnsToSssPayments = searchParams.get("from") === "sss-payments";
   const createIntentEligible = allReportsMode && provider === "sss";
   const getCreateIntentSnapshot = useCallback(
     () => createIntentEligible && hasSssContributionCreateIntent(data.selectedEmployerId) ? "create" : "list",
@@ -95,11 +99,18 @@ export default function ContributionProviderContent({
       reportAction: action,
       reportId: String(report.id),
     });
-    router.push(`/reports/sss?${params.toString()}`);
+    router.push(sssPaymentsListHref(data.selectedEmployerId, "CONTRIBUTION") +
+      "&" + params.toString());
   };
   const finishDirectCreate = useCallback(
-    () => clearSssContributionCreateIntent(data.selectedEmployerId),
-    [data.selectedEmployerId],
+    () => {
+      clearSssContributionCreateIntent(data.selectedEmployerId);
+      // New on `/payments/sss` marks its origin so the form returns to that list, not this page.
+      if (returnsToSssPayments && data.selectedEmployerId) {
+        router.replace(sssPaymentsListHref(data.selectedEmployerId, "CONTRIBUTION"));
+      }
+    },
+    [data.selectedEmployerId, returnsToSssPayments, router],
   );
 
   useEffect(() => {
@@ -125,15 +136,22 @@ export default function ContributionProviderContent({
   return (
     <>
       {allReportsMode && (
-        <nav aria-label="Breadcrumb" className="mb-3 flex items-center gap-2 text-sm text-slate-600">
+        <nav aria-label="Breadcrumb" className="mb-3 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600">
           <Link
-            href={`/reports/contributions?provider=${provider}&employerId=${encodeURIComponent(data.selectedEmployerId)}`}
-            className="font-medium text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            href={PAYMENTS_HOME_HREF}
+            className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
-            Contribution
+            Payments
           </Link>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page" className="font-medium text-slate-900">{providerBreadcrumb}</span>
+          <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
+          <Link
+            href={withQuery(PAYMENTS_HOME_HREF, { employerId: data.selectedEmployerId })}
+            className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
+            Employer
+          </Link>
+          <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
+          <span aria-current="page" className="text-slate-900">{providerBreadcrumb}</span>
         </nav>
       )}
       {allReportsMode && data.employerDetails && (

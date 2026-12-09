@@ -191,21 +191,6 @@ export default function EmployersPage() {
         ["Full address", selectedEmployer.longAddress],
       ],
     },
-    {
-      title: "Government registrations",
-      fields: [
-        ["SEC / DTI", selectedEmployer.secDti],
-        ["SEC / DTI registration date", selectedEmployer.secDtiRegistrationDate ? new Date(`${dateValue(selectedEmployer.secDtiRegistrationDate)}T00:00:00`).toLocaleDateString() : null],
-        ["TIN", selectedEmployer.tin],
-        ["TIN registration date", selectedEmployer.tinRegistrationDate ? new Date(`${dateValue(selectedEmployer.tinRegistrationDate)}T00:00:00`).toLocaleDateString() : null],
-        ["SSS", selectedEmployer.sss],
-        ["SSS registration date", selectedEmployer.sssRegistrationDate ? new Date(`${dateValue(selectedEmployer.sssRegistrationDate)}T00:00:00`).toLocaleDateString() : null],
-        ["HDMF", selectedEmployer.hdmf],
-        ["HDMF registration date", selectedEmployer.hdmfRegistrationDate ? new Date(`${dateValue(selectedEmployer.hdmfRegistrationDate)}T00:00:00`).toLocaleDateString() : null],
-        ["PHIC", selectedEmployer.phic],
-        ["PHIC registration date", selectedEmployer.phicRegistrationDate ? new Date(`${dateValue(selectedEmployer.phicRegistrationDate)}T00:00:00`).toLocaleDateString() : null],
-      ],
-    },
   ] : [];
 
   return (

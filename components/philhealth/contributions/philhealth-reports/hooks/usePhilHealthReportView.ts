@@ -12,7 +12,6 @@ export function usePhilHealthReportView({
   employeePage,
   reportSearch,
   reportYearFilter,
-  reportPage,
   defaultPs = "0.00",
   defaultEs = "0.00",
 }: {
@@ -23,12 +22,10 @@ export function usePhilHealthReportView({
   employeePage: number;
   reportSearch: string;
   reportYearFilter: string;
-  reportPage: number;
   defaultPs?: string;
   defaultEs?: string;
 }) {
   const employeePageSize = 10;
-  const reportPageSize = 10;
 
   const filteredEmployees = useMemo(() => {
     const query = search.trim().toLocaleLowerCase();
@@ -64,9 +61,7 @@ export function usePhilHealthReportView({
     });
   }, [reports, reportSearch, reportYearFilter]);
 
-  const reportPageCount = Math.max(1, Math.ceil(filteredReports.length / reportPageSize));
-  const currentReportPage = Math.min(reportPage, reportPageCount);
-  const visibleReports = filteredReports.slice((currentReportPage - 1) * reportPageSize, currentReportPage * reportPageSize);
+  const visibleReports = filteredReports;
 
   const displayedReports = useMemo(() => {
     if (reportYearFilter === "ALL") return visibleReports;
@@ -100,8 +95,6 @@ export function usePhilHealthReportView({
     lastEmployeeResult,
     reportYears,
     filteredReports,
-    reportPageCount,
-    currentReportPage,
     visibleReports,
     displayedReports,
     reportAmountDue,

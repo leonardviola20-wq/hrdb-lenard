@@ -1,5 +1,6 @@
-import { redirect } from "next/navigation";
+import { redirectToPayments, type LegacySearchParams } from "../../_redirect";
 
-export default function SssContributionsPage() {
-  redirect("/reports/contributions?provider=sss");
+export default async function ReportsContributionsSssRedirectPage({ searchParams }: { searchParams: LegacySearchParams }) {
+  await redirectToPayments("/reports/contributions/sss", searchParams);
+  return null;
 }

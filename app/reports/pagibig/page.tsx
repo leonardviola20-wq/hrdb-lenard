@@ -1,5 +1,6 @@
-import PagIbigReportsPage from "@/components/pagibig/contributions/PagIbigReportsPage";
+import { redirectToPayments, type LegacySearchParams } from "../_redirect";
 
-export default function Page() {
-  return <PagIbigReportsPage />;
+export default async function ReportsPagibigRedirectPage({ searchParams }: { searchParams: LegacySearchParams }) {
+  await redirectToPayments("/reports/pagibig", searchParams);
+  return null;
 }

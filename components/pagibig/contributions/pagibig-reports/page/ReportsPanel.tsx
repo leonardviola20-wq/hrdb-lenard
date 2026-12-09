@@ -21,7 +21,6 @@ export function ReportsPanel({
   setDeleteReportTarget,
   openPayment,
   drillThrough,
-  setReportPage,
   setMemberPage,
   openEditAccount,
   openAddAccount,
@@ -41,14 +40,13 @@ export function ReportsPanel({
     setSelectedReport: (report: Report | null) => void;
     setManualViewReturnReports: Dispatch<SetStateAction<Report[] | null>>;
   };
-  setReportPage: Dispatch<SetStateAction<number>>;
   setMemberPage: Dispatch<SetStateAction<number>>;
   openEditAccount: (member: Member) => void;
   openAddAccount: (employeeId: string, loadRoster: (employeeId: string) => void) => void;
 }) {
   if (dataReady) {
     return (
-      <section className="benefit-report-panel flex min-h-0 flex-1 flex-col">
+      <section className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <div className="flex flex-1 flex-col items-center justify-center p-10 text-center text-sm text-slate-700">
           <ArrowPathIcon className="mb-3 h-5 w-5 animate-spin text-slate-400" />
           <p>Loading Pag-IBIG records...</p>
@@ -59,12 +57,9 @@ export function ReportsPanel({
 
   if (paymentsView) {
     return (
-      <section className="benefit-report-panel flex min-h-0 flex-1 flex-col">
+      <section className="flex min-h-0 flex-1 flex-col overflow-hidden">
         <ReportsTable
           displayedPagibigReports={view.displayedPagibigReports}
-          pagedReports={view.pagedReports}
-          currentReportPage={view.currentReportPage}
-          reportPageCount={view.reportPageCount}
           canEditPayments={canEditPayments}
           reportMenuOpen={reportMenuOpen}
           setReportMenuOpen={setReportMenuOpen}
@@ -75,14 +70,13 @@ export function ReportsPanel({
           setSelectedManualReports={drillThrough.setManualReports}
           setSelectedReport={(report) => drillThrough.setSelectedReport(report)}
           setManualViewReturnReports={drillThrough.setManualViewReturnReports}
-          setReportPage={setReportPage}
         />
       </section>
     );
   }
 
   return (
-    <section className="benefit-report-panel flex min-h-0 flex-1 flex-col">
+    <section className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <MembersTable
         visibleMembers={view.visibleMembers}
         filteredMembers={view.filteredMembers}

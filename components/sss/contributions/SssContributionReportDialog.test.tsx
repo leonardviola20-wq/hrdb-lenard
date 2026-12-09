@@ -5,7 +5,7 @@ import ContributionProviderReportDialog from "./SssContributionReportDialog";
 afterEach(cleanup);
 
 describe("ContributionProviderReportDialog", () => {
-  it("shows a contribution/SSS/View breadcrumb for saved SSS reports", () => {
+  it("shows a Payments/Employer/SSS/View breadcrumb for saved SSS reports", () => {
     render(
       <ContributionProviderReportDialog
         provider="sss"
@@ -24,14 +24,18 @@ describe("ContributionProviderReportDialog", () => {
     );
 
     const breadcrumb = screen.getByRole("navigation", { name: "Breadcrumb" });
-    expect(breadcrumb).toHaveTextContent(/Contribution\/SSS\/View/);
-    expect(screen.getByRole("link", { name: "Contribution" })).toHaveAttribute(
+    expect(breadcrumb).toHaveTextContent(/Payments.*Employer.*SSS.*View/);
+    expect(screen.getByRole("link", { name: "Payments" })).toHaveAttribute(
       "href",
-      "/reports/contributions?provider=sss&employerId=2",
+      "/payments",
+    );
+    expect(screen.getByRole("link", { name: "Employer" })).toHaveAttribute(
+      "href",
+      "/payments?employerId=2",
     );
     expect(screen.getByRole("link", { name: "SSS" })).toHaveAttribute(
       "href",
-      "/reports/contributions/all?provider=sss&employerId=2",
+      "/payments/sss?employerId=2&kind=CONTRIBUTION",
     );
   });
 });

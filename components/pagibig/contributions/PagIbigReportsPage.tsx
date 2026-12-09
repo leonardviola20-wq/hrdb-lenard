@@ -16,6 +16,7 @@ import { usePagibigReportView } from '@/components/pagibig/contributions/pagibig
 import { useDismissableMenu } from '@/components/pagibig/contributions/pagibig-reports/shared/useDismissableMenu';
 import { usePagibigAccountActions } from '@/components/pagibig/contributions/pagibig-reports/hooks/usePagibigAccountActions';
 import { usePagibigReportActions } from '@/components/pagibig/contributions/pagibig-reports/hooks/usePagibigReportActions';
+
 import { ReportNotices } from "@/components/pagibig/contributions/pagibig-reports/page/ReportNotices";
 import { ReportsDialogs } from "@/components/pagibig/contributions/pagibig-reports/page/ReportsDialogs";
 import { ReportsPanel } from "@/components/pagibig/contributions/pagibig-reports/page/ReportsPanel";
@@ -57,7 +58,6 @@ function PagIbigReportsContent() {
   const [memberStatusFilter, setMemberStatusFilter] = useState<"ALL" | "ACTIVE" | "INACTIVE">("ACTIVE");
   const [yearFilter, setYearFilter] = useState(String(new Date().getFullYear()));
   const [paymentStatusFilter, setPaymentStatusFilter] = useState<"ALL" | "PAID" | "UNPAID">("ALL");
-  const [reportPage, setReportPage] = useState(1);
   const [reportView, setReportView] = useState<"PIF" | "MANUAL">("PIF");
 
   const account = usePagibigAccountForm();
@@ -65,7 +65,7 @@ function PagIbigReportsContent() {
   const { setAccountForm, setAccountError } = account;
 
   const form = usePagibigReportForm();
-  const { reportFormOpen, previewMembers, previewFilter } = form.state;
+  const { previewMembers, previewFilter } = form.state;
   const { setReportFormOpen } = form;
 
   const drafts = usePagibigDrafts();
@@ -76,6 +76,7 @@ function PagIbigReportsContent() {
 
   const roster = usePagibigEmployeeRoster({ onError: setError });
   const { allEmployees, setAllEmployees, allEmployeesError, clearRosterError, allEmployeesLoading, setAllEmployeesLoading, rosterLoadedRef } = roster;
+
 
   const accountActions = usePagibigAccountActions({
     account, accountYear, reportYear: form.state.reportYear, setReportFormOpen: (open) => setReportFormOpen(open),
@@ -140,7 +141,6 @@ function PagIbigReportsContent() {
       setSearch("");
       setYearFilter("");
       setPaymentStatusFilter("ALL");
-      setReportPage(1);
     } else {
       resetMemberFilters("ALL");
     }
@@ -156,7 +156,6 @@ function PagIbigReportsContent() {
     search,
     memberStatusFilter,
     memberPage,
-    reportPage,
     previewMembers,
     previewFilter,
     manualReport: form.state.manualReport,
@@ -186,7 +185,7 @@ function PagIbigReportsContent() {
     const key = `${selectedEmployerId}:${accountYear}:${requestedNewEmployeeId}`;
     if (autoAddEmployeeRef.current === key) return;
     autoAddEmployeeRef.current = key;
-    router.replace(`/reports/pagibig?view=members&employerId=${encodeURIComponent(selectedEmployerId)}&year=${encodeURIComponent(accountYear)}`, { scroll: false });
+    router.replace(`/payments/pagibig?view=members&employerId=${encodeURIComponent(selectedEmployerId)}&year=${encodeURIComponent(accountYear)}`, { scroll: false });
     openAddAccount(String(requestedNewEmployeeId), handleAddAccountRoster);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [accountYear, loadedContext, loading, paymentsView, requestedNewEmployeeId, selectedEmployerId]);
@@ -217,7 +216,8 @@ function PagIbigReportsContent() {
   };
 
   return (
-    <main className="benefit-report-page flex h-[calc(100dvh-8.5rem)] min-h-[24rem] w-full min-w-0 flex-1 flex-col gap-3 overflow-hidden p-0 sm:p-2 lg:p-4 md:h-[calc(100dvh-8.75rem)]">
+    <main className="benefit-report-page flex h-[calc(100dvh-8.5rem)] min-h-[24rem] max-h-[calc(100dvh-8.5rem)] w-full min-w-0 flex-1 flex-col overflow-hidden p-4 sm:p-6 md:h-[calc(100dvh-8.75rem)] md:max-h-[calc(100dvh-8.75rem)]">
+      <section aria-label="Pag-IBIG" className="flex min-h-0 flex-1 flex-col gap-3">
       <PagIbigReportsHeader
         selectedEmployerId={selectedEmployerId}
         paymentsView={paymentsView}
@@ -228,16 +228,17 @@ function PagIbigReportsContent() {
         onSearchChange={(value) => { setSearch(value); if (!paymentsView) setMemberPage(1); }}
         years={view.years}
         yearFilter={yearFilter}
-        onYearFilterChange={(value) => { setYearFilter(value); setReportPage(1); }}
+        onYearFilterChange={(value) => setYearFilter(value)}
         paymentStatusFilter={paymentStatusFilter}
-        onPaymentStatusFilterChange={(value) => { setPaymentStatusFilter(value); setReportPage(1); }}
+        onPaymentStatusFilterChange={(value) => setPaymentStatusFilter(value)}
         memberStatusFilter={memberStatusFilter}
         onMemberStatusFilterChange={(value) => { setMemberStatusFilter(value); setMemberPage(1); }}
         reportView={reportView}
-        onReportViewChange={(value) => { setReportView(value); setReportPage(1); }}
+        onReportViewChange={(value) => setReportView(value)}
         onOpenManualReportForm={() => void openReportForm([], true)}
         onOpenPifReportForm={() => void openReportForm()}
         onOpenAddAccount={() => openAddAccount("", handleAddAccountRoster)}
+
         drafts={selectedEmployerId && paymentsView ? {
           open: draftsOpen,
           drafts: reportDrafts,
@@ -246,6 +247,7 @@ function PagIbigReportsContent() {
           onDelete: (draft) => void deleteReportDraft(draft),
         } : undefined}
       />
+
 
       <ReportNotices
         selectedEmployerId={selectedEmployerId}
@@ -272,13 +274,13 @@ function PagIbigReportsContent() {
             setSelectedReport: (report) => drillThrough.setSelectedReport(report),
             setManualViewReturnReports,
           }}
-          setReportPage={setReportPage}
           setMemberPage={setMemberPage}
           openEditAccount={openEditAccount}
           openAddAccount={openAddAccount}
         />
       )}
 
+      </section>
       <ReportsDialogs
         account={account}
         accountActions={accountActions}

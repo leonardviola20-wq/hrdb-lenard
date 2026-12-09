@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getAuthenticatedSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { authorizeReports } from "@/lib/sssReportAccess";
 
 const text = (body: Record<string, unknown>, field: string) => typeof body[field] === "string" ? body[field].trim() || null : null;
 const date = (body: Record<string, unknown>, field: string) => {
@@ -11,7 +12,56 @@ const date = (body: Record<string, unknown>, field: string) => {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 };
 
+const employerSummarySelect = {
+  id: true,
+  name: true,
+  company: true,
+  status: true,
+  logo: true,
+  branches: true,
+  shortAddress: true,
+  longAddress: true,
+  sss: true,
+  hdmf: true,
+  phic: true,
+  _count: { select: { employees: true } },
+} as const;
+
+/**
+ * Read-only employer projection for the Payments module.
+ * Payments users are granted `/reports/*` access rather than `/employers`, so
+ * the employer page and its selector read this branch instead of the full list.
+ */
+async function loadEmployerSummary(request: NextRequest) {
+  const access = await authorizeReports(request);
+  if (access.error) return access.error;
+  try {
+    const rawEmployerId = request.nextUrl.searchParams.get("employerId");
+    if (rawEmployerId === null) {
+      const employers = await prisma.employer.findMany({
+        orderBy: { name: "asc" },
+        select: employerSummarySelect,
+      });
+      return NextResponse.json({ employers }, { headers: { "Cache-Control": "private, no-store" } });
+    }
+    const employerId = Number(rawEmployerId);
+    if (!Number.isSafeInteger(employerId) || employerId <= 0) {
+      return NextResponse.json({ error: "Select a valid employer" }, { status: 400 });
+    }
+    const employer = await prisma.employer.findUnique({
+      where: { id: employerId },
+      select: employerSummarySelect,
+    });
+    if (!employer) return NextResponse.json({ error: "Employer not found" }, { status: 404 });
+    return NextResponse.json({ employer }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("Load employer summary error:", error);
+    return NextResponse.json({ error: "Unable to load employer" }, { status: 500 });
+  }
+}
+
 export async function GET(req: NextRequest) {
+  if (req.nextUrl.searchParams.get("summary") === "1") return loadEmployerSummary(req);
   const session = getAuthenticatedSession(req);
   if (!session) return NextResponse.json({ error: "Not authenticated" }, { status: 401 });
   if (session.role !== "ADMIN") {

@@ -54,11 +54,9 @@ export default function ReportsDashboardAnalyticsCard() {
 
   return (
     <section aria-labelledby="contribution-analytics-title" className="mt-4 w-full">
-      <div className="mb-3">
-        <h2 id="contribution-analytics-title" className="text-lg font-bold text-slate-900">Contribution Analytics</h2>
-      </div>
-      {state.status === "loading" && <p role="status" className="rounded-xl border bg-white p-5 text-sm text-slate-600">Loading contribution analytics...</p>}
-      {state.status === "error" && <p role="alert" className="rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{state.message}</p>}
+      <h2 id="contribution-analytics-title" className="mb-3 text-lg font-bold text-slate-900">Contribution Analytics</h2>
+      {state.status === "loading" && <p role="status" className="rounded-lg border border-slate-200 p-5 text-sm text-slate-600">Loading contribution analytics...</p>}
+      {state.status === "error" && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{state.message}</p>}
       {state.status === "ready" && <ContributionAnalyticsView analytics={state.analytics} />}
     </section>
   );
@@ -73,7 +71,7 @@ function ContributionAnalyticsView({ analytics }: { analytics: ContributionAnaly
         const comparison = analytics.totals[key];
         const hasPaidReports = comparison.previousYear.reportCount + comparison.currentYear.reportCount > 0;
         return (
-          <section key={key} aria-labelledby={`${key}-contributions-title`} className="min-w-0 space-y-2">
+        <article key={key} aria-labelledby={`${key}-contributions-title`} className="min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-2">
             <h2 id={`${key}-contributions-title`} className="text-base font-bold text-slate-900">{label} Contributions</h2>
             <ContributionProviderSummary
               provider={key}
@@ -82,7 +80,7 @@ function ContributionAnalyticsView({ analytics }: { analytics: ContributionAnaly
               currentYear={analytics.currentYear}
               currentMonthName={currentMonthName}
             />
-            <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+            <div className="min-w-0">
               <ContributionGroupedChart
                 months={analytics.months}
                 provider={key}
@@ -92,7 +90,7 @@ function ContributionAnalyticsView({ analytics }: { analytics: ContributionAnaly
               />
               {!hasPaidReports && <p className="text-center text-xs text-slate-500">No paid {label} contributions found.</p>}
             </div>
-          </section>
+          </article>
         );
       })}
     </div>

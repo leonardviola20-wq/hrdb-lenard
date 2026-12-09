@@ -2,9 +2,10 @@
 
 import { useEffect, useRef } from "react";
 import Link from "next/link";
-import { PrinterIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { ChevronRightIcon, PrinterIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import type { ContributionEntry, ContributionProvider, ContributionReport } from "@/components/contribution-provider/types";
 import ScrollableListTable from "@/components/ui/ScrollableListTable";
+import { PAYMENTS_HOME_HREF, sssPaymentsListHref, withQuery } from "@/lib/payments";
 
 type Provider = Exclude<ContributionProvider, "philhealth">;
 
@@ -130,23 +131,32 @@ export default function ContributionProviderReportDialog({
         className={`flex max-h-[94dvh] w-full max-w-5xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl ${isSss ? "sss-contribution-report-print-dialog" : ""}`}
       >
         {isSss && sssContributionEmployerId && (
-          <nav aria-label="Breadcrumb" className="print:hidden flex shrink-0 items-center gap-2 px-4 pt-3 text-sm text-slate-600 sm:px-5">
+          <nav aria-label="Breadcrumb" className="print:hidden flex shrink-0 flex-wrap items-center gap-1.5 px-4 pt-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-600 sm:px-5">
             <Link
-              href={`/reports/contributions?provider=sss&employerId=${encodeURIComponent(sssContributionEmployerId)}`}
-              className="font-medium text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
-            >
-              Contribution
-            </Link>
-            <span aria-hidden="true">/</span>
-            <Link
-              href={`/reports/contributions/all?provider=sss&employerId=${encodeURIComponent(sssContributionEmployerId)}`}
+              href={PAYMENTS_HOME_HREF}
               onClick={onClose}
-              className="font-medium text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+              className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              Payments
+            </Link>
+            <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
+            <Link
+              href={withQuery(PAYMENTS_HOME_HREF, { employerId: sssContributionEmployerId })}
+              onClick={onClose}
+              className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            >
+              Employer
+            </Link>
+            <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
+            <Link
+              href={sssPaymentsListHref(sssContributionEmployerId, "CONTRIBUTION")}
+              onClick={onClose}
+              className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
             >
               SSS
             </Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page" className="font-medium text-slate-900">View</span>
+            <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
+            <span aria-current="page" className="text-slate-900">View</span>
           </nav>
         )}
         <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-5">

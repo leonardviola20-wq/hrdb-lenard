@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Employee, Employer, Report } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
 import { getPhilHealthShares } from "@/lib/philHealthReportTotals";
+import { philhealthPaymentsHref } from "@/lib/payments";
 import { money } from "@/components/philhealth/contributions/philhealth-reports/shared/format";
 
 export function usePhilHealthReportForm({
@@ -85,7 +86,7 @@ export function usePhilHealthReportForm({
         setReportOpen(false);
         setNotice(`PhilHealth report created. Amount due: ${money((data.report as Report).amountDue)}.`);
         requestRefresh();
-        router.push(`/reports/philhealth?view=reports&employerId=${encodeURIComponent(employerId)}`);
+        router.push(philhealthPaymentsHref(employerId, "reports"));
       } catch (saveError) {
         setError(saveError instanceof Error ? saveError.message : "Unable to create contribution report");
       } finally {

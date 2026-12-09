@@ -1119,7 +1119,7 @@ function EmployeeProfileContent() {
                       ? <ProfileInput label="Pag-IBIG" inputMode="numeric" value={profileDraft.pagIbigNumber ?? ""} onChange={(value) => updateEditDraft("pagIbigNumber", formatDigits(value, [4, 4, 4]) || null)} />
                       : <Value label="Pag-IBIG" value={displayedEmployee.pagIbigNumber} />}
                     <Link
-                      href={displayedEmployee.employer?.id ? `/reports/pagibig?view=members&employerId=${displayedEmployee.employer.id}` : "/reports/pagibig?view=members"}
+                      href={displayedEmployee.employer?.id ? `/payments/pagibig?view=members&employerId=${displayedEmployee.employer.id}` : "/payments/pagibig?view=members"}
                       aria-label="View Pag-IBIG records"
                       title="View Pag-IBIG records"
                       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700 transition hover:bg-blue-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
@@ -1132,7 +1132,7 @@ function EmployeeProfileContent() {
                       ? <ProfileInput label="PhilHealth" inputMode="numeric" value={profileDraft.philHealth ?? ""} onChange={(value) => updateEditDraft("philHealth", formatDigits(value, [2, 9, 1]) || null)} />
                       : <Value label="PhilHealth" value={displayedEmployee.philHealth} />}
                     <Link
-                      href={displayedEmployee.employer?.id ? `/reports/philhealth?view=employees&employerId=${displayedEmployee.employer.id}` : "/reports/philhealth?view=employees"}
+                      href={displayedEmployee.employer?.id ? `/payments/philhealth?view=employees&employerId=${displayedEmployee.employer.id}` : "/payments/philhealth?view=employees"}
                       aria-label="View PhilHealth records"
                       title="View PhilHealth records"
                       className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-blue-200 bg-blue-50 text-blue-700 transition hover:bg-blue-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"

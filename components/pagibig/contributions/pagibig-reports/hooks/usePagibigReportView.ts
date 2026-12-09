@@ -20,7 +20,6 @@ type UsePagibigReportViewOptions = {
   search: string;
   memberStatusFilter: "ALL" | "ACTIVE" | "INACTIVE";
   memberPage: number;
-  reportPage: number;
   previewMembers: Member[];
   previewFilter: PagibigPreviewFilter;
   manualReport: boolean;
@@ -38,7 +37,6 @@ export function usePagibigReportView({
   search,
   memberStatusFilter,
   memberPage,
-  reportPage,
   previewMembers,
   previewFilter,
   manualReport,
@@ -131,12 +129,8 @@ export function usePagibigReportView({
   }, [visibleReports, reportView]);
 
   const tableReports = reportView === "MANUAL" ? manualMergedReports : visibleReports;
-  const reportPageSize = 8;
-  const reportPageCount = Math.max(1, Math.ceil(tableReports.length / reportPageSize));
-  const currentReportPage = Math.min(reportPage, reportPageCount);
-  const pagedReports = tableReports.slice((currentReportPage - 1) * reportPageSize, currentReportPage * reportPageSize);
   const displayedPagibigReports = useMemo(() => {
-    if (!yearFilter) return pagedReports;
+    if (!yearFilter) return tableReports;
     const year = Number(yearFilter);
     const isManual = reportView === "MANUAL";
     return Array.from({ length: 12 }, (_, index) => {
@@ -167,7 +161,7 @@ export function usePagibigReportView({
         entries: [],
       } satisfies Report);
     });
-  }, [yearFilter, tableReports, pagedReports, selectedEmployerId, reportEmployer, reportView]);
+  }, [yearFilter, tableReports, selectedEmployerId, reportEmployer, reportView]);
 
   const memberTotals = memberAmountColumns.map((column) => filteredMembers.reduce(
     (total, member) => total + Number(member.pagIbigAccount?.[column.field] ?? 0),
@@ -203,10 +197,6 @@ export function usePagibigReportView({
     years,
     visibleReports,
     tableReports,
-    reportPageSize,
-    reportPageCount,
-    currentReportPage,
-    pagedReports,
     displayedPagibigReports,
     memberTotals,
     memberSavingsTotal,

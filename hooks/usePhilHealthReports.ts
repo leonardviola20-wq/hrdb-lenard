@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { getPhilHealthShares } from "@/lib/philHealthReportTotals";
+import { philhealthPaymentsHref } from "@/lib/payments";
 import type { Employee } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
 
 type Report = {
@@ -125,7 +125,7 @@ export function usePhilHealthReports(): UsePhilHealthReportsReturn {
     view,
     setView: (newView: "employees" | "reports") => {
       // Update search params when view changes
-      router.push(`/reports/philhealth?view=${newView}&employerId=${encodeURIComponent(employerId)}`);
+      router.push(philhealthPaymentsHref(employerId, newView));
     },
     employer,
     employees,

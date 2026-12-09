@@ -159,7 +159,7 @@ export default function DashboardPage() {
                 { label: "Tasks", href: "/tasks", icon: ChartBarIcon, visible: stats.canCreateTasks, color: "text-sky-700", hover: "group-hover:bg-sky-50" },
                 { label: "Employees", href: "/employees", icon: UserGroupIcon, visible: stats.canViewEmployees, color: "text-blue-700", hover: "group-hover:bg-blue-50" },
                 { label: "Attendance", href: "/attendance", icon: CalendarDaysIcon, visible: stats.canViewAttendance, color: "text-teal-700", hover: "group-hover:bg-teal-50" },
-                { label: "Reports", href: "/reports", icon: DocumentChartBarIcon, visible: stats.canViewReports, color: "text-rose-700", hover: "group-hover:bg-rose-50" },
+                { label: "Payments", href: "/payments", icon: DocumentChartBarIcon, visible: stats.canViewReports, color: "text-rose-700", hover: "group-hover:bg-rose-50" },
                 { label: "Contacts", href: "/contacts", icon: IdentificationIcon, visible: stats.canViewContacts, color: "text-fuchsia-700", hover: "group-hover:bg-fuchsia-50" },
                 { label: "Employers", href: "/employers", icon: BriefcaseIcon, visible: stats.canViewEmployers, color: "text-amber-700", hover: "group-hover:bg-amber-50" },
               ].filter((shortcut) => shortcut.visible).map((shortcut) => (

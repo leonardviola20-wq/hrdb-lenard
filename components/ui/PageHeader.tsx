@@ -10,7 +10,7 @@ type PageHeaderProps = {
 export default function PageHeader({ title, subtitle, leadingContent, actions }: PageHeaderProps) {
   if (leadingContent || actions) {
     return (
-      <header className="page-header-surface mb-5 border-b border-slate-200 pb-4">
+      <header className="page-header-surface mb-4 border-b border-slate-200 pb-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0 flex-1">
             <div className="flex min-w-0 items-start gap-2">
@@ -32,7 +32,7 @@ export default function PageHeader({ title, subtitle, leadingContent, actions }:
   }
 
   return (
-    <header className="page-header-surface mb-5 border-b border-slate-200">
+    <header className="page-header-surface mb-4 border-b border-slate-200">
       <h1 className="text-xl font-bold tracking-tight sm:text-2xl">{title}</h1>
       <p className="mt-1 text-sm text-slate-600">{subtitle}</p>
     </header>

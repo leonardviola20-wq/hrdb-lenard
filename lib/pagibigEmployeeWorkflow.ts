@@ -1,4 +1,5 @@
 import { validPagibigYear } from "@/lib/pagibigYear";
+import { pagibigPaymentsHref } from "@/lib/payments";
 
 export type PagibigReturnContext = { employerId: number; year: number };
 
@@ -34,10 +35,8 @@ export function getPagibigAccountSetupHref(
   const employeeId = Number(employeeIdValue);
   if (!employerId || !year || !Number.isSafeInteger(employeeId) || employeeId <= 0) return null;
   const params = new URLSearchParams({
-    view: "members",
-    employerId: String(employerId),
     year: String(year),
     addEmployeeId: String(employeeId),
   });
-  return `/reports/pagibig?${params.toString()}`;
+  return `${pagibigPaymentsHref(String(employerId), "members")}&${params.toString()}`;
 }

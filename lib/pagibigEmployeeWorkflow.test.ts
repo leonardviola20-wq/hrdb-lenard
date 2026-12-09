@@ -27,7 +27,7 @@ test("employee return context is restricted to valid Pag-IBIG create requests", 
 test("new employee return link opens account setup for the selected year", () => {
   assert.equal(
     getPagibigAccountSetupHref(2, 2025, 417),
-    "/reports/pagibig?view=members&employerId=2&year=2025&addEmployeeId=417",
+    "/payments/pagibig?employerId=2&view=members&year=2025&addEmployeeId=417",
   );
   assert.equal(getPagibigAccountSetupHref(2, 2025, 0), null);
 });
