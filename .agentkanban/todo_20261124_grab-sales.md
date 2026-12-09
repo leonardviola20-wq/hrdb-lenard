@@ -159,3 +159,8 @@
 - [x] Resolve the print address from the Employers data by matching the selected branch to `Employer.branches` with the Grab Sales → Employer branch mapping (Arya 2 → Arya Level 1, Arya 1 → Arya 1, Magnolia → Arya Magnolia, Shangri-la → Arya Shangri-la; unknown branches pass through as-is)
 - [x] Add `getGrabSaleEmployerBranch` + `resolveGrabSalePrintAddress` to `lib/grab-sales.ts` (case-insensitive match, unique address wins, null on none/multiple), use it in `page.tsx` with the selected employer's own address as fallback
 - [x] Add unit tests for the employer-branch mapping and address resolution (mapping table, address lookup per branch, case/whitespace-insensitive match, shortAddress fallback, null on no match/blank addresses); run full npm test suite (244 pass), focused grab-sales tests (21 pass), TypeScript clean, eslint clean
+
+# Iteration 25
+- [ ] Replace the shared Grab Sales/Purchasing heading card with the standard title/subtitle header and bottom divider, retaining Purchasing breadcrumbs
+- [ ] Update `TECHNICAL.md` and project memory to describe the shared header treatment
+- [ ] Verify the change at mobile and desktop sizes and run component tests, TypeScript, and lint
