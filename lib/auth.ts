@@ -1,7 +1,8 @@
 import type { NextRequest } from "next/server";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import {
-  SESSION_TOKEN_LIFETIME_SECONDS,
+  getSessionTokenLifetimeSeconds,
+  SESSION_MAX_LIFETIME_MS,
 } from "@/lib/sessionIdle";
 
 export const SESSION_COOKIE_NAME = "token";
@@ -13,6 +14,8 @@ export type Session = JwtPayload & {
   role?: string;
   canAccessEmployees?: boolean;
   accessiblePages?: string[];
+  /** Absolute session start (Unix seconds); the 12-hour hard cap is measured from here. */
+  sessionStartedAt?: number;
 };
 
 export type SessionTokenPayload = {
@@ -22,22 +25,48 @@ export type SessionTokenPayload = {
   role?: string;
   canAccessEmployees?: boolean;
   accessiblePages?: string[];
+  /** Carried over from the previous token by renewal; defaults to "now" on sign-in. */
+  sessionStartedAt?: number;
 };
 
+/** Seconds remaining before the 12-hour hard cap; never more than the role's token lifetime. */
+function remainingLifetimeSeconds(role: string | undefined, sessionStartedAt: number | undefined, nowSeconds: number) {
+  const lifetime = getSessionTokenLifetimeSeconds(role);
+  if (typeof sessionStartedAt !== "number" || !Number.isFinite(sessionStartedAt) || sessionStartedAt <= 0) {
+    return lifetime;
+  }
+  const remaining = Math.ceil((sessionStartedAt * 1000 + SESSION_MAX_LIFETIME_MS - nowSeconds * 1000) / 1000);
+  return Math.max(0, Math.min(lifetime, remaining));
+}
+
+/**
+ * Signs a session token. The token never outlives the 12-hour hard cap counted
+ * from `sessionStartedAt`, so renewing right before the cap cannot extend a
+ * session past it.
+ */
 export function createSessionToken(payload: SessionTokenPayload): string {
-  return jwt.sign(payload, process.env.JWT_SECRET!, {
-    expiresIn: SESSION_TOKEN_LIFETIME_SECONDS,
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  const sessionStartedAt = payload.sessionStartedAt ?? nowSeconds;
+  const expiresIn = remainingLifetimeSeconds(payload.role, sessionStartedAt, nowSeconds);
+  return jwt.sign({ ...payload, sessionStartedAt }, process.env.JWT_SECRET!, {
+    expiresIn: Math.max(1, expiresIn),
   });
 }
 
-export function sessionCookieOptions() {
+export function sessionCookieOptions(lifetimeSeconds: number = getSessionTokenLifetimeSeconds()) {
   return {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "strict" as const,
     path: "/",
-    maxAge: SESSION_TOKEN_LIFETIME_SECONDS,
+    maxAge: lifetimeSeconds,
   };
+}
+
+/** Seconds a freshly renewed token should live, honouring the hard cap. */
+export function sessionTokenLifetimeSeconds(session: Session | null): number {
+  const nowSeconds = Math.floor(Date.now() / 1000);
+  return remainingLifetimeSeconds(session?.role, session?.sessionStartedAt, nowSeconds);
 }
 
 /**

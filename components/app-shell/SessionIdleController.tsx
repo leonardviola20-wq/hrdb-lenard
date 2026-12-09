@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
+  formatSessionIdleTimeout,
   getSessionIdlePhase,
+  readSessionStartedAt,
   SESSION_ACTIVITY_STORAGE_KEY,
   SESSION_REFRESH_THROTTLE_MS,
   SESSION_RENEWAL_STORAGE_KEY,
@@ -10,6 +12,8 @@ import {
 
 type SessionIdleControllerProps = {
   onSessionExpired: () => Promise<void>;
+  /** Drives the idle window: admins disconnect sooner than regular users. */
+  role?: string | null;
 };
 
 function readTimestamp(key: string) {
@@ -22,15 +26,17 @@ function readTimestamp(key: string) {
   }
 }
 
-export function SessionIdleController({ onSessionExpired }: SessionIdleControllerProps) {
+export function SessionIdleController({ onSessionExpired, role }: SessionIdleControllerProps) {
   const lastActivityAtRef = useRef(0);
   const lastActivityWriteAtRef = useRef(0);
   const lastRenewalAttemptAtRef = useRef(0);
   const renewalInFlightRef = useRef(false);
   const expiredRef = useRef(false);
+  const sessionStartedAtRef = useRef(0);
   const [showWarning, setShowWarning] = useState(false);
   const [renewalError, setRenewalError] = useState("");
   const printDialogOpenRef = useRef(false);
+  const idleDescription = `You'll be signed out due to inactivity once ${formatSessionIdleTimeout(role)} pass without activity.`;
 
   // While the browser print dialog is open (or a print snapshot is being
   // taken), no input events fire and the idle clock would otherwise expire the
@@ -76,6 +82,9 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
         cache: "no-store",
       });
       if (response.status === 401) {
+        // The server refused to renew: either the rolling token lapsed or the
+        // 12-hour hard cap was reached. Both mean the session is over.
+        if (expiredRef.current) return;
         expiredRef.current = true;
         await onSessionExpired();
         return;
@@ -113,6 +122,7 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
     const now = Date.now();
     lastActivityAtRef.current = now;
     lastActivityWriteAtRef.current = now;
+    sessionStartedAtRef.current = readSessionStartedAt(now);
     try {
       window.localStorage.setItem(SESSION_ACTIVITY_STORAGE_KEY, String(now));
     } catch (error) {
@@ -130,7 +140,10 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
 
     const checkIdleState = () => {
       if (printDialogOpenRef.current) return;
-      const phase = getSessionIdlePhase(lastActivityAtRef.current, Date.now());
+      const phase = getSessionIdlePhase(lastActivityAtRef.current, Date.now(), {
+        role,
+        startedAt: sessionStartedAtRef.current,
+      });
       setShowWarning(phase === "warning");
       if (phase === "expired" && !expiredRef.current) {
         expiredRef.current = true;
@@ -161,7 +174,7 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
       window.clearInterval(timer);
       window.clearTimeout(initialRenewal);
     };
-  }, [onSessionExpired, recordActivity, renewSession]);
+  }, [onSessionExpired, recordActivity, renewSession, role]);
 
   return (
     <>
@@ -183,7 +196,7 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
               Are you still there?
             </h2>
             <p id="idle-session-warning-description" className="mt-2 text-sm leading-6 text-slate-700">
-              You&apos;ll be signed out in one minute due to inactivity.
+              {idleDescription}
             </p>
             <div className="mt-5 flex justify-end">
               <button
@@ -198,7 +211,7 @@ export function SessionIdleController({ onSessionExpired }: SessionIdleControlle
         </div>
       )}
       <span className="sr-only" aria-live="polite">
-        {showWarning ? "Your session will expire in one minute." : ""}
+        {showWarning ? `${idleDescription} Stay signed in to continue.` : ""}
       </span>
     </>
   );

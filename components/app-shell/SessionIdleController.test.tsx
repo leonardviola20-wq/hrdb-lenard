@@ -2,12 +2,13 @@ import { act, cleanup, fireEvent, render, screen } from "@testing-library/react"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   SESSION_ACTIVITY_STORAGE_KEY,
+  SESSION_ADMIN_IDLE_TIMEOUT_MS,
   SESSION_IDLE_TIMEOUT_MS,
-  SESSION_WARNING_THRESHOLD_MS,
+  SESSION_WARNING_LEAD_MS,
 } from "@/lib/sessionIdle";
 import { SessionIdleController } from "./SessionIdleController";
 
-const onSessionExpired = vi.fn(async () => {});
+const onSessionExpired = vi.fn(async () => { });
 
 beforeEach(() => {
   vi.useFakeTimers();
@@ -25,19 +26,20 @@ afterEach(() => {
 });
 
 describe("SessionIdleController", () => {
-  it("warns at four minutes and resets the countdown on activity", async () => {
+  it("warns two minutes before logout and resets the countdown on activity", async () => {
     render(<SessionIdleController onSessionExpired={onSessionExpired} />);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SESSION_WARNING_THRESHOLD_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS - SESSION_WARNING_LEAD_MS);
     });
     expect(screen.getByRole("alertdialog")).toBeTruthy();
+    expect(screen.getByRole("alertdialog").textContent).toContain("30 minutes");
 
     fireEvent.keyDown(window, { key: "a" });
     expect(screen.queryByRole("alertdialog")).toBeNull();
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SESSION_WARNING_THRESHOLD_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS - SESSION_WARNING_LEAD_MS);
     });
     expect(screen.getByRole("alertdialog")).toBeTruthy();
 
@@ -46,21 +48,49 @@ describe("SessionIdleController", () => {
     expect(onSessionExpired).not.toHaveBeenCalled();
   });
 
-  it("logs out after five minutes without activity", async () => {
-    render(<SessionIdleController onSessionExpired={onSessionExpired} />);
+  it("logs out a regular user after thirty idle minutes", async () => {
+    render(<SessionIdleController onSessionExpired={onSessionExpired} role="USER" />);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS - 1000);
     });
+    expect(onSessionExpired).not.toHaveBeenCalled();
 
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
     expect(onSessionExpired).toHaveBeenCalledOnce();
+  });
+
+  it("logs an admin out after only fifteen idle minutes", async () => {
+    render(<SessionIdleController onSessionExpired={onSessionExpired} role="ADMIN" />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(SESSION_ADMIN_IDLE_TIMEOUT_MS - 1000);
+    });
+    expect(onSessionExpired).not.toHaveBeenCalled();
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    expect(onSessionExpired).toHaveBeenCalledOnce();
+  });
+
+  it("warns an admin two minutes before the fifteen-minute window ends", async () => {
+    render(<SessionIdleController onSessionExpired={onSessionExpired} role="ADMIN" />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(SESSION_ADMIN_IDLE_TIMEOUT_MS - SESSION_WARNING_LEAD_MS);
+    });
+    expect(screen.getByRole("alertdialog").textContent).toContain("15 minutes");
+    expect(onSessionExpired).not.toHaveBeenCalled();
   });
 
   it("resets the idle warning when another tab reports activity", async () => {
     render(<SessionIdleController onSessionExpired={onSessionExpired} />);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SESSION_WARNING_THRESHOLD_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS - SESSION_WARNING_LEAD_MS);
     });
     expect(screen.getByRole("alertdialog")).toBeTruthy();
 
@@ -89,7 +119,7 @@ describe("SessionIdleController", () => {
     // Dialog closes → the idle clock resumes from the time the print ended.
     fireEvent(window, new Event("afterprint"));
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SESSION_WARNING_THRESHOLD_MS);
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS - SESSION_WARNING_LEAD_MS);
     });
     expect(screen.getByRole("alertdialog")).toBeTruthy();
     expect(onSessionExpired).not.toHaveBeenCalled();
@@ -99,12 +129,28 @@ describe("SessionIdleController", () => {
     render(<SessionIdleController onSessionExpired={onSessionExpired} />);
 
     await act(async () => {
-      await vi.advanceTimersByTimeAsync(SESSION_WARNING_THRESHOLD_MS - 5000);
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS - SESSION_WARNING_LEAD_MS - 5000);
     });
     fireEvent(window, new Event("beforeprint"));
     await act(async () => {
       await vi.advanceTimersByTimeAsync(10_000);
     });
     expect(screen.queryByRole("alertdialog")).toBeNull();
+  });
+
+  it("logs out once when the server refuses to renew the session", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 401 }));
+    render(<SessionIdleController onSessionExpired={onSessionExpired} />);
+
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1000);
+    });
+    expect(onSessionExpired).toHaveBeenCalledOnce();
+
+    // Later activity must not trigger a second logout.
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(SESSION_IDLE_TIMEOUT_MS * 2);
+    });
+    expect(onSessionExpired).toHaveBeenCalledOnce();
   });
 });

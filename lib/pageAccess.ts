@@ -3,7 +3,7 @@ export const PAGE_ACCESS_OPTIONS = [
   { href: "/tasks", label: "Tasks" },
   { href: "/employees", label: "Employees" },
   { href: "/attendance", label: "Attendance" },
-  { href: "/reports/sss", label: "Reports" },
+  { href: "/reports/sss", label: "Payments" },
   { href: "/loans/posted-reports", label: "Posted Reports" },
   { href: "/contacts", label: "Contacts" },
   { href: "/employers", label: "Employers" },
@@ -24,6 +24,9 @@ export function isPageAccessHref(value: unknown): value is PageAccessHref {
 
 export function hasPageAccess(pathname: string, accessiblePages: readonly string[]) {
   if (pathname === CHAT_PAGE_ACCESS || pathname.startsWith(`${CHAT_PAGE_ACCESS}/`)) return true;
+  // Payments is gated by the `/reports/sss` grant so existing permissions keep working.
+  const isPaymentsRoute = pathname === "/payments" || pathname.startsWith("/payments/");
+  if (isPaymentsRoute) return accessiblePages.some((page) => page.startsWith("/reports/"));
   return accessiblePages.some((page) => pathname === page || pathname.startsWith(`${page}/`))
     || (pathname === "/reports" && accessiblePages.some((page) => page.startsWith("/reports/")))
     || (pathname.startsWith("/reports/") && accessiblePages.some((page) => page.startsWith("/reports/")));

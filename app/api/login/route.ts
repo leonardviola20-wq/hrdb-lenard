@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import bcrypt from "bcryptjs";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { createSessionToken, SESSION_COOKIE_NAME, sessionCookieOptions } from "@/lib/auth";
+import { getSessionTokenLifetimeSeconds } from "@/lib/sessionIdle";
 
 export async function POST(req: Request) {
   try {
@@ -70,8 +71,11 @@ export async function POST(req: Request) {
       accessiblePages: user.accessiblePages,
     };
 
-    // Sign JWT
-    const token = createSessionToken(payload);
+    // Sign JWT. A sign-in starts a fresh hard-cap window.
+    const token = createSessionToken({
+      ...payload,
+      sessionStartedAt: Math.floor(Date.now() / 1000),
+    });
 
     // Send cookie + role
     const response = NextResponse.json({
@@ -79,7 +83,7 @@ export async function POST(req: Request) {
       role: user.role
     });
 
-    response.cookies.set(SESSION_COOKIE_NAME, token, sessionCookieOptions());
+    response.cookies.set(SESSION_COOKIE_NAME, token, sessionCookieOptions(getSessionTokenLifetimeSeconds(user.role)));
 
     return response;
   } catch (err) {

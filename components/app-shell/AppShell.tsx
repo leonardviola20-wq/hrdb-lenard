@@ -2,7 +2,6 @@
 
 import {
   ArrowRightOnRectangleIcon,
-  BanknotesIcon,
   BriefcaseIcon,
   CalendarDaysIcon,
   ChartBarIcon,
@@ -53,17 +52,14 @@ const navigation = [
   { label: "Tasks", href: "/tasks", icon: ChartBarIcon },
   { label: "201 File", href: "/employees", icon: UserGroupIcon },
   { label: "Attendance", href: "/attendance", icon: CalendarDaysIcon },
-  { label: "Reports", href: "/reports", accessHref: "/reports/sss", icon: DocumentChartBarIcon },
+  { label: "Payments", href: "/payments", accessHref: "/reports/sss", icon: DocumentChartBarIcon },
   { label: "Contacts", href: "/contacts", icon: IdentificationIcon },
   { label: "Employers", href: "/employers", icon: BriefcaseIcon },
   { label: "Purchasing", href: "/purchasing", icon: ShoppingCartIcon },
   { label: "Grab Sales", href: "/grab-sales", icon: ShoppingBagIcon },
 ];
 
-const reportNavigation = [
-  { label: "Contributions", href: "/reports/contributions", kind: "CONTRIBUTION", icon: DocumentChartBarIcon },
-  { label: "Loan", href: "/reports/sss?kind=LOAN", kind: "LOAN", icon: BanknotesIcon },
-] as const;
+
 
 type SidebarProps = {
   collapsed: boolean;
@@ -78,7 +74,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
-  const [reportsExpandedOverride, setReportsExpandedOverride] = useState<boolean | null>(null);
+
   const [settingsExpandedOverride, setSettingsExpandedOverride] = useState<boolean | null>(null);
   const isCollapsed = collapsed && !mobileOpen;
   const collapsedText = isCollapsed
@@ -86,8 +82,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
     : "whitespace-nowrap";
   const isAdmin = user?.role === "ADMIN";
   const accessiblePages = user?.accessiblePages || DEFAULT_PAGE_ACCESS;
-  const onReportsPage = pathname === "/reports" || pathname.startsWith("/reports/");
-  const reportsExpanded = reportsExpandedOverride ?? onReportsPage;
+
   const onSettingsPage = pathname === "/settings" || pathname === "/management/system-configuration";
   const settingsExpanded = settingsExpandedOverride ?? onSettingsPage;
   const profileDisplayName = getProfileDisplayName(user);
@@ -146,7 +141,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
             const active =
               pathname === href ||
               (href === "/tasks" && pathname.startsWith("/tasks/")) ||
-              (href === "/reports" && pathname.startsWith("/reports/"));
+              (href === "/payments" && (pathname.startsWith("/payments/") || pathname === "/reports" || pathname.startsWith("/reports/")));
             const className = `group/item flex items-center gap-3 rounded-xl py-3 text-sm font-medium transition ${
               active
                 ? isCollapsed
@@ -157,64 +152,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
                   : "px-3 text-blue-100 hover:bg-white/10 hover:text-white"
             }`;
             const content = <span className="flex min-w-0 items-center gap-3"><Icon className={`h-5 w-5 shrink-0 transition-transform ${active ? "text-blue-700" : "text-blue-300 group-hover:text-blue-100"} ${isCollapsed ? "group-hover/item:scale-110" : ""}`} /><span className={collapsedText}>{label}</span></span>;
-            if (href !== "/reports") {
-              return <Link key={label} href={href} onClick={onMobileToggle} title={isCollapsed ? label : undefined} aria-current={active ? "page" : undefined} className={className}>{content}</Link>;
-            }
-
-            return (
-              <div key={label} className="space-y-1">
-                <button
-                  type="button"
-                  title={isCollapsed ? label : undefined}
-                  aria-label={isCollapsed ? `${label}: ${reportsExpanded ? "collapse" : "expand"} links` : undefined}
-                  aria-expanded={reportsExpanded}
-                  aria-controls="reports-subnavigation"
-                  onClick={() => {
-                    if (pathname === "/reports") {
-                      setReportsExpandedOverride(!reportsExpanded);
-                      return;
-                    }
-                    setReportsExpandedOverride(true);
-                    router.push("/reports");
-                    onMobileToggle();
-                  }}
-                  className={`${className} ${isCollapsed ? "w-10 self-center" : "w-full justify-between"}`}
-                >
-                  {content}
-                  {!isCollapsed && (
-                    <ChevronRightIcon className={`h-4 w-4 shrink-0 transition-transform ${reportsExpanded ? "rotate-90" : ""}`} />
-                  )}
-                </button>
-                <div
-                  id="reports-subnavigation"
-                  hidden={!reportsExpanded}
-                  className={`space-y-1 ${isCollapsed ? "pl-1" : "ml-5 border-l border-white/15 pl-3"}`}
-                >
-                  {reportNavigation.map(({ label: reportLabel, href: reportHref, kind, icon: ReportIcon }) => {
-                    const reportActive = pathname === reportHref || pathname.startsWith(`${reportHref}/`);
-                    return (
-                      <Link
-                        key={kind}
-                        href={reportHref}
-                        onClick={onMobileToggle}
-                        title={isCollapsed ? reportLabel : undefined}
-                        aria-current={reportActive ? "page" : undefined}
-                        className={`flex items-center gap-3 rounded-xl py-2.5 text-sm font-medium transition ${
-                          reportActive
-                            ? isCollapsed ? "mx-auto h-10 w-10 justify-center bg-white text-[#172554]" : "bg-white/10 px-3 text-white"
-                            : isCollapsed
-                              ? "mx-auto h-10 w-10 justify-center text-blue-200 hover:bg-white/10 hover:text-white"
-                              : "px-3 text-blue-100 hover:bg-white/10 hover:text-white"
-                        }`}
-                      >
-                        <ReportIcon className="h-5 w-5 shrink-0 text-blue-300" />
-                        <span className={collapsedText}>{reportLabel}</span>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            );
+            return <Link key={label} href={href} onClick={onMobileToggle} title={isCollapsed ? label : undefined} aria-current={active ? "page" : undefined} className={className}>{content}</Link>;
           })}
         </div>
 
@@ -548,7 +486,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </div>
       {canUseChat && <DirectMessageWidget />}
-      {user && <SessionIdleController onSessionExpired={handleIdleSessionExpired} />}
+      {user && <SessionIdleController onSessionExpired={handleIdleSessionExpired} role={user.role} />}
     </>
   );
 }
