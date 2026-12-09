@@ -57,3 +57,13 @@ hrdb_*.sql
 /scripts/check-monthly-rows.mjs
 /scripts/check-print-sections.mjs
 /scripts/manual-check-*.mjs
+/scripts/check-text-encoding.mjs
+/scripts/fix-wrapped-string-escapes.mjs
+/scripts/qa-create-account*.ts
+
+# scratch artifacts and QA captures
+/.tmp/
+/.qa/
+/qa-*.mjs
+/.agentkanban/*.png
+/.agentkanban/qa-*.mjs
