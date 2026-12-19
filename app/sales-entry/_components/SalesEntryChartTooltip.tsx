@@ -8,11 +8,19 @@ export type SalesEntryChartTooltipData = {
 
 const tooltipHeight = 48;
 const plotLeft = 104;
-const plotRight = 740;
+const defaultPlotRight = 740;
 const plotTop = 20;
-const plotBottom = 296;
+const defaultPlotBottom = 296;
 
-export function SalesEntryChartTooltip({ point }: { point: SalesEntryChartTooltipData }) {
+export function SalesEntryChartTooltip({
+  point,
+  plotBottom = defaultPlotBottom,
+  plotRight = defaultPlotRight,
+}: {
+  point: SalesEntryChartTooltipData;
+  plotBottom?: number;
+  plotRight?: number;
+}) {
   const tooltipWidth = Math.min(
     260,
     Math.max(170, Math.max(point.heading.length, point.detail.length) * 7 + 20),

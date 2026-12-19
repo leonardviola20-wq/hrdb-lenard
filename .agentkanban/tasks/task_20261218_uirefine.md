@@ -602,3 +602,328 @@ Extended the chart value tooltip to the Bar and Stacked Bar charts in `app/sales
 Verification: `npx vitest run components/sales-entry` passed (24/24); targeted ESLint and TypeScript clean. Live check with Nov 1–Dec 19 data in the browser: hovering/focusing a Bar segment and a Stacked Bar segment each shows the tooltip with the branch, `MMM DD, YYYY` date, metric, and peso value (e.g. "Greenhills · Nov 15, 2026" / "Gross: ₱ …"), matching the Line chart tooltip; leaving clears it. Screenshots reviewed for bar and stacked bar tooltips.
 
 ### user
+
+### user
+
+let git commit, push, merge then branch
+
+### agent
+
+Completed the Git sequence.
+
+- **Commit**: staged only this task's files (Tasks page/board/cards, Sales Entry analytics + chart/tooltip/scroller, shared `PageHeader`, `AppShell`, `globals.css`, `lib/taskBoard.ts` + tests, tests, `TECHNICAL.md`, `.agentkanban/memory.md`, task/todo files) — leaving the large pre-existing unrelated uncommitted backlog untouched. Commit `68fd503` "feat(ui): refine task board, sales entry analytics and global page headers" on `refactor/components-directory`.
+- **Push**: `refactor/components-directory` pushed to `origin` (includes the 11 previously unpushed local commits plus this one).
+- **Merge into `main`**: `origin/main` (`1027da4`) was an ancestor of the branch, so `git push origin refactor/components-directory:main` fast-forwarded `origin/main` to `68fd503`. Local `main` (checked out in the `.kilo/worktrees/main` worktree, which had its own unrelated staged diff) was moved to `origin/main` with `reset --soft`, preserving that worktree's staged changes. Verified `origin/main`, local `main`, and `origin/refactor/components-directory` all point at `68fd503`.
+- **New branch**: created `feature/ui-refine-20261219` from `main` at `68fd503` and pushed it with upstream tracking (`origin/feature/ui-refine-20261219`). Current branch is now `feature/ui-refine-20261219`.
+
+### user
+
+### user
+
+when in full screen the bottom part of the charts shows how can we use that part?
+
+add another analytics? or center the charts svg, resize it again to fit on that view?
+
+### agent
+
+Measured the wasted space live (data Nov 1 - Dec 19; chart SVG is fixed at 760x340):
+
+- 1920x1080: chart card is 623px tall, the scroller 541px, the SVG only 340px -> ~199px of empty slate below the SVG inside the scroller.
+- 2560x1440: chart card 983px, scroller 921px, SVG 340px -> ~579px empty.
+- 1365x850: chart card 393px, scroller 311px -> SVG slightly taller than the scroller (already scrolls/drag-pans).
+
+The waste is the fixed 340px design height: the SVG does not grow on tall viewports. Options:
+
+1. **Fluid SVG height (recommended)** - let the SVG grow vertically to fill the scroller (`height: 100%` of the scroller, min 340px, keep the scroll width `max(100%, 760px)` and `preserveAspectRatio="none"` on the plot while keeping text crisp via viewBox scaling). Works at every height, no dead space, still drag-pans when narrow. Caveat: non-uniform scaling distorts text if the width is fixed at 760 and height grows; better to raise the design height with a tall variant (e.g. `height = clamp(340, available, 640)`) so text stays proportional.
+2. **Center the chart** in the free space (small change) - quick but still leaves blank bands; looks better but doesn't "use" the space.
+3. **Add another analytics panel** below (e.g. per-branch summary table / totals) inside the same Analytics card - uses the space with information, no scaling work, but adds a new feature to scope.
+
+I recommend option 1 (fluid chart height) as the primary fix, optionally followed by option 3 if you want more information on screen. No code changed yet; waiting for your choice and the `implement` phase.
+
+### user
+
+### user
+
+implement
+
+### agent
+
+Implemented option 1 (fluid chart height) so full-screen no longer leaves an empty band under the charts.
+
+- `app/sales-entry/_components/SalesEntryChartScroller.tsx`: accepts an `onHeightChange` callback; a `ResizeObserver` (falling back to `window` resize) reports the scroller's `clientHeight` so the chart can size itself to the card.
+- `app/sales-entry/_components/SalesEntryAnalyticsChart.tsx`: design height is now fluid — `clamp(340, availableHeight, 1000)` (was fixed 340). Plot height, tick positions, bars, line points and the date axis all derive from the new height. The SVG always renders at 760px wide (`width: 760px`), so the chart grows taller without stretching and text stays proportional; the 760px minimum width still triggers drag-pan on narrow cards.
+- `app/sales-entry/_components/SalesEntryChartTooltip.tsx`: accepts `plotBottom`/`plotRight` props so the tooltip stays inside the plot on taller charts (defaults keep the old 296/740 geometry).
+- Chart card inner wrapper raised to `min-h-[300px]` on mobile so the scroller has room.
+- Updated `TECHNICAL.md` and `.agentkanban/memory.md`.
+
+Verification (live with Nov 1–Dec 19 data):
+- 1920×1080: chart card 623px, scroller 541px, SVG 760×539 → empty space below SVG 0px (was ~199px).
+- 2560×1440: chart card 983px, scroller 921px, SVG 760×919 → empty space 0px (was ~579px).
+- 1365×850: SVG stays at the 340 minimum (still scrolls/pans as before).
+- Screenshots reviewed at 1920×1080 and 2560×1440 — charts fill the cards with no blank band. `npx vitest run components/sales-entry` passed (24/24); targeted ESLint and TypeScript clean.
+
+### user
+
+### user
+
+remove the color of border lines charts
+
+### user
+
+do not remove the legends color
+just remove the charts border if it has one
+
+### agent
+
+Corrected the change: restored the legend's per-branch colored line swatches in `app/sales-entry/_components/SalesEntryAnalyticsChart.tsx` (`SALES_ENTRY_CHART_COLORS[i].border` back in the legend span), and removed the chart's own border instead — the `SalesEntryChartScroller` wrapper in `app/sales-entry/_components/SalesEntryChartScroller.tsx` no longer has `rounded-lg border border-slate-200 bg-slate-50`; it is now a plain transparent drag-pan container. The chart card's outer `border border-slate-200` remains as the only outline. Updated `TECHNICAL.md` and `.agentkanban/memory.md`.
+
+Verification: live screenshot with Nov–Dec data shows the colored legend swatches intact and no inner border/box around the chart plots; `npx vitest run components/sales-entry` passed; targeted ESLint clean.
+
+### user
+
+### user
+
+refinement
+- remove the filter labels
+- move the filters along the Sales Entry toolbar but on the left side
+- Remove the Analytics Header and subheader and under line
+
+### user
+
+return the branch selector and button to their original position (Left Side) and move the filters to the right side instead
+
+### agent
+
+Restructured the Sales Entry chooser toolbar and analytics card.
+
+- `app/sales-entry/page.tsx`: analytics filter state (metric + selected branch keys) lifted here. The toolbar row now shows, on the left, the original **Branch** selector + **OK** button, and on the right (`sm:ml-auto`) the analytics filters: Compare branches popup, Analytics start date, Analytics end date, Filter type select. On mobile the filter group wraps to a second line.
+- Filter labels removed: no "Compare branches" / "Date Range" / "Filter type" visible labels — controls keep aria-labels only (`Compare branches: <selection>`, `Analytics start date`, `Analytics end date`, `Filter type`). `app/sales-entry/_components/SalesEntryBranchFilter.tsx` dropped its label and now uses `aria-label` on the trigger button.
+- `app/sales-entry/_components/SalesEntryAnalytics.tsx`: the Analytics header, subtitle, underline and sticky bar are removed; the card is now a plain bordered surface (`aria-label="Sales analytics"`) containing the three chart cards, still filling the remaining height and scrolling internally. The component takes `metric` and `activeBranchKeys` as props instead of owning that state.
+- `components/sales-entry/SalesEntryPage.test.tsx`: updated to expect no Analytics heading and no visible filter labels; all other assertions unchanged.
+- Updated `TECHNICAL.md` and `.agentkanban/memory.md`.
+
+Verification: live at 1365×850 — Branch (x=293) + OK (x=525) on the left, filters at x=723–1184 on the right, same row (y=202); no "Compare branches"/"Date Range"/"Filter type"/"Analytics" labels present; analytics card starts right below the toolbar. At 390×844 the filters wrap under the branch row with no horizontal overflow. Screenshots reviewed (desktop, mobile). `npx vitest run components/sales-entry` passed (24/24); targeted ESLint and TypeScript clean.
+
+### user
+
+### user
+
+lets add an additional 6 card on top of the 3 cards
+Cards to Add (6 Cards)
+ - Gross Sales
+ - Net Sales
+ - suggest other 4
+
+### user
+
+use only one roe on top
+
+### user
+
+put them inside the charts card
+
+### user
+
+remove those colors on top of the card
+
+### agent
+
+Added a summary row of six cards at the top of the Sales Entry analytics card, above the three chart cards.
+
+- **Cards** (`app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx`): Gross Sales, Net Sales, Gross Receipts, Total Collection, Discounts, and Avg. Sales / Pax (the four suggestions fill the remaining slots). Each card shows the label, formatted peso value (`₱ 0,000.00`), and a short detail line (entries/branches, VATable sales, collections breakdown, etc.). All six sit in ONE row on `lg` (`grid-cols-6`, 3 columns from `sm`, 2 below).
+- **Inside the chart card**: the summary section lives inside `section[aria-label="Sales analytics"]` above the chart cards, with neutral `border border-slate-200` and no colored top accents (the `border-t-*` accent colors were removed).
+- **Data** (`lib/salesEntryAnalytics.ts` → `summarizeSalesEntryAnalytics`): totals are summed in cents across the selected branches and inclusive date range (entry count, gross sales, net sales, gross receipts, total collection, discounts, pax, average sales per pax), so they follow the toolbar filters and update with the charts. Tests added in `lib/salesEntryAnalytics.test.ts`; page test scoped to the summary region.
+- Updated `TECHNICAL.md` and `.agentkanban/memory.md`.
+
+Verification: `npm run test` passed (includes the new summary test); `npx vitest run components/sales-entry` passed (24/24); targeted ESLint and TypeScript clean. Live check at 1365×850 — six equal-height tiles in one row inside the analytics card, charts start below them, neutral borders with no colored top line; at 390×844 the tiles wrap to 2 per row with no horizontal overflow. Screenshots reviewed.
+
+### user
+
+### user
+
+remove also the bottom information
+leave the Label and the Amount
+Amount on top 
+label on the bottom
+centered
+
+### user
+
+aligned to the left
+
+### agent
+
+Simplified the Sales Entry analytics summary cards (`app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx`): removed the detail line, leaving only the amount and label. The amount is on top (bold, `text-lg xl:text-xl`) and the label is below (`text-[11px] uppercase`), left-aligned inside each card (`items-start text-left`). The unused `branchCount` prop was removed from the component and from `SalesEntryAnalytics.tsx`. Cards keep the neutral `border border-slate-200` outline, one row of 6 on `lg` (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-6`), inside the Sales analytics card above the charts.
+
+Verification: live at 1365×850 — 6 tiles in one row, amount above label, left-aligned, charts below, no overflow; at 390×844 the tiles wrap to 2 per row with no overflow. `npx vitest run components/sales-entry` passed (24/24); targeted ESLint and TypeScript clean.
+
+### user
+
+### user
+
+adjust the card size a bit bigger
+
+the 6 cards we just added for clrifications
+
+### agent
+
+Made the six summary cards in `app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx` a bit bigger: padding `px-4 py-4` (was `px-3 py-3`), amount `text-xl xl:text-2xl` (was `text-lg xl:text-xl`), label `text-xs` (was `text-[11px]`), gap `gap-2.5` between tiles and `gap-1.5` inside each card. Layout stays one row of 6 on `lg` (`grid-cols-2 sm:grid-cols-3 lg:grid-cols-6`), left-aligned, amount above label, inside the analytics card.
+
+Verification: live at 1365×850 — 6 tiles in one row (`distinctRows 1`), all inside the analytics card, charts start below, no horizontal overflow; screenshot reviewed. ESLint exit 0 and TypeScript clean.
+
+### user
+
+### user
+
+enlarge the cards a couple of pixels more
+ - adjust the space between the Amount and the label just enough
+
+### agent
+
+Adjusted the six summary cards in `app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx`:
+
+- Card height up slightly: `py-5` (from `py-4`), keeping `px-4`.
+- Amount and label gap tightened to `gap-1.5` (from `gap-2`) so the label sits just under the amount.
+- Amount now renders on one line at a size that fits the six-column row: `text-[15px] font-bold leading-tight tracking-tight xl:text-lg` with `whitespace-nowrap` (the previous `text-xl xl:text-2xl` was getting truncated in the 6-up row).
+
+Verification: live at 1365×850 — 6 tiles in one row (`distinctRows 1`), all inside the analytics card, charts below, no horizontal overflow; mobile wraps to 2 columns with no overflow. ESLint exit 0. Screenshot reviewed.
+
+### user
+
+### user
+
+Height py-6
+label spacing make it gap-1
+current text to txt-2xl bold
+ - auto abbreviate when it reaches the edge
+  in millions 0.0M, thousnds in 000.0K and so on
+ - when hovered - show the actutal amount as pop-up
+
+### agent
+
+Updated the six Sales Entry summary cards (`app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx`):
+
+- Card height `py-6` (was `py-5`), amount–label gap `gap-1` (was `gap-1.5`), amount text `text-2xl font-bold leading-tight tracking-tight`.
+- **Auto abbreviation** via new pure helpers in `lib/salesEntryAnalytics.ts`: `formatSalesEntryCompactAmount(value)` — below 1,000 shows the exact `₱ 0.00`; otherwise one decimal with `K` / `M` / `B` (e.g. `₱ 59.8K`, `₱ 3.3M`). `formatSalesEntryFullAmount(value)` returns the exact grouped amount for tooltips (`₱ 3,253,899.05`).
+- **Hover popup**: each tile is focusable (`tabIndex={0}`, `aria-label="Label: exact amount"`) and shows a dark `role="tooltip"` popup below the tile with the exact amount on hover or keyboard focus (`group-hover:block group-focus-within:block`); the section has `mb-5` so the popup clears the chart cards. The native `title` was removed to avoid a duplicate browser tooltip.
+- Added unit tests for both formatters in `lib/salesEntryAnalytics.test.ts`; updated `TECHNICAL.md` and `.agentkanban/memory.md`.
+
+Verification: live at 1365×850 — computed `padding 24px 24px`, `row-gap 4px`, amount font `24px`, values shown compact (`₱ 3.3M`, `₱ 59.8K`, `₱ 653.42`), hovering the first tile shows the popup `₱ 3,253,899.05`; six tiles in one row, no overflow. `npm run test` passed (415 pass) and `npx vitest run components/sales-entry` passed (24/24); targeted ESLint exit 0 and TypeScript clean. Screenshot reviewed.
+
+### user
+
+### user
+
+all cards clickable (changes value)
+ - 1st card from gross sales to gross receipts
+ - 2nd card from net sales to Total Collection
+ - 3rd replace it with Cards Sales and Cash Sales
+ - 4th Service Charge and Discounts
+ - 5th Vats - the 3 Vats
+ - 6th Avg Sales - per pax switches to per day and per week
+refinement tooltip center on hover
+replace Gross Receipts with Grab Sales
+
+### user
+
+drop the refinement after the 6th card
+
+### user
+
+1st card - Gross Sales and Gross Receipts not Grab Sales
+
+### user
+
+put Grab Sales on the 3rd card
+along with cash and card sales
+
+### user
+
+remove the bottom padding of the 6 cards
+
+### user
+
+sorry margins, return the 6 cards padding, i mean remove the bottom margins of the 6 cards
+
+### agent
+
+Made the six Sales Entry summary cards clickable, cycling through related values:
+
+- `app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx` is now a client component with per-tile state (each tile starts on its first value):
+  1. Gross Sales → Gross Receipts
+  2. Net Sales → Total Collection
+  3. Cards Sales → Cash Sales → Grab Sales
+  4. Service Charge → Discounts
+  5. VAT Sales → VAT Collected → VAT Exempt
+  6. Avg. Sales / Pax → Avg. Sales / Day → Avg. Sales / Week
+- Each tile is a `<button>` that advances to the next value on click and wraps back to the first; aria-label announces the next value. Hover/focus popup still shows the exact amount. The "center tooltip on hover" refinement was dropped as instructed.
+- `lib/salesEntryAnalytics.ts`: `summarizeSalesEntryAnalytics` now also totals service charge, cards, cash (cash tender), Grab Sales, VAT sales/collected/exempt, and computes average per day and avg per week (total collection ÷ days / weeks in the range). Updated `lib/salesEntryAnalytics.test.ts` and `components/sales-entry/SalesEntryPage.test.tsx` (click-cycle assertions for all six tiles).
+- Tiles keep `px-4 py-6` padding (restored); the summary section's bottom margin (`mb-5`) was removed so there is no bottom margin below the six cards.
+- Updated `TECHNICAL.md`.
+
+Verification: `npm run test` passed; `npx vitest run components/sales-entry` passed (24/24); targeted ESLint exit 0 and TypeScript clean. Live re-screenshot was blocked because the running server (a production `next start` process on port 3000) rejected freshly minted session tokens (307 → /login, /api/me 401), so visual confirmation is from the component tests and the layout classes changed only (`mb-5` removed, `py-6` restored).
+
+### user
+
+### user
+
+please add monthly average sales also on the 6th card
+
+### agent
+
+Added monthly average sales to the 6th summary card.
+
+- `lib/salesEntryAnalytics.ts`: `SalesEntryAnalyticsSummary` now includes `averageSalesPerMonth`; `summarizeSalesEntryAnalytics` computes it as total collection ÷ the number of inclusive calendar months the range spans (`monthsBetween`, e.g. Nov 20–Dec 2 = 2 months). Empty ranges return 0.
+- `app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx`: 6th card cycle is now Avg. Sales / Pax → Avg. Sales / Day → Avg. Sales / Week → Avg. Sales / Month (then back to Pax).
+- Tests: added a `monthsBetween`-driven monthly-average test and updated the summary deep-equal assertions in `lib/salesEntryAnalytics.test.ts`; extended the 6th-card click-cycle assertions in `components/sales-entry/SalesEntryPage.test.tsx`.
+
+Verification: `npm run test` passed (416 pass, 0 fail), `npx vitest run components/sales-entry` passed (24/24), targeted ESLint exit 0, `npx tsc --noEmit` no errors in the changed files.
+
+### user
+
+### user
+
+refinement on charts
+ - when date filtering 
+       - instead of showing per day on charts
+          - adjust it to per week (if 6months)
+          - adjust to per month ( if over 6 months)
+     - any suggestion will suffice
+
+### agent
+
+Charts now adapt their x-axis granularity to the selected date range instead of always plotting per day.
+
+- `lib/salesEntryAnalytics.ts`: added `SalesEntryAnalyticsGranularity = "day" | "week" | "month"` and `getSalesEntryAnalyticsGranularity(from, to)` — ranges up to **42 days** stay **per day**; ranges spanning **6 calendar months or fewer** (e.g. Jul–Dec = 6) plot **per week** (ISO Monday-start weeks keyed by week-start date); anything **over 6 months** plots **per month** (buckets keyed by the 1st of the month). `buildSalesEntryAnalyticsSeries` takes an optional `granularity` (default `"day"`, so existing callers/tests are unchanged) and sums entries into those buckets.
+- `app/sales-entry/_components/SalesEntryAnalytics.tsx` computes the granularity from the toolbar date range and passes it to the chart; `SalesEntryChartRenderer.tsx` forwards it to `SalesEntryDailyChart`.
+- `app/sales-entry/_components/SalesEntryAnalyticsChart.tsx`: axis labels show `MMM D` for day/week and `MMM YYYY` for month; tooltips show `MMM DD, YYYY` (day/week) or `MMMM YYYY` (month); aria labels and the hidden data table caption/rows use the bucket labels (e.g. "Week of 2026-03-02", "2026-03").
+- Tests: added granularity + week/month bucketing tests in `lib/salesEntryAnalytics.test.ts`; updated `TECHNICAL.md`.
+
+Verification: `npm run test` passed (418 pass, 0 fail); `npx vitest run components/sales-entry` passed (24/24); targeted ESLint exit 0; `npx tsc --noEmit` no errors in the changed files. Live browser re-check was not possible: the running server on port 3000 rejects freshly minted session tokens (/api/me 401), the same condition as the previous turn.
+
+### user
+
+### user
+
+audit them see if its ok to close them
+
+### agent
+
+Audited the 15 uncommitted files of this UI task (Sales Entry / Tasks / shared header work is already in commit `68fd503`; these 15 are the follow-up work after it).
+
+Status by file:
+- Modified: `app/sales-entry/page.tsx`, `app/sales-entry/_components/SalesEntryAnalytics.tsx`, `SalesEntryAnalyticsChart.tsx`, `SalesEntryBranchFilter.tsx`, `SalesEntryChartRenderer.tsx`, `SalesEntryChartScroller.tsx`, `SalesEntryChartTooltip.tsx`, `components/sales-entry/SalesEntryPage.test.tsx`, `TECHNICAL.md`, `.agentkanban/memory.md`, `.agentkanban/tasks/task_20261218_uirefine.md`, `.agentkanban/tasks/todo_20261218_uirefine.md`.
+- New (untracked): `app/sales-entry/_components/SalesEntryAnalyticsSummaryCards.tsx`, `lib/salesEntryAnalytics.ts`, `lib/salesEntryAnalytics.test.ts`.
+
+Checks:
+- `npm run test` → 418 pass, 0 fail (includes the new granularity, bucketing, monthly-average, and compact/full amount formatter tests).
+- `npx vitest run components/sales-entry` → 24/24 pass.
+- `npx eslint app/sales-entry components/sales-entry lib/salesEntryAnalytics.ts lib/salesEntryAnalytics.test.ts` → clean (one pre-existing `<img>` warning in an unrelated file).
+- `npx tsc --noEmit` → no errors in these files.
+- `git diff --check` → no whitespace errors (only LF→CRLF autocrlf notices).
+- No stale leftovers: removed `branchCount`/`formatCount` props, no `radiogroup`/`Chart Type` toggle, no `border-t-4`/`accent` classes, scroller has no inner border, no unused `on*Change` props on `SalesEntryAnalytics`.
+- Found and fixed 3 doc drifts during the audit: `TECHNICAL.md` and `.agentkanban/memory.md` still described the summary cards as static (not clickable/cycling) and the chart legend as line swatches (should be circles + branch abbreviations from `grabSaleBranchCode`). Both updated to match the code.
+
+Conclusion: OK to close. Safe to commit the 15 files to `feature/ui-refine-20261219`; the rest of the working tree (unrelated modified/untracked/deleted `.agentkanban` archive files) should not be included.
+
+### user

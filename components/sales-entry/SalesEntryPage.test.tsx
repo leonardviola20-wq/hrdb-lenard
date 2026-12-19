@@ -94,8 +94,45 @@ async function openBranch(user: ReturnType<typeof userEvent.setup>, fetchMock: R
   const branchSelector = await screen.findByLabelText("Branch");
   await waitFor(() => expect(branchSelector).toBeEnabled());
   expect(fetchMock).toHaveBeenCalledTimes(1);
-  expect(screen.getByRole("heading", { name: "Analytics" })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Analytics" })).not.toBeInTheDocument();
+  const summaryRegion = screen.getByRole("region", { name: "Sales analytics summary" });
+  expect(summaryRegion).toBeInTheDocument();
+  expect(within(summaryRegion).getByText("Gross Sales")).toBeInTheDocument();
+  expect(within(summaryRegion).getByText("Net Sales")).toBeInTheDocument();
+  expect(within(summaryRegion).getByText("Cards Sales")).toBeInTheDocument();
+  expect(within(summaryRegion).getByText("Service Charge")).toBeInTheDocument();
+  expect(within(summaryRegion).getByText("VAT Sales")).toBeInTheDocument();
+  expect(within(summaryRegion).getByText("Avg. Sales / Pax")).toBeInTheDocument();
   expect(screen.getByRole("img", { name: /Gross line chart by date and branch/ })).toBeInTheDocument();
+
+  const summaryButtons = within(summaryRegion).getAllByRole("button");
+  expect(summaryButtons).toHaveLength(6);
+  await user.click(summaryButtons[0]);
+  expect(within(summaryRegion).getByText("Gross Receipts")).toBeInTheDocument();
+  await user.click(summaryButtons[1]);
+  expect(within(summaryRegion).getByText("Total Collection")).toBeInTheDocument();
+  await user.click(summaryButtons[2]);
+  expect(within(summaryRegion).getByText("Cash Sales")).toBeInTheDocument();
+  await user.click(summaryButtons[2]);
+  expect(within(summaryRegion).getByText("Grab Sales")).toBeInTheDocument();
+  await user.click(summaryButtons[2]);
+  expect(within(summaryRegion).getByText("Cards Sales")).toBeInTheDocument();
+  await user.click(summaryButtons[3]);
+  expect(within(summaryRegion).getByText("Discounts")).toBeInTheDocument();
+  await user.click(summaryButtons[4]);
+  expect(within(summaryRegion).getByText("VAT Collected")).toBeInTheDocument();
+  await user.click(summaryButtons[4]);
+  expect(within(summaryRegion).getByText("VAT Exempt")).toBeInTheDocument();
+  await user.click(summaryButtons[4]);
+  expect(within(summaryRegion).getByText("VAT Sales")).toBeInTheDocument();
+  await user.click(summaryButtons[5]);
+  expect(within(summaryRegion).getByText("Avg. Sales / Day")).toBeInTheDocument();
+  await user.click(summaryButtons[5]);
+  expect(within(summaryRegion).getByText("Avg. Sales / Week")).toBeInTheDocument();
+  await user.click(summaryButtons[5]);
+  expect(within(summaryRegion).getByText("Avg. Sales / Month")).toBeInTheDocument();
+  await user.click(summaryButtons[5]);
+  expect(within(summaryRegion).getByText("Avg. Sales / Pax")).toBeInTheDocument();
 
   await user.selectOptions(branchSelector, branch.key);
   expect(await screen.findByRole("img", { name: /Gross line chart by date and branch/ })).toBeInTheDocument();
@@ -148,6 +185,9 @@ describe("SalesEntryPage", () => {
     const endDate = screen.getByLabelText("Analytics end date");
     const branchFilter = screen.getByRole("button", { name: /All branches/ });
     const filterType = screen.getByLabelText("Filter type");
+    expect(screen.queryByText("Compare branches")).not.toBeInTheDocument();
+    expect(screen.queryByText("Date Range")).not.toBeInTheDocument();
+    expect(screen.queryByText("Filter type")).not.toBeInTheDocument();
     expect(screen.queryByLabelText("Chart Type")).not.toBeInTheDocument();
     expect(screen.queryByRole("radiogroup", { name: "Chart Type" })).not.toBeInTheDocument();
     expect(within(filterType).getAllByRole("option").map((option) => option.textContent)).toEqual([
@@ -169,6 +209,8 @@ describe("SalesEntryPage", () => {
     expect(screen.getByRole("img", { name: /Net stacked bar chart by date and branch/ })).toBeInTheDocument();
 
     expect(within(screen.getAllByRole("list", { name: "Chart legend" })[0]).getAllByRole("listitem")).toHaveLength(2);
+    expect(within(screen.getAllByRole("list", { name: "Chart legend" })[0]).getByText("GH")).toBeInTheDocument();
+    expect(within(screen.getAllByRole("list", { name: "Chart legend" })[0]).getByText("AS")).toBeInTheDocument();
 
     const stackedChart = screen.getByRole("img", { name: /Net stacked bar chart by date and branch/ });
     const stackedSegments = Array.from(stackedChart.querySelectorAll("rect")).filter((bar) =>
@@ -228,7 +270,7 @@ describe("SalesEntryPage", () => {
     await user.click(screen.getByLabelText("Greenhills"));
     const remainingChartLegend = screen.getAllByRole("list", { name: "Chart legend" })[0];
     expect(within(remainingChartLegend).getAllByRole("listitem")).toHaveLength(1);
-    expect(within(remainingChartLegend).getByText("Shangri-la")).toBeInTheDocument();
+    expect(within(remainingChartLegend).getByText("AS")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Clear" }));
     expect(screen.getByRole("status")).toHaveTextContent("Select at least one branch");
     await user.click(screen.getByRole("button", { name: "Select all" }));

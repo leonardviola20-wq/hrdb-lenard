@@ -117,3 +117,29 @@
 - [x] Add hover/focus value tooltips to the Bar and Stacked Bar charts, matching the Line chart (branch, date, metric, peso value).
 - [x] Update tooltip geometry for the 760×340 chart design and anchor stacked-bar tooltips at the segment height.
 - [x] Extend tests and docs; verify live with data and targeted checks.
+
+# Iteration 21
+- [x] Make the Sales Entry chart SVG height fluid (scroller reports available height via ResizeObserver; design height `clamp(340, available, 1000)`).
+- [x] Keep the SVG at 760px wide so height grows without stretching; update tooltip bounds to the dynamic plot area.
+- [x] Verify full-screen (1920×1080, 2560×1440) and desktop (1365×850) measurements + screenshots; run targeted checks.
+
+# Iteration 22
+- [x] Remove visible analytics filter labels (keep aria-labels only).
+- [x] Move analytics filters into the Sales Entry toolbar row, right side; Branch selector + OK return to the left side.
+- [x] Remove the Analytics header/subheader/underline from the analytics card.
+- [x] Update tests/docs, verify desktop + 390px mobile with screenshots and targeted checks.
+
+# Iteration 23
+- [x] Add six summary cards (Gross Sales, Net Sales, Gross Receipts, Total Collection, Discounts, Avg. Sales / Pax) above the chart cards.
+- [x] Lay them out in one row on `lg`, inside the Sales analytics card, with neutral borders (no colored top accents).
+- [x] Add `summarizeSalesEntryAnalytics` + tests; update docs; verify desktop + 390px mobile and targeted checks.
+
+# Iteration 24
+- [x] Summary cards: `py-6`, `gap-1`, amount `text-2xl font-bold`, left-aligned, amount above label.
+- [x] Abbreviate amounts (`K`/`M`/`B` one decimal, exact below 1,000) with full amount on hover/focus popup.
+- [x] Add formatter unit tests, update docs, verify live with screenshots and targeted checks.
+
+# Iteration 25
+- [x] Auto-adapt chart granularity from the date range: day (≤42 days), week (≤6 calendar months), month (>6 months).
+- [x] Bucket series in `buildSalesEntryAnalyticsSeries` and format axis/tooltip/aria/table labels for week and month buckets.
+- [x] Add unit tests, update docs, run lib + component tests, lint, and type-check.

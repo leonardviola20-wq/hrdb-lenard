@@ -48,15 +48,15 @@ export function SalesEntryBranchFilter({
 
   return (
     <div className="relative min-w-0">
-      <span className="mb-1 block text-sm font-medium text-slate-800">Compare branches</span>
       <button
         ref={triggerRef}
         type="button"
         aria-haspopup="dialog"
+        aria-label={`Compare branches: ${selectionLabel}`}
         aria-expanded={open}
         aria-controls={popupId}
         onClick={() => setOpen((current) => !current)}
-        className="flex h-10 w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-left text-sm text-slate-900 hover:bg-slate-50"
+        className="flex h-10 w-full min-w-36 items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 text-left text-sm text-slate-900 hover:bg-slate-50"
       >
         <span className="truncate">{selectionLabel}</span>
         <span aria-hidden="true" className="text-xs">▾</span>

@@ -1,12 +1,18 @@
 "use client";
 
-import { useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 
 /**
  * Drag-to-pan scroller for the analytics charts: scrollbars are hidden and the
  * user pans both axes by dragging with the left mouse button (touch keeps native scrolling).
  */
-export function SalesEntryChartScroller({ children }: { children: ReactNode }) {
+export function SalesEntryChartScroller({
+  children,
+  onHeightChange,
+}: {
+  children: ReactNode;
+  onHeightChange?: (height: number) => void;
+}) {
   const scrollerRef = useRef<HTMLDivElement>(null);
   const dragRef = useRef<{
     pointerId: number;
@@ -16,6 +22,20 @@ export function SalesEntryChartScroller({ children }: { children: ReactNode }) {
     startScrollTop: number;
   } | null>(null);
   const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller || !onHeightChange) return;
+    const report = () => onHeightChange(scroller.clientHeight);
+    report();
+    if (typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", report);
+      return () => window.removeEventListener("resize", report);
+    }
+    const observer = new ResizeObserver(report);
+    observer.observe(scroller);
+    return () => observer.disconnect();
+  }, [onHeightChange]);
 
   const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType === "touch" || event.button !== 0) return;
@@ -59,7 +79,7 @@ export function SalesEntryChartScroller({ children }: { children: ReactNode }) {
       onPointerMove={handlePointerMove}
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
-      className={`min-h-0 min-w-0 flex-1 touch-pan-x touch-pan-y overflow-auto rounded-lg border border-slate-200 bg-slate-50 overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${dragging ? "cursor-grabbing select-none" : "cursor-grab"}`}
+      className={`min-h-0 min-w-0 flex-1 touch-pan-x touch-pan-y overflow-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${dragging ? "cursor-grabbing select-none" : "cursor-grab"}`}
     >
       {children}
     </div>

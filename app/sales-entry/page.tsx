@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { ArrowPathIcon, ChevronRightIcon } from "@heroicons/react/24/outline";
 import PageHeader from "@/components/ui/PageHeader";
+import { SALES_ENTRY_ANALYTICS_METRICS, type SalesEntryAnalyticsMetricKey } from "@/lib/salesEntryAnalytics";
 import { SalesEntryAnalytics } from "./_components/SalesEntryAnalytics";
+import { SalesEntryBranchFilter } from "./_components/SalesEntryBranchFilter";
 import { SalesEntryBranchHeader } from "./_components/SalesEntryBranchHeader";
 import { SalesEntryCardTypeManager } from "./_components/SalesEntryCardTypeManager";
 import { SalesEntryDialog } from "./_components/SalesEntryDialog";
@@ -21,6 +23,9 @@ export default function SalesEntryPage() {
   const [editingEntry, setEditingEntry] = useState<SalesEntryRecord | null>(null);
   const [viewingEntryId, setViewingEntryId] = useState<number | null>(null);
   const [viewingEntrySnapshot, setViewingEntrySnapshot] = useState<SalesEntryRecord | null>(null);
+  const [analyticsMetric, setAnalyticsMetric] = useState<SalesEntryAnalyticsMetricKey>("grossSales");
+  const [analyticsBranchKeys, setAnalyticsBranchKeys] = useState<string[] | null>(null);
+  const activeAnalyticsBranchKeys = analyticsBranchKeys ?? sales.branches.map((branch) => branch.key);
   const yearOptions = Array.from(new Set([
     String(new Date().getFullYear()),
     sales.entryYearFilter,
@@ -50,28 +55,63 @@ export default function SalesEntryPage() {
       {!sales.selectedBranch ? (
         <>
           <PageHeader title="Sales Entry" subtitle="Record branch sales, collections, discounts, and daily totals." />
-          <div className="mb-4 flex flex-wrap items-end gap-2">
-            <select
-              id="sales-entry-branch"
-              aria-label="Branch"
-              value={sales.branchKey}
-              disabled={!sales.branchesLoaded || !sales.branches.length}
-              onChange={(event) => sales.setBranchKey(event.target.value)}
-              className={`${controlClass} min-w-0 flex-1 sm:flex-none sm:min-w-56`}
-            >
-              <option value="">Select a branch</option>
-              {sales.branches.map((branch) => (
-                <option key={branch.key} value={branch.key}>{branch.name}</option>
-              ))}
-            </select>
-            <button
-              type="button"
-              disabled={!sales.branchKey || !sales.branchesLoaded}
-              onClick={sales.confirmBranch}
-              className="h-10 rounded-lg bg-[#172554] px-5 text-sm font-semibold text-white hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              OK
-            </button>
+          <div className="mb-4 flex flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2">
+              <select
+                id="sales-entry-branch"
+                aria-label="Branch"
+                value={sales.branchKey}
+                disabled={!sales.branchesLoaded || !sales.branches.length}
+                onChange={(event) => sales.setBranchKey(event.target.value)}
+                className={`${controlClass} min-w-0 flex-1 sm:flex-none sm:min-w-56`}
+              >
+                <option value="">Select a branch</option>
+                {sales.branches.map((branch) => (
+                  <option key={branch.key} value={branch.key}>{branch.name}</option>
+                ))}
+              </select>
+              <button
+                type="button"
+                disabled={!sales.branchKey || !sales.branchesLoaded}
+                onClick={sales.confirmBranch}
+                className="h-10 rounded-lg bg-[#172554] px-5 text-sm font-semibold text-white hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                OK
+              </button>
+            </div>
+            <div className="flex w-full flex-wrap items-center gap-2 sm:ml-auto sm:w-auto sm:flex-nowrap">
+              <SalesEntryBranchFilter
+                branches={sales.branches}
+                selectedBranchKeys={activeAnalyticsBranchKeys}
+                onChange={setAnalyticsBranchKeys}
+              />
+              <input
+                type="date"
+                aria-label="Analytics start date"
+                value={sales.analyticsDateFrom}
+                max={sales.analyticsDateTo}
+                onChange={(event) => sales.setAnalyticsDateFrom(event.target.value)}
+                className={controlClass}
+              />
+              <input
+                type="date"
+                aria-label="Analytics end date"
+                value={sales.analyticsDateTo}
+                min={sales.analyticsDateFrom}
+                onChange={(event) => sales.setAnalyticsDateTo(event.target.value)}
+                className={controlClass}
+              />
+              <select
+                aria-label="Filter type"
+                value={analyticsMetric}
+                onChange={(event) => setAnalyticsMetric(event.target.value as SalesEntryAnalyticsMetricKey)}
+                className={controlClass}
+              >
+                {SALES_ENTRY_ANALYTICS_METRICS.map((option) => (
+                  <option key={option.key} value={option.key}>{option.label}</option>
+                ))}
+              </select>
+            </div>
           </div>
           {sales.loading && !sales.branchesLoaded && <p role="status" className="mb-4 text-sm text-slate-700">Loading branches...</p>}
           {sales.loading && sales.branchesLoaded && (
@@ -91,9 +131,9 @@ export default function SalesEntryPage() {
             entries={sales.analyticsEntries}
             dateFrom={sales.analyticsDateFrom}
             dateTo={sales.analyticsDateTo}
-            onDateFromChange={sales.setAnalyticsDateFrom}
-            onDateToChange={sales.setAnalyticsDateTo}
             loading={sales.loading}
+            metric={analyticsMetric}
+            activeBranchKeys={activeAnalyticsBranchKeys}
           />
         </>
       ) : (

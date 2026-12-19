@@ -1,16 +1,16 @@
-import { useId, useState } from "react";
-import type { SalesEntryAnalyticsSeries } from "@/lib/salesEntryAnalytics";
+import { useCallback, useId, useState } from "react";
+import type { SalesEntryAnalyticsGranularity, SalesEntryAnalyticsSeries } from "@/lib/salesEntryAnalytics";
+import { grabSaleBranchCode } from "@/lib/grab-sales";
 import { SalesEntryChartTooltip, type SalesEntryChartTooltipData } from "./SalesEntryChartTooltip";
 import { SalesEntryChartScroller } from "./SalesEntryChartScroller";
 
 const width = 760;
-const height = 340;
+const minHeight = 340;
+const maxHeight = 1000;
 const left = 104;
 const right = 20;
 const top = 20;
 const bottom = 44;
-const plotHeight = height - top - bottom;
-const plotWidth = width - left - right;
 export const SALES_ENTRY_CHART_COLORS = [
   { stroke: "#1d4ed8", border: "border-blue-700" },
   { stroke: "#047857", border: "border-emerald-700" },
@@ -32,16 +32,32 @@ function formatCompactCurrency(value: number) {
   return `₱${Math.round(value)}`;
 }
 
-function formatDate(value: string) {
+function formatDate(value: string, granularity: SalesEntryAnalyticsGranularity) {
+  if (granularity === "month") {
+    const [year, month] = value.split("-").map(Number);
+    return new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, 1))
+      .toLocaleDateString("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+  }
   const [year, month, day] = value.split("-").map(Number);
   return new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, day ?? 1))
     .toLocaleDateString("en-PH", { month: "short", day: "numeric", timeZone: "UTC" });
 }
 
-function formatTooltipDate(value: string) {
+function formatTooltipDate(value: string, granularity: SalesEntryAnalyticsGranularity) {
+  if (granularity === "month") {
+    const [year, month] = value.split("-").map(Number);
+    return new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, 1))
+      .toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
+  }
   const [year, month, day] = value.split("-").map(Number);
   return new Date(Date.UTC(year ?? 0, (month ?? 1) - 1, day ?? 1))
     .toLocaleDateString("en-US", { month: "short", day: "2-digit", year: "numeric", timeZone: "UTC" });
+}
+
+function formatBucketAria(date: string, granularity: SalesEntryAnalyticsGranularity) {
+  if (granularity === "month") return date.slice(0, 7);
+  if (granularity === "week") return `Week of ${date}`;
+  return date;
 }
 
 function formatTooltipCurrency(value: number) {
@@ -53,15 +69,26 @@ export function SalesEntryDailyChart({
   metricLabel,
   hasEntries,
   chartType,
+  granularity = "day",
 }: {
   series: SalesEntryAnalyticsSeries[];
   metricLabel: string;
   hasEntries: boolean;
   chartType: SalesEntryDailyChartType;
+  granularity?: SalesEntryAnalyticsGranularity;
 }) {
   const titleId = useId();
   const descriptionId = useId();
   const [activePoint, setActivePoint] = useState<SalesEntryChartTooltipData | null>(null);
+  const [availableHeight, setAvailableHeight] = useState(0);
+  const handleHeightChange = useCallback((next: number) => {
+    setAvailableHeight((current) => (current === next ? current : next));
+  }, []);
+  // Grow the chart design height to fill the card on tall viewports; never shrink below 340.
+  const height = Math.min(maxHeight, Math.max(minHeight, Math.round(availableHeight)));
+
+  const plotHeight = height - top - bottom;
+  const plotWidth = width - left - right;
   const points = series[0]?.points ?? [];
   const chartTypeLabel = chartType === "stackedBar" ? "stacked bar" : chartType;
   const largestAmount = chartType === "stackedBar"
@@ -96,7 +123,7 @@ export function SalesEntryDailyChart({
     yOverride?: number,
   ) => {
     const formattedValue = formatTooltipCurrency(point.value);
-    const formattedDate = formatTooltipDate(point.date);
+    const formattedDate = formatTooltipDate(point.date, granularity);
     const nextPoint = {
       x: xFor(index),
       y: yOverride ?? yFor(point.value),
@@ -110,12 +137,12 @@ export function SalesEntryDailyChart({
   return (
     <div role="region" aria-label={`Sales analytics ${chartTypeLabel} chart`} className="flex min-h-full flex-1 flex-col">
       {!hasEntries && <p role="status" className="mb-2 shrink-0 text-sm text-slate-700">No sales entries found for this date range and branch selection.</p>}
-      <SalesEntryChartScroller>
+      <SalesEntryChartScroller onHeightChange={handleHeightChange}>
       <svg
         width={width}
         height={height}
         className="block h-auto max-w-none rounded-lg bg-white"
-        style={{ width: `max(100%, ${width}px)`, height: "auto" }}
+        style={{ width: width, minWidth: width, height: "auto" }}
         viewBox={`0 0 ${width} ${height}`}
         role="img"
         aria-labelledby={`${titleId} ${descriptionId}`}
@@ -191,7 +218,7 @@ export function SalesEntryDailyChart({
                         fill="transparent"
                         pointerEvents="all"
                         role="img"
-                        aria-label={`${item.branch.name}, ${point.date}: ${metricLabel} ${formatCurrency(point.value)}`}
+                        aria-label={`${item.branch.name}, ${formatBucketAria(point.date, granularity)}: ${metricLabel} ${formatCurrency(point.value)}`}
                         tabIndex={0}
                         onFocus={() => activatePoint(item.branch.name, point, index)}
                         onBlur={() => setActivePoint(null)}
@@ -232,14 +259,14 @@ export function SalesEntryDailyChart({
                     fill={SALES_ENTRY_CHART_COLORS[seriesIndex % SALES_ENTRY_CHART_COLORS.length]?.stroke}
                     data-chart-point="true"
                     role="img"
-                    aria-label={`${item.branch.name}, ${point.date}: ${metricLabel} ${formatCurrency(point.value)}`}
+                    aria-label={`${item.branch.name}, ${formatBucketAria(point.date, granularity)}: ${metricLabel} ${formatCurrency(point.value)}`}
                     tabIndex={0}
                     onFocus={() => activatePoint(item.branch.name, point, index, isStacked ? y : undefined)}
                     onBlur={() => setActivePoint(null)}
                     onMouseEnter={() => activatePoint(item.branch.name, point, index, isStacked ? y : undefined)}
                     onMouseLeave={() => setActivePoint(null)}
                   >
-                    <title>{`${item.branch.name}, ${point.date}: ${formatCurrency(point.value)}`}</title>
+                    <title>{`${item.branch.name}, ${formatBucketAria(point.date, granularity)}: ${formatCurrency(point.value)}`}</title>
                   </rect>
                 </g>
               );
@@ -250,24 +277,28 @@ export function SalesEntryDailyChart({
           const point = points[index];
           return point ? (
             <text key={point.date} x={xFor(index)} y={height - 14} textAnchor="middle" className="fill-slate-800 text-[14px] font-medium">
-              {formatDate(point.date)}
+              {formatDate(point.date, granularity)}
             </text>
           ) : null;
         })}
-        {activePoint && <SalesEntryChartTooltip point={activePoint} />}
+        {activePoint && <SalesEntryChartTooltip point={activePoint} plotBottom={plotBottom} plotRight={width - right} />}
       </svg>
       </SalesEntryChartScroller>
       <div role="list" aria-label="Chart legend" className="mt-1 flex shrink-0 flex-wrap gap-x-4 gap-y-1">
-        {series.map((item, index) => (
-          <span key={item.branch.key} role="listitem" className="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
-            <span aria-hidden="true" className={`h-0 w-4 border-t-2 ${SALES_ENTRY_CHART_COLORS[index % SALES_ENTRY_CHART_COLORS.length]?.border ?? "border-blue-700"}`} />
-            {item.branch.name}
+        {series.map((item, index) => {
+          const color = SALES_ENTRY_CHART_COLORS[index % SALES_ENTRY_CHART_COLORS.length];
+          const abbreviation = grabSaleBranchCode(item.branch.name) ?? item.branch.name;
+          return (
+          <span key={item.branch.key} role="listitem" title={item.branch.name} className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-800">
+            <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ backgroundColor: color?.stroke }} />
+            {abbreviation}
           </span>
-        ))}
+          );
+        })}
       </div>
       <div className="sr-only">
         <table>
-          <caption>{metricLabel} by date and branch</caption>
+          <caption>{metricLabel} by {granularity === "month" ? "month" : granularity === "week" ? "week" : "date"} and branch</caption>
           <thead>
             <tr>
               <th scope="col">Date</th>
@@ -277,7 +308,7 @@ export function SalesEntryDailyChart({
           <tbody>
             {points.map((point, index) => (
               <tr key={point.date}>
-                <th scope="row">{point.date}</th>
+                <th scope="row">{formatBucketAria(point.date, granularity)}</th>
                 {series.map((item) => <td key={item.branch.key}>{formatCurrency(item.points[index]?.value ?? 0)}</td>)}
               </tr>
             ))}
