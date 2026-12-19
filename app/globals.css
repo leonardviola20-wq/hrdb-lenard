@@ -54,7 +54,17 @@ body {
   margin-inline: 0;
   min-height: 0 !important;
   background-color: transparent !important;
+  /* Global page inset: 16px on mobile, 20px from sm (640px) upward. */
+  padding: 16px !important;
 }
+
+@media (min-width: 640px) {
+  #app-page-card > main {
+    padding: 20px !important;
+  }
+}
+
+
 
 /* Expand constrained page roots without changing nested grids, dialogs, or fixed notices. */
 #app-page-card > main > :is(div, section, article, form)[class*="mx-auto"]:not([class*="fixed"]):not([role="dialog"]):not([role="alertdialog"]),
@@ -132,6 +142,12 @@ body {
   border-bottom: 1px solid #e2e8f0;
   padding: 0;
   padding-bottom: 0.25rem;
+}
+
+/* Compact rail: the content below already carries its own top padding, so the
+   rail keeps only the hairline on top of it. Used on the Pag-IBIG Employee List. */
+.payments-tabs-underline-tight {
+  padding-bottom: 0;
 }
 
 .payments-tab-underline {
@@ -397,6 +413,7 @@ body {
 .list-card-table-scroll {
   min-width: 0;
   min-height: 0;
+  max-height: calc(100dvh - 28rem);
   flex-direction: column;
   overflow-x: auto;
   overflow-y: hidden;
@@ -411,12 +428,28 @@ body {
   contain: layout;
 }
 
+@media (min-width: 640px) {
+  .list-card-table-scroll {
+    max-height: calc(100dvh - 22rem);
+  }
+}
+
 .list-card-table-content {
   display: flex;
   min-width: 100%;
   min-height: 0;
   flex: 1 1 auto;
   flex-direction: column;
+}
+
+.sss-employee-loan-list-table .list-card-table-content {
+  min-width: 1200px;
+}
+
+@media (max-width: 639px) {
+  .sss-employee-loan-list-table .list-card-table-content {
+    min-width: 100% !important;
+  }
 }
 
 .list-card-table-content [role="row"] > :is([role="cell"], [role="columnheader"]) {
@@ -436,6 +469,15 @@ body {
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
+}
+
+@media screen {
+  [role="rowgroup"]:not(.list-card-table-header):not(.list-card-table-footer) > [role="row"]:nth-child(even):not(:hover):not(:focus-within):not([class~="bg-blue-50/50"]):not([class~="bg-blue-50/60"]),
+  [role="table"] > [role="row"]:nth-child(even):not(:hover):not(:focus-within):not([class~="bg-blue-50/50"]):not([class~="bg-blue-50/60"]),
+  tbody > tr:nth-child(even):not(:hover):not(:focus-within):not([class~="bg-blue-50/50"]):not([class~="bg-blue-50/60"]),
+  :is(ul.divide-y, ul[aria-label]:not([role="listbox"])) > li:nth-child(even):not(:hover):not(:focus-within) {
+    background-color: #f8fafc;
+  }
 }
 
 .benefit-report-notice {
@@ -489,7 +531,196 @@ body {
   display: none;
 }
 
+.sss-employee-loans-print-report {
+  display: none;
+}
+
 @media print {
+  .list-card-table-scroll {
+    max-height: none !important;
+  }
+}
+
+@media print {
+  @page sss-employee-loan-list {
+    size: landscape;
+    margin: 0.35in;
+  }
+
+  body:has(#sss-employee-loans-print-root) *:not(#sss-employee-loans-print-root):not(:has(#sss-employee-loans-print-root)):not(#sss-employee-loans-print-root *) {
+    display: none !important;
+  }
+
+  body:has(#sss-employee-loans-print-root) :has(#sss-employee-loans-print-root) {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+    float: none !important;
+  }
+
+  html:has(#sss-employee-loans-print-root),
+  body:has(#sss-employee-loans-print-root) {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #sss-employee-loans-print-root {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    color: black !important;
+    page: sss-employee-loan-list;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loan-list-table {
+    display: none !important;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+    color: #111 !important;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 8pt;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-employer-section {
+    margin-bottom: 0.18in;
+    break-inside: auto;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-employer-header {
+    margin-bottom: 0.05in;
+    padding-bottom: 0.04in;
+    border-bottom: 1px solid #111;
+    break-after: avoid;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-employer-header h2 {
+    margin: 0;
+    font-size: 11pt;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-employer-header p {
+    margin: 0.02in 0 0;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-applicable-month {
+    font-weight: 700;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    table-layout: fixed;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(1) { width: 12%; }
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(2) { width: 22%; }
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(3) { width: 5%; }
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(4),
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(5) { width: 9%; }
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(6),
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(7) { width: 11%; }
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(8) { width: 8%; }
+  #sss-employee-loans-print-root .sss-employee-loans-print-report col:nth-child(9) { width: 13%; }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report thead {
+    display: table-header-group !important;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report tbody {
+    display: table-row-group !important;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report tr {
+    display: table-row !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report th,
+  #sss-employee-loans-print-root .sss-employee-loans-print-report td {
+    display: table-cell !important;
+    padding: 0.04in 0.045in;
+    border-bottom: 0.5pt solid #94a3b8;
+    color: #111 !important;
+    font-size: 7.5pt;
+    line-height: 1.2;
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report th {
+    border-top: 1pt solid #111;
+    border-bottom: 1pt solid #111;
+    background: #f1f5f9 !important;
+    font-weight: 700;
+    print-color-adjust: exact;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report .sss-employee-loans-print-status-column {
+    padding-left: 0.14in;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report th:nth-child(3),
+  #sss-employee-loans-print-root .sss-employee-loans-print-report td:nth-child(3) {
+    text-align: center;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-report th:nth-child(6),
+  #sss-employee-loans-print-root .sss-employee-loans-print-report th:nth-child(7),
+  #sss-employee-loans-print-root .sss-employee-loans-print-report td:nth-child(6),
+  #sss-employee-loans-print-root .sss-employee-loans-print-report td:nth-child(7) {
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-totals {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.2in;
+    margin-top: 0.04in;
+    padding-top: 0.04in;
+    border-top: 1pt solid #111;
+    font-size: 8pt;
+    font-weight: 700;
+    break-inside: avoid;
+  }
+
+  #sss-employee-loans-print-root .sss-employee-loans-print-grand-total {
+    margin-top: 0.1in;
+    border-top-width: 2pt;
+  }
+
   /* Deterministic print layout: every element outside the report subtree is removed
      from the flow; every ancestor of the report collapses to a plain block.
      html/body keep the same reset so no shell chrome adds height.
@@ -979,18 +1210,43 @@ body {
 }
 
 @media print {
-  body:has(#sss-loan-report-print-overlay) * {
-    visibility: hidden !important;
+  /* Visibility alone leaves the hidden application shell in print flow. */
+  body:has(#sss-loan-report-print-overlay) *:not(#sss-loan-report-print-overlay):not(:has(#sss-loan-report-print-overlay)):not(#sss-loan-report-print-overlay *),
+  body:has(#sss-contribution-report-print-overlay) *:not(#sss-contribution-report-print-overlay):not(:has(#sss-contribution-report-print-overlay)):not(#sss-contribution-report-print-overlay *) {
+    display: none !important;
   }
 
-  body:has(#sss-loan-report-print-overlay) #sss-loan-report-print-overlay,
-  body:has(#sss-loan-report-print-overlay) #sss-loan-report-print-overlay * {
-    visibility: visible !important;
+  body:has(#sss-loan-report-print-overlay) :has(#sss-loan-report-print-overlay),
+  body:has(#sss-contribution-report-print-overlay) :has(#sss-contribution-report-print-overlay) {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+    float: none !important;
+  }
+
+  html:has(#sss-loan-report-print-overlay),
+  body:has(#sss-loan-report-print-overlay),
+  html:has(#sss-contribution-report-print-overlay),
+  body:has(#sss-contribution-report-print-overlay) {
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
   }
 
   #sss-loan-report-print-overlay {
-    position: absolute !important;
-    inset: 0 auto auto 0 !important;
+    position: static !important;
+    inset: auto !important;
     display: block !important;
     width: 100% !important;
     overflow: visible !important;
@@ -999,6 +1255,8 @@ body {
   }
 
   #sss-loan-report-print-overlay > .sss-loan-report-print-dialog {
+    display: block !important;
+    position: static !important;
     width: 100% !important;
     max-width: none !important;
     max-height: none !important;
@@ -1010,6 +1268,33 @@ body {
   .sss-loan-report-print-content {
     overflow: visible !important;
     padding: 0 !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-contribution-report-table {
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-contribution-report-table table {
+    width: 100% !important;
+    min-width: 0 !important;
+    font-size: 9pt !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-contribution-report-table th,
+  #sss-loan-report-print-overlay .sss-contribution-report-table td {
+    padding: 6px !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-contribution-report-table th:last-child,
+  #sss-loan-report-print-overlay .sss-contribution-report-table td:last-child {
+    display: none !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-contribution-report-table th:nth-child(-n + 6),
+  #sss-loan-report-print-overlay .sss-contribution-report-table td:nth-child(-n + 6) {
+    display: table-cell !important;
   }
 
   .sss-loan-report-table {
@@ -1063,6 +1348,250 @@ body {
     color: inherit !important;
     text-decoration: none !important;
   }
+
+  #sss-loan-report-print-overlay .sss-loan-report-print-dialog > div:first-child {
+    align-items: flex-start !important;
+    border-bottom: 0 !important;
+    padding: 0 !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-modal-header {
+    width: 100% !important;
+    margin-top: 0.06in !important;
+    padding-top: 0.06in !important;
+    padding-bottom: 0.08in !important;
+    border-top: 0.5pt solid #d1d5db !important;
+    border-bottom: 0.5pt solid #d1d5db !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-print-header {
+    padding-bottom: 0.08in !important;
+    border-bottom: 0.5pt solid #d1d5db !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details,
+  #sss-loan-report-print-overlay .sss-loan-payment-details {
+    gap: 0.12in !important;
+    margin: 0.06in 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: white !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-payment-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-current-loan-report-details {
+    margin: 0.06in 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: white !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-account-report-details {
+    margin: 0.06in 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: white !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details > div:nth-child(2) {
+    display: block !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-payment-panel {
+    display: block !important;
+    border: 0 !important;
+    padding: 0 !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details-heading {
+    padding: 0.03in 0.05in !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details > section > div {
+    grid-template-columns: minmax(0, 1fr) !important;
+    column-gap: 0.08in !important;
+    row-gap: 0.04in !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details > div:nth-child(2) > section > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 0.08in !important;
+    row-gap: 0.04in !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-payment-details dl {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.04in 0.08in !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details .sss-contribution-inline-info {
+    grid-template-columns: 0.7in minmax(0, 1fr) !important;
+    gap: 0 0.08in !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details .sss-contribution-inline-info > span:first-child {
+    font-size: 7pt !important;
+    white-space: nowrap !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details .sss-contribution-inline-info > span:last-child {
+    text-align: left !important;
+    font-size: 8pt !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details > div:nth-child(2) > section > div > .sss-contribution-inline-info:nth-child(2) > span:last-child,
+  #sss-loan-report-print-overlay .sss-loan-report-details > div:nth-child(2) > section > div > .sss-contribution-inline-info:nth-child(4) > span:last-child,
+  #sss-loan-report-print-overlay .sss-loan-report-details > div:nth-child(2) > section > div > .sss-contribution-inline-info:nth-child(5) > span:last-child {
+    text-align: right !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-details .sss-loan-report-amount-due > span:last-child {
+    text-align: left !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-mobile-list,
+  #sss-loan-report-print-overlay .sss-loan-report-mobile-totals,
+  #sss-loan-report-print-overlay .sss-loan-report-mobile-summary {
+    display: none !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-table {
+    display: block !important;
+    overflow: visible !important;
+    border: 0 !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-table table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    font-size: 7.5pt !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-table th,
+  #sss-loan-report-print-overlay .sss-loan-report-table td {
+    padding: 4px 5px !important;
+    border-bottom: 0.5pt solid #cbd5e1 !important;
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
+    color: #0f172a !important;
+    background: transparent !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-table thead th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-table tbody tr:nth-child(even) td {
+    background: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-table tfoot th,
+  #sss-loan-report-print-overlay .sss-loan-report-table tfoot td {
+    border-top: 1pt solid #475569 !important;
+    background: #f1f5f9 !important;
+    font-weight: 700 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-report-table tfoot th *,
+  #sss-loan-report-print-overlay .sss-loan-report-table tfoot td * {
+    font-size: 7.5pt !important;
+    line-height: 1.25 !important;
+  }
+
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table th:nth-child(1),
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table td:nth-child(1) { width: 15% !important; }
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table th:nth-child(2),
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table td:nth-child(2) { width: 27% !important; }
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table th:nth-child(3),
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table td:nth-child(3) { width: 9% !important; }
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table th:nth-child(4),
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table td:nth-child(4) { width: 22% !important; }
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table th:nth-child(5),
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table td:nth-child(5) { width: 12% !important; }
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table th:nth-child(6),
+  #sss-loan-report-print-overlay .sss-loan-payment-report-table td:nth-child(6) { width: 15% !important; }
+
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(1),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(1) { width: 4% !important; }
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(2),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(2) { width: 24% !important; }
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(3),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(3) { width: 13% !important; }
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(4),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(4) { width: 17% !important; }
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(5),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(5) { width: 14% !important; }
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(6),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(6) { width: 10% !important; }
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(7),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(7) { width: 9% !important; }
+  #sss-loan-report-print-overlay .sss-current-loan-report-table th:nth-child(8),
+  #sss-loan-report-print-overlay .sss-current-loan-report-table td:nth-child(8) { width: 9% !important; }
+
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(1),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(1) { width: 4% !important; }
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(2),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(2) { width: 24% !important; }
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(3),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(3) { width: 13% !important; }
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(4),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(4) { width: 18% !important; }
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(5),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(5) { width: 12% !important; }
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(6),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(6) { width: 10% !important; }
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(7),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(7) { width: 10% !important; }
+  #sss-loan-report-print-overlay .sss-loan-account-report-table th:nth-child(8),
+  #sss-loan-report-print-overlay .sss-loan-account-report-table td:nth-child(8) { width: 9% !important; }
+
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table th:nth-child(1),
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table td:nth-child(1) { width: 30% !important; }
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table th:nth-child(2),
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table td:nth-child(2) { width: 18% !important; }
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table th:nth-child(3),
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table td:nth-child(3) { width: 25% !important; }
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table th:nth-child(4),
+  #sss-loan-report-print-overlay .sss-historical-loan-report-table td:nth-child(4) { width: 27% !important; }
+
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table th:nth-child(1),
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table td:nth-child(1) { width: 30% !important; }
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table th:nth-child(2),
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table td:nth-child(2) { width: 12% !important; }
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table th:nth-child(3),
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table td:nth-child(3) { width: 20% !important; }
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table th:nth-child(4),
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table td:nth-child(4) { width: 14% !important; }
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table th:nth-child(5),
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table td:nth-child(5) { width: 12% !important; }
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table th:nth-child(6),
+  #sss-loan-report-print-overlay .sss-imported-loan-report-table td:nth-child(6) { width: 12% !important; }
 }
 
 @media print {
@@ -1251,9 +1780,28 @@ body {
   animation: card-lift 0.4s ease-out both;
 }
 
+.sidebar-active-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 0.75rem;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.12);
+  pointer-events: none;
+  transition:
+    transform 480ms cubic-bezier(0.45, 0, 0.55, 1),
+    width 240ms ease,
+    height 240ms ease;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .card-lift {
     animation: none;
+  }
+
+  .sidebar-active-indicator {
+    transition: none;
   }
 }
 
@@ -1280,18 +1828,9 @@ body {
     margin: 0.5in;
   }
 
-  body:has(#sss-contribution-report-print-overlay) * {
-    visibility: hidden !important;
-  }
-
-  body:has(#sss-contribution-report-print-overlay) #sss-contribution-report-print-overlay,
-  body:has(#sss-contribution-report-print-overlay) #sss-contribution-report-print-overlay * {
-    visibility: visible !important;
-  }
-
   #sss-contribution-report-print-overlay {
-    position: absolute !important;
-    inset: 0 auto auto 0 !important;
+    position: static !important;
+    inset: auto !important;
     display: block !important;
     width: 100% !important;
     overflow: visible !important;
@@ -1299,7 +1838,7 @@ body {
     background: white !important;
   }
 
-  #sss-contribution-report-print-overlay > .sss-contribution-report-print-dialog {
+  #sss-contribution-report-print-overlay > .sss-loan-report-print-dialog {
     position: static !important;
     display: block !important;
     width: 100% !important;
@@ -1310,62 +1849,99 @@ body {
     box-shadow: none !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-report-print-dialog > header {
+  #sss-contribution-report-print-overlay .sss-loan-report-print-dialog > div:first-child {
     align-items: flex-start !important;
     border-bottom: 1pt solid #475569 !important;
-    padding: 0 0 0.1in !important;
+    padding: 0 0 0.04in !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-report-print-dialog > header h2 {
+  #sss-contribution-report-print-overlay .sss-contribution-report-modal-header {
+    width: 100% !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-loan-report-print-dialog > div:first-child h2 {
     color: #111827 !important;
     font-size: 15pt !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-report-print-dialog > header p {
+  #sss-contribution-report-print-overlay .sss-loan-report-print-dialog > div:first-child p {
     color: #111827 !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-report-print-content {
+  #sss-contribution-report-print-overlay .sss-loan-report-print-content {
     min-height: 0 !important;
     overflow: visible !important;
-    padding: 0.12in 0 0 !important;
+    padding: 0.06in 0 0 !important;
   }
 
   #sss-contribution-report-print-overlay .sss-contribution-report-details {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) !important;
-    gap: 0.08in !important;
-    margin: 0.08in 0 !important;
-    padding: 0.08in !important;
-    border: 0.5pt solid #d1d5db !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    gap: 0.12in !important;
+    margin: 0.06in 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
     border-radius: 0 !important;
-    background: #f8fafc !important;
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
+    background: transparent !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-report-details > div {
+  #sss-contribution-report-print-overlay .sss-contribution-report-details > section > div,
+  #sss-contribution-report-print-overlay .sss-contribution-report-details > div:nth-child(2) > section > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    column-gap: 0.08in !important;
+    row-gap: 0.04in !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-inline-info {
+    grid-template-columns: 0.7in minmax(0, 1fr) !important;
+    gap: 0 0.08in !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-inline-info > span:first-child {
+    font-size: 7pt !important;
+    white-space: nowrap !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-inline-info > span:last-of-type {
+    text-align: right !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-inline-info.sss-contribution-print-left-result > span:last-of-type {
+    text-align: left !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-report-details > div,
+  #sss-contribution-report-print-overlay .sss-contribution-report-details > section {
     font-size: 8pt !important;
     line-height: 1.25 !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-report-details > section:nth-child(2) {
-    display: flex !important;
-    flex-direction: column !important;
+  #sss-contribution-report-print-overlay .sss-contribution-report-modal-header {
+    margin-top: 0.06in !important;
+    padding-top: 0.06in !important;
+    border-top: 0.5pt solid #d1d5db !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-payment-card {
-    display: flex !important;
-    flex: 1 1 auto !important;
-    flex-direction: column !important;
+  #sss-contribution-report-print-overlay .sss-contribution-report-modal-header p {
+    font-size: 8pt !important;
+    line-height: 1.25 !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-employee-total {
+  #sss-contribution-report-print-overlay .sss-contribution-report-modal-header p:first-child {
+    font-size: 12pt !important;
+    font-weight: 700 !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-report-modal-header p:nth-child(2) {
+    font-size: 9pt !important;
+    font-weight: 600 !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-report-details > div:nth-child(2) {
     display: block !important;
-    text-align: right !important;
-  }
-
-  #sss-contribution-report-print-overlay .sss-contribution-report-details > div:last-child {
-    grid-column: 1 / -1 !important;
+    border-top: 0 !important;
+    border-left: 0 !important;
+    padding-top: 0 !important;
+    padding-left: 0 !important;
   }
 
   #sss-contribution-report-print-overlay .sss-contribution-report-details p,
@@ -1374,9 +1950,17 @@ body {
     font-size: 8pt !important;
   }
 
-  #sss-contribution-report-print-overlay .sss-contribution-report-details .text-xl {
-    font-size: 16pt !important;
-    line-height: 1.15 !important;
+  #sss-contribution-report-print-overlay .sss-contribution-report-details h3,
+  #sss-contribution-report-print-overlay .sss-contribution-inline-info > span {
+    font-size: 8pt !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-report-details h3 {
+    padding: 0.03in 0.05in !important;
+    background-color: #f1f5f9 !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
   }
 
   #sss-contribution-report-print-overlay .sss-contribution-report-table {
@@ -1452,11 +2036,109 @@ body {
   #sss-contribution-report-print-overlay .sss-contribution-report-table .list-card-table-rows [role="cell"]:first-child {
     text-align: center !important;
   }
+
+  #sss-contribution-report-print-overlay .sss-contribution-mobile-list {
+    display: none !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table {
+    overflow: visible !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    font-size: 7.5pt !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table thead {
+    display: table-header-group !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tfoot {
+    display: table-row-group !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table th,
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table td {
+    padding: 4px 3px !important;
+    border-bottom: 0.5pt solid #d1d5db !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tfoot th,
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tfoot td {
+    border-top: 1pt solid #475569 !important;
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-weight: 700 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tfoot th,
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tfoot td,
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tfoot th * {
+    font-size: 7.5pt !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table th {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    font-size: 7pt !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tr {
+    break-inside: avoid;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tbody tr:nth-child(even) > td {
+    background-color: #f1f5f9 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table thead th:nth-child(1),
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tbody td:nth-child(1) {
+    width: 4% !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table thead th:nth-child(2),
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tbody td:nth-child(2) {
+    width: 31% !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table thead th:nth-child(3),
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tbody td:nth-child(3) {
+    width: 18% !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table thead th:nth-child(4),
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tbody td:nth-child(4) {
+    width: 17% !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table thead th:nth-child(5),
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tbody td:nth-child(5) {
+    width: 12% !important;
+  }
+
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table thead th:nth-child(6),
+  #sss-contribution-report-print-overlay .sss-contribution-saved-table tbody td:nth-child(6) {
+    width: 18% !important;
+  }
 }
 
 @media print {
   @page delivery-receipt {
-    size: letter portrait;
+    size: 8.5in 13in;
     margin: 0.35in;
   }
 
@@ -1503,6 +2185,10 @@ body {
     display: none !important;
   }
 
+  #sss-contribution-report-print-overlay .sss-contribution-mobile-totals {
+    display: none !important;
+  }
+
   #delivery-print-sheet .delivery-print-content {
     display: block !important;
     padding: 0 !important;
@@ -1520,6 +2206,7 @@ body {
   #delivery-print-sheet .delivery-print-page {
     display: flex !important;
     flex-direction: column !important;
+    justify-content: flex-start !important;
     gap: 0.08in !important;
     min-height: 10in !important;
     box-sizing: border-box !important;
@@ -1742,3 +2429,5 @@ body {
     margin-top: 2pt !important;
   }
 }
+
+

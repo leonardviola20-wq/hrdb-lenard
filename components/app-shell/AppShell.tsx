@@ -12,17 +12,20 @@ import {
   Cog6ToothIcon,
   ShoppingBagIcon,
   ShoppingCartIcon,
+  BanknotesIcon,
   Squares2X2Icon,
   UserCircleIcon,
   UserGroupIcon,
 } from "@heroicons/react/24/outline";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { AppNavigationHistoryTracker } from "@/components/app-shell/AppNavigationHistoryTracker";
 import { DirectMessageWidget } from "@/components/chat/DirectMessageWidget";
 import { SessionIdleController } from "@/components/app-shell/SessionIdleController";
+import { PasswordBreachNotice } from "@/components/app-shell/PasswordBreachNotice";
 import { resetAppRouteHistory } from "@/lib/appNavigationHistory";
+import { clearPasswordBreachNotice } from "@/lib/passwordBreachNotice";
 import { DEFAULT_PAGE_ACCESS, type PageAccessHref } from "@/lib/pageAccess";
 
 function createPresenceSessionId() {
@@ -57,6 +60,7 @@ const navigation = [
   { label: "Employers", href: "/employers", icon: BriefcaseIcon },
   { label: "Purchasing", href: "/purchasing", icon: ShoppingCartIcon },
   { label: "Grab Sales", href: "/grab-sales", icon: ShoppingBagIcon },
+  { label: "Sales Entry", href: "/sales-entry", icon: BanknotesIcon },
 ];
 
 
@@ -74,8 +78,13 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
   const pathname = usePathname();
   const router = useRouter();
   const [loggingOut, setLoggingOut] = useState(false);
-
   const [settingsExpandedOverride, setSettingsExpandedOverride] = useState<boolean | null>(null);
+  const navSurfaceRef = useRef<HTMLDivElement>(null);
+  const activeNavItemRef = useRef<HTMLElement | null>(null);
+  const [activeIndicator, setActiveIndicator] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+  const setActiveNavItemRef = useCallback((element: HTMLElement | null) => {
+    activeNavItemRef.current = element;
+  }, []);
   const isCollapsed = collapsed && !mobileOpen;
   const collapsedText = isCollapsed
     ? "md:hidden"
@@ -87,6 +96,36 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
   const settingsExpanded = settingsExpandedOverride ?? onSettingsPage;
   const profileDisplayName = getProfileDisplayName(user);
 
+  useLayoutEffect(() => {
+    const surface = navSurfaceRef.current;
+    const activeItem = activeNavItemRef.current;
+    if (!surface || !activeItem) {
+      setActiveIndicator(null);
+      return;
+    }
+
+    const updatePosition = () => {
+      const surfaceBounds = surface.getBoundingClientRect();
+      const itemBounds = activeItem.getBoundingClientRect();
+      setActiveIndicator({
+        left: itemBounds.left - surfaceBounds.left,
+        top: itemBounds.top - surfaceBounds.top,
+        width: itemBounds.width,
+        height: itemBounds.height,
+      });
+    };
+
+    updatePosition();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updatePosition) : null;
+    observer?.observe(surface);
+    observer?.observe(activeItem);
+    window.addEventListener("resize", updatePosition);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("resize", updatePosition);
+    };
+  }, [accessiblePages, isAdmin, isCollapsed, mobileOpen, pathname, settingsExpanded]);
+
   const logout = async () => {
     setLoggingOut(true);
     try {
@@ -94,7 +133,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
       const response = await fetch("/api/logout", { method: "POST" });
       if (!response.ok) throw new Error("Unable to log out");
       window.dispatchEvent(new Event("hrdb-clear-employee-profile-cache"));
-      // The signed-in route trail must not leak into the next session.
+      clearPasswordBreachNotice();
       resetAppRouteHistory();
       router.push("/login");
       router.refresh();
@@ -105,7 +144,7 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
 
   return (
     <aside
-      className={`${mobileOpen ? "fixed inset-x-0 top-[76px] flex h-[calc(100dvh-76px)]" : "relative hidden md:sticky md:top-0 md:flex md:h-screen"} z-20 shrink-0 flex-col bg-[#172554] text-white shadow-xl transition-[height,width] duration-300 ${
+      className={`${mobileOpen ? "fixed inset-x-0 top-[76px] flex h-[calc(100dvh-76px)]" : "relative hidden md:sticky md:top-0 md:flex md:h-dvh"} z-20 shrink-0 flex-col bg-[#172554] text-white shadow-xl transition-[height,width] duration-300 ${
         isCollapsed ? "md:w-[65px]" : "md:w-64"
       }`}
     >
@@ -133,33 +172,46 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
         aria-label="Primary navigation"
         className={`${mobileOpen ? "flex" : "hidden"} sidebar-scrollbar-hidden flex-1 flex-col overflow-y-auto py-6 md:flex ${isCollapsed ? "px-2" : "px-4"}`}
       >
-        <p className={`mb-3 overflow-hidden px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-300 ${collapsedText}`}>
-          Workspace
-        </p>
-        <div className="space-y-2">
-          {navigation.filter((item) => ("adminOnly" in item && item.adminOnly ? isAdmin : isAdmin || accessiblePages.includes(("accessHref" in item ? item.accessHref : item.href) as PageAccessHref))).map(({ label, href, icon: Icon }) => {
-            const active =
-              pathname === href ||
-              (href === "/tasks" && pathname.startsWith("/tasks/")) ||
-              (href === "/payments" && (pathname.startsWith("/payments/") || pathname === "/reports" || pathname.startsWith("/reports/")));
-            const className = `group/item flex items-center gap-3 rounded-xl py-3 text-sm font-medium transition ${
-              active
-                ? isCollapsed
-                  ? "mx-auto h-10 w-10 justify-center bg-white text-[#172554] shadow-lg shadow-blue-950/20"
-                  : "px-3 bg-white text-[#172554] shadow-sm"
-                : isCollapsed
-                  ? "mx-auto h-10 w-10 justify-center text-blue-200 hover:bg-white/10 hover:text-white"
-                  : "px-3 text-blue-100 hover:bg-white/10 hover:text-white"
-            }`;
-            const content = <span className="flex min-w-0 items-center gap-3"><Icon className={`h-5 w-5 shrink-0 transition-transform ${active ? "text-blue-700" : "text-blue-300 group-hover:text-blue-100"} ${isCollapsed ? "group-hover/item:scale-110" : ""}`} /><span className={collapsedText}>{label}</span></span>;
-            return <Link key={label} href={href} onClick={onMobileToggle} title={isCollapsed ? label : undefined} aria-current={active ? "page" : undefined} className={className}>{content}</Link>;
-          })}
-        </div>
+        <div ref={navSurfaceRef} className="relative flex min-h-full flex-1 flex-col">
+          {activeIndicator && (
+            <span
+              aria-hidden="true"
+              className="sidebar-active-indicator"
+              style={{
+                height: activeIndicator.height,
+                transform: `translate3d(${activeIndicator.left}px, ${activeIndicator.top}px, 0)`,
+                width: activeIndicator.width,
+              }}
+            />
+          )}
+          <p className={`relative z-10 mb-3 overflow-hidden px-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-300 ${collapsedText}`}>
+            Workspace
+          </p>
+          <div className="relative z-10 space-y-2">
+            {navigation.filter((item) => ("adminOnly" in item && item.adminOnly ? isAdmin : isAdmin || accessiblePages.includes(("accessHref" in item ? item.accessHref : item.href) as PageAccessHref))).map(({ label, href, icon: Icon }) => {
+              const active =
+                pathname === href ||
+                (href === "/tasks" && pathname.startsWith("/tasks/")) ||
+                (href === "/payments" && (pathname.startsWith("/payments/") || pathname === "/reports" || pathname.startsWith("/reports/")));
+              const className = `group/item relative z-10 flex items-center gap-3 rounded-xl py-3 text-sm font-medium transition ${
+                active
+                  ? isCollapsed
+                    ? "mx-auto h-10 w-10 justify-center text-[#172554]"
+                    : "px-3 text-[#172554]"
+                  : isCollapsed
+                    ? "mx-auto h-10 w-10 justify-center text-blue-200 hover:bg-white/10 hover:text-white"
+                    : "px-3 text-blue-100 hover:bg-white/10 hover:text-white"
+              }`;
+              const content = <span className="flex min-w-0 items-center gap-3"><Icon className={`h-5 w-5 shrink-0 transition-transform ${active ? "text-blue-700" : "text-blue-300 group-hover:text-blue-100"} ${isCollapsed ? "group-hover/item:scale-110" : ""}`} /><span className={collapsedText}>{label}</span></span>;
+              return <Link key={label} ref={active ? setActiveNavItemRef : undefined} href={href} onClick={onMobileToggle} title={isCollapsed ? label : undefined} aria-current={active ? "page" : undefined} className={className}>{content}</Link>;
+            })}
+          </div>
 
-        {(isAdmin || accessiblePages.includes("/settings")) && (
-          <div className="mt-auto space-y-1 pt-8">
+          {(isAdmin || accessiblePages.includes("/settings")) && (
+            <div className="relative z-10 mt-auto space-y-1 pt-8">
             <button
               type="button"
+              ref={onSettingsPage ? setActiveNavItemRef : undefined}
               title={isCollapsed ? "Settings" : undefined}
               aria-label={isCollapsed ? `Settings: ${settingsExpanded ? "collapse" : "expand"} links` : undefined}
               aria-expanded={settingsExpanded}
@@ -174,18 +226,18 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
                 router.push("/settings");
                 onMobileToggle();
               }}
-              className={`group/item flex items-center gap-3 rounded-xl py-3 text-sm font-medium transition ${
+              className={`group/item relative z-10 flex items-center gap-3 rounded-xl py-3 text-sm font-medium transition ${
                 onSettingsPage
                   ? isCollapsed
-                    ? "mx-auto h-10 w-10 justify-center bg-white text-[#172554] shadow-lg shadow-blue-950/20"
-                    : "px-3 bg-white text-[#172554] shadow-sm"
+                    ? "mx-auto h-10 w-10 justify-center text-[#172554]"
+                    : "px-3 text-[#172554]"
                   : isCollapsed
                     ? "mx-auto h-10 w-10 justify-center text-blue-200 hover:bg-white/10 hover:text-white"
                     : "px-3 text-blue-100 hover:bg-white/10 hover:text-white"
               } ${isCollapsed ? "w-10 self-center" : "w-full justify-between"}`}
             >
               <span className="flex min-w-0 items-center gap-3">
-                <Cog6ToothIcon className="h-5 w-5 shrink-0 text-blue-300 group-hover:text-blue-100" />
+                <Cog6ToothIcon className={`h-5 w-5 shrink-0 ${onSettingsPage ? "text-blue-700" : "text-blue-300 group-hover:text-blue-100"}`} />
                 <span className={collapsedText}>Settings</span>
               </span>
               {!isCollapsed && (
@@ -232,8 +284,9 @@ export function Sidebar({ collapsed, onToggleCollapsed, mobileOpen, onMobileTogg
                 </Link>
               )}
             </div>
-          </div>
-        )}
+            </div>
+          )}
+        </div>
       </nav>
 
       <div className={`${mobileOpen ? "block" : "hidden"} border-t border-white/10 p-4 md:block ${isCollapsed ? "md:p-3" : ""}`}>
@@ -283,10 +336,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const publicRoute = pathname === "/" || pathname === "/login" || pathname === "/register";
-  const isLoansDashboard = pathname === "/loans";
-  const isSssLoansPage = pathname === "/loans/sss";
-  const isViewportBoundedLoansPage = isLoansDashboard || isSssLoansPage;
+  // Routes whose own layout fills the page card and scrolls internally instead of the page card.
+  const isInternalScrollPage = pathname === "/payments/loans/sss-list" || pathname === "/tasks" || pathname.startsWith("/tasks/");
   const [user, setUser] = useState<CurrentUser | null>(null);
+  const [passwordBreachRecommended, setPasswordBreachRecommended] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [currentDateTime, setCurrentDateTime] = useState<Date | null>(null);
@@ -306,6 +359,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       console.error("Idle logout cleanup failed:", error);
     }
     window.dispatchEvent(new Event("hrdb-clear-employee-profile-cache"));
+    clearPasswordBreachNotice();
     resetAppRouteHistory();
     router.push("/login?reason=session-expired");
     router.refresh();
@@ -342,6 +396,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           const data = await response.json();
           if (!response.ok) throw new Error(data.error || "Unable to load profile");
           setUser(data.user);
+          setPasswordBreachRecommended(data.passwordBreachRecommended === true);
         })
         .catch(() => setUser(null));
     };
@@ -416,8 +471,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       <AppNavigationHistoryTracker />
-      <div className={`flex ${isViewportBoundedLoansPage ? "h-dvh min-h-0 overflow-hidden" : "min-h-screen"} flex-col bg-[#f8fafc] md:flex-row`}>
-        <header className="page-header-surface z-50 flex h-[76px] shrink-0 items-center border-b border-slate-200 bg-white text-black shadow-sm md:hidden">
+      <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-[#f8fafc] md:flex-row">
+        <header className="page-header-surface sticky top-0 z-50 flex h-[76px] shrink-0 items-center border-b border-slate-200 bg-white text-black shadow-sm md:hidden">
         <div className="flex h-full w-14 shrink-0 items-center justify-center">
           <button
             type="button"
@@ -459,7 +514,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         user={user}
       />
       <div className="flex min-h-0 min-w-0 flex-1 flex-col">
-        <header className="page-header-surface z-10 hidden h-20 shrink-0 items-center border-b border-slate-200 bg-white text-black shadow-sm md:flex">
+        <header className="page-header-surface sticky top-0 z-10 hidden h-20 shrink-0 items-center border-b border-slate-200 bg-white text-black shadow-sm md:flex">
           <div className="min-w-0 px-5 md:px-7">
             <p className="truncate text-sm leading-tight text-slate-600">
               <span className="text-lg font-semibold">Welcome!</span>{" "}
@@ -476,7 +531,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {timeLabel && <span className="mt-1 block text-base font-semibold">{timeLabel}</span>}
           </time>
         </header>
-        <div id="app-page-card" className={`app-page-card mx-2 my-2 flex min-h-0 min-w-0 flex-1 flex-col rounded-xl border border-slate-200 bg-white shadow-sm sm:m-4 ${isViewportBoundedLoansPage ? "overflow-hidden" : ""}`}>
+        <div id="app-page-card" className={`app-page-card mx-2 my-2 flex min-h-0 min-w-0 flex-1 flex-col rounded-xl border border-slate-200 bg-white shadow-sm sm:m-4 ${isInternalScrollPage ? "overflow-hidden" : "overflow-y-auto"}`}>
+          <PasswordBreachNotice recommended={Boolean(user) && passwordBreachRecommended} />
           {children}
         </div>
         <footer className={`${mobileOpen ? "hidden md:flex" : "flex"} sticky bottom-0 z-20 mt-auto items-center justify-between gap-3 border-t border-gray-200 bg-white/95 px-4 py-3 text-xs text-gray-500 shadow-[0_-3px_10px_rgba(15,23,42,0.04)] backdrop-blur sm:px-6`}>

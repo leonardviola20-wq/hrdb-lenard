@@ -1,20 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
-import {
-  CheckCircleIcon,
-  ChevronDownIcon,
-  ChevronUpIcon,
-  EllipsisHorizontalIcon,
-  EyeIcon,
-  ArrowUturnLeftIcon,
-  PencilSquareIcon,
-  PlayIcon,
-  XMarkIcon,
-  CalendarDaysIcon,
-  FlagIcon,
-  PlusIcon,
-} from "@heroicons/react/24/outline";
+import { FlagIcon, MagnifyingGlassIcon, PlusIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { RECURRENCE_OPTIONS, type TaskRecurrence } from "@/lib/taskRecurrence";
 import {
   dateInputValue,
@@ -23,9 +10,10 @@ import {
   type Task,
   type TaskForm,
   type TaskPrerequisite,
-  type TaskReschedule,
 } from "@/lib/tasksRecurrence";
 import PageHeader from "@/components/ui/PageHeader";
+import TaskBoard from "@/components/tasks/TaskBoard";
+import { applyIdOrder, dropTaskOrder, moveIdWithinOrder, type TaskStatus } from "@/lib/taskBoard";
 
 const inputClass =
   "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-slate-900 placeholder:text-slate-400 shadow-sm transition focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100";
@@ -48,6 +36,7 @@ export default function TasksPage() {
     return new URLSearchParams(window.location.search).get("filter") || "ALL";
   });
   const [sort, setSort] = useState("MANUAL");
+  const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -191,20 +180,8 @@ export default function TasksPage() {
     }
   };
 
-  const reorderTasks = async (task: Task, direction: "up" | "down", orderedGroup: Task[]) => {
-    const currentIndex = orderedGroup.findIndex((item) => item.id === task.id);
-    const targetIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
-    if (currentIndex < 0 || targetIndex < 0 || targetIndex >= orderedGroup.length) return;
-
-    const reorderedGroup = [...orderedGroup];
-    const [movedTask] = reorderedGroup.splice(currentIndex, 1);
-    reorderedGroup.splice(targetIndex, 0, movedTask);
-    const reorderedIds = new Set(orderedGroup.map((item) => item.id));
-    let groupIndex = 0;
-    const reorderedTasks = tasks.map((item) =>
-      reorderedIds.has(item.id) ? reorderedGroup[groupIndex++] : item
-    );
-
+  const persistTaskOrder = async (reorderedTasks: Task[], previousTasks: Task[]) => {
+    setSort("MANUAL");
     setTasks(reorderedTasks);
     try {
       const response = await fetch("/api/tasks/reorder", {
@@ -215,8 +192,65 @@ export default function TasksPage() {
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Unable to save task order");
     } catch (error) {
+      setTasks(previousTasks);
       setMessage(error instanceof Error ? error.message : "Unable to save task order");
     }
+  };
+
+  const reorderTasks = async (task: Task, direction: "up" | "down", orderedGroup: Task[]) => {
+    const currentIndex = orderedGroup.findIndex((item) => item.id === task.id);
+    const targetIndex = direction === "up" ? currentIndex - 1 : currentIndex + 1;
+    if (currentIndex < 0 || targetIndex < 0 || targetIndex >= orderedGroup.length) return;
+
+    const beforeIds = orderedGroup.filter((item) => item.id !== task.id).map((item) => item.id);
+    const nextOrder = moveIdWithinOrder(tasks.map((item) => item.id), task.id, beforeIds, targetIndex);
+    if (!nextOrder) return;
+    await persistTaskOrder(applyIdOrder(tasks, nextOrder), tasks);
+  };
+
+  const moveTaskToColumn = async (
+    taskId: number,
+    status: TaskStatus,
+    beforeIds: number[],
+    targetIndex: number
+  ) => {
+    const task = tasks.find((item) => item.id === taskId);
+    if (!task) return;
+    if (task.status === "COMPLETED" && status !== "COMPLETED") {
+      setMessage("Completed tasks can be reopened with the Reopen action.");
+      return;
+    }
+    const nextOrder = dropTaskOrder(tasks, taskId, status, beforeIds, targetIndex);
+    if (!nextOrder) return;
+    setMessage("");
+    const statusChanged = task.status !== status;
+    if (statusChanged) {
+      setBusyTaskId(task.id);
+      try {
+        const res = await fetch(`/api/tasks/${task.id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ status }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Unable to update task");
+        if (filter === task.status) setFilter("ALL");
+        const movedTasks = applyIdOrder(
+          [
+            ...tasks.map((item) => item.id === task.id ? { ...item, status } : item),
+            ...(data.nextTask ? [{ ...data.nextTask, rescheduleHistory: [], prerequisites: [] } as Task] : []),
+          ],
+          nextOrder
+        );
+        await persistTaskOrder(movedTasks, tasks);
+      } catch (error) {
+        setMessage(error instanceof Error ? error.message : "Unable to update task");
+      } finally {
+        setBusyTaskId(null);
+      }
+      return;
+    }
+    await persistTaskOrder(applyIdOrder(tasks, nextOrder), tasks);
   };
 
   const beginEdit = (task: Task) => {
@@ -473,38 +507,51 @@ export default function TasksPage() {
     </>
   );
 
-  const columns: {
-    status: Task["status"];
-    title: string;
-    description: string;
-    dot: string;
-  }[] = [
-    { status: "PENDING", title: "To do", description: "Tasks waiting to be started", dot: "bg-slate-500" },
-    { status: "IN_PROGRESS", title: "In progress", description: "Tasks currently being worked on", dot: "bg-blue-500" },
-    { status: "COMPLETED", title: "Completed", description: "Finished tasks", dot: "bg-emerald-500" },
-  ];
 
-  const priorityStyle = {
-    HIGH: "bg-rose-100 text-rose-700",
-    MEDIUM: "bg-amber-100 text-amber-700",
-    LOW: "bg-indigo-100 text-indigo-700",
-  };
 
   return (
-    <main className="min-h-screen bg-[#f5f7fb] px-4 pb-4 pt-6 sm:px-5 sm:pb-5 sm:pt-6">
-      <div className="w-full min-w-0">
-        <PageHeader title="Tasks" subtitle="Plan, prioritize, and keep your work moving." />
-        <div className="mb-4 grid grid-cols-2 items-center gap-2 md:grid-cols-[auto_minmax(0,1fr)_auto_auto]">
-          <button type="button" onClick={() => setShowCreateForm((current) => !current)} className="inline-flex h-10 items-center justify-center gap-2 rounded-lg bg-[#172554] px-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-900">
-            <PlusIcon className="h-4 w-4" /> Add task
-          </button>
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search tasks..." className={`${inputClass} h-10 col-span-2 md:col-span-1`} />
-          <select value={filter} onChange={(e) => setFilter(e.target.value)} className={`${inputClass} h-10`}>
-            <option value="ALL">All tasks</option><option value="PENDING">To do</option><option value="IN_PROGRESS">In progress</option><option value="COMPLETED">Completed</option><option value="OVERDUE">Overdue</option><option value="HIGH">High priority</option><option value="FLAGGED">Flagged</option>
-          </select>
-          <select value={sort} onChange={(e) => setSort(e.target.value)} className={`${inputClass} h-10`}>
-            <option value="MANUAL">My order</option><option value="NEWEST">Newest</option><option value="OLDEST">Oldest</option><option value="DUE_DATE">Due date</option><option value="PRIORITY">Priority</option>
-          </select>
+    <main className="tasks-page flex min-h-0 flex-1 flex-col bg-[#f5f7fb] px-4 pb-4 pt-6 sm:px-5 sm:pb-5 sm:pt-6">
+      <div className="relative flex min-h-0 w-full min-w-0 flex-1 flex-col">
+        <div className="tasks-page-header shrink-0">
+          <PageHeader
+            title="Tasks"
+            subtitle="Plan, prioritize, and keep your work moving."
+          />
+        </div>
+        <div className="mb-4 flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center">
+          <div className="flex items-center gap-2 sm:shrink-0">
+            <button
+              type="button"
+              aria-label={showCreateForm ? "Close add task" : "Add task"}
+              aria-expanded={showCreateForm}
+              title="Add task"
+              onClick={() => setShowCreateForm((current) => !current)}
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#172554] text-white shadow-sm transition hover:bg-blue-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:w-auto sm:gap-2 sm:px-3.5 sm:text-sm sm:font-semibold"
+            >
+              <PlusIcon aria-hidden="true" className="h-5 w-5 sm:h-4 sm:w-4" />
+              <span className="hidden sm:inline">Add task</span>
+            </button>
+            <button
+              type="button"
+              aria-label={mobileFiltersOpen ? "Hide task filters" : "Show task filters"}
+              aria-expanded={mobileFiltersOpen}
+              aria-controls="tasks-mobile-filters"
+              title={mobileFiltersOpen ? "Hide task filters" : "Show task filters"}
+              onClick={() => setMobileFiltersOpen((current) => !current)}
+              className={`ml-auto inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border bg-white text-slate-900 transition sm:hidden ${mobileFiltersOpen ? "border-blue-600 text-blue-700" : "border-slate-300"}`}
+            >
+              <MagnifyingGlassIcon aria-hidden="true" className="h-5 w-5" />
+            </button>
+          </div>
+          <div id="tasks-mobile-filters" className={`${mobileFiltersOpen ? "grid" : "hidden"} grid-cols-1 gap-2 sm:grid sm:min-w-0 sm:flex-1 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center`}>
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search tasks..." className={`${inputClass} h-10 min-w-0`} />
+            <select aria-label="Filter tasks" value={filter} onChange={(e) => setFilter(e.target.value)} className={`${inputClass} h-10 sm:w-auto`}>
+              <option value="ALL">All tasks</option><option value="PENDING">To do</option><option value="IN_PROGRESS">In progress</option><option value="COMPLETED">Completed</option><option value="OVERDUE">Overdue</option><option value="HIGH">High priority</option><option value="FLAGGED">Flagged</option>
+            </select>
+            <select aria-label="Sort tasks" value={sort} onChange={(e) => setSort(e.target.value)} className={`${inputClass} h-10 sm:w-auto`}>
+              <option value="MANUAL">My order</option><option value="NEWEST">Newest</option><option value="OLDEST">Oldest</option><option value="DUE_DATE">Due date</option><option value="PRIORITY">Priority</option>
+            </select>
+          </div>
         </div>
 
         {showCreateForm && (
@@ -529,119 +576,21 @@ export default function TasksPage() {
         {loading ? <p className="text-slate-600">Loading tasks...</p> : visibleTasks.length === 0 && filter !== "ALL" ? (
           <p className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">No tasks match this filter.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-            {columns.map((column) => {
-              const columnTasks = visibleTasks.filter((task) => task.status === column.status);
-              if (filter !== "ALL" && columnTasks.length === 0) return null;
-              return (
-                <section key={column.status} className="min-w-0 border-b border-slate-200 pb-4 last:border-b-0 md:border-b-0 md:border-r md:pb-0 md:pr-3 md:last:border-r-0">
-                  <div className="mb-2 flex items-start justify-between px-1.5 pt-0.5">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className={`h-2.5 w-2.5 rounded-full ${column.dot}`} />
-                        <h2 className="font-semibold text-slate-800">{column.title}</h2>
-                        <span className="rounded-md bg-white/70 px-1.5 py-0.5 text-xs font-semibold text-slate-500">{columnTasks.length}</span>
-                      </div>
-                      <p className="mt-1 text-xs text-slate-500">{column.description}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-col gap-2.5">
-                    {columnTasks.length === 0 ? (
-                      <div className="rounded-xl border border-dashed border-slate-300 bg-white/40 p-5 text-center text-sm text-slate-500">No tasks here</div>
-                    ) : columnTasks.map((task, index) => {
-                      const completedPrerequisites = task.prerequisites.filter((prerequisite) => prerequisite.isCompleted).length;
-                      const incompletePrerequisites = task.prerequisites.length - completedPrerequisites;
-                      const prerequisiteProgress = task.prerequisites.length > 0
-                        ? Math.round((completedPrerequisites / task.prerequisites.length) * 50)
-                        : 0;
-                      const progress = task.status === "COMPLETED"
-                        ? 100
-                        : task.status === "IN_PROGRESS"
-                          ? 50 + prerequisiteProgress
-                          : prerequisiteProgress;
-                      return (
-                      <article key={task.id} style={{ animationDelay: `${Math.min(index, 11) * 60}ms` }} className="card-lift flex h-full flex-col border-t border-slate-200 py-3 transition">
-                        <div className="mb-2 flex flex-wrap items-center gap-1.5">
-                          <span className={`rounded-md px-2 py-1 text-[11px] font-semibold ${priorityStyle[task.priority]}`}>{task.priority}</span>
-                          {task.isFlagged && <span className="inline-flex items-center gap-1 rounded-md bg-rose-100 px-2 py-1 text-[11px] font-semibold text-rose-700"><FlagIcon className="h-3 w-3" /> Flagged</span>}
-                          {task.recurrence && task.recurrence !== "NONE" && <span className="rounded-md bg-blue-100 px-2 py-1 text-[11px] font-semibold text-blue-700">{task.recurrence.charAt(0) + task.recurrence.slice(1).toLowerCase()}</span>}
-                          {task.category && <span className="rounded-md bg-fuchsia-100 px-2 py-1 text-[11px] font-semibold text-fuchsia-700">{task.category}</span>}
-                          {task.dueDate && <span className={isOverdue(task) ? "rounded-md bg-rose-100 px-2 py-1 text-[11px] font-semibold text-rose-700" : "rounded-md bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-600"}>Due {new Date(task.dueDate).toLocaleDateString()}</span>}
-                          {task.rescheduleHistory.length > 0 && <span title={task.rescheduleHistory[0].reason} className="rounded-md bg-orange-100 px-2 py-1 text-[11px] font-semibold text-orange-700">Rescheduled</span>}
-                          {incompletePrerequisites > 0 && <span className="rounded-md bg-amber-100 px-2 py-1 text-[11px] font-semibold text-amber-800">Prerequisites</span>}
-                          {task.status !== "COMPLETED" && (
-                            <div className="ml-auto flex items-center gap-0.5 rounded-md border border-slate-200 bg-slate-50 p-0.5">
-                              <button
-                                type="button"
-                                aria-label="Move task up"
-                                disabled={busyTaskId === task.id || columnTasks.findIndex((item) => item.id === task.id) === 0}
-                                onClick={() => { setSort("MANUAL"); void reorderTasks(task, "up", columnTasks); }}
-                                className="rounded p-0.5 text-slate-400 hover:bg-white hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
-                              >
-                                <ChevronUpIcon className="h-4 w-4" />
-                              </button>
-                              <button
-                                type="button"
-                                aria-label="Move task down"
-                                disabled={busyTaskId === task.id || columnTasks.findIndex((item) => item.id === task.id) === columnTasks.length - 1}
-                                onClick={() => { setSort("MANUAL"); void reorderTasks(task, "down", columnTasks); }}
-                                className="rounded p-0.5 text-slate-400 hover:bg-white hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-30"
-                              >
-                                <ChevronDownIcon className="h-4 w-4" />
-                              </button>
-                            </div>
-                          )}
-                        </div>
-                        <div className="flex items-start justify-between gap-2">
-                          <h3 className={`font-semibold leading-6 ${task.status === "COMPLETED" ? "text-slate-400 line-through" : "text-slate-900"}`}>{task.title}</h3>
-                          <div className="flex shrink-0 items-center gap-1">
-                            <div className="relative">
-                              <button type="button" aria-expanded={openMenuTaskId === task.id} onClick={(event) => { event.stopPropagation(); setOpenMenuTaskId((current) => current === task.id ? null : task.id); }} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700"><EllipsisHorizontalIcon className="h-5 w-5" /></button>
-                              {openMenuTaskId === task.id && <div onClick={(event) => event.stopPropagation()} className="absolute right-0 z-10 mt-1 w-32 rounded-lg border border-slate-200 bg-white p-1 text-sm shadow-lg">
-                                <button type="button" disabled={busyTaskId === task.id} onClick={() => { setOpenMenuTaskId(null); void deleteTask(task.id); }} className="w-full rounded px-2 py-1.5 text-left font-medium text-rose-700 hover:bg-rose-50 disabled:opacity-50">Delete</button>
-                              </div>}
-                            </div>
-                          </div>
-                        </div>
-                        {task.prerequisites.length > 0 && <p className={`mt-1 text-xs ${incompletePrerequisites > 0 ? "text-amber-800" : "text-slate-500"}`}>
-                          Prerequisites: {completedPrerequisites}/{task.prerequisites.length} complete
-                        </p>}
-                        {task.description && <p className="mt-2 line-clamp-3 text-sm leading-5 text-slate-500">{task.description}</p>}
-                        {task.notes && <p className="mt-2 line-clamp-2 whitespace-pre-wrap text-xs leading-5 text-slate-500">Note: {task.notes}</p>}
-                        <div className="mt-auto pt-3">
-                          <div className="mb-1 flex justify-between text-xs font-medium text-slate-500"><span>Progress</span><span>{progress}%</span></div>
-                          <div className="h-1.5 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-blue-500 transition-all" style={{ width: `${progress}%` }} /></div>
-                        </div>
-                        <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5">
-                          <span className="text-xs text-slate-400">{new Date(task.createdAt).toLocaleDateString()}</span>
-                          <div className="flex gap-1">
-                            <button type="button" aria-label="View task" title="View task" onClick={() => setViewingTask(task)} className="rounded-md p-1 text-blue-600 hover:bg-blue-50">
-                              <EyeIcon className="h-4 w-4" />
-                            </button>
-                            <button type="button" aria-label="Update task" title="Update task" disabled={busyTaskId === task.id} onClick={() => beginEdit(task)} className="rounded-md p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50">
-                              <PencilSquareIcon className="h-4 w-4" />
-                            </button>
-                            {task.status !== "COMPLETED" && <>
-                              <button type="button" aria-label="Update task" title="Update task" disabled={busyTaskId === task.id} onClick={() => beginPostpone(task)} className="rounded-md p-1 text-amber-700 hover:bg-amber-50 disabled:opacity-50"><CalendarDaysIcon className="h-4 w-4" /></button>
-                            </>}
-                            {task.status === "PENDING" && <button type="button" aria-label="Start task" title="Start task" disabled={busyTaskId === task.id} onClick={() => updateStatus(task, "IN_PROGRESS")} className="rounded-md p-1 text-blue-600 hover:bg-blue-50 disabled:opacity-30"><PlayIcon className="h-4 w-4" /></button>}
-                            {task.status === "IN_PROGRESS" && (
-                              <>
-                                <button type="button" aria-label="Cancel task" title="Cancel task" disabled={busyTaskId === task.id} onClick={() => updateStatus(task, "PENDING")} className="rounded-md p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-50"><XMarkIcon className="h-4 w-4" /></button>
-                                <button type="button" aria-label="Complete task" title={incompletePrerequisites > 0 ? "Complete prerequisites first" : "Complete task"} disabled={busyTaskId === task.id || incompletePrerequisites > 0} onClick={() => updateStatus(task, "COMPLETED")} className="rounded-md p-1 text-emerald-600 hover:bg-emerald-50 disabled:opacity-30"><CheckCircleIcon className="h-4 w-4" /></button>
-                              </>
-                            )}
-                            {task.status === "COMPLETED" && <button type="button" aria-label="Reopen task" title="Reopen task" disabled={busyTaskId === task.id} onClick={() => updateStatus(task, "PENDING")} className="rounded-md p-1 text-slate-600 hover:bg-slate-100 disabled:opacity-50"><ArrowUturnLeftIcon className="h-4 w-4" /></button>}
-                          </div>
-                        </div>
-                      </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              );
-            })}
-          </div>
+          <TaskBoard
+            tasks={visibleTasks}
+            filter={filter}
+            busyTaskId={busyTaskId}
+            openMenuTaskId={openMenuTaskId}
+            isOverdue={isOverdue}
+            onToggleMenu={setOpenMenuTaskId}
+            onDelete={(id) => void deleteTask(id)}
+            onMove={(task, direction, orderedGroup) => { setSort("MANUAL"); void reorderTasks(task, direction, orderedGroup); }}
+            onView={setViewingTask}
+            onEdit={beginEdit}
+            onPostpone={beginPostpone}
+            onStatus={(task, status) => void updateStatus(task, status)}
+            onDropTask={(taskId, status, beforeIds, targetIndex) => void moveTaskToColumn(taskId, status, beforeIds, targetIndex)}
+          />
         )}
       </div>
 
