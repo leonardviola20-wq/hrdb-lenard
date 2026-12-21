@@ -239,3 +239,18 @@ Vercel build at `13b83bd` failed type-check on 4 pre-existing errors in `compone
 - **Next:** update Vercel Production `DATABASE_URL` to the Neon `hrdb_lenard_main` pooler URL + confirm `JWT_SECRET`, redeploy, re-test login.
 
 ### user
+
+### agent (production 500 diagnosis)
+
+- Merged `feature/ui-refine-20261219` → `main` (fast-forward); Vercel production rebuilt (several times).
+- `POST /api/login` → **500 {"error":"Server error"}** on production, consistently (5/5).
+- Isolation: `POST {}` → 400 "Email and password are required" (route alive); empty → 400; bad creds → 500 means the failure is the DB query (`prisma.user.findUnique`) in `app/api/login/route.ts`.
+- The repaired `.env` Neon URL works from local with all param variants (`hrdb_lenard_main`, 5 users, 148 SssReport) — so the DB and DSN are fine.
+- Found and fixed a real build issue along the way: `prisma/schema.prisma` had **no `binaryTargets`**, so the Vercel Linux build got Windows-only engines → added `binaryTargets = ["native", "debian-openssl-3.0.x", "linux-musl-openssl-3.0.x"]` and made `prebuild`/`predev` run `prisma generate`. Commits `25a9e7c`, `2d29e44` on `main`. Still 500 after deploy.
+- Remaining suspects (Vercel side, not in repo): Vercel Production `DATABASE_URL` still the old `neondb` value, or needs `?pgbouncer=true` for the Neon `-pooler` endpoint (Prisma requirement). Also confirm `JWT_SECRET` is set in Vercel Production (it signs the session token after the DB step).
+
+**User action:** in Vercel Production env set:
+`DATABASE_URL=postgresql://neondb_owner:<pw>@ep-frosty-hall-b3preazs-pooler.c-4.ap-southeast-1.aws.neon.tech/hrdb_lenard_main?sslmode=require&channel_binding=require&pgbouncer=true`
+and `JWT_SECRET`, then redeploy. If it still 500s, paste the Vercel **Runtime Logs** line `Login error: ...` (it is logged by `console.error("Login error:", err)`).
+
+### user
