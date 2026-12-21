@@ -55,49 +55,45 @@ test("delivery destination options and validation match the approved branches", 
   assert.equal(isPurchasingDeliveryDestination("Warehouse"), false);
 });
 
-test("delivery receipt branding uses the requested employer logo and exact branch address", () => {
+test("delivery receipt branding resolves each short address from its mapped Employer Branch", () => {
   const employers = [
-    { name: "Mizan Food OPC", branches: "Yasuo", logo: "mizan-logo", longAddress: "Yasuo Main Address", shortAddress: "Yasuo Short" },
-    { name: "Asiyeh OPC", branches: "Arya 1", logo: "asiyeh-logo", longAddress: " ", shortAddress: "Arya Address" },
+    { name: "Asiyeh OPC", branches: "Arya 1", logo: "asiyeh-logo", longAddress: "Arya 1 Full Address", shortAddress: "Arya 1 Short Address" },
+    { name: "Asiyeh OPC", branches: "Arya 2", logo: "asiyeh-logo", longAddress: "Arya 2 Full Address", shortAddress: "Arya 2 Short Address" },
+    { name: "Asiyeh OPC", branches: "Arya Greenhills", logo: "asiyeh-logo", longAddress: "Greenhills Full Address", shortAddress: "Greenhills Short Address" },
+    { name: "Asiyeh OPC", branches: "Arya Shangri-La", logo: "asiyeh-logo", longAddress: "Shangri-La Full Address", shortAddress: "Shangri-La Short Address" },
+    { name: "Asiyeh OPC", branches: "Arya Magnolia", logo: "asiyeh-logo", longAddress: "Magnolia Full Address", shortAddress: "Magnolia Short Address" },
+    { name: "Mizan Food OPC", branches: "Yasuo", logo: "mizan-logo", longAddress: "Yasuo Full Address", shortAddress: "Yasuo Short Address" },
   ];
 
-  assert.deepEqual(getPurchasingDeliveryReceiptBranding("Yasuo", employers), {
-    logoEmployerName: "Mizan Food OPC",
-    logo: "mizan-logo",
-    address: "Yasuo Main Address",
-  });
-  assert.deepEqual(getPurchasingDeliveryReceiptBranding("Arya 1", employers), {
-    logoEmployerName: "Asiyeh OPC",
-    logo: "asiyeh-logo",
-    address: "Arya Address",
-  });
-  assert.deepEqual(getPurchasingDeliveryReceiptBranding("Magnolia", employers), {
-    logoEmployerName: "Asiyeh OPC",
-    logo: "asiyeh-logo",
-    address: null,
-  });
+  const expectedBranches = [
+    ["Arya 1", "Arya 1", "Arya 1 Short Address", "Asiyeh OPC", "asiyeh-logo"],
+    ["Arya 2", "Arya 2", "Arya 2 Short Address", "Asiyeh OPC", "asiyeh-logo"],
+    ["Greenhills", "Arya Greenhills", "Greenhills Short Address", "Asiyeh OPC", "asiyeh-logo"],
+    ["Shangri-La", "Arya Shangri-La", "Shangri-La Short Address", "Asiyeh OPC", "asiyeh-logo"],
+    ["Magnolia", "Arya Magnolia", "Magnolia Short Address", "Asiyeh OPC", "asiyeh-logo"],
+    ["Yasuo", "Yasuo", "Yasuo Short Address", "Mizan Food OPC", "mizan-logo"],
+  ] as const;
+
+  for (const [destination, employerBranch, shortAddress, logoEmployerName, logo] of expectedBranches) {
+    assert.equal(getPurchasingDeliveryReceiptAddressBranch(destination), employerBranch);
+    const branding = getPurchasingDeliveryReceiptBranding(destination, employers);
+    assert.equal(branding.logoEmployerName, logoEmployerName);
+    assert.equal(branding.logo, logo);
+    assert.equal(branding.address, shortAddress);
+  }
 });
 
-test("Arya 2 receipt branding uses the Full Address assigned to Employer Branch Arya Level 1", () => {
-  const fullAddress = "Space 276 Level 1 Robinsons Place Manila, Alfresco Midtown, M Adriatico Street, Zone 072 Ermita - Barangay 669, City of Manila, First District, National Capital Region (NCR), 1000";
-  const employers = [
-    { name: "Asiyeh OPC", branches: "GH Mall", logo: "asiyeh-logo", longAddress: null, shortAddress: null },
-    { name: "Kerdar E Nik Inc.", branches: "Arya Level 1", logo: null, longAddress: fullAddress, shortAddress: "Short address" },
-  ];
-
-  assert.equal(getPurchasingDeliveryReceiptAddressBranch("Arya 2"), "Arya Level 1");
-  assert.equal(getPurchasingDeliveryReceiptAddressBranch("Arya 1"), "Arya 1");
-  assert.deepEqual(getPurchasingDeliveryReceiptBranding("Arya 2", employers), {
-    logoEmployerName: "Asiyeh OPC",
-    logo: "asiyeh-logo",
-    address: fullAddress,
-  });
+test("delivery receipt branding does not substitute a full address when the short address is missing", () => {
+  const branding = getPurchasingDeliveryReceiptBranding("Shangri-La", [
+    { name: "Asiyeh OPC", branches: "Arya Shangri-La", logo: "asiyeh-logo", longAddress: "Full Address", shortAddress: " " },
+  ]);
+  assert.equal(branding.address, null);
 });
 
 test("ambiguous delivery receipt branding is not silently assigned to another branch", () => {
   const employers = [
-    { name: "Asiyeh OPC", branches: "Greenhills", logo: "first-logo", longAddress: "First Address", shortAddress: null },
-    { name: "Asiyeh OPC", branches: "Greenhills", logo: "second-logo", longAddress: "Second Address", shortAddress: null },
+    { name: "Asiyeh OPC", branches: "Arya Greenhills", logo: "first-logo", longAddress: "First Address", shortAddress: "First Short Address" },
+    { name: "Asiyeh OPC", branches: "Arya Greenhills", logo: "second-logo", longAddress: "Second Address", shortAddress: "Second Short Address" },
   ];
 
   assert.deepEqual(getPurchasingDeliveryReceiptBranding("Greenhills", employers), {
@@ -157,10 +153,20 @@ test("delivery date input uses local calendar parts", () => {
 
 test("delivery numbers use the Asia/Manila creation date and a minimum two-digit sequence", () => {
   const createdAt = new Date("2026-11-18T16:30:00.000Z");
-  assert.equal(formatPurchasingDeliveryNumber(createdAt, 1), "111926-01");
-  assert.equal(formatPurchasingDeliveryNumber(createdAt, 100), "111926-100");
+  const expectedPrefixes = [
+    ["Shangri-La", "AS"],
+    ["Magnolia", "AM"],
+    ["Arya 1", "A1"],
+    ["Arya 2", "A2"],
+    ["Yasuo", "YS"],
+    ["Greenhills", "GH"],
+  ] as const;
+  for (const [destination, prefix] of expectedPrefixes) {
+    assert.equal(formatPurchasingDeliveryNumber(createdAt, 1, destination), `${prefix}-111926-01`);
+  }
+  assert.equal(formatPurchasingDeliveryNumber(createdAt, 100, "Yasuo"), "YS-111926-100");
   assert.equal(getPurchasingDeliveryCounterDate(createdAt).toISOString(), "2026-11-19T00:00:00.000Z");
-  assert.throws(() => formatPurchasingDeliveryNumber(createdAt, 0), RangeError);
+  assert.throws(() => formatPurchasingDeliveryNumber(createdAt, 0, "Arya 1"), RangeError);
 });
 
 test("delivery scheduled-date parsing accepts only real ISO calendar dates", () => {

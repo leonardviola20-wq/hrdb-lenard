@@ -1,5 +1,5 @@
 /**
- * Post-generate step for the Prisma clients.
+ * Post-generate step for the Prisma client.
  *
  * Prisma Client does not emit Turbopack ignore hints, so tracing a generated client with
  * Turbopack reports `process.cwd()` filesystem probes as "dynamic filesystem access causes
@@ -9,7 +9,7 @@
  * Scoping those probes keeps the deployed server bundle to `prisma/generated/**` plus the
  * files Prisma actually reads at runtime, instead of tracing the entire project.
  *
- * Run this after every `prisma generate` (see `prisma:generate:sss` / `postinstall`).
+ * Run this after every `prisma generate` (see `predev` / `prebuild` / `postinstall`).
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -17,7 +17,7 @@ import path from "node:path";
 const root = process.cwd();
 const marker = "turbopackIgnore: true";
 const generatedRoot = path.join(root, "prisma", "generated");
-const clientNames = ["client", "sss-reports", "sss-loans"];
+const clientNames = ["client"];
 
 /**
  * `path.join()` in the generated entrypoint is either a bundling annotation or the bundled-client

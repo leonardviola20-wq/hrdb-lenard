@@ -39,8 +39,8 @@ test("computes earnings = net sales - commission", () => {
   assert.equal(computeEarnings(200, 30, 0), 170);
 });
 
-test("computes total earnings = earnings - adjustments", () => {
-  assert.equal(computeTotalEarnings(800, 100), 700);
+test("computes total earnings = earnings + adjustments", () => {
+  assert.equal(computeTotalEarnings(800, 100), 900);
   assert.equal(computeTotalEarnings(160, 0), 160);
 });
 
@@ -54,12 +54,12 @@ test("computeGrabSaleMoney returns full breakdown with commission on net sales",
   assert.equal(result.totalEarnings, 765);
 
   const withAdjustments = computeGrabSaleMoney({ orderValue: 1000, merchantPromo: 100, adjustments: 65 });
-  assert.equal(withAdjustments.totalEarnings, 700);
+  assert.equal(withAdjustments.totalEarnings, 830);
 
   const noPromo = computeGrabSaleMoney({ orderValue: 1000, merchantPromo: 0, adjustments: 100 });
   assert.equal(noPromo.commission, 150);
   assert.equal(noPromo.earnings, 850);
-  assert.equal(noPromo.totalEarnings, 750);
+  assert.equal(noPromo.totalEarnings, 950);
 });
 
 test("buildGrabSaleEntry normalizes branch to null when absent", () => {
@@ -72,7 +72,7 @@ test("buildGrabSaleEntry normalizes branch to null when absent", () => {
     branch: null,
   });
   assert.equal(entry.branch, null);
-  assert.equal(entry.totalEarnings, 707.5); // net 950, commission 142.50, earnings 807.50, less 100 adjustments
+  assert.equal(entry.totalEarnings, 907.5); // net 950, commission 142.50, earnings 807.50, plus 100 adjustments
   assert.equal(entry.numberOfOrders, 5);
 });
 
@@ -116,6 +116,7 @@ test("normalizeGrabSaleBranch treats blank branches as one duplicate scope", () 
 
 test("branch codes abbreviate supported branches and keep unknown names", () => {
   assert.equal(grabSaleBranchCode("Arya 2"), "A2");
+  assert.equal(grabSaleBranchCode("Arya 1"), "A1");
   assert.equal(grabSaleBranchCode("Greenhills"), "GH");
   assert.equal(grabSaleBranchCode("Shangri-la"), "AS");
   assert.equal(grabSaleBranchCode("Magnolia"), "AM");
@@ -143,12 +144,12 @@ test("sumGrabSaleEntries aggregates totals across entries", () => {
   assert.equal(total.merchantPromo, 150);
   assert.equal(total.earnings, 2422.5); // 807.50 + 1615
   assert.equal(total.adjustments, 300);
-  assert.equal(total.totalEarnings, 2122.5); // 707.50 + 1415
+  assert.equal(total.totalEarnings, 2722.5); // 907.50 + 1815
 });
 
 test("maps Grab Sales branches to their Employer branch names", async () => {
   const { getGrabSaleEmployerBranch } = await import("./grab-sales");
-  assert.equal(getGrabSaleEmployerBranch("Arya 2"), "Arya Level 1");
+  assert.equal(getGrabSaleEmployerBranch("Arya 2"), "Arya 2");
   assert.equal(getGrabSaleEmployerBranch("Arya 1"), "Arya 1");
   assert.equal(getGrabSaleEmployerBranch("Magnolia"), "Arya Magnolia");
   assert.equal(getGrabSaleEmployerBranch("Shangri-la"), "Arya Shangri-la");
@@ -163,12 +164,12 @@ test("maps Grab Sales branches to their Employer branch names", async () => {
 test("resolves the print address from the matching Employer branch", async () => {
   const { resolveGrabSalePrintAddress } = await import("./grab-sales");
   const employers = [
-    { id: 1, name: "Asiyeh OPC", branches: "Arya Level 1", longAddress: "Level 1 full address", shortAddress: "Level 1 short" },
+    { id: 1, name: "Asiyeh OPC", branches: "Arya 2", longAddress: "Arya 2 full address", shortAddress: "Arya 2 short" },
     { id: 2, name: "Asiyeh OPC", branches: "Arya 1", longAddress: "Arya 1 full address", shortAddress: null },
     { id: 3, name: "Asiyeh OPC", branches: "Arya Magnolia", longAddress: null, shortAddress: "Magnolia short address" },
     { id: 4, name: "Asiyeh OPC", branches: "Arya Shangri-la", longAddress: "Shangri-la full address", shortAddress: "Shangri-la short" },
   ];
-  assert.equal(resolveGrabSalePrintAddress("Arya 2", employers), "Level 1 full address");
+  assert.equal(resolveGrabSalePrintAddress("Arya 2", employers), "Arya 2 full address");
   assert.equal(resolveGrabSalePrintAddress("Arya 1", employers), "Arya 1 full address");
   // Falls back to shortAddress when longAddress is blank.
   assert.equal(resolveGrabSalePrintAddress("Magnolia", employers), "Magnolia short address");
@@ -181,12 +182,46 @@ test("resolves the print address from the matching Employer branch", async () =>
     "Arya Greenhills full address",
   );
   // Case/whitespace-insensitive matching.
-  assert.equal(resolveGrabSalePrintAddress("  arya 2 ", employers), "Level 1 full address");
+  assert.equal(resolveGrabSalePrintAddress("  arya 2 ", employers), "Arya 2 full address");
+  assert.equal(
+    resolveGrabSalePrintAddress("Magnolia", [
+      { id: 6, name: "X", branches: "Arya 2, Arya Magnolia", longAddress: "Shared branch address", shortAddress: null },
+    ]),
+    "Shared branch address",
+  );
   // No matching branch or blank address resolves to null.
   assert.equal(resolveGrabSalePrintAddress("Yasuo", employers), null);
   assert.equal(resolveGrabSalePrintAddress(null, employers), null);
   assert.equal(
-    resolveGrabSalePrintAddress("Arya 2", [{ id: 9, name: "X", branches: "Arya Level 1", longAddress: " ", shortAddress: null }]),
+    resolveGrabSalePrintAddress("Arya 2", [{ id: 9, name: "X", branches: "Arya 2", longAddress: " ", shortAddress: null }]),
+    null,
+  );
+});
+
+test("resolves only the matching Employer branch short address for entry headers", async () => {
+  const { resolveGrabSaleBranchShortAddress } = await import("./grab-sales");
+  assert.equal(
+    resolveGrabSaleBranchShortAddress("Arya 2", [
+      {
+        id: 1,
+        name: "Asiyeh OPC",
+        branches: "Arya 2",
+        longAddress: "Full address",
+        shortAddress: "Short address",
+      },
+    ]),
+    "Short address",
+  );
+  assert.equal(
+    resolveGrabSaleBranchShortAddress("Arya 2", [
+      {
+        id: 1,
+        name: "Asiyeh OPC",
+        branches: "Arya 2",
+        longAddress: "Full address",
+        shortAddress: null,
+      },
+    ]),
     null,
   );
 });

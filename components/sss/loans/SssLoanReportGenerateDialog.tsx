@@ -90,7 +90,7 @@ export default function SssLoanReportGenerateDialog({ loans, employers, onClose,
             <h2 id="generate-loan-report-title" className="text-lg font-bold text-slate-900">Generate Loan Report</h2>
             <p className="mt-1 text-sm text-slate-700">
               Pick the employer and month. Loans are included by the SSS ruling: Salary and Calamity start two months
-              after the loan date, Emergency after seven, then every month after that.
+              after the loan date, Emergency after six, then every month after that.
             </p>
           </div>
           <button
@@ -184,7 +184,7 @@ export default function SssLoanReportGenerateDialog({ loans, employers, onClose,
               {ruling.entries.length === 0 && (
                 <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
                   No loan is due for this employer in {monthNames[Number(month) - 1]} {year}. Loans appear from their
-                  first amortization month (Salary/Calamity: loan month + 2, Emergency: loan month + 7).
+                  first amortization month (Salary/Calamity: loan month + 2, Emergency: loan month + 6).
                 </p>
               )}
 

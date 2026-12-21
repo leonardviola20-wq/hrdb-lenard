@@ -35,6 +35,8 @@ export type Member = {
   pagIbigNumber: string | null;
   pagIbigAccount: Account | null;
   employerId?: number | null;
+  /** The employee belongs to the selected employer directly (not only through an account record). */
+  belongsToEmployer?: boolean;
 };
 
 export type ReportEntry = {

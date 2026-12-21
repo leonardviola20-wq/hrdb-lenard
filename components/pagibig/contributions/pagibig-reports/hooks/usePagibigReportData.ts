@@ -16,6 +16,7 @@ export function usePagibigReportData({
   const [reports, setReports] = useState<Report[]>([]);
   const [reportEmployer, setReportEmployer] = useState<ReportEmployer | null>(null);
   const [canEditPayments, setCanEditPayments] = useState(false);
+  const [canDeleteAccounts, setCanDeleteAccounts] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadedContext, setLoadedContext] = useState("");
   const [refreshing, setRefreshing] = useState(false);
@@ -44,6 +45,7 @@ export function usePagibigReportData({
           setCanEditPayments(Boolean(data.canEditPayments));
         } else {
           setMembers(data.employees as Member[]);
+          setCanDeleteAccounts(Boolean(data.canDeleteAccounts));
         }
         setLoadedContext(
           `${selectedEmployerId}:${paymentsView ? "payments" : `members:${accountYear}`}`,
@@ -79,6 +81,7 @@ export function usePagibigReportData({
     reportEmployer,
     setReportEmployer,
     canEditPayments,
+    canDeleteAccounts,
     loading,
     loadedContext,
     refreshing,

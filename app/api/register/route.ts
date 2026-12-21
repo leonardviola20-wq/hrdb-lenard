@@ -4,6 +4,7 @@ import bcrypt from "bcryptjs";
 import { createHash, randomBytes } from "node:crypto";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { DEFAULT_PAGE_ACCESS } from "@/lib/pageAccess";
+import { BREACHED_PASSWORD_MESSAGE, isBreachedPassword, passwordRuleMessage, validatePassword } from "@/lib/passwordPolicy";
 
 export async function POST(req: Request) {
   try {
@@ -41,17 +42,17 @@ export async function POST(req: Request) {
       return NextResponse.json({ message: "Invalid email" }, { status: 400 });
     }
 
-    // Enforce the same password strength rules as /api/me/password.
-    const meetsPasswordRequirements =
-      typeof password === "string"
-      && password.length >= 8
-      && Buffer.byteLength(password, "utf8") <= 72
-      && /[A-Z]/.test(password)
-      && /[0-9]/.test(password)
-      && /[^\p{L}\p{N}\s]/u.test(password);
-    if (!meetsPasswordRequirements) {
+    // Enforce the same password strength rules as /api/me/password, and refuse the
+    // most common leaked passwords so a new account starts out safe.
+    if (!validatePassword(password).ok) {
       return NextResponse.json(
-        { message: "Password must be 8-72 characters and include an uppercase letter, a number, and a special character" },
+        { message: passwordRuleMessage() },
+        { status: 400 }
+      );
+    }
+    if (isBreachedPassword(password)) {
+      return NextResponse.json(
+        { message: BREACHED_PASSWORD_MESSAGE },
         { status: 400 }
       );
     }

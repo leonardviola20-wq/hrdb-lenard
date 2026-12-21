@@ -11,14 +11,15 @@ const triggerClass = "flex h-10 w-full min-w-0 items-center justify-between gap-
  * Searchable employer selector used by the Payments module.
  *
  * With `confirmationLabel` set the selector becomes a draft + confirm control:
- * choosing an option only stages it, and the trailing OK button (or Enter in the
- * search field) hands the staged employer to `onConfirm`. Without it the selector
- * keeps the immediate `onChange` behaviour used by the agency pages.
+ * choosing an option stages it and can notify `onDraftChange`; the trailing OK
+ * button (or Enter in the search field) hands it to `onConfirm`. Without it the
+ * selector keeps the immediate `onChange` behaviour used by the agency pages.
  */
 export function PaymentsEmployerSelect({
   employers,
   value,
   onChange,
+  onDraftChange,
   disabled = false,
   loading = false,
   confirmationLabel,
@@ -29,6 +30,7 @@ export function PaymentsEmployerSelect({
   employers: PaymentsEmployerOption[];
   value: string;
   onChange: (employerId: string) => void;
+  onDraftChange?: (employerId: string) => void;
   disabled?: boolean;
   loading?: boolean;
   /** Label of the confirm button, e.g. `OK`. Enables draft-then-confirm mode. */
@@ -76,8 +78,10 @@ export function PaymentsEmployerSelect({
 
   const choose = (employerId: string) => {
     setHint("");
-    if (confirming) setDraft(employerId);
-    else onChange(employerId);
+    if (confirming) {
+      setDraft(employerId);
+      onDraftChange?.(employerId);
+    } else onChange(employerId);
     setOpen(false);
   };
 

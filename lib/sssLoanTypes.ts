@@ -16,6 +16,20 @@ export function isSssLoanType(value: unknown): value is SssLoanType {
   return sssLoanTypes.some((loanType) => loanType.code === value);
 }
 
+export function toSssLoanTypeCode(value: unknown): SssLoanType | null {
+  if (isSssLoanType(value)) return value;
+  switch (value) {
+    case "Salary":
+      return "S";
+    case "Calamity":
+      return "C";
+    case "Emergency":
+      return "R";
+    default:
+      return null;
+  }
+}
+
 export function getSssLoanTypeLabel(value: SssLoanType) {
   return `${loanTypeLabels[value]} (${value})`;
 }

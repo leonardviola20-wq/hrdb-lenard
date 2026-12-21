@@ -49,6 +49,7 @@ export function SssLoanDialogs({
     applicableYear: currentYear,
     applicableMonth: currentMonth,
   });
+  const selectedEmployer = employers.find((employer) => String(employer.id) === employerId);
 
   const onLoanMenuAction = (loan: SssLoan, action: "menu" | "view" | "update" | "delete") =>
     handleLoanMenuAction(loan, action, loanMenu.openId, loanMenu.setOpenId, loans);
@@ -62,6 +63,8 @@ export function SssLoanDialogs({
       {loans.previewLoans && <SssCurrentLoanReportPreview
         loans={loans.previewLoans}
         employerName={employerName}
+        employerSssNumber={selectedEmployer?.sss}
+        employerAddress={selectedEmployer?.longAddress || selectedEmployer?.shortAddress}
         month={currentMonth}
         year={currentYear}
         onClose={() => { loans.setPreviewLoans(null); }}

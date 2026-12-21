@@ -64,7 +64,14 @@ export default function LoanActionsMenu({
   }, [open, updatePosition]);
 
   return (
-    <div ref={wrapperRef} className="flex justify-end">
+    <div
+      ref={wrapperRef}
+      className="flex justify-end"
+      onClick={(event) => {
+        // Portal menu clicks still bubble through this React tree to the loan row.
+        event.stopPropagation();
+      }}
+    >
       <button
         ref={triggerRef}
         type="button"

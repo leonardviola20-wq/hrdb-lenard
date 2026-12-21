@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { LoanRow } from "@/app/actions/loans";
 import LoanTableData from "@/components/sss/loans/SssLoanTableData";
 import LoanTableToolbar from "@/components/sss/loans/SssLoanTableToolbar";
+import { sortSssLoanRows } from "@/components/sss/loans/sortSssLoanRows";
 
 export default function LoanTable({
   provider,
@@ -11,11 +12,18 @@ export default function LoanTable({
   employees,
   employers,
   initialEmployerFilter,
+  showEmployerColumn = false,
+  sortColumn,
+  sortDirection,
+  onSortToggle,
+  monthlyAmortizationTotal,
+  employeeCount,
   toolbarActions,
   hideToolbar = false,
   belowToolbarContent,
   onEdit,
   onDelete,
+  onView,
   onRefresh,
 }: {
   provider: LoanRow["provider"];
@@ -23,11 +31,18 @@ export default function LoanTable({
   employees: { id: number; fullName: string }[];
   employers: { id: number; name: string }[];
   initialEmployerFilter?: string;
+  showEmployerColumn?: boolean;
+  sortColumn?: "employee" | "loanType" | "date";
+  sortDirection?: "asc" | "desc";
+  onSortToggle?: (column: "employee" | "loanType" | "date") => void;
+  monthlyAmortizationTotal?: string;
+  employeeCount?: number;
   toolbarActions?: ReactNode;
   hideToolbar?: boolean;
   belowToolbarContent?: ReactNode;
   onEdit: (loan: LoanRow) => void;
   onDelete: (loan: LoanRow) => void;
+  onView?: (loan: LoanRow) => void;
   onRefresh: () => void;
 }) {
   const [employeeFilter, setEmployeeFilter] = useState("");
@@ -58,7 +73,7 @@ export default function LoanTable({
     setTypeFilter("");
     onRefresh();
   };
-  const filtered = loans.filter((loan) => {
+  const filteredRows = loans.filter((loan) => {
     if (provider === "SSS" && employeeNameQuery) {
       if (
         !loan.employeeName.toLocaleLowerCase("en").includes(employeeNameQuery) &&
@@ -73,11 +88,13 @@ export default function LoanTable({
     if (typeFilter && `${loan.provider}|${loan.loanType}` !== typeFilter) return false;
     return true;
   });
-  if (provider === "SSS") {
-    filtered.sort((left, right) =>
-      left.employeeName.localeCompare(right.employeeName, "en", { sensitivity: "base" }),
-    );
-  }
+  const filtered = provider === "SSS" && sortColumn && sortDirection
+    ? sortSssLoanRows(filteredRows, sortColumn, sortDirection, showEmployerColumn)
+    : provider === "SSS"
+      ? filteredRows.sort((left, right) =>
+        left.employeeName.localeCompare(right.employeeName, "en", { sensitivity: "base" }),
+      )
+      : filteredRows;
 
   return (
     <div className={provider === "SSS" ? "flex min-h-0 min-w-0 flex-1 flex-col gap-4" : "space-y-4"}>
@@ -106,9 +123,16 @@ export default function LoanTable({
         provider={provider}
         loans={loans}
         filtered={filtered}
+        showEmployerColumn={showEmployerColumn}
+        sortColumn={sortColumn}
+        sortDirection={sortDirection}
+        onSortToggle={onSortToggle}
+        monthlyAmortizationTotal={monthlyAmortizationTotal}
+        employeeCount={employeeCount}
         belowToolbarContent={belowToolbarContent}
         onEdit={onEdit}
         onDelete={onDelete}
+        onView={onView}
       />
     </div>
   );

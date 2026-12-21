@@ -1,4 +1,5 @@
 export { AccountFormDialog } from "@/components/pagibig/contributions/pagibig-reports/dialogs/AccountFormDialog";
+export { DeleteAccountDialog } from "@/components/pagibig/contributions/pagibig-reports/dialogs/DeleteAccountDialog";
 export { DeleteReportDialog } from "@/components/pagibig/contributions/pagibig-reports/dialogs/DeleteReportDialog";
 export { ManualReportsDialog } from "@/components/pagibig/contributions/pagibig-reports/dialogs/ManualReportsDialog";
 export { PaymentDialog } from "@/components/pagibig/contributions/pagibig-reports/dialogs/PaymentDialog";

@@ -24,6 +24,13 @@ export function ReportsPanel({
   setMemberPage,
   openEditAccount,
   openAddAccount,
+  memberSearch,
+  setMemberSearch,
+  memberStatusFilter,
+  onMemberStatusFilterChange,
+  openAddAccountDialog,
+  canDeleteAccounts,
+  onDeleteAccount,
 }: {
   paymentsView: boolean;
   dataReady: boolean;
@@ -43,6 +50,13 @@ export function ReportsPanel({
   setMemberPage: Dispatch<SetStateAction<number>>;
   openEditAccount: (member: Member) => void;
   openAddAccount: (employeeId: string, loadRoster: (employeeId: string) => void) => void;
+  memberSearch: string;
+  setMemberSearch: (value: string) => void;
+  memberStatusFilter: "ALL" | "ACTIVE" | "INACTIVE";
+  onMemberStatusFilterChange: (value: "ALL" | "ACTIVE" | "INACTIVE") => void;
+  openAddAccountDialog: () => void;
+  canDeleteAccounts: boolean;
+  onDeleteAccount: (member: Member) => void;
 }) {
   if (dataReady) {
     return (
@@ -87,10 +101,17 @@ export function ReportsPanel({
         memberLastResult={view.memberLastResult}
         currentMemberPage={view.currentMemberPage}
         memberPageCount={view.memberPageCount}
+        search={memberSearch}
+        onSearchChange={setMemberSearch}
+        memberStatusFilter={memberStatusFilter}
+        onMemberStatusFilterChange={onMemberStatusFilterChange}
         onPrevPage={() => setMemberPage(view.currentMemberPage - 1)}
         onNextPage={() => setMemberPage(view.currentMemberPage + 1)}
         onEditAccount={openEditAccount}
         onAddAccount={(employeeId) => openAddAccount(employeeId, () => { /* roster loading is wired by the page via openAddAccount */ })}
+        onOpenAddAccount={openAddAccountDialog}
+        canDeleteAccounts={canDeleteAccounts}
+        onDeleteAccount={onDeleteAccount}
       />
     </section>
   );

@@ -20,7 +20,7 @@ export function EmployeeEntriesSection(props: {
   loadingPreviousEntries: boolean;
   hasEmployer: boolean;
   setRangePickerTarget: (target: "new" | number | null) => void;
-  updateLoanEntry: (sssLoanId: number, changes: Partial<DraftEntry>) => void;
+  updateLoanEntry: (loanKey: string, changes: Partial<DraftEntry>) => void;
   removeEntry: (index: number, entry: DraftEntry) => void;
   onAddPrevious: () => void;
   onAddAll: () => void;

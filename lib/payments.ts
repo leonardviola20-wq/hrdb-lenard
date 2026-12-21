@@ -57,6 +57,25 @@ export function sssContributionNewHref(employerId: string, extras: Record<string
   return withQuery(`${PAYMENTS_HOME_HREF}/contributions/all`, { employerId, provider: "sss", ...extras });
 }
 
+/** New-report route for the selected SSS Payments tab. Pass `extras.draftId` to reopen a saved draft. */
+export function sssPaymentsNewReportHref(
+  employerId: string,
+  kind: "CONTRIBUTION" | "LOAN",
+  extras: { draftId?: string } = {},
+): string {
+  if (kind === "LOAN") {
+    return withQuery(`${PAYMENTS_HOME_HREF}/loans/new`, { employerId, kind, from: "sss-payments", ...extras });
+  }
+  return sssContributionNewHref(employerId, { from: "sss-payments", ...extras });
+}
+
+/** Return destination for the standalone SSS Loan report editor. */
+export function sssLoanReportReturnHref(employerId: string, from: string | null): string {
+  return from === "sss-payments"
+    ? sssPaymentsListHref(employerId, "LOAN")
+    : paymentsEmployersHref(employerId);
+}
+
 /** Agency tab keys for the pages that expose more than one employer view. */
 export type PagibigPaymentsTab = "payments" | "members";
 export type PhilhealthPaymentsTab = "reports" | "employees";

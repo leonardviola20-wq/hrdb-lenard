@@ -31,3 +31,39 @@ export function formatAmountDue(value: string): string {
   if (!value || !Number.isFinite(Number(value))) return "";
   return Number(value).toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
+
+type SssContributionAmounts = {
+  employeeSs: string;
+  employerSs: string;
+  employeeMpf: string;
+  employerMpf: string;
+  ec: string;
+};
+
+function amountToCents(value: string): number {
+  const match = /^(-?)(\d+)(?:\.(\d{1,2}))?$/.exec(value);
+  if (!match) throw new RangeError("Invalid SSS contribution amount");
+
+  const cents = Number(match[2]) * 100 + Number((match[3] ?? "").padEnd(2, "0"));
+  if (!Number.isSafeInteger(cents)) throw new RangeError("SSS contribution amount exceeds the safe integer range");
+  return match[1] === "-" ? -cents : cents;
+}
+
+function addCents(total: number, amount: string): number {
+  const nextTotal = total + amountToCents(amount);
+  if (!Number.isSafeInteger(nextTotal)) throw new RangeError("SSS contribution total exceeds the safe integer range");
+  return nextTotal;
+}
+
+export function sumSssContributionReportTotals(entries: readonly SssContributionAmounts[]) {
+  return entries.reduce(
+    (totals, entry) => ({
+      ssCents: addCents(
+        addCents(addCents(addCents(totals.ssCents, entry.employeeSs), entry.employerSs), entry.employeeMpf),
+        entry.employerMpf,
+      ),
+      ecCents: addCents(totals.ecCents, entry.ec),
+    }),
+    { ssCents: 0, ecCents: 0 },
+  );
+}

@@ -1,10 +1,9 @@
 /**
- * Adapters that turn the Loans List page data (`LoanRow` from `@/app/actions/loans` — the same
- * rows `/loans/sss` renders) into the SSS report entry shapes.
+ * Adapters that turn Loans Monitoring data (`LoanRow` from `@/app/actions/loans`) into SSS
+ * report entry shapes.
  *
- * The Loans List is the single reference for loan accounts in the SSS payment and report flows,
- * so the "View Loans List" pop-up, the Generate Loan Report Add Entry picker and report edits
- * all read from it instead of re-deriving loans from report APIs.
+ * The Loans List uses UUID ids, so report entries keep that id separately from the legacy
+ * numeric SssLoan reference instead of attempting to coerce it.
  */
 import type { LoanRow } from "@/app/actions/loans";
 import type { DraftEntry, SavedEntry } from "@/components/sss/reports/shared/types";
@@ -19,13 +18,11 @@ function employeeLabel(loan: LoanRow) {
 }
 
 /**
- * The saved SSS loan id for a Loans List row. Loan entries are only accepted by the report
- * APIs when they reference a real loan account linked to the employee, so this must be the
- * loan's own id (null only for a detached/legacy row, which then cannot be posted).
+ * The saved Loan List id for a row. Loan entries are only accepted when the record belongs
+ * to the selected employee and uses the SSS provider.
  */
-export function loanRowSssLoanId(loan: LoanRow): number | null {
-  const id = Number(loan.id);
-  return Number.isSafeInteger(id) && id > 0 ? id : null;
+export function loanRowLoanId(loan: LoanRow): string | null {
+  return loan.id.trim() || null;
 }
 
 /** A saved loan as an unreported entry (Loan Amount starts blank and is filled in the report). */
@@ -37,7 +34,8 @@ export function loanRowAsDraftEntry(loan: LoanRow): DraftEntry {
     employeeSssNumber: loan.employeeSssNumber,
     employeeEmployerId: null,
     employeeEmployerName: loan.employerName || null,
-    sssLoanId: loanRowSssLoanId(loan),
+    sssLoanId: null,
+    loanId: loanRowLoanId(loan),
     loanAccountNumber: loan.loanAccountNumber,
     monthlySalaryCredit: null,
     loanAmount: "",
@@ -55,7 +53,8 @@ export function loanRowAsSavedEntry(loan: LoanRow, index: number): SavedEntry {
     employeeSssNumber: loan.employeeSssNumber,
     employeeEmployerId: null,
     employeeEmployerName: loan.employerName || null,
-    sssLoanId: loanRowSssLoanId(loan),
+    sssLoanId: null,
+    loanId: loanRowLoanId(loan),
     loanAccountNumber: loan.loanAccountNumber,
     monthlySalaryCredit: null,
     loanAmount: amount,

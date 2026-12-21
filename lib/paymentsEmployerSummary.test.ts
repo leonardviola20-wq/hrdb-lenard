@@ -20,6 +20,21 @@ describe("payments employer page summary", () => {
     assert.equal(buildEmployerPaymentSummary({ reports: [partial] }, "pagibig").pendingCount, 0);
   });
 
+  it("splits Pag-IBIG contribution and loan histories and caps each at five", () => {
+    const contributions = [1, 2, 3, 4, 5, 6].map((month) =>
+      row(month, month, 2026, "100.00", { kind: "CONTRIBUTION" }));
+    const loans = [1, 2, 3, 4, 5, 6].map((month) =>
+      row(month + 10, month, 2026, "200.00", { kind: "LOAN" }));
+    const pendingLoan = row(30, 7, 2026, "200.00", { kind: "LOAN", amountPaid: undefined, payDate: undefined });
+    const summary = buildEmployerPaymentSummary({ reports: [...contributions, ...loans, pendingLoan] }, "pagibig");
+
+    assert.deepEqual(summary.history.map((item) => item.id), [6, 5, 4, 3, 2]);
+    assert.deepEqual(summary.loanHistory.map((item) => item.id), [16, 15, 14, 13, 12]);
+    assert.equal(summary.pendingCount, 0);
+    assert.equal(summary.loanPendingCount, 1);
+    assert.deepEqual(summary.loanPending.map((item) => item.id), [30]);
+  });
+
   it("uses PhilHealth payment records and caps the pending preview", () => {
     const reports = [1, 2, 3, 4, 5, 6].map((month) => ({ ...row(month, month, 2026, "250.00", { amountPaid: undefined, payDate: undefined }), payment: null }));
     const summary = buildEmployerPaymentSummary({ reports }, "philhealth");

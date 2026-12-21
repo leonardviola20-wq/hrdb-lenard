@@ -2,6 +2,7 @@
 
 import { ArrowPathIcon, MagnifyingGlassIcon, PlusIcon } from "@heroicons/react/24/outline";
 import { useCallback, useState } from "react";
+import { GRAB_SALES_BRANCHES } from "@/lib/grab-sales";
 
 const fieldClass =
   "h-[38px] w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
@@ -62,8 +63,8 @@ export function GrabSalesToolbar({
   }, [onRefresh]);
 
   return (
-    <section className="mb-5 rounded-xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-      <div className="flex flex-wrap items-center gap-3">
+    <section className="mb-4 shrink-0">
+      <div className="flex flex-wrap items-center gap-4">
         <div className="w-full sm:w-40">
           <select
             value={branch}
@@ -72,11 +73,9 @@ export function GrabSalesToolbar({
             className={fieldClass}
           >
             <option value="">All branches</option>
-            <option value="Greenhills">Greenhills</option>
-            <option value="Shangri-la">Shangri-la</option>
-            <option value="Arya 2">Arya 2</option>
-            <option value="Magnolia">Magnolia</option>
-            <option value="Yasuo">Yasuo</option>
+            {GRAB_SALES_BRANCHES.map((branch) => (
+              <option key={branch} value={branch}>{branch}</option>
+            ))}
           </select>
         </div>
         <div className="flex w-full items-center gap-2 sm:w-auto">

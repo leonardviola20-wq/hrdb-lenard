@@ -1,4 +1,5 @@
 import type { Dispatch, SetStateAction } from "react";
+import { sssPaymentsNewReportHref } from "@/lib/payments";
 import type { Report } from "../shared/types";
 
 export type MessageSetter = { setError: (message: string) => void; setNotice: (message: string) => void };
@@ -28,7 +29,22 @@ export async function deleteReport(
   }
 }
 
-/** Routine: reopen a saved draft through the API "continue" action. */
+/**
+ * Routine: claim a saved draft so it belongs to the current user. Returns the claimed draft.
+ * Claiming hides it from the shared Saved Drafts list, which is what resuming has always done.
+ */
+export async function claimReportDraft(savedDraft: { id: number }) {
+  const response = await fetch(`/api/reports/sss/drafts/${savedDraft.id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "continue" }),
+  });
+  const responseData = await response.json();
+  if (!response.ok) throw new Error(responseData.error || "Unable to continue this SSS report draft");
+  return (responseData.draft ?? null) as import("../shared/types").SssReportDraft | null;
+}
+
+/** Routine: reopen a saved draft in the reports panel: claim it, then load it into the modal form. */
 export async function resumeReportDraft(
   savedDraft: {
     id: number;
@@ -55,13 +71,7 @@ export async function resumeReportDraft(
 ) {
   deps.setError("");
   try {
-    const response = await fetch(`/api/reports/sss/drafts/${savedDraft.id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "continue" }),
-    });
-    const responseData = await response.json();
-    if (!response.ok) throw new Error(responseData.error || "Unable to continue this SSS report draft");
+    await claimReportDraft(savedDraft);
     deps.removeDraft(savedDraft.id);
   } catch (resumeError) {
     deps.setError(resumeError instanceof Error ? resumeError.message : "Unable to continue this SSS report draft");
@@ -86,6 +96,30 @@ export async function resumeReportDraft(
   deps.setError("");
   deps.setCreateOpen(true);
   return true;
+}
+
+/**
+ * Routine: open a Payments-list draft in the standalone Generate Report editor by claiming it
+ * and returning the route it belongs to. `null` means the claim failed and the caller stays put.
+ */
+export async function openDraftInEditor(
+  savedDraft: { id: number; kind: "CONTRIBUTION" | "LOAN"; employerId: number | null },
+  fallbackEmployerId: string,
+  deps: MessageSetter,
+): Promise<string | null> {
+  deps.setError("");
+  try {
+    await claimReportDraft(savedDraft);
+  } catch (resumeError) {
+    deps.setError(resumeError instanceof Error ? resumeError.message : "Unable to continue this SSS report draft");
+    return null;
+  }
+  const employerId = savedDraft.employerId ? String(savedDraft.employerId) : fallbackEmployerId;
+  if (!employerId) {
+    deps.setError("Select an employer before opening this draft");
+    return null;
+  }
+  return sssPaymentsNewReportHref(employerId, savedDraft.kind, { draftId: String(savedDraft.id) });
 }
 
 /** Routine: PATCH payment details for a report row on the Contribution / SSS list. Returns success. */
@@ -116,7 +150,13 @@ export async function recordListPaymentRequest(
 /** Routine: DELETE a saved draft from the Saved Drafts menu. */
 export async function deleteReportDraft(
   savedDraft: { id: number },
-  deps: { removeDraft: (id: number) => void; refreshSssRecords: () => Promise<void> } & MessageSetter,
+  deps: {
+    removeDraft: (id: number) => void;
+    /** Refreshes store-backed lists (reports page). */
+    refreshSssRecords?: () => Promise<void>;
+    /** Refreshes render-driven data (Payments list), which has no `refreshSssRecords` helper. */
+    rawRefresh?: () => void;
+  } & MessageSetter,
 ): Promise<boolean> {
   if (!window.confirm("Delete this saved SSS report draft?")) return false;
   try {
@@ -124,7 +164,8 @@ export async function deleteReportDraft(
     const responseData = await response.json();
     if (!response.ok) throw new Error(responseData.error || "Unable to delete SSS report draft");
     deps.removeDraft(savedDraft.id);
-    await deps.refreshSssRecords();
+    await deps.refreshSssRecords?.();
+    deps.rawRefresh?.();
     deps.setNotice("Draft deleted.");
     return true;
   } catch (deleteError) {
@@ -164,7 +205,7 @@ export async function saveReportRequest(
         applicableMonth: input.applicableMonth,
         applicableYear: input.applicableYear,
         amountDue: input.amountDue,
-        entries: input.entries.map((entry) => ({ employeeId: entry.employeeId, sssLoanId: entry.sssLoanId, monthlySalaryCredit: entry.monthlySalaryCredit, loanAmount: entry.loanAmount })),
+        entries: input.entries.map((entry) => ({ employeeId: entry.employeeId, sssLoanId: entry.sssLoanId, loanId: entry.loanId, monthlySalaryCredit: entry.monthlySalaryCredit, loanAmount: entry.loanAmount })),
       }),
     });
     const responseData = await response.json();

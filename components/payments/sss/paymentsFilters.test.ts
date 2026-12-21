@@ -6,6 +6,7 @@ describe("payments status filters", () => {
   const paid = { amountDue: "1000.00", amountPaid: "1000.00", payDate: "2026-02-01" };
   const partial = { amountDue: "1000.00", amountPaid: "400.00", payDate: "2026-02-01" };
   const pending = { amountDue: "1000.00", amountPaid: null, payDate: null };
+  const draft = { amountDue: "1000.00", amountPaid: null, payDate: null, status: "DRAFT" as const };
 
   it("treats only a full amount as paid", () => {
     assert.equal(isPaymentPaid(paid), true);
@@ -25,6 +26,15 @@ describe("payments status filters", () => {
     assert.equal(paymentStatusLabel(pending).label, "Pending");
     assert.equal(paymentStatusLabel(partial).label, "Partial");
     assert.equal(paymentStatusLabel(paid).label, "Paid");
+  });
+
+  it("treats saved drafts as a status of their own", () => {
+    assert.equal(isPaymentPaid(draft), false);
+    assert.equal(matchesPaymentStatus(draft, "ALL"), true);
+    assert.equal(matchesPaymentStatus(draft, "PAID"), false);
+    assert.equal(matchesPaymentStatus(draft, "UNPAID"), false);
+    assert.equal(paymentStatusLabel(draft).label, "Draft");
+    assert.equal(paymentStatusLabel(draft).tone, "draft");
   });
 
   it("pages eight rows at a time and clamps the page", () => {

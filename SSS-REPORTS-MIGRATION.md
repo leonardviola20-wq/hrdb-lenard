@@ -1,6 +1,8 @@
 # SSS Contributions and Loans Database Migration
 
-> **Status: target migration, backups, and restore validation complete; production cutover pending.** The contribution and loan schemas are applied, the verified SSS datasets are imported into their separate databases, and application code routes the relevant SSS reporting operations to those targets. Destination counts were rechecked after import. Native PostgreSQL archives were checksum-verified and restored into disposable databases; restored counts matched the targets. The disposable databases were removed. The source database remains intact; production environment configuration and cutover approval are still required.
+> **SUPERSEDED 2026-12-21 — historical record only.** The three-database split this runbook describes has been retired on user request. All SSS report/loan data now lives in the single central database (`DATABASE_URL`); the legacy `hrdb_sss_contributions` and `hrdb_sss_loans` databases were dropped (local backups taken first), the split schemas/clients/scripts were removed, and `lib/sssReportPrisma.ts` factories are thin aliases to the central `prisma` client. Do not follow this runbook. See `TECHNICAL.md` → "Single database (2026-12-21)".
+
+> **Original status: target migration, backups, and restore validation complete; production cutover pending.** The contribution and loan schemas are applied, the verified SSS datasets are imported into their separate databases, and application code routes the relevant SSS reporting operations to those targets. Destination counts were rechecked after import. Native PostgreSQL archives were checksum-verified and restored into disposable databases; restored counts matched the targets. The disposable databases were removed. The source database remains intact; production environment configuration and cutover approval are still required.
 
 ## Scope and target boundary
 

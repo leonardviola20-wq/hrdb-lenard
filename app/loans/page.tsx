@@ -1,35 +1,19 @@
-import LoansClient from "@/components/loans/LoansClient";
-import {
-  getEmployeesLookup,
-  getLoanEmployers,
-  getLoanReports,
-  getLoans,
-  getHistoricalSssLoanPayments,
-  getPostedLoanReports,
-} from "@/app/actions/loans";
-import { requireAdminSession } from "@/app/loans/loadLoansData";
+import { redirect } from "next/navigation";
+import { paymentsEmployersHref } from "@/lib/payments";
 
 export const dynamic = "force-dynamic";
 
-export default async function LoansPage() {
-  await requireAdminSession();
-  const [loans, employees, employers, reports, postedReports, historicalSssPayments] = await Promise.all([
-    getLoans(),
-    getEmployeesLookup(),
-    getLoanEmployers(),
-    getLoanReports(),
-    getPostedLoanReports(),
-    getHistoricalSssLoanPayments(),
-  ]);
+export default async function LoansPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ employerId?: string | string[] }>;
+}) {
+  const { employerId } = await searchParams;
+  const selectedEmployerId = typeof employerId === "string" &&
+    /^\d+$/.test(employerId) &&
+    Number(employerId) > 0
+    ? employerId
+    : undefined;
 
-  return (
-    <LoansClient
-      loans={loans}
-      employees={employees}
-      employers={employers}
-      reports={reports}
-      postedReports={postedReports}
-      historicalSssPayments={historicalSssPayments}
-    />
-  );
+  redirect(selectedEmployerId ? paymentsEmployersHref(selectedEmployerId) : "/payments");
 }

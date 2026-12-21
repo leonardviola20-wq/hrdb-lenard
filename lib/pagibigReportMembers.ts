@@ -80,3 +80,19 @@ export function paginateMembers<T>(items: T[], page: number, pageSize: number) {
   const lastResult = Math.min(currentPage * pageSize, items.length);
   return { pageCount, currentPage, visible, firstResult, lastResult };
 }
+/**
+ * Which row action the Employee List offers: the account editor for a saved
+ * account, account setup when none exists, or nothing when a non-admin is
+ * looking at an employee who only has a Pag-IBIG account record for the
+ * selected employer (not an employee of it).
+ */
+export function pagibigMemberAccountAction(
+  member: Pick<Member, "pagIbigAccount" | "belongsToEmployer">,
+): "edit" | "setup" | "none" {
+  if (member.pagIbigAccount) return "edit";
+  return member.belongsToEmployer === false ? "none" : "setup";
+}
+
+export function canDeletePagibigAccount(member: Pick<Member, "pagIbigAccount">, canDeleteAccounts: boolean): boolean {
+  return canDeleteAccounts && Boolean(member.pagIbigAccount);
+}

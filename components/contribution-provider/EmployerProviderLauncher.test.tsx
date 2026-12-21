@@ -136,7 +136,7 @@ describe("EmployerProviderLauncher responsive provider actions", () => {
   it("keeps the native employer selector outside the responsive contribution layout", () => {
     render(
       <EmployerProviderLauncher
-        providers={[{ label: "SSS", href: "/loans/sss" }]}
+        providers={[{ label: "SSS", href: "/payments/loans/sss-list" }]}
         employers={[{ id: 2, name: "Example Employer" }]}
         initialEmployerId="2"
       />,

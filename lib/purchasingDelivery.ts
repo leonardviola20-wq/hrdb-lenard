@@ -21,6 +21,15 @@ export const PURCHASING_DELIVERY_METHODS = [
 export type PurchasingDeliveryMethod = typeof PURCHASING_DELIVERY_METHODS[number]["value"];
 export type PurchasingDeliveryDestination = typeof PURCHASING_DELIVERY_DESTINATIONS[number];
 
+const deliveryCodePrefixes: Record<PurchasingDeliveryDestination, string> = {
+  "Arya 1": "A1",
+  "Arya 2": "A2",
+  Greenhills: "GH",
+  "Shangri-La": "AS",
+  Magnolia: "AM",
+  Yasuo: "YS",
+};
+
 const deliveryMethodLabels: Record<string, string> = {
   IN_HOUSE_FLEET: "Company Fleet / In-House Driver",
   IN_HOUSE_DRIVER_VAN: "In-House Driver (Van)",
@@ -186,13 +195,17 @@ export function getPurchasingDeliveryCounterDate(date: Date) {
   return new Date(Date.UTC(year, month - 1, day));
 }
 
-export function formatPurchasingDeliveryNumber(date: Date, sequence: number) {
+export function formatPurchasingDeliveryNumber(
+  date: Date,
+  sequence: number,
+  destination: PurchasingDeliveryDestination,
+) {
   if (!Number.isSafeInteger(sequence) || sequence < 1) {
     throw new RangeError("Delivery sequence must be a positive whole number");
   }
   const { year, month, day } = getPurchasingDeliveryDateParts(date);
   const mmddyy = `${String(month).padStart(2, "0")}${String(day).padStart(2, "0")}${String(year).slice(-2)}`;
-  return `${mmddyy}-${String(sequence).padStart(2, "0")}`;
+  return `${deliveryCodePrefixes[destination]}-${mmddyy}-${String(sequence).padStart(2, "0")}`;
 }
 
 export type PurchasingDeliveryReservationLine = PurchasingDeliveryItemReference & {
@@ -331,8 +344,13 @@ export type PurchasingDeliveryReceiptBranding = {
   address: string | null;
 };
 
-const purchasingDeliveryReceiptAddressBranchByDestination: Partial<Record<PurchasingDeliveryDestination, string>> = {
-  "Arya 2": "Arya Level 1",
+const purchasingDeliveryReceiptAddressBranchByDestination: Record<PurchasingDeliveryDestination, string> = {
+  "Arya 1": "Arya 1",
+  "Arya 2": "Arya 2",
+  Greenhills: "Arya Greenhills",
+  "Shangri-La": "Arya Shangri-La",
+  Magnolia: "Arya Magnolia",
+  Yasuo: "Yasuo",
 };
 
 function normalizedReceiptValue(value: string | null | undefined) {
@@ -341,7 +359,7 @@ function normalizedReceiptValue(value: string | null | undefined) {
 
 export function getPurchasingDeliveryReceiptAddressBranch(branch: string) {
   return isPurchasingDeliveryDestination(branch)
-    ? purchasingDeliveryReceiptAddressBranchByDestination[branch] ?? branch
+    ? purchasingDeliveryReceiptAddressBranchByDestination[branch]
     : branch;
 }
 
@@ -360,7 +378,7 @@ export function getPurchasingDeliveryReceiptBranding(
   const addressValues = new Set(
     employers
       .filter((employer) => normalizedReceiptValue(employer.branches) === normalizedReceiptValue(addressBranch))
-      .map((employer) => employer.longAddress?.trim() || employer.shortAddress?.trim() || "")
+      .map((employer) => employer.shortAddress?.trim() || "")
       .filter(Boolean),
   );
 

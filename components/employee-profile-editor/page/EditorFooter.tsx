@@ -6,6 +6,7 @@ import type { PagibigReturnContext } from "../hooks/useEmployeeEditorForm";
 type EditorFooterProps = {
   cancelHref: string;
   pagibigReturnContext: PagibigReturnContext | null;
+  returnToSssLoanList?: boolean;
   showCardHint: boolean;
   saving: boolean;
   loadingEmployee: boolean;
@@ -14,10 +15,11 @@ type EditorFooterProps = {
 };
 
 /** Sticky-style action bar: contextual hints, Cancel link, and the main save button. */
-export function EditorFooter({ cancelHref, pagibigReturnContext, showCardHint, saving, loadingEmployee, employeeId, onSave }: EditorFooterProps) {
+export function EditorFooter({ cancelHref, pagibigReturnContext, returnToSssLoanList, showCardHint, saving, loadingEmployee, employeeId, onSave }: EditorFooterProps) {
   return (
     <div className="mt-5 flex flex-wrap items-center justify-end gap-3 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
       {pagibigReturnContext && <p className="mr-auto text-xs text-gray-500">Returning to the Pag-IBIG workflow after saving.</p>}
+      {returnToSssLoanList && <p className="mr-auto text-xs text-slate-700">Returning to SSS Loans to finish adding the loan.</p>}
       {showCardHint && <p className="mr-auto text-xs text-gray-500">Press a card update (pencil) button to edit its details.</p>}
       <Link
         href={cancelHref}

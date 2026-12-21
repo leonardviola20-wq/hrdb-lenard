@@ -3,12 +3,19 @@ import type { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { authorizeSssReports } from "@/lib/sssReportAccess";
 import { getSssContributionBracketForYear, toSssMoney } from "@/lib/sssContributionTable";
-import { isLoanAccountLinkedToReportEmployee } from "@/lib/sssReportLoanEntry";
+import {
+  isLoanAccountLinkedToReportEmployee,
+  isSssLoanListAccountLinkedToReportEmployee,
+  normalizeSssLoanAccountNumber,
+  parseSssReportLoanReference,
+  sssReportLoanReferenceKey,
+} from "@/lib/sssReportLoanEntry";
+import { toSssLoanTypeCode } from "@/lib/sssLoanTypes";
 import { prisma } from "@/lib/prisma";
 import { getSssContributionsPrisma, getSssLoansPrisma, getSssLoanReportsPrisma } from "@/lib/sssReportPrisma";
 import { nextSssReportId } from "@/lib/sssReportIds";
 
-type ReportEntryInput = { employeeId: number; sssLoanId?: number | null; monthlySalaryCredit?: number; loanAmount?: number };
+type ReportEntryInput = { employeeId: number; sssLoanId?: unknown; loanId?: unknown; monthlySalaryCredit?: unknown; loanAmount?: unknown };
 
 function formatEmployeeName(employee: { firstName: string; middleName: string | null; lastName: string }) {
   const middleInitial = employee.middleName?.trim().charAt(0);
@@ -106,13 +113,49 @@ export async function GET(request: NextRequest) {
         }),
       requestedKind === "CONTRIBUTION"
         ? Promise.resolve([])
-        : getSssLoanReportsPrisma().sssReport.findMany({
+        : getSssLoansPrisma().sssReport.findMany({
           where: { employerId },
           orderBy: [{ employerName: "asc" }, { applicableYear: "desc" }, { applicableMonth: "desc" }, { createdAt: "desc" }],
           include: { entries: { orderBy: { employeeName: "asc" } } },
         }),
     ]);
-    const combinedReports = [...contributionReports, ...loanReports].sort((left, right) =>
+    const loanIds = [...new Set(loanReports.flatMap((report) =>
+      report.entries.flatMap((entry) => entry.sssLoanId === null ? [] : [entry.sssLoanId]),
+    ))];
+    const loanListIds = [...new Set(loanReports.flatMap((report) =>
+      report.entries.flatMap((entry) => entry.loanId === null ? [] : [entry.loanId]),
+    ))];
+    const [loans, loanListLoans] = await Promise.all([
+      loanIds.length
+        ? getSssLoansPrisma().sssLoan.findMany({
+        where: { id: { in: loanIds } },
+        select: { id: true, loanType: true, loanDate: true },
+      })
+        : Promise.resolve([]),
+      loanListIds.length
+        ? getSssLoansPrisma().loan.findMany({
+          where: { id: { in: loanListIds }, provider: "SSS" },
+          select: { id: true, loanType: true, loanDate: true },
+        })
+        : Promise.resolve([]),
+    ]);
+    const loanTypeById = new Map(loans.map((loan) => [loan.id, loan.loanType]));
+    const loanDateById = new Map(loans.map((loan) => [loan.id, loan.loanDate.toISOString().slice(0, 10)]));
+    const loanListTypeById = new Map(loanListLoans.map((loan) => [loan.id, loan.loanType]));
+    const loanListDateById = new Map(loanListLoans.map((loan) => [loan.id, loan.loanDate?.toISOString().slice(0, 10) ?? null]));
+    const loanReportsWithType = loanReports.map((report) => ({
+      ...report,
+      entries: report.entries.map((entry) => {
+        const loanType = entry.loanId !== null
+          ? loanListTypeById.get(entry.loanId)
+          : entry.sssLoanId === null ? null : loanTypeById.get(entry.sssLoanId);
+        const loanDate = entry.loanId !== null
+          ? loanListDateById.get(entry.loanId) ?? null
+          : entry.sssLoanId === null ? null : loanDateById.get(entry.sssLoanId) ?? null;
+        return { ...entry, loanType: toSssLoanTypeCode(loanType), loanDate };
+      }),
+    }));
+    const combinedReports = [...contributionReports, ...loanReportsWithType].sort((left, right) =>
       left.employerName.localeCompare(right.employerName)
       || right.applicableYear - left.applicableYear
       || right.applicableMonth - left.applicableMonth
@@ -171,16 +214,21 @@ export async function POST(request: NextRequest) {
 
   const employeeIds = body.entries.map((entry) => entry.employeeId);
   const uniqueEmployeeIds = [...new Set(employeeIds)];
-  const loanIds = body.entries.map((entry) => entry.sssLoanId).filter((id): id is number => Number.isSafeInteger(id) && (id as number) > 0);
+  const loanReferences = body.entries.map(parseSssReportLoanReference);
+  const validLoanReferences = loanReferences.filter((reference) => reference !== null);
+  const loanReferenceKeys = validLoanReferences.map(sssReportLoanReferenceKey);
+  const sssLoanIds = validLoanReferences.flatMap((reference) => reference.source === "SSS_LOAN" ? [reference.id] : []);
+  const loanListIds = validLoanReferences.flatMap((reference) => reference.source === "LOAN_LIST" ? [reference.id] : []);
   if (kind === "CONTRIBUTION" && new Set(employeeIds).size !== employeeIds.length) {
     return NextResponse.json({ error: "An employee can only be added once to a report" }, { status: 400 });
   }
-  if (kind === "LOAN" && (loanIds.length !== body.entries.length || new Set(loanIds).size !== loanIds.length)) {
+  if (kind === "LOAN" && (validLoanReferences.length !== body.entries.length
+    || new Set(loanReferenceKeys).size !== loanReferenceKeys.length)) {
     return NextResponse.json({ error: "Each loan report row must reference a unique saved loan account" }, { status: 400 });
   }
 
   try {
-    const [employer, employees, loans] = await Promise.all([
+    const [employer, employees, loans, loanListLoans] = await Promise.all([
       prisma.employer.findUnique({
         where: { id: employerId },
         select: { id: true, name: true, shortAddress: true, longAddress: true, sss: true },
@@ -201,8 +249,14 @@ export async function POST(request: NextRequest) {
       }),
       kind === "LOAN"
         ? getSssLoansPrisma().sssLoan.findMany({
-          where: { id: { in: loanIds } },
+          where: { id: { in: sssLoanIds } },
           select: { id: true, employeeId: true, loanAccountNumber: true },
+        })
+        : Promise.resolve([]),
+      kind === "LOAN"
+        ? getSssLoansPrisma().loan.findMany({
+          where: { id: { in: loanListIds }, provider: "SSS" },
+          select: { id: true, provider: true, employeeId: true, loanAccountNumber: true },
         })
         : Promise.resolve([]),
     ]);
@@ -210,14 +264,16 @@ export async function POST(request: NextRequest) {
     if (employees.length !== uniqueEmployeeIds.length) {
       return NextResponse.json({ error: "Each selected employee must still exist" }, { status: 400 });
     }
-    if (kind === "LOAN" && loans.length !== loanIds.length) {
+    if (kind === "LOAN" && (loans.length !== sssLoanIds.length || loanListLoans.length !== loanListIds.length)) {
       return NextResponse.json({ error: "Each loan report row must reference a saved loan account" }, { status: 400 });
     }
 
     const employeeById = new Map(employees.map((employee) => [employee.id, employee]));
-    const loanById = new Map(loans.map((loan) => [loan.id, loan]));
+    const sssLoanById = new Map(loans.map((loan) => [loan.id, loan]));
+    const loanListById = new Map(loanListLoans.map((loan) => [loan.id, loan]));
+    const seenAccountNumbers = new Set<string>();
     let totalCents = 0;
-    const entryData = body.entries.map((entry) => {
+    const entryData = body.entries.map((entry, index) => {
       const employee = employeeById.get(entry.employeeId)!;
       if (kind === "CONTRIBUTION") {
         const values = contributionData(year, entry);
@@ -229,15 +285,37 @@ export async function POST(request: NextRequest) {
 
       const loanCents = parseMoney(entry.loanAmount);
       if (loanCents === null || loanCents <= 0) throw new Error("Each loan entry must have an amount greater than zero");
-      const loan = loanById.get(entry.sssLoanId!);
-      if (!isLoanAccountLinkedToReportEmployee(loan, employee.id)) {
-        throw new Error("Each loan entry must reference a saved loan account belonging to the selected employee");
+      const reference = loanReferences[index];
+      if (!reference) throw new Error("Each loan entry must reference a saved loan account");
+      let loanAccountNumber: string;
+      let sssLoanId: number | null = null;
+      let loanId: string | null = null;
+      if (reference.source === "SSS_LOAN") {
+        const loan = sssLoanById.get(reference.id);
+        if (!isLoanAccountLinkedToReportEmployee(loan, employee.id)) {
+          throw new Error("Each loan entry must reference a saved loan account belonging to the selected employee");
+        }
+        sssLoanId = loan.id;
+        loanAccountNumber = loan.loanAccountNumber;
+      } else {
+        const loan = loanListById.get(reference.id);
+        if (!isSssLoanListAccountLinkedToReportEmployee(loan, employee.id)) {
+          throw new Error("Each loan entry must reference a saved SSS loan account belonging to the selected employee");
+        }
+        loanId = loan.id;
+        loanAccountNumber = loan.loanAccountNumber;
       }
+      const accountNumberKey = normalizeSssLoanAccountNumber(loanAccountNumber);
+      if (!accountNumberKey || seenAccountNumbers.has(accountNumberKey)) {
+        throw new Error("Each loan entry must reference a unique loan account number");
+      }
+      seenAccountNumbers.add(accountNumberKey);
       totalCents += loanCents;
       return {
         employeeId: employee.id,
-        sssLoanId: loan.id,
-        loanAccountNumber: loan.loanAccountNumber,
+        sssLoanId,
+        loanId,
+        loanAccountNumber,
         employeeCode: employee.employeeCode,
         employeeName: formatEmployeeName(employee),
         employeeSssNumber: employee.sssNumber,
@@ -258,9 +336,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "The employee total does not match Amount Due. Recheck the breakdown before saving." }, { status: 409 });
     }
 
-    const reportsDb = kind === "LOAN" ? getSssLoanReportsPrisma() : getSssContributionsPrisma();
     const reportId = await nextSssReportId();
-    const report = await reportsDb.$transaction(async (transaction) => {
+    const createReportInLoanDatabase = () => getSssLoansPrisma().$transaction(async (transaction) => {
       const reportPeriodKey = kind === "LOAN"
         ? `sss-loan-report:${employerId}:${year}:${month}`
         : `sss-contribution-report:${employerId}:${year}:${month}`;
@@ -270,6 +347,12 @@ export async function POST(request: NextRequest) {
         select: { id: true },
       });
       if (duplicate) throw new Error(kind === "LOAN" ? "SSS_LOAN_REPORT_DUPLICATE" : "SSS_CONTRIBUTION_REPORT_DUPLICATE");
+      // SSS issues one PRN per payment; the same PRN cannot be reported twice for this employer.
+      const duplicatePrn = await transaction.sssReport.findFirst({
+        where: { kind, employerId, prn: { equals: prn, mode: "insensitive" } },
+        select: { id: true },
+      });
+      if (duplicatePrn) throw new Error("SSS_REPORT_PRN_DUPLICATE");
       const saved = await transaction.sssReport.create({
         data: {
           id: reportId,
@@ -293,6 +376,45 @@ export async function POST(request: NextRequest) {
       }
       return saved;
     });
+    const createReportInContributionDatabase = () => getSssContributionsPrisma().$transaction(async (transaction) => {
+      const reportPeriodKey = `sss-contribution-report:${employerId}:${year}:${month}`;
+      await transaction.$queryRaw`WITH report_period_lock AS MATERIALIZED (SELECT pg_advisory_xact_lock(hashtext(${reportPeriodKey})::bigint)) SELECT TRUE FROM report_period_lock`;
+      const duplicate = await transaction.sssReport.findFirst({
+        where: { kind, employerId, applicableMonth: month, applicableYear: year },
+        select: { id: true },
+      });
+      if (duplicate) throw new Error("SSS_CONTRIBUTION_REPORT_DUPLICATE");
+      const duplicatePrn = await transaction.sssReport.findFirst({
+        where: { kind, employerId, prn: { equals: prn, mode: "insensitive" } },
+        select: { id: true },
+      });
+      if (duplicatePrn) throw new Error("SSS_REPORT_PRN_DUPLICATE");
+      const saved = await transaction.sssReport.create({
+        data: {
+          id: reportId,
+          kind,
+          employerId,
+          employerName: employer.name,
+          employerAddress: employer.longAddress || employer.shortAddress,
+          employerSssNumber: employer.sss,
+          prn,
+          applicableMonth: month,
+          applicableYear: year,
+          amountDue: new Prisma.Decimal((amountDueCents / 100).toFixed(2)),
+          createdBy: creatorId ?? null,
+          entries: { create: entryData },
+        },
+        include: { entries: { orderBy: { employeeName: "asc" } } },
+      });
+      if (draftId !== null) {
+        const deletedDraft = await transaction.sssReportDraft.deleteMany({ where: { id: draftId, continuedBy: creatorId } });
+        if (deletedDraft.count === 0) throw new Error("SSS_DRAFT_NOT_FOUND");
+      }
+      return saved;
+    });
+    const report = kind === "LOAN"
+      ? await createReportInLoanDatabase()
+      : await createReportInContributionDatabase();
     const creator = creatorId === undefined ? null : await prisma.user.findUnique({
       where: { id: creatorId },
       select: { name: true, email: true },
@@ -304,6 +426,9 @@ export async function POST(request: NextRequest) {
     }
     if (error instanceof Error && error.message === "SSS_LOAN_REPORT_DUPLICATE") {
       return NextResponse.json({ error: "A Loan report already exists for this employer and applicable month. Edit the existing report instead." }, { status: 409 });
+    }
+    if (error instanceof Error && error.message === "SSS_REPORT_PRN_DUPLICATE") {
+      return NextResponse.json({ error: `A ${kind === "LOAN" ? "Loan" : "Contribution"} report with PRN ${prn} already exists for this employer.` }, { status: 409 });
     }
     if (error instanceof Error && error.message === "SSS_CONTRIBUTION_REPORT_DUPLICATE") {
       return NextResponse.json({ error: "A Contribution report already exists for this employer and applicable month. Edit the existing report instead." }, { status: 409 });

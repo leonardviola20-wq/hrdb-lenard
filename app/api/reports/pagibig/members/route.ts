@@ -82,7 +82,7 @@ export async function GET(request: NextRequest) {
     const [employer, employees] = await Promise.all([
       prisma.employer.findUnique({
         where: { id: employerId },
-        select: { id: true, name: true, hdmf: true },
+        select: { id: true, name: true, hdmf: true, longAddress: true, shortAddress: true },
       }),
       prisma.employee.findMany({
         where: {
@@ -100,6 +100,7 @@ export async function GET(request: NextRequest) {
           lastName: true,
           status: true,
           pagIbigNumber: true,
+          employerId: true,
           pagibigEmployeeRecords: {
             where: { employerId, year },
             include: { PagibigEmployeeLoan: true },
@@ -109,9 +110,11 @@ export async function GET(request: NextRequest) {
     ]);
     if (!employer) return NextResponse.json({ error: "Employer not found" }, { status: 404 });
     return NextResponse.json({
-      employer: { id: employer.id, name: employer.name, pagibigNumber: employer.hdmf },
+      employer: { id: employer.id, name: employer.name, pagibigNumber: employer.hdmf, address: employer.longAddress || employer.shortAddress },
+      canDeleteAccounts: access.session?.role === "ADMIN",
       employees: employees.map(({ pagibigEmployeeRecords, ...employee }) => ({
         ...employee,
+        belongsToEmployer: employee.employerId === employerId,
         pagIbigAccount: pagibigEmployeeRecords[0] ? accountResponse(pagibigEmployeeRecords[0]) : null,
       })),
     }, { headers: { "Cache-Control": "private, no-store" } });
@@ -121,6 +124,35 @@ export async function GET(request: NextRequest) {
     }
     console.error("Load Pag-IBIG member accounts error:", error);
     return NextResponse.json({ error: "Unable to load Pag-IBIG member accounts" }, { status: 500 });
+  }
+}
+
+export async function DELETE(request: NextRequest) {
+  const access = await authorizeReports(request);
+  if (access.error) return access.error;
+  if (access.session?.role !== "ADMIN") {
+    return NextResponse.json({ error: "Only administrators can delete Pag-IBIG accounts" }, { status: 403 });
+  }
+
+  const params = request.nextUrl.searchParams;
+  const employerId = Number(params.get("employerId"));
+  const employeeId = Number(params.get("employeeId"));
+  const year = validPagibigYear(params.get("year"));
+  if (!Number.isSafeInteger(employerId) || employerId <= 0 || !Number.isSafeInteger(employeeId) || employeeId <= 0 || !year) {
+    return NextResponse.json({ error: "Select a valid employee, employer, and account year" }, { status: 400 });
+  }
+
+  try {
+    const deleted = await prisma.pagibigEmployeeRecord.deleteMany({
+      where: { employeeId, employerId, year },
+    });
+    if (!deleted.count) {
+      return NextResponse.json({ error: "No Pag-IBIG account exists for this employee and year" }, { status: 404 });
+    }
+    return NextResponse.json({ deleted: deleted.count }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("Delete Pag-IBIG member account error:", error);
+    return NextResponse.json({ error: "Unable to delete Pag-IBIG member account" }, { status: 500 });
   }
 }
 

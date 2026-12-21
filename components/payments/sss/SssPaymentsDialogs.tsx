@@ -1,14 +1,24 @@
 "use client";
 
+import { useState } from "react";
 import { SssListPaymentDialog } from "@/components/sss/reports/dialogs/ListPaymentDialog";
 import { SssListReportEditDialog } from "@/components/sss/reports/dialogs/ListReportEditDialog";
 import { ViewReportModal } from "@/components/sss/reports/dialogs/ViewReportModal";
-import { ReportDeleteDialog } from "@/components/sss/reports/dialogs/ReportDialogs";
+import { PaymentAlreadyRecordedDialog, ReportDeleteDialog } from "@/components/sss/reports/dialogs/ReportDialogs";
+import { hasSssReportRecordedPayment, isSssReportPaid, isSssReportPaidAndPosted } from "@/lib/sssReportPaymentStatus";
 import type { SssPaymentsActions } from "./useSssPaymentsActions";
 import { rowAsContributionReport } from "./paymentsRowAdapter";
+import type { Report } from "@/components/sss/reports/shared/types";
 
 /** Dialogs opened from the Payments / SSS list rows. */
-export function SssPaymentsDialogs({ actions }: { actions: SssPaymentsActions }) {
+export function SssPaymentsDialogs({
+  actions,
+  canEditPayments,
+}: {
+  actions: SssPaymentsActions;
+  canEditPayments: boolean;
+}) {
+  const [paymentUpdateTarget, setPaymentUpdateTarget] = useState<Report | null>(null);
   const {
     notice, setNotice, actionError, setActionError,
     viewReport, setViewReport, paymentReport, setPaymentReport,
@@ -21,6 +31,7 @@ export function SssPaymentsDialogs({ actions }: { actions: SssPaymentsActions })
       {paymentReport && (
         <SssListPaymentDialog
           report={rowAsContributionReport(paymentReport)}
+          paymentAction={hasSssReportRecordedPayment(paymentReport) ? "update" : "record"}
           paymentForm={paymentForm}
           setPaymentForm={setPaymentForm}
           saving={false}
@@ -33,13 +44,26 @@ export function SssPaymentsDialogs({ actions }: { actions: SssPaymentsActions })
         />
       )}
 
-      {editReport && (
+      {editReport && canEditPayments && isSssReportPaidAndPosted(editReport) && (
         <SssListReportEditDialog
           report={editReport}
           refreshSssRecords={refreshRecords}
           setNotice={setNotice}
           onSaved={() => { setNotice("The SSS report was updated."); setEditReport(null); }}
           onClose={() => setEditReport(null)}
+        />
+      )}
+
+      {paymentUpdateTarget && (
+        <PaymentAlreadyRecordedDialog
+          report={paymentUpdateTarget}
+          isPaid={isSssReportPaid(paymentUpdateTarget)}
+          onUpdatePayment={() => {
+            const report = paymentUpdateTarget;
+            setPaymentUpdateTarget(null);
+            actions.openPaymentReport(report);
+          }}
+          onCancel={() => setPaymentUpdateTarget(null)}
         />
       )}
 
@@ -51,7 +75,31 @@ export function SssPaymentsDialogs({ actions }: { actions: SssPaymentsActions })
         onConfirm={() => void confirmDelete()}
       />
 
-      {viewReport && <ViewReportModal report={viewReport} onClose={() => setViewReport(null)} />}
+      {viewReport && (
+        <ViewReportModal
+          report={viewReport}
+          onClose={() => setViewReport(null)}
+          printPlacement="header"
+          printDisabled={!hasSssReportRecordedPayment(viewReport)}
+          canAddPayment={canEditPayments || !hasSssReportRecordedPayment(viewReport)}
+          canUpdate={canEditPayments && isSssReportPaidAndPosted(viewReport)}
+          canDelete={canEditPayments}
+          onAddPayment={() => {
+            setViewReport(null);
+            if (hasSssReportRecordedPayment(viewReport)) setPaymentUpdateTarget(viewReport);
+            else actions.openPaymentReport(viewReport);
+          }}
+          onUpdate={() => {
+            setViewReport(null);
+            if (!canEditPayments || !isSssReportPaidAndPosted(viewReport)) return;
+            actions.openEditReport(viewReport);
+          }}
+          onDelete={() => {
+            setViewReport(null);
+            setDeleteTarget(viewReport);
+          }}
+        />
+      )}
 
       {notice && (
         <div role="status" className="benefit-report-notice benefit-report-notice-success fixed inset-x-4 bottom-5 z-[100] mx-auto max-w-lg bg-white font-medium shadow-xl">

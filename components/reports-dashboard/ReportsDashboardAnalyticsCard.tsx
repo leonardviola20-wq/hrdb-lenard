@@ -17,16 +17,23 @@ const providers: Array<{ key: ContributionProviderKey; label: string }> = [
 const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
 type LoadState =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "ready"; analytics: ContributionAnalyticsData };
+  | { employerId: string; status: "loading" }
+  | { employerId: string; status: "error"; message: string }
+  | { employerId: string; status: "ready"; analytics: ContributionAnalyticsData };
 
-export default function ReportsDashboardAnalyticsCard() {
-  const [state, setState] = useState<LoadState>({ status: "loading" });
+export default function ReportsDashboardAnalyticsCard({ employerId }: { employerId: string }) {
+  const [state, setState] = useState<LoadState>({ status: "loading", employerId });
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/reports/contributions/analytics", { cache: "no-store", signal: controller.signal })
+    const params = new URLSearchParams();
+    if (employerId) params.set("employerId", employerId);
+    const query = params.toString();
+
+    fetch(`/api/reports/contributions/analytics${query ? `?${query}` : ""}`, {
+      cache: "no-store",
+      signal: controller.signal,
+    })
       .then(async (response) => {
         const data: unknown = await response.json();
         if (!response.ok) {
@@ -39,25 +46,30 @@ export default function ReportsDashboardAnalyticsCard() {
         return data;
       })
       .then((analytics) => {
-        if (!controller.signal.aborted) setState({ status: "ready", analytics });
+        if (!controller.signal.aborted) setState({ status: "ready", employerId, analytics });
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) return;
         setState({
+          employerId,
           status: "error",
           message: error instanceof Error ? error.message : "Unable to load contribution analytics",
         });
       });
 
     return () => controller.abort();
-  }, []);
+  }, [employerId]);
+
+  const visibleState: LoadState = state.employerId === employerId
+    ? state
+    : { status: "loading", employerId };
 
   return (
-    <section aria-labelledby="contribution-analytics-title" className="mt-4 w-full">
-      <h2 id="contribution-analytics-title" className="mb-3 text-lg font-bold text-slate-900">Contribution Analytics</h2>
-      {state.status === "loading" && <p role="status" className="rounded-lg border border-slate-200 p-5 text-sm text-slate-600">Loading contribution analytics...</p>}
-      {state.status === "error" && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{state.message}</p>}
-      {state.status === "ready" && <ContributionAnalyticsView analytics={state.analytics} />}
+    <section aria-labelledby="analytics-title" className="mt-4 w-full">
+      <h2 id="analytics-title" className="mb-3 text-lg font-bold text-slate-900">Analytics</h2>
+      {visibleState.status === "loading" && <p role="status" className="rounded-lg border border-slate-200 p-5 text-sm text-slate-600">Loading contribution analytics...</p>}
+      {visibleState.status === "error" && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 p-4 text-sm text-rose-700">{visibleState.message}</p>}
+      {visibleState.status === "ready" && <ContributionAnalyticsView analytics={visibleState.analytics} />}
     </section>
   );
 }

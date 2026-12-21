@@ -21,9 +21,11 @@ import { ReportNotices } from "@/components/pagibig/contributions/pagibig-report
 import { ReportsDialogs } from "@/components/pagibig/contributions/pagibig-reports/page/ReportsDialogs";
 import { ReportsPanel } from "@/components/pagibig/contributions/pagibig-reports/page/ReportsPanel";
 import { useDeleteReport } from "@/components/pagibig/contributions/pagibig-reports/page/useDeleteReport";
+import { useDeletePagibigAccount } from "@/components/pagibig/contributions/pagibig-reports/page/useDeletePagibigAccount";
+import { DeleteAccountDialog } from "@/components/pagibig/contributions/pagibig-reports/dialogs/DeleteAccountDialog";
 import { useReportDetailDrillThrough } from "@/components/pagibig/contributions/pagibig-reports/page/useReportDetailDrillThrough";
 import { useSaveAccount } from "@/components/pagibig/contributions/pagibig-reports/page/useSaveAccount";
-import type { ReportDraft } from '@/components/pagibig/contributions/pagibig-reports/shared/types';
+import type { Member, ReportDraft } from '@/components/pagibig/contributions/pagibig-reports/shared/types';
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 
 export default function PagIbigReportsPage() {
@@ -46,6 +48,7 @@ function PagIbigReportsContent() {
     reports, setReports,
     reportEmployer,
     canEditPayments,
+    canDeleteAccounts,
     loading, loadedContext,
     refreshing,
     error, setError,
@@ -56,6 +59,8 @@ function PagIbigReportsContent() {
   const [search, setSearch] = useState("");
   const [memberPage, setMemberPage] = useState(1);
   const [memberStatusFilter, setMemberStatusFilter] = useState<"ALL" | "ACTIVE" | "INACTIVE">("ACTIVE");
+  const [deleteAccountTarget, setDeleteAccountTarget] = useState<Member | null>(null);
+  const [deletingAccount, setDeletingAccount] = useState(false);
   const [yearFilter, setYearFilter] = useState(String(new Date().getFullYear()));
   const [paymentStatusFilter, setPaymentStatusFilter] = useState<"ALL" | "PAID" | "UNPAID">("ALL");
   const [reportView, setReportView] = useState<"PIF" | "MANUAL">("PIF");
@@ -204,6 +209,24 @@ function PagIbigReportsContent() {
     setError, setNotice,
   });
 
+  const deleteAccount = useDeletePagibigAccount({
+    selectedEmployerId, accountYear, setMembers, setError, setNotice,
+  });
+  const confirmDeleteAccount = async () => {
+    if (!deleteAccountTarget) return;
+    setDeletingAccount(true);
+    try {
+      await deleteAccount(deleteAccountTarget);
+      setDeleteAccountTarget(null);
+    } finally {
+      setDeletingAccount(false);
+    }
+  };
+  const handleMemberSearchChange = (value: string) => {
+    setSearch(value);
+    setMemberPage(1);
+  };
+
   const reportEmployeeOptions = allEmployees.filter((employee) => !previewMembers.some((member) => member.id === employee.id));
   const createEmployeeHref = getPagibigCreateEmployeeHref(selectedEmployerId, accountYear) ?? "";
   const closeReportForm = () => {
@@ -231,13 +254,11 @@ function PagIbigReportsContent() {
         onYearFilterChange={(value) => setYearFilter(value)}
         paymentStatusFilter={paymentStatusFilter}
         onPaymentStatusFilterChange={(value) => setPaymentStatusFilter(value)}
-        memberStatusFilter={memberStatusFilter}
-        onMemberStatusFilterChange={(value) => { setMemberStatusFilter(value); setMemberPage(1); }}
         reportView={reportView}
         onReportViewChange={(value) => setReportView(value)}
         onOpenManualReportForm={() => void openReportForm([], true)}
         onOpenPifReportForm={() => void openReportForm()}
-        onOpenAddAccount={() => openAddAccount("", handleAddAccountRoster)}
+        tabRailSpacing={paymentsView ? "default" : "tight"}
 
         drafts={selectedEmployerId && paymentsView ? {
           open: draftsOpen,
@@ -277,10 +298,26 @@ function PagIbigReportsContent() {
           setMemberPage={setMemberPage}
           openEditAccount={openEditAccount}
           openAddAccount={openAddAccount}
+          memberSearch={search}
+          setMemberSearch={handleMemberSearchChange}
+          memberStatusFilter={memberStatusFilter}
+          onMemberStatusFilterChange={(value) => { setMemberStatusFilter(value); setMemberPage(1); }}
+          openAddAccountDialog={() => openAddAccount("", handleAddAccountRoster)}
+          canDeleteAccounts={canDeleteAccounts}
+          onDeleteAccount={setDeleteAccountTarget}
         />
       )}
 
       </section>
+      {deleteAccountTarget && (
+        <DeleteAccountDialog
+          member={deleteAccountTarget}
+          year={accountYear}
+          deleting={deletingAccount}
+          onCancel={() => { if (!deletingAccount) setDeleteAccountTarget(null); }}
+          onDelete={() => void confirmDeleteAccount()}
+        />
+      )}
       <ReportsDialogs
         account={account}
         accountActions={accountActions}

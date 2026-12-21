@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { calculateSssLoanOutstandingBalanceCents, calculateSssLoanPaymentAmountCents, getSssLoanFirstAmortizationDate, getSssLoanReportCategory, getSssLoanReportTiming, getSssLoanStartDate, isSssLoanEligibleForStartDateThroughMonthReport, parseSssLoanDateFromApi, parseSssLoanDateOnly } from "./sssLoanBalance";
+import { calculateSssLoanOutstandingBalanceCents, calculateSssLoanPaymentAmountCents, getPhilippineCalendarMonthIndex, getSssLoanEndDateFromApi, getSssLoanFirstAmortizationDate, getSssLoanReportCategory, getSssLoanReportTiming, getSssLoanStartDate, getSssLoanStartDateFromApi, isSssLoanEligibleForStartDateThroughMonthReport, isSssLoanStartDateOnOrBeforeMonth, parseSssLoanDateFromApi, parseSssLoanDateOnly } from "./sssLoanBalance";
 
 test("loan date parser rejects an overlong or invalid year without throwing", () => {
   assert.equal(parseSssLoanDateOnly("10000-01-01"), null);
@@ -15,6 +15,31 @@ test("loan list date parser accepts API-serialized ISO dates without weakening f
   assert.equal(parseSssLoanDateFromApi("2026-02-30T00:00:00.000Z"), null);
   assert.equal(parseSssLoanDateFromApi("2026-05-20T00:00:00"), null);
   assert.equal(parseSssLoanDateOnly("2026-05-20T00:00:00.000Z"), null);
+});
+
+test("loan list start-of-payment date uses the loan type offset and rejects invalid values", () => {
+  assert.equal(getSssLoanStartDateFromApi("2026-03-01", "Salary")?.toISOString(), "2026-05-01T00:00:00.000Z");
+  assert.equal(getSssLoanStartDateFromApi("2026-01-01T00:00:00.000Z", "Emergency")?.toISOString(), "2026-07-01T00:00:00.000Z");
+  assert.equal(getSssLoanStartDateFromApi("2026-02-30", "Salary"), null);
+  assert.equal(getSssLoanStartDateFromApi("2026-03-01", "Unknown"), null);
+});
+
+test("loan list end date is two years after Start of Payment and clamps leap days", () => {
+  assert.equal(getSssLoanEndDateFromApi("2026-03-01", "Salary")?.toISOString(), "2028-05-01T00:00:00.000Z");
+  assert.equal(getSssLoanEndDateFromApi("2023-12-29", "Salary")?.toISOString(), "2026-02-28T00:00:00.000Z");
+  assert.equal(getSssLoanEndDateFromApi("2026-03-01", "Unknown"), null);
+});
+
+test("loan list current-month filter uses the Philippine month and includes earlier dates", () => {
+  const may31InPhilippines = getPhilippineCalendarMonthIndex(new Date("2026-05-31T15:59:00.000Z"));
+  const june1InPhilippines = getPhilippineCalendarMonthIndex(new Date("2026-05-31T16:00:00.000Z"));
+
+  assert.equal(may31InPhilippines, 2026 * 12 + 4);
+  assert.equal(june1InPhilippines, 2026 * 12 + 5);
+  assert.equal(isSssLoanStartDateOnOrBeforeMonth("2026-03-15", "Salary", may31InPhilippines), true);
+  assert.equal(isSssLoanStartDateOnOrBeforeMonth("2026-04-01", "Salary", may31InPhilippines), false);
+  assert.equal(isSssLoanStartDateOnOrBeforeMonth("2026-04-01", "Salary", june1InPhilippines), true);
+  assert.equal(isSssLoanStartDateOnOrBeforeMonth("invalid", "Salary", june1InPhilippines), false);
 });
 
 test("loan balance only changes when actual employee payments are recorded", () => {
@@ -54,18 +79,18 @@ test("salary and calamity loan start dates preserve the loan day two months late
   assert.equal(getSssLoanStartDate(new Date("2026-05-20T00:00:00.000Z"), "C").toISOString(), "2026-07-20T00:00:00.000Z");
 });
 
-test("emergency loan start date preserves the loan day seven months later", () => {
-  assert.equal(getSssLoanStartDate(new Date("2026-05-20T00:00:00.000Z"), "R").toISOString(), "2026-12-20T00:00:00.000Z");
+test("emergency loan start date preserves the loan day six months later", () => {
+  assert.equal(getSssLoanStartDate(new Date("2026-05-20T00:00:00.000Z"), "R").toISOString(), "2026-11-20T00:00:00.000Z");
 });
 
 test("loan start dates clamp month-end dates and cross year boundaries", () => {
   assert.equal(getSssLoanStartDate(new Date("2026-12-31T00:00:00.000Z"), "S").toISOString(), "2027-02-28T00:00:00.000Z");
   assert.equal(getSssLoanStartDate(new Date("2024-12-31T00:00:00.000Z"), "C").toISOString(), "2025-02-28T00:00:00.000Z");
   assert.equal(getSssLoanStartDate(new Date("2023-12-31T00:00:00.000Z"), "S").toISOString(), "2024-02-29T00:00:00.000Z");
-  assert.equal(getSssLoanStartDate(new Date("2023-07-31T00:00:00.000Z"), "R").toISOString(), "2024-02-29T00:00:00.000Z");
-  assert.equal(getSssLoanStartDate(new Date("2024-07-31T00:00:00.000Z"), "R").toISOString(), "2025-02-28T00:00:00.000Z");
-  assert.equal(getSssLoanStartDate(new Date("2024-08-31T00:00:00.000Z"), "R").toISOString(), "2025-03-31T00:00:00.000Z");
-  assert.equal(getSssLoanStartDate(new Date("2024-12-31T00:00:00.000Z"), "R").toISOString(), "2025-07-31T00:00:00.000Z");
+  assert.equal(getSssLoanStartDate(new Date("2023-07-31T00:00:00.000Z"), "R").toISOString(), "2024-01-31T00:00:00.000Z");
+  assert.equal(getSssLoanStartDate(new Date("2024-07-31T00:00:00.000Z"), "R").toISOString(), "2025-01-31T00:00:00.000Z");
+  assert.equal(getSssLoanStartDate(new Date("2024-08-31T00:00:00.000Z"), "R").toISOString(), "2025-02-28T00:00:00.000Z");
+  assert.equal(getSssLoanStartDate(new Date("2024-12-31T00:00:00.000Z"), "R").toISOString(), "2025-06-30T00:00:00.000Z");
 });
 
 test("monthly loan payment is due starting the second month after the loan date", () => {
@@ -127,7 +152,7 @@ test("loan Start Date report includes active employee loans starting on or befor
   assert.equal(isSssLoanEligibleForStartDateThroughMonthReport({ ...activeLinkedLoan, employeeId: null }, currentMonth), false);
 });
 
-test("loan Start Date report applies the seven-month offset to Emergency loans", () => {
+test("loan Start Date report applies the six-month offset to Emergency loans", () => {
   const emergencyLoan = {
     status: "ACTIVE",
     employeeId: 42,
@@ -136,7 +161,8 @@ test("loan Start Date report applies the seven-month offset to Emergency loans",
     loanType: "R" as const,
   };
 
-  assert.equal(isSssLoanEligibleForStartDateThroughMonthReport(emergencyLoan, new Date("2026-07-01T00:00:00.000Z")), false);
+  assert.equal(isSssLoanEligibleForStartDateThroughMonthReport(emergencyLoan, new Date("2026-06-01T00:00:00.000Z")), false);
+  assert.equal(isSssLoanEligibleForStartDateThroughMonthReport(emergencyLoan, new Date("2026-07-01T00:00:00.000Z")), true);
   assert.equal(isSssLoanEligibleForStartDateThroughMonthReport(emergencyLoan, new Date("2026-08-01T00:00:00.000Z")), true);
   assert.equal(isSssLoanEligibleForStartDateThroughMonthReport(emergencyLoan, new Date("2026-10-01T00:00:00.000Z")), true);
 });
@@ -174,7 +200,7 @@ test("current-month loan report includes active loans whose first payment was du
   );
 });
 
-test("emergency loan report eligibility starts seven months after the loan date", () => {
+test("emergency loan report eligibility starts six months after the loan date", () => {
   const emergencyLoan = {
     status: "ACTIVE",
     employeeStatus: "Trainee",
@@ -182,6 +208,6 @@ test("emergency loan report eligibility starts seven months after the loan date"
     loanType: "R" as const,
   };
 
-  assert.equal(getSssLoanReportTiming(emergencyLoan, new Date("2026-09-01T00:00:00.000Z")), null);
-  assert.equal(getSssLoanReportTiming(emergencyLoan, new Date("2026-10-01T00:00:00.000Z")), "DUE");
+  assert.equal(getSssLoanReportTiming(emergencyLoan, new Date("2026-08-01T00:00:00.000Z")), null);
+  assert.equal(getSssLoanReportTiming(emergencyLoan, new Date("2026-09-01T00:00:00.000Z")), "DUE");
 });

@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getPagibigAccountSetupHref, getPagibigReturnContext } from "@/lib/pagibigEmployeeWorkflow";
+import {
+  DEFAULT_SSS_LOAN_LIST_RETURN_CONTEXT,
+  getSssLoanListAddEmployeeHref,
+  type SssLoanListReturnContext,
+} from "@/lib/sssLoanEmployeeWorkflow";
 import { emptyForm, type EditorForm, type Employer, type SupervisorOption } from "../types";
 import { calculateAge } from "../utils";
 
@@ -11,6 +16,7 @@ export type PagibigReturnContext = NonNullable<ReturnType<typeof getPagibigRetur
 
 type EmployeeApiResponse = {
   employee: {
+    id: number;
     supervisorId: number | null;
     employer?: { id: number | null } | null;
     [field: string]: string | number | null | { id: number | null } | undefined;
@@ -33,7 +39,11 @@ function buildPayload(form: EditorForm, age: number | null) {
  * Owns the employee editor form: field updates, option/employee loading, and the
  * full-record save used both by the footer button and the per-card saves.
  */
-export function useEmployeeEditorForm(employeeId: number | null) {
+export function useEmployeeEditorForm(
+  employeeId: number | null,
+  returnToSssLoanList = false,
+  sssLoanListReturnContext?: SssLoanListReturnContext,
+) {
   const router = useRouter();
   const [form, setForm] = useState<EditorForm>(emptyForm);
   const [employers, setEmployers] = useState<Employer[]>([]);
@@ -143,6 +153,15 @@ export function useEmployeeEditorForm(employeeId: number | null) {
       if (!response.ok) throw new Error(data.error || "Unable to save the employee");
       if (redirectToResult) {
         const savedId: number = employeeId ?? data.employee?.id;
+        if (returnToSssLoanList && employeeId === null) {
+          const returnHref = getSssLoanListAddEmployeeHref(
+            savedId,
+            sssLoanListReturnContext ?? DEFAULT_SSS_LOAN_LIST_RETURN_CONTEXT,
+          );
+          if (!returnHref) throw new Error("Employee was created, but the SSS loan setup could not resume.");
+          router.push(returnHref);
+          return "redirected";
+        }
         if (pagibigReturnContext) {
           const returnHref = getPagibigAccountSetupHref(pagibigReturnContext.employerId, pagibigReturnContext.year, savedId);
           if (returnHref) {
@@ -160,7 +179,7 @@ export function useEmployeeEditorForm(employeeId: number | null) {
     } finally {
       setSaving(false);
     }
-  }, [age, employeeId, form, pagibigReturnContext, router]);
+  }, [age, employeeId, form, pagibigReturnContext, returnToSssLoanList, router, sssLoanListReturnContext]);
 
   return {
     employeeId,
@@ -178,5 +197,6 @@ export function useEmployeeEditorForm(employeeId: number | null) {
     age,
     submit,
     pagibigReturnContext,
+    returnToSssLoanList,
   };
 }

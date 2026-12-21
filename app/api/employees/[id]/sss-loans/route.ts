@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { getAuthenticatedSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getSssLoansPrisma } from "@/lib/sssReportPrisma";
+import { normalizeSssLoanAccountNumber } from "@/lib/sssReportLoanEntry";
 
 type RouteContext = { params: Promise<{ id: string }> };
 
@@ -32,7 +33,21 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
     if (!employee) return NextResponse.json({ error: "Employee not found" }, { status: 404 });
 
     const sssLoans = getSssLoansPrisma();
-    const [loans, entries] = await Promise.all([
+    const [loanListRows, loans, entries] = await Promise.all([
+      sssLoans.loan.findMany({
+        where: { provider: "SSS", employeeId },
+        orderBy: [{ loanDate: "desc" }, { loanAccountNumber: "asc" }],
+        select: {
+          id: true,
+          loanAccountNumber: true,
+          loanType: true,
+          loanDate: true,
+          totalAmount: true,
+          monthlyAmortization: true,
+          status: true,
+          statusReason: true,
+        },
+      }),
       sssLoans.sssLoan.findMany({
         where: { employeeId },
         orderBy: [{ loanDate: "desc" }, { loanAccountNumber: "asc" }],
@@ -58,7 +73,19 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
         select: {
           id: true,
           sssLoanId: true,
+          loanId: true,
           loanAccountNumber: true,
+          loan: {
+            select: {
+              loanAccountNumber: true,
+              loanType: true,
+              loanDate: true,
+              totalAmount: true,
+              monthlyAmortization: true,
+              status: true,
+              statusReason: true,
+            },
+          },
           loanAmount: true,
           sssLoan: {
             select: {
@@ -101,7 +128,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       transactionReference: string | null;
     };
     type LoanAccount = {
-      id: number | null;
+      id: number | string | null;
       loanAccountNumber: string;
       transactionNumber: string | null;
       loanType: string | null;
@@ -110,13 +137,33 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
       monthlyAmortization: string | null;
       status: string | null;
       statusReason: string | null;
+      canEdit: boolean;
       reports: LoanReport[];
     };
     const accounts = new Map<string, LoanAccount>();
+    for (const loan of loanListRows) {
+      const accountNumber = loan.loanAccountNumber.trim();
+      const accountKey = normalizeSssLoanAccountNumber(accountNumber);
+      if (!accountKey) continue;
+      accounts.set(accountKey, {
+        id: loan.id,
+        loanAccountNumber: accountNumber,
+        transactionNumber: null,
+        loanType: loan.loanType,
+        loanDate: loan.loanDate?.toISOString().slice(0, 10) ?? null,
+        loanAmount: loan.totalAmount?.toString() ?? null,
+        monthlyAmortization: loan.monthlyAmortization.toString(),
+        status: loan.status,
+        statusReason: loan.statusReason,
+        canEdit: false,
+        reports: [],
+      });
+    }
     for (const loan of loans) {
       const accountNumber = loan.loanAccountNumber.trim();
-      if (!accountNumber) continue;
-      accounts.set(accountNumber, {
+      const accountKey = normalizeSssLoanAccountNumber(accountNumber);
+      if (!accountKey || accounts.has(accountKey)) continue;
+      accounts.set(accountKey, {
         id: loan.id,
         loanAccountNumber: accountNumber,
         transactionNumber: loan.transactionNumber,
@@ -126,23 +173,28 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
         monthlyAmortization: loan.monthlyAmortization.toString(),
         status: loan.status,
         statusReason: loan.statusReason,
+        canEdit: true,
         reports: [],
       });
     }
 
     for (const entry of entries) {
-      const accountNumber = entry.loanAccountNumber?.trim() || entry.sssLoan?.loanAccountNumber.trim();
+      const accountNumber = entry.loanAccountNumber?.trim()
+        || entry.loan?.loanAccountNumber.trim()
+        || entry.sssLoan?.loanAccountNumber.trim();
       if (!accountNumber) continue;
-      const account = accounts.get(accountNumber) ?? {
-        id: entry.sssLoan ? entry.sssLoanId : null,
+      const accountKey = normalizeSssLoanAccountNumber(accountNumber);
+      const account = accounts.get(accountKey) ?? {
+        id: entry.loan ? entry.loanId : entry.sssLoan ? entry.sssLoanId : null,
         loanAccountNumber: accountNumber,
         transactionNumber: entry.sssLoan?.transactionNumber ?? null,
-        loanType: entry.sssLoan?.loanType ?? null,
-        loanDate: entry.sssLoan?.loanDate.toISOString().slice(0, 10) ?? null,
-        loanAmount: entry.sssLoan?.loanAmount?.toString() ?? null,
-        monthlyAmortization: entry.sssLoan?.monthlyAmortization.toString() ?? null,
-        status: entry.sssLoan?.status ?? null,
-        statusReason: entry.sssLoan?.statusReason ?? null,
+        loanType: entry.loan?.loanType ?? entry.sssLoan?.loanType ?? null,
+        loanDate: entry.loan?.loanDate?.toISOString().slice(0, 10) ?? entry.sssLoan?.loanDate.toISOString().slice(0, 10) ?? null,
+        loanAmount: entry.loan?.totalAmount?.toString() ?? entry.sssLoan?.loanAmount?.toString() ?? null,
+        monthlyAmortization: entry.loan?.monthlyAmortization.toString() ?? entry.sssLoan?.monthlyAmortization.toString() ?? null,
+        status: entry.loan?.status ?? entry.sssLoan?.status ?? null,
+        statusReason: entry.loan?.statusReason ?? entry.sssLoan?.statusReason ?? null,
+        canEdit: Boolean(entry.sssLoan),
         reports: [],
       };
       account.reports.push({
@@ -157,7 +209,7 @@ export async function GET(request: NextRequest, { params }: RouteContext) {
         sssBranch: entry.report.sssBranch,
         transactionReference: entry.report.transactionReference,
       });
-      accounts.set(accountNumber, account);
+      accounts.set(accountKey, account);
     }
 
     return NextResponse.json({

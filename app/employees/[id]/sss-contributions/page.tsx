@@ -37,7 +37,7 @@ type SssLoanReport = {
 };
 
 type SssLoanAccount = {
-  id: number | null;
+  id: number | string | null;
   loanAccountNumber: string;
   transactionNumber: string | null;
   loanType: string | null;
@@ -46,6 +46,7 @@ type SssLoanAccount = {
   monthlyAmortization: string | null;
   status: string | null;
   statusReason: string | null;
+  canEdit: boolean;
   reports: SssLoanReport[];
 };
 
@@ -277,7 +278,7 @@ export default function EmployeeSssContributionsPage() {
   );
 
   const openLoanEdit = (loan: SssLoanAccount) => {
-    if (loan.id === null) return;
+    if (loan.id === null || typeof loan.id !== "number" || !loan.canEdit) return;
     setLoanEditTarget(loan);
     setLoanEditForm({
       loanAccountNumber: loan.loanAccountNumber,
@@ -294,7 +295,7 @@ export default function EmployeeSssContributionsPage() {
 
   const saveLoanEdit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!loanEditTarget || loanEditTarget.id === null) return;
+    if (!loanEditTarget || loanEditTarget.id === null || typeof loanEditTarget.id !== "number") return;
     if (!parseSssLoanDateOnly(loanEditForm.loanDate)) {
       setLoanEditError("Enter a valid Loan Date using a four-digit year.");
       return;
@@ -452,7 +453,7 @@ export default function EmployeeSssContributionsPage() {
                   return (
                     <section key={loan.loanAccountNumber} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
                       <div className="w-full space-y-4 border-b border-gray-200 bg-gray-50 px-4 py-4 text-left text-sm">
-                        {canEditLoans && loan.id !== null && <div className="flex justify-end">
+                        {canEditLoans && loan.canEdit && typeof loan.id === "number" && <div className="flex justify-end">
                           <button type="button" onClick={() => openLoanEdit(loan)} aria-label={`Edit loan ${loan.loanAccountNumber}`} title="Edit loan" className="inline-flex h-9 items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
                             <PencilSquareIcon aria-hidden="true" className="h-4 w-4" /> Edit
                           </button>
@@ -504,7 +505,7 @@ export default function EmployeeSssContributionsPage() {
                     const statusLabel = loan.status === "ACTIVE" ? "Active" : loan.status === "ON_HOLD" ? "Inactive" : loan.status || "—";
                     const summaryCell = (label: string, value: ReactNode, align = "left") => <div className={`flex min-h-12 flex-col gap-1 ${align === "center" ? "items-center text-center" : align === "right" ? "items-end text-right" : "items-start text-left"}`}><span className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">{label}</span><span className="font-semibold tabular-nums text-gray-900">{value}</span></div>;
                     return <tr key={loan.loanAccountNumber} className="border-b border-gray-100 last:border-b-0">
-                      <th scope="row" className="break-all px-3 py-3 align-top"><div className="flex flex-col items-start gap-1"><span className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Loan Account Number</span><span className="font-semibold text-gray-900">{loan.loanAccountNumber}</span><span className="flex items-center gap-1.5"><span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${loan.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>{statusLabel}</span><button type="button" onClick={() => setPaymentDetailsLoan({ employeeId, loan })} aria-label={`View payments for loan ${loan.loanAccountNumber}`} title="View payments" className="inline-flex h-7 w-7 items-center justify-center rounded-md text-blue-700 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500"><EyeIcon aria-hidden="true" className="h-4 w-4" /></button>{canEditLoans && loan.id !== null && <button type="button" onClick={() => openLoanEdit(loan)} aria-label={`Edit loan ${loan.loanAccountNumber}`} title="Edit loan" className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-700 transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"><PencilSquareIcon aria-hidden="true" className="h-4 w-4" /></button>}</span></div></th>
+                      <th scope="row" className="break-all px-3 py-3 align-top"><div className="flex flex-col items-start gap-1"><span className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Loan Account Number</span><span className="font-semibold text-gray-900">{loan.loanAccountNumber}</span><span className="flex items-center gap-1.5"><span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${loan.status === "ACTIVE" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}`}>{statusLabel}</span><button type="button" onClick={() => setPaymentDetailsLoan({ employeeId, loan })} aria-label={`View payments for loan ${loan.loanAccountNumber}`} title="View payments" className="inline-flex h-7 w-7 items-center justify-center rounded-md text-blue-700 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500"><EyeIcon aria-hidden="true" className="h-4 w-4" /></button>{canEditLoans && loan.canEdit && typeof loan.id === "number" && <button type="button" onClick={() => openLoanEdit(loan)} aria-label={`Edit loan ${loan.loanAccountNumber}`} title="Edit loan" className="inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-700 transition hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"><PencilSquareIcon aria-hidden="true" className="h-4 w-4" /></button>}</span></div></th>
                       <td className="px-3 py-3 align-top">{summaryCell("Monthly Amortization", `₱${formatAmount(loan.monthlyAmortization)}`, "right")}</td>
                       <td className="px-3 py-3 align-top">{summaryCell("Loan Amount", loan.loanAmount === null ? "Unknown" : formatAmount(loan.loanAmount), "right")}</td>
                       <td className="px-3 py-3 align-top">{summaryCell("Loan Type", loanType)}</td>

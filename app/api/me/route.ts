@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getAuthenticatedUserId } from "@/lib/auth";
+import { PASSWORD_BREACH_COOKIE_NAME } from "@/lib/passwordBreachCookie";
 
 export async function GET(req: NextRequest) {
   const userId = getAuthenticatedUserId(req);
@@ -19,7 +20,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ user });
+    return NextResponse.json({
+      user,
+      passwordBreachRecommended: req.cookies.get(PASSWORD_BREACH_COOKIE_NAME)?.value === "1",
+    });
   } catch (error) {
     console.error("Load profile error:", error);
     return NextResponse.json({ error: "Unable to load profile" }, { status: 500 });

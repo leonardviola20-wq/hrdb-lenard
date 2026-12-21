@@ -32,16 +32,22 @@ export function useSssReportData({ kind, selectedEmployerId, currentYear }: UseS
   const [search, setSearch] = useState("");
   const [refreshingRecords, setRefreshingRecords] = useState(false);
 
-  const loadReports = useCallback(async () => {
-    if (!selectedEmployerId) {
-      setReports([]);
-      setCanEditPayments(false);
-      return;
+  const loadReports = useCallback(async (employerId?: number): Promise<Report[]> => {
+    const requestedEmployerId = employerId === undefined ? selectedEmployerId : String(employerId);
+    if (!requestedEmployerId) {
+      if (employerId === undefined) {
+        setReports([]);
+        setCanEditPayments(false);
+      }
+      return [];
     }
     const data = await fetchJson<{ reports: Report[]; canEditPayments: boolean }>(
-      `/api/reports/sss?employerId=${encodeURIComponent(selectedEmployerId)}`, { cache: "no-store" });
-    setReports(data.reports);
-    setCanEditPayments(data.canEditPayments === true);
+      `/api/reports/sss?employerId=${encodeURIComponent(requestedEmployerId)}`, { cache: "no-store" });
+    if (requestedEmployerId === selectedEmployerId) {
+      setReports(data.reports);
+      setCanEditPayments(data.canEditPayments === true);
+    }
+    return data.reports;
   }, [selectedEmployerId]);
 
   const loadReportDrafts = useCallback(async () => {
@@ -116,7 +122,7 @@ export function useSssReportData({ kind, selectedEmployerId, currentYear }: UseS
   return {
     employers, reports, setReports, canEditPayments, reportDrafts, removeDraft,
     loading, error, setError, notice, setNotice, yearFilter, setYearFilter, search, setSearch,
-    refreshingRecords, refreshSssRecords, resetFiltersAndRefresh,
+    refreshingRecords, refreshSssRecords, reloadReports: loadReports, resetFiltersAndRefresh,
     years, annualReports, visibleReportDrafts,
   };
 }
@@ -156,16 +162,16 @@ export function useSssDraftPersistence(args: {
     return data.draft;
   }, [draft, entries, kind]);
 
-  const resetDraftId = () => {
+  const resetDraftId = useCallback(() => {
     draftIdRef.current = null;
     setDraftId(null);
     setDraftSaveStatus("idle");
-  };
+  }, []);
 
-  const setDraftIdDirect = (id: number | null) => {
+  const setDraftIdDirect = useCallback((id: number | null) => {
     draftIdRef.current = id;
     setDraftId(id);
-  };
+  }, []);
 
   return { draftId, draftIdRef, draftSaveQueueRef, draftSaveStatus, setDraftSaveStatus, persistReportDraft, resetDraftId, setDraftIdDirect };
 }

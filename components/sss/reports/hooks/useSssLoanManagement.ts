@@ -3,7 +3,7 @@
 import { useCallback, useState, type FormEvent } from "react";
 import { parseSssLoanDateFromApi, parseSssLoanDateOnly } from "@/lib/sssLoanBalance";
 import { dateOnly, localDateInputValue, notifySssRecordsUpdated } from "../shared/format";
-import type { ActiveLoanReport, Employee, LoanEditStatusState, LoanFormState, SssLoan } from "../shared/types";
+import type { ActiveLoanReport, Employee, LoanEditStatusState, LoanFormState, ReportableLoanAccount, SssLoan } from "../shared/types";
 
 type LoadOutstandingOptions = {
   employerId?: number;
@@ -34,6 +34,7 @@ export function useSssLoanManagement(args: {
   const [loansOpen, setLoansOpen] = useState(false);
   const [loanEntryOpen, setLoanEntryOpen] = useState(false);
   const [loanRecords, setLoanRecords] = useState<SssLoan[]>([]);
+  const [reportableLoanAccounts, setReportableLoanAccounts] = useState<ReportableLoanAccount[]>([]);
   const [loanEmployees, setLoanEmployees] = useState<Employee[]>([]);
   const [loadingLoanEmployees, setLoadingLoanEmployees] = useState(false);
   const [canManageLoans, setCanManageLoans] = useState(false);
@@ -82,6 +83,26 @@ export function useSssLoanManagement(args: {
     } catch (loadError) {
       setLoanRecords([]);
       setLoanListError(loadError instanceof Error ? loadError.message : "Unable to load outstanding SSS loans");
+      throw loadError;
+    } finally {
+      setLoadingLoans(false);
+    }
+  }, []);
+
+  const loadReportableLoanAccounts = useCallback(async () => {
+    setLoadingLoans(true);
+    setLoanListError("");
+    setReportableLoanAccounts([]);
+    try {
+      const data = await postJson<{ loanAccounts: ReportableLoanAccount[] }>(
+        "/api/reports/sss/loans?forReportEntryPicker=true",
+        "GET",
+      );
+      setReportableLoanAccounts(data.loanAccounts);
+      return data.loanAccounts;
+    } catch (loadError) {
+      setReportableLoanAccounts([]);
+      setLoanListError(loadError instanceof Error ? loadError.message : "Unable to load SSS loan accounts");
       throw loadError;
     } finally {
       setLoadingLoans(false);
@@ -289,7 +310,7 @@ export function useSssLoanManagement(args: {
   return {
     contributionTableOpen, setContributionTableOpen,
     loansOpen, setLoansOpen, loanEntryOpen, setLoanEntryOpen,
-    loanRecords, loanEmployees, loadingLoanEmployees, canManageLoans,
+    loanRecords, reportableLoanAccounts, loanEmployees, loadingLoanEmployees, canManageLoans,
     loanListSearch, setLoanListSearch, loanAccountFilter, setLoanAccountFilter,
     loanListStatus, setLoanListStatus, loadingLoans, loanListError, setLoanListError,
     activeLoanReport, setActiveLoanReport, activeLoanReportFilter, setActiveLoanReportFilter, loadingActiveLoanReport,
@@ -298,7 +319,7 @@ export function useSssLoanManagement(args: {
     loanDeleteTarget, setLoanDeleteTarget, loanDeleteSaving,
     loanFormSaving, loanFormError,
     loanForm, setLoanForm, loanEditStatus, setLoanEditStatus,
-    loadOutstandingLoans, openLoans, openActiveLoanReport, openSssLoanForm,
+    loadOutstandingLoans, loadReportableLoanAccounts, openLoans, openActiveLoanReport, openSssLoanForm,
     saveSssLoan, openLoanEdit, saveLoanEdit, saveLoanViewEdit, deleteLoan,
   };
 }

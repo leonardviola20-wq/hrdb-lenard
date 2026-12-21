@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   formatLoanReportMonthlyAmount,
+  getLoanReportPerCutoffAmount,
   normalizeLoanReportMonthlyAmount,
   sumLoanReportMonthlyAmounts,
 } from "./loanReportMonthly";
@@ -16,6 +17,12 @@ test("normalizes monthly snapshot amounts to two decimal places", () => {
   assert.equal(normalizeLoanReportMonthlyAmount("125"), "125.00");
   assert.equal(normalizeLoanReportMonthlyAmount("00125.5"), "125.50");
   assert.equal(normalizeLoanReportMonthlyAmount("0"), "0.00");
+});
+
+test("calculates per-cutoff amounts to the nearest cent", () => {
+  assert.equal(getLoanReportPerCutoffAmount("100.10"), "50.05");
+  assert.equal(getLoanReportPerCutoffAmount("0.10"), "0.05");
+  assert.equal(getLoanReportPerCutoffAmount("0.01"), "0.01");
 });
 
 test("rejects invalid monthly snapshot amounts", () => {

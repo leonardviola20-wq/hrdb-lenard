@@ -9,6 +9,7 @@ import {
   formatReportCreatedAt,
   formatLoanDateMdy,
   formatAmountDue,
+  sumSssContributionReportTotals,
 } from "./sssReportHelpers";
 
 test("monthEnd formats month end date", () => {
@@ -43,4 +44,21 @@ test("formatAmountDue formats or empty", () => {
   assert.equal(formatAmountDue("1234.5"), "1,234.50");
   assert.equal(formatAmountDue(""), "");
   assert.equal(formatAmountDue("abc"), "");
+});
+
+test("sumSssContributionReportTotals adds employee and employer SS and MPF in cents", () => {
+  assert.deepEqual(
+    sumSssContributionReportTotals([
+      { employeeSs: "0.10", employerSs: "0.20", employeeMpf: "0.30", employerMpf: "0.40", ec: "0.10" },
+      { employeeSs: "0.10", employerSs: "0.10", employeeMpf: "0.10", employerMpf: "0.10", ec: "0.20" },
+    ]),
+    { ssCents: 140, ecCents: 30 },
+  );
+});
+
+test("sumSssContributionReportTotals rejects invalid decimal precision", () => {
+  assert.throws(
+    () => sumSssContributionReportTotals([{ employeeSs: "1.234", employerSs: "0", employeeMpf: "0", employerMpf: "0", ec: "0" }]),
+    RangeError,
+  );
 });

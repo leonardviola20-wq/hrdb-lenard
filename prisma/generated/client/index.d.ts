@@ -194,6 +194,26 @@ export type LoanPayment = $Result.DefaultSelection<Prisma.$LoanPaymentPayload>
  */
 export type GrabSale = $Result.DefaultSelection<Prisma.$GrabSalePayload>
 /**
+ * Model SalesEntry
+ * 
+ */
+export type SalesEntry = $Result.DefaultSelection<Prisma.$SalesEntryPayload>
+/**
+ * Model SalesCardType
+ * 
+ */
+export type SalesCardType = $Result.DefaultSelection<Prisma.$SalesCardTypePayload>
+/**
+ * Model SalesEntryCard
+ * 
+ */
+export type SalesEntryCard = $Result.DefaultSelection<Prisma.$SalesEntryCardPayload>
+/**
+ * Model SalesEntryRefund
+ * 
+ */
+export type SalesEntryRefund = $Result.DefaultSelection<Prisma.$SalesEntryRefundPayload>
+/**
  * Model OfficeContact
  * 
  */
@@ -795,6 +815,46 @@ export class PrismaClient<
   get grabSale(): Prisma.GrabSaleDelegate<ExtArgs>;
 
   /**
+   * `prisma.salesEntry`: Exposes CRUD operations for the **SalesEntry** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesEntries
+    * const salesEntries = await prisma.salesEntry.findMany()
+    * ```
+    */
+  get salesEntry(): Prisma.SalesEntryDelegate<ExtArgs>;
+
+  /**
+   * `prisma.salesCardType`: Exposes CRUD operations for the **SalesCardType** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesCardTypes
+    * const salesCardTypes = await prisma.salesCardType.findMany()
+    * ```
+    */
+  get salesCardType(): Prisma.SalesCardTypeDelegate<ExtArgs>;
+
+  /**
+   * `prisma.salesEntryCard`: Exposes CRUD operations for the **SalesEntryCard** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesEntryCards
+    * const salesEntryCards = await prisma.salesEntryCard.findMany()
+    * ```
+    */
+  get salesEntryCard(): Prisma.SalesEntryCardDelegate<ExtArgs>;
+
+  /**
+   * `prisma.salesEntryRefund`: Exposes CRUD operations for the **SalesEntryRefund** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesEntryRefunds
+    * const salesEntryRefunds = await prisma.salesEntryRefund.findMany()
+    * ```
+    */
+  get salesEntryRefund(): Prisma.SalesEntryRefundDelegate<ExtArgs>;
+
+  /**
    * `prisma.officeContact`: Exposes CRUD operations for the **OfficeContact** model.
     * Example usage:
     * ```ts
@@ -1360,6 +1420,10 @@ export namespace Prisma {
     LoanMonitorReportEntry: 'LoanMonitorReportEntry',
     LoanPayment: 'LoanPayment',
     GrabSale: 'GrabSale',
+    SalesEntry: 'SalesEntry',
+    SalesCardType: 'SalesCardType',
+    SalesEntryCard: 'SalesEntryCard',
+    SalesEntryRefund: 'SalesEntryRefund',
     OfficeContact: 'OfficeContact',
     PurchasingCategory: 'PurchasingCategory',
     PurchasingSubCategory: 'PurchasingSubCategory',
@@ -1384,7 +1448,7 @@ export namespace Prisma {
 
   export type TypeMap<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, ClientOptions = {}> = {
     meta: {
-      modelProps: "user" | "post" | "task" | "taskReschedule" | "taskDependency" | "taskPrerequisiteItem" | "employee" | "employeeRequirement" | "employeeRequirementAttachment" | "employeeBdoAccountNumber" | "employeeCategory" | "attendance" | "attendanceImport" | "attendancePunch" | "employer" | "sssLoan" | "sssReport" | "sssReportEntry" | "importedSssLoanReport" | "importedSssLoanReportEntry" | "sssReportDraft" | "pagibigEmployeeLoan" | "pagibigEmployeeRecord" | "pagibigLoan" | "pagibigReport" | "pagibigReportDraft" | "pagibigReportEntry" | "philHealthEmployeeRecord" | "philHealthReport" | "philHealthReportEntry" | "philHealthPayment" | "loan" | "loanMonitorReport" | "loanMonitorReportEntry" | "loanPayment" | "grabSale" | "officeContact" | "purchasingCategory" | "purchasingSubCategory" | "purchasingProduct" | "purchasingStock" | "purchasingDeliveryDefaults" | "purchasingDeliveryNumberCounter" | "purchasingDelivery" | "purchasingDeliveryItem"
+      modelProps: "user" | "post" | "task" | "taskReschedule" | "taskDependency" | "taskPrerequisiteItem" | "employee" | "employeeRequirement" | "employeeRequirementAttachment" | "employeeBdoAccountNumber" | "employeeCategory" | "attendance" | "attendanceImport" | "attendancePunch" | "employer" | "sssLoan" | "sssReport" | "sssReportEntry" | "importedSssLoanReport" | "importedSssLoanReportEntry" | "sssReportDraft" | "pagibigEmployeeLoan" | "pagibigEmployeeRecord" | "pagibigLoan" | "pagibigReport" | "pagibigReportDraft" | "pagibigReportEntry" | "philHealthEmployeeRecord" | "philHealthReport" | "philHealthReportEntry" | "philHealthPayment" | "loan" | "loanMonitorReport" | "loanMonitorReportEntry" | "loanPayment" | "grabSale" | "salesEntry" | "salesCardType" | "salesEntryCard" | "salesEntryRefund" | "officeContact" | "purchasingCategory" | "purchasingSubCategory" | "purchasingProduct" | "purchasingStock" | "purchasingDeliveryDefaults" | "purchasingDeliveryNumberCounter" | "purchasingDelivery" | "purchasingDeliveryItem"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -3908,6 +3972,286 @@ export namespace Prisma {
           }
         }
       }
+      SalesEntry: {
+        payload: Prisma.$SalesEntryPayload<ExtArgs>
+        fields: Prisma.SalesEntryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesEntryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesEntryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>
+          }
+          findFirst: {
+            args: Prisma.SalesEntryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesEntryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>
+          }
+          findMany: {
+            args: Prisma.SalesEntryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>[]
+          }
+          create: {
+            args: Prisma.SalesEntryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>
+          }
+          createMany: {
+            args: Prisma.SalesEntryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SalesEntryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>[]
+          }
+          delete: {
+            args: Prisma.SalesEntryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>
+          }
+          update: {
+            args: Prisma.SalesEntryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesEntryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesEntryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SalesEntryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryPayload>
+          }
+          aggregate: {
+            args: Prisma.SalesEntryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesEntry>
+          }
+          groupBy: {
+            args: Prisma.SalesEntryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesEntryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesEntryCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesEntryCountAggregateOutputType> | number
+          }
+        }
+      }
+      SalesCardType: {
+        payload: Prisma.$SalesCardTypePayload<ExtArgs>
+        fields: Prisma.SalesCardTypeFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesCardTypeFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesCardTypeFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>
+          }
+          findFirst: {
+            args: Prisma.SalesCardTypeFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesCardTypeFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>
+          }
+          findMany: {
+            args: Prisma.SalesCardTypeFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>[]
+          }
+          create: {
+            args: Prisma.SalesCardTypeCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>
+          }
+          createMany: {
+            args: Prisma.SalesCardTypeCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SalesCardTypeCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>[]
+          }
+          delete: {
+            args: Prisma.SalesCardTypeDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>
+          }
+          update: {
+            args: Prisma.SalesCardTypeUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesCardTypeDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesCardTypeUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SalesCardTypeUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesCardTypePayload>
+          }
+          aggregate: {
+            args: Prisma.SalesCardTypeAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesCardType>
+          }
+          groupBy: {
+            args: Prisma.SalesCardTypeGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesCardTypeGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesCardTypeCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesCardTypeCountAggregateOutputType> | number
+          }
+        }
+      }
+      SalesEntryCard: {
+        payload: Prisma.$SalesEntryCardPayload<ExtArgs>
+        fields: Prisma.SalesEntryCardFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesEntryCardFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesEntryCardFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>
+          }
+          findFirst: {
+            args: Prisma.SalesEntryCardFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesEntryCardFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>
+          }
+          findMany: {
+            args: Prisma.SalesEntryCardFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>[]
+          }
+          create: {
+            args: Prisma.SalesEntryCardCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>
+          }
+          createMany: {
+            args: Prisma.SalesEntryCardCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SalesEntryCardCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>[]
+          }
+          delete: {
+            args: Prisma.SalesEntryCardDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>
+          }
+          update: {
+            args: Prisma.SalesEntryCardUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesEntryCardDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesEntryCardUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SalesEntryCardUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryCardPayload>
+          }
+          aggregate: {
+            args: Prisma.SalesEntryCardAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesEntryCard>
+          }
+          groupBy: {
+            args: Prisma.SalesEntryCardGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesEntryCardGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesEntryCardCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesEntryCardCountAggregateOutputType> | number
+          }
+        }
+      }
+      SalesEntryRefund: {
+        payload: Prisma.$SalesEntryRefundPayload<ExtArgs>
+        fields: Prisma.SalesEntryRefundFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesEntryRefundFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesEntryRefundFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>
+          }
+          findFirst: {
+            args: Prisma.SalesEntryRefundFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesEntryRefundFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>
+          }
+          findMany: {
+            args: Prisma.SalesEntryRefundFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>[]
+          }
+          create: {
+            args: Prisma.SalesEntryRefundCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>
+          }
+          createMany: {
+            args: Prisma.SalesEntryRefundCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SalesEntryRefundCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>[]
+          }
+          delete: {
+            args: Prisma.SalesEntryRefundDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>
+          }
+          update: {
+            args: Prisma.SalesEntryRefundUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesEntryRefundDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesEntryRefundUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          upsert: {
+            args: Prisma.SalesEntryRefundUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesEntryRefundPayload>
+          }
+          aggregate: {
+            args: Prisma.SalesEntryRefundAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesEntryRefund>
+          }
+          groupBy: {
+            args: Prisma.SalesEntryRefundGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesEntryRefundGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesEntryRefundCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesEntryRefundCountAggregateOutputType> | number
+          }
+        }
+      }
       OfficeContact: {
         payload: Prisma.$OfficeContactPayload<ExtArgs>
         fields: Prisma.OfficeContactFieldRefs
@@ -5120,6 +5464,7 @@ export namespace Prisma {
     philHealthEmployeeRecords: number
     philHealthReports: number
     grabSales: number
+    salesEntries: number
   }
 
   export type EmployerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5133,6 +5478,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: boolean | EmployerCountOutputTypeCountPhilHealthEmployeeRecordsArgs
     philHealthReports?: boolean | EmployerCountOutputTypeCountPhilHealthReportsArgs
     grabSales?: boolean | EmployerCountOutputTypeCountGrabSalesArgs
+    salesEntries?: boolean | EmployerCountOutputTypeCountSalesEntriesArgs
   }
 
   // Custom InputTypes
@@ -5214,6 +5560,13 @@ export namespace Prisma {
    */
   export type EmployerCountOutputTypeCountGrabSalesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: GrabSaleWhereInput
+  }
+
+  /**
+   * EmployerCountOutputType without action
+   */
+  export type EmployerCountOutputTypeCountSalesEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesEntryWhereInput
   }
 
 
@@ -5440,10 +5793,12 @@ export namespace Prisma {
 
   export type LoanCountOutputType = {
     payments: number
+    reportEntries: number
   }
 
   export type LoanCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     payments?: boolean | LoanCountOutputTypeCountPaymentsArgs
+    reportEntries?: boolean | LoanCountOutputTypeCountReportEntriesArgs
   }
 
   // Custom InputTypes
@@ -5462,6 +5817,13 @@ export namespace Prisma {
    */
   export type LoanCountOutputTypeCountPaymentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LoanPaymentWhereInput
+  }
+
+  /**
+   * LoanCountOutputType without action
+   */
+  export type LoanCountOutputTypeCountReportEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SssReportEntryWhereInput
   }
 
 
@@ -5493,6 +5855,77 @@ export namespace Prisma {
    */
   export type LoanMonitorReportCountOutputTypeCountEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: LoanMonitorReportEntryWhereInput
+  }
+
+
+  /**
+   * Count Type SalesEntryCountOutputType
+   */
+
+  export type SalesEntryCountOutputType = {
+    cardCollections: number
+    refundItems: number
+  }
+
+  export type SalesEntryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cardCollections?: boolean | SalesEntryCountOutputTypeCountCardCollectionsArgs
+    refundItems?: boolean | SalesEntryCountOutputTypeCountRefundItemsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SalesEntryCountOutputType without action
+   */
+  export type SalesEntryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCountOutputType
+     */
+    select?: SalesEntryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SalesEntryCountOutputType without action
+   */
+  export type SalesEntryCountOutputTypeCountCardCollectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesEntryCardWhereInput
+  }
+
+  /**
+   * SalesEntryCountOutputType without action
+   */
+  export type SalesEntryCountOutputTypeCountRefundItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesEntryRefundWhereInput
+  }
+
+
+  /**
+   * Count Type SalesCardTypeCountOutputType
+   */
+
+  export type SalesCardTypeCountOutputType = {
+    cardCollections: number
+  }
+
+  export type SalesCardTypeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cardCollections?: boolean | SalesCardTypeCountOutputTypeCountCardCollectionsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SalesCardTypeCountOutputType without action
+   */
+  export type SalesCardTypeCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardTypeCountOutputType
+     */
+    select?: SalesCardTypeCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SalesCardTypeCountOutputType without action
+   */
+  export type SalesCardTypeCountOutputTypeCountCardCollectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesEntryCardWhereInput
   }
 
 
@@ -21162,6 +21595,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: boolean | employer$philHealthEmployeeRecordsArgs<ExtArgs>
     philHealthReports?: boolean | employer$philHealthReportsArgs<ExtArgs>
     grabSales?: boolean | employer$grabSalesArgs<ExtArgs>
+    salesEntries?: boolean | employer$salesEntriesArgs<ExtArgs>
     _count?: boolean | EmployerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["employer"]>
 
@@ -21226,6 +21660,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: boolean | employer$philHealthEmployeeRecordsArgs<ExtArgs>
     philHealthReports?: boolean | employer$philHealthReportsArgs<ExtArgs>
     grabSales?: boolean | employer$grabSalesArgs<ExtArgs>
+    salesEntries?: boolean | employer$salesEntriesArgs<ExtArgs>
     _count?: boolean | EmployerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type employerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -21243,6 +21678,7 @@ export namespace Prisma {
       philHealthEmployeeRecords: Prisma.$PhilHealthEmployeeRecordPayload<ExtArgs>[]
       philHealthReports: Prisma.$PhilHealthReportPayload<ExtArgs>[]
       grabSales: Prisma.$GrabSalePayload<ExtArgs>[]
+      salesEntries: Prisma.$SalesEntryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -21641,6 +22077,7 @@ export namespace Prisma {
     philHealthEmployeeRecords<T extends employer$philHealthEmployeeRecordsArgs<ExtArgs> = {}>(args?: Subset<T, employer$philHealthEmployeeRecordsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PhilHealthEmployeeRecordPayload<ExtArgs>, T, "findMany"> | Null>
     philHealthReports<T extends employer$philHealthReportsArgs<ExtArgs> = {}>(args?: Subset<T, employer$philHealthReportsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PhilHealthReportPayload<ExtArgs>, T, "findMany"> | Null>
     grabSales<T extends employer$grabSalesArgs<ExtArgs> = {}>(args?: Subset<T, employer$grabSalesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GrabSalePayload<ExtArgs>, T, "findMany"> | Null>
+    salesEntries<T extends employer$salesEntriesArgs<ExtArgs> = {}>(args?: Subset<T, employer$salesEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -22203,6 +22640,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: GrabSaleScalarFieldEnum | GrabSaleScalarFieldEnum[]
+  }
+
+  /**
+   * employer.salesEntries
+   */
+  export type employer$salesEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    where?: SalesEntryWhereInput
+    orderBy?: SalesEntryOrderByWithRelationInput | SalesEntryOrderByWithRelationInput[]
+    cursor?: SalesEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesEntryScalarFieldEnum | SalesEntryScalarFieldEnum[]
   }
 
   /**
@@ -24628,6 +25085,7 @@ export namespace Prisma {
     employeeCode: string | null
     employeeSssNumber: string | null
     sssLoanId: number | null
+    loanId: string | null
     loanAccountNumber: string | null
     employeeEmployerId: number | null
     employeeEmployerName: string | null
@@ -24650,6 +25108,7 @@ export namespace Prisma {
     employeeCode: string | null
     employeeSssNumber: string | null
     sssLoanId: number | null
+    loanId: string | null
     loanAccountNumber: string | null
     employeeEmployerId: number | null
     employeeEmployerName: string | null
@@ -24672,6 +25131,7 @@ export namespace Prisma {
     employeeCode: number
     employeeSssNumber: number
     sssLoanId: number
+    loanId: number
     loanAccountNumber: number
     employeeEmployerId: number
     employeeEmployerName: number
@@ -24728,6 +25188,7 @@ export namespace Prisma {
     employeeCode?: true
     employeeSssNumber?: true
     sssLoanId?: true
+    loanId?: true
     loanAccountNumber?: true
     employeeEmployerId?: true
     employeeEmployerName?: true
@@ -24750,6 +25211,7 @@ export namespace Prisma {
     employeeCode?: true
     employeeSssNumber?: true
     sssLoanId?: true
+    loanId?: true
     loanAccountNumber?: true
     employeeEmployerId?: true
     employeeEmployerName?: true
@@ -24772,6 +25234,7 @@ export namespace Prisma {
     employeeCode?: true
     employeeSssNumber?: true
     sssLoanId?: true
+    loanId?: true
     loanAccountNumber?: true
     employeeEmployerId?: true
     employeeEmployerName?: true
@@ -24881,6 +25344,7 @@ export namespace Prisma {
     employeeCode: string
     employeeSssNumber: string | null
     sssLoanId: number | null
+    loanId: string | null
     loanAccountNumber: string | null
     employeeEmployerId: number | null
     employeeEmployerName: string | null
@@ -24922,6 +25386,7 @@ export namespace Prisma {
     employeeCode?: boolean
     employeeSssNumber?: boolean
     sssLoanId?: boolean
+    loanId?: boolean
     loanAccountNumber?: boolean
     employeeEmployerId?: boolean
     employeeEmployerName?: boolean
@@ -24937,6 +25402,7 @@ export namespace Prisma {
     report?: boolean | SssReportDefaultArgs<ExtArgs>
     employee?: boolean | SssReportEntry$employeeArgs<ExtArgs>
     sssLoan?: boolean | SssReportEntry$sssLoanArgs<ExtArgs>
+    loan?: boolean | SssReportEntry$loanArgs<ExtArgs>
   }, ExtArgs["result"]["sssReportEntry"]>
 
   export type SssReportEntrySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -24947,6 +25413,7 @@ export namespace Prisma {
     employeeCode?: boolean
     employeeSssNumber?: boolean
     sssLoanId?: boolean
+    loanId?: boolean
     loanAccountNumber?: boolean
     employeeEmployerId?: boolean
     employeeEmployerName?: boolean
@@ -24962,6 +25429,7 @@ export namespace Prisma {
     report?: boolean | SssReportDefaultArgs<ExtArgs>
     employee?: boolean | SssReportEntry$employeeArgs<ExtArgs>
     sssLoan?: boolean | SssReportEntry$sssLoanArgs<ExtArgs>
+    loan?: boolean | SssReportEntry$loanArgs<ExtArgs>
   }, ExtArgs["result"]["sssReportEntry"]>
 
   export type SssReportEntrySelectScalar = {
@@ -24972,6 +25440,7 @@ export namespace Prisma {
     employeeCode?: boolean
     employeeSssNumber?: boolean
     sssLoanId?: boolean
+    loanId?: boolean
     loanAccountNumber?: boolean
     employeeEmployerId?: boolean
     employeeEmployerName?: boolean
@@ -24990,11 +25459,13 @@ export namespace Prisma {
     report?: boolean | SssReportDefaultArgs<ExtArgs>
     employee?: boolean | SssReportEntry$employeeArgs<ExtArgs>
     sssLoan?: boolean | SssReportEntry$sssLoanArgs<ExtArgs>
+    loan?: boolean | SssReportEntry$loanArgs<ExtArgs>
   }
   export type SssReportEntryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     report?: boolean | SssReportDefaultArgs<ExtArgs>
     employee?: boolean | SssReportEntry$employeeArgs<ExtArgs>
     sssLoan?: boolean | SssReportEntry$sssLoanArgs<ExtArgs>
+    loan?: boolean | SssReportEntry$loanArgs<ExtArgs>
   }
 
   export type $SssReportEntryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -25003,6 +25474,7 @@ export namespace Prisma {
       report: Prisma.$SssReportPayload<ExtArgs>
       employee: Prisma.$employeePayload<ExtArgs> | null
       sssLoan: Prisma.$SssLoanPayload<ExtArgs> | null
+      loan: Prisma.$LoanPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: number
@@ -25012,6 +25484,7 @@ export namespace Prisma {
       employeeCode: string
       employeeSssNumber: string | null
       sssLoanId: number | null
+      loanId: string | null
       loanAccountNumber: string | null
       employeeEmployerId: number | null
       employeeEmployerName: string | null
@@ -25391,6 +25864,7 @@ export namespace Prisma {
     report<T extends SssReportDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SssReportDefaultArgs<ExtArgs>>): Prisma__SssReportClient<$Result.GetResult<Prisma.$SssReportPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
     employee<T extends SssReportEntry$employeeArgs<ExtArgs> = {}>(args?: Subset<T, SssReportEntry$employeeArgs<ExtArgs>>): Prisma__employeeClient<$Result.GetResult<Prisma.$employeePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     sssLoan<T extends SssReportEntry$sssLoanArgs<ExtArgs> = {}>(args?: Subset<T, SssReportEntry$sssLoanArgs<ExtArgs>>): Prisma__SssLoanClient<$Result.GetResult<Prisma.$SssLoanPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    loan<T extends SssReportEntry$loanArgs<ExtArgs> = {}>(args?: Subset<T, SssReportEntry$loanArgs<ExtArgs>>): Prisma__LoanClient<$Result.GetResult<Prisma.$LoanPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -25427,6 +25901,7 @@ export namespace Prisma {
     readonly employeeCode: FieldRef<"SssReportEntry", 'String'>
     readonly employeeSssNumber: FieldRef<"SssReportEntry", 'String'>
     readonly sssLoanId: FieldRef<"SssReportEntry", 'Int'>
+    readonly loanId: FieldRef<"SssReportEntry", 'String'>
     readonly loanAccountNumber: FieldRef<"SssReportEntry", 'String'>
     readonly employeeEmployerId: FieldRef<"SssReportEntry", 'Int'>
     readonly employeeEmployerName: FieldRef<"SssReportEntry", 'String'>
@@ -25784,6 +26259,21 @@ export namespace Prisma {
      */
     include?: SssLoanInclude<ExtArgs> | null
     where?: SssLoanWhereInput
+  }
+
+  /**
+   * SssReportEntry.loan
+   */
+  export type SssReportEntry$loanArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Loan
+     */
+    select?: LoanSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: LoanInclude<ExtArgs> | null
+    where?: LoanWhereInput
   }
 
   /**
@@ -40539,6 +41029,7 @@ export namespace Prisma {
     updatedAt?: boolean
     employee?: boolean | Loan$employeeArgs<ExtArgs>
     payments?: boolean | Loan$paymentsArgs<ExtArgs>
+    reportEntries?: boolean | Loan$reportEntriesArgs<ExtArgs>
     _count?: boolean | LoanCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["loan"]>
 
@@ -40580,6 +41071,7 @@ export namespace Prisma {
   export type LoanInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     employee?: boolean | Loan$employeeArgs<ExtArgs>
     payments?: boolean | Loan$paymentsArgs<ExtArgs>
+    reportEntries?: boolean | Loan$reportEntriesArgs<ExtArgs>
     _count?: boolean | LoanCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type LoanIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -40591,6 +41083,7 @@ export namespace Prisma {
     objects: {
       employee: Prisma.$employeePayload<ExtArgs> | null
       payments: Prisma.$LoanPaymentPayload<ExtArgs>[]
+      reportEntries: Prisma.$SssReportEntryPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -40973,6 +41466,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     employee<T extends Loan$employeeArgs<ExtArgs> = {}>(args?: Subset<T, Loan$employeeArgs<ExtArgs>>): Prisma__employeeClient<$Result.GetResult<Prisma.$employeePayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
     payments<T extends Loan$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, Loan$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$LoanPaymentPayload<ExtArgs>, T, "findMany"> | Null>
+    reportEntries<T extends Loan$reportEntriesArgs<ExtArgs> = {}>(args?: Subset<T, Loan$reportEntriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SssReportEntryPayload<ExtArgs>, T, "findMany"> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -41366,6 +41860,26 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: LoanPaymentScalarFieldEnum | LoanPaymentScalarFieldEnum[]
+  }
+
+  /**
+   * Loan.reportEntries
+   */
+  export type Loan$reportEntriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SssReportEntry
+     */
+    select?: SssReportEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SssReportEntryInclude<ExtArgs> | null
+    where?: SssReportEntryWhereInput
+    orderBy?: SssReportEntryOrderByWithRelationInput | SssReportEntryOrderByWithRelationInput[]
+    cursor?: SssReportEntryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SssReportEntryScalarFieldEnum | SssReportEntryScalarFieldEnum[]
   }
 
   /**
@@ -45801,6 +46315,4260 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: GrabSaleInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SalesEntry
+   */
+
+  export type AggregateSalesEntry = {
+    _count: SalesEntryCountAggregateOutputType | null
+    _avg: SalesEntryAvgAggregateOutputType | null
+    _sum: SalesEntrySumAggregateOutputType | null
+    _min: SalesEntryMinAggregateOutputType | null
+    _max: SalesEntryMaxAggregateOutputType | null
+  }
+
+  export type SalesEntryAvgAggregateOutputType = {
+    id: number | null
+    employerId: number | null
+    grossSales: Decimal | null
+    serviceCharge: Decimal | null
+    deliveryCharge: Decimal | null
+    lessVat: Decimal | null
+    grossRefund: Decimal | null
+    localTax: Decimal | null
+    seniorDiscount: Decimal | null
+    pwdDiscount: Decimal | null
+    promoDiscount: Decimal | null
+    cashTender: Decimal | null
+    grabSales: Decimal | null
+    gcashPayment: Decimal | null
+    refund: Decimal | null
+    vatSales: Decimal | null
+    vatCollected: Decimal | null
+    vatExempt: Decimal | null
+    pax: number | null
+    tableCount: number | null
+  }
+
+  export type SalesEntrySumAggregateOutputType = {
+    id: number | null
+    employerId: number | null
+    grossSales: Decimal | null
+    serviceCharge: Decimal | null
+    deliveryCharge: Decimal | null
+    lessVat: Decimal | null
+    grossRefund: Decimal | null
+    localTax: Decimal | null
+    seniorDiscount: Decimal | null
+    pwdDiscount: Decimal | null
+    promoDiscount: Decimal | null
+    cashTender: Decimal | null
+    grabSales: Decimal | null
+    gcashPayment: Decimal | null
+    refund: Decimal | null
+    vatSales: Decimal | null
+    vatCollected: Decimal | null
+    vatExempt: Decimal | null
+    pax: number | null
+    tableCount: number | null
+  }
+
+  export type SalesEntryMinAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    employerId: number | null
+    branch: string | null
+    grossSales: Decimal | null
+    serviceCharge: Decimal | null
+    deliveryCharge: Decimal | null
+    lessVat: Decimal | null
+    grossRefund: Decimal | null
+    localTax: Decimal | null
+    seniorDiscount: Decimal | null
+    pwdDiscount: Decimal | null
+    promoDiscount: Decimal | null
+    cashTender: Decimal | null
+    grabSales: Decimal | null
+    gcashPayment: Decimal | null
+    refund: Decimal | null
+    vatSales: Decimal | null
+    vatCollected: Decimal | null
+    vatExempt: Decimal | null
+    pax: number | null
+    tableCount: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SalesEntryMaxAggregateOutputType = {
+    id: number | null
+    date: Date | null
+    employerId: number | null
+    branch: string | null
+    grossSales: Decimal | null
+    serviceCharge: Decimal | null
+    deliveryCharge: Decimal | null
+    lessVat: Decimal | null
+    grossRefund: Decimal | null
+    localTax: Decimal | null
+    seniorDiscount: Decimal | null
+    pwdDiscount: Decimal | null
+    promoDiscount: Decimal | null
+    cashTender: Decimal | null
+    grabSales: Decimal | null
+    gcashPayment: Decimal | null
+    refund: Decimal | null
+    vatSales: Decimal | null
+    vatCollected: Decimal | null
+    vatExempt: Decimal | null
+    pax: number | null
+    tableCount: number | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SalesEntryCountAggregateOutputType = {
+    id: number
+    date: number
+    employerId: number
+    branch: number
+    grossSales: number
+    serviceCharge: number
+    deliveryCharge: number
+    lessVat: number
+    grossRefund: number
+    localTax: number
+    seniorDiscount: number
+    pwdDiscount: number
+    promoDiscount: number
+    cashTender: number
+    grabSales: number
+    gcashPayment: number
+    refund: number
+    vatSales: number
+    vatCollected: number
+    vatExempt: number
+    pax: number
+    tableCount: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SalesEntryAvgAggregateInputType = {
+    id?: true
+    employerId?: true
+    grossSales?: true
+    serviceCharge?: true
+    deliveryCharge?: true
+    lessVat?: true
+    grossRefund?: true
+    localTax?: true
+    seniorDiscount?: true
+    pwdDiscount?: true
+    promoDiscount?: true
+    cashTender?: true
+    grabSales?: true
+    gcashPayment?: true
+    refund?: true
+    vatSales?: true
+    vatCollected?: true
+    vatExempt?: true
+    pax?: true
+    tableCount?: true
+  }
+
+  export type SalesEntrySumAggregateInputType = {
+    id?: true
+    employerId?: true
+    grossSales?: true
+    serviceCharge?: true
+    deliveryCharge?: true
+    lessVat?: true
+    grossRefund?: true
+    localTax?: true
+    seniorDiscount?: true
+    pwdDiscount?: true
+    promoDiscount?: true
+    cashTender?: true
+    grabSales?: true
+    gcashPayment?: true
+    refund?: true
+    vatSales?: true
+    vatCollected?: true
+    vatExempt?: true
+    pax?: true
+    tableCount?: true
+  }
+
+  export type SalesEntryMinAggregateInputType = {
+    id?: true
+    date?: true
+    employerId?: true
+    branch?: true
+    grossSales?: true
+    serviceCharge?: true
+    deliveryCharge?: true
+    lessVat?: true
+    grossRefund?: true
+    localTax?: true
+    seniorDiscount?: true
+    pwdDiscount?: true
+    promoDiscount?: true
+    cashTender?: true
+    grabSales?: true
+    gcashPayment?: true
+    refund?: true
+    vatSales?: true
+    vatCollected?: true
+    vatExempt?: true
+    pax?: true
+    tableCount?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SalesEntryMaxAggregateInputType = {
+    id?: true
+    date?: true
+    employerId?: true
+    branch?: true
+    grossSales?: true
+    serviceCharge?: true
+    deliveryCharge?: true
+    lessVat?: true
+    grossRefund?: true
+    localTax?: true
+    seniorDiscount?: true
+    pwdDiscount?: true
+    promoDiscount?: true
+    cashTender?: true
+    grabSales?: true
+    gcashPayment?: true
+    refund?: true
+    vatSales?: true
+    vatCollected?: true
+    vatExempt?: true
+    pax?: true
+    tableCount?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SalesEntryCountAggregateInputType = {
+    id?: true
+    date?: true
+    employerId?: true
+    branch?: true
+    grossSales?: true
+    serviceCharge?: true
+    deliveryCharge?: true
+    lessVat?: true
+    grossRefund?: true
+    localTax?: true
+    seniorDiscount?: true
+    pwdDiscount?: true
+    promoDiscount?: true
+    cashTender?: true
+    grabSales?: true
+    gcashPayment?: true
+    refund?: true
+    vatSales?: true
+    vatCollected?: true
+    vatExempt?: true
+    pax?: true
+    tableCount?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SalesEntryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesEntry to aggregate.
+     */
+    where?: SalesEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntries to fetch.
+     */
+    orderBy?: SalesEntryOrderByWithRelationInput | SalesEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesEntries
+    **/
+    _count?: true | SalesEntryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesEntryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesEntrySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesEntryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesEntryMaxAggregateInputType
+  }
+
+  export type GetSalesEntryAggregateType<T extends SalesEntryAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesEntry]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesEntry[P]>
+      : GetScalarType<T[P], AggregateSalesEntry[P]>
+  }
+
+
+
+
+  export type SalesEntryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesEntryWhereInput
+    orderBy?: SalesEntryOrderByWithAggregationInput | SalesEntryOrderByWithAggregationInput[]
+    by: SalesEntryScalarFieldEnum[] | SalesEntryScalarFieldEnum
+    having?: SalesEntryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesEntryCountAggregateInputType | true
+    _avg?: SalesEntryAvgAggregateInputType
+    _sum?: SalesEntrySumAggregateInputType
+    _min?: SalesEntryMinAggregateInputType
+    _max?: SalesEntryMaxAggregateInputType
+  }
+
+  export type SalesEntryGroupByOutputType = {
+    id: number
+    date: Date
+    employerId: number | null
+    branch: string
+    grossSales: Decimal
+    serviceCharge: Decimal
+    deliveryCharge: Decimal
+    lessVat: Decimal
+    grossRefund: Decimal
+    localTax: Decimal
+    seniorDiscount: Decimal
+    pwdDiscount: Decimal
+    promoDiscount: Decimal
+    cashTender: Decimal
+    grabSales: Decimal
+    gcashPayment: Decimal
+    refund: Decimal
+    vatSales: Decimal
+    vatCollected: Decimal
+    vatExempt: Decimal
+    pax: number
+    tableCount: number
+    createdAt: Date
+    updatedAt: Date
+    _count: SalesEntryCountAggregateOutputType | null
+    _avg: SalesEntryAvgAggregateOutputType | null
+    _sum: SalesEntrySumAggregateOutputType | null
+    _min: SalesEntryMinAggregateOutputType | null
+    _max: SalesEntryMaxAggregateOutputType | null
+  }
+
+  type GetSalesEntryGroupByPayload<T extends SalesEntryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesEntryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesEntryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesEntryGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesEntryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesEntrySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    employerId?: boolean
+    branch?: boolean
+    grossSales?: boolean
+    serviceCharge?: boolean
+    deliveryCharge?: boolean
+    lessVat?: boolean
+    grossRefund?: boolean
+    localTax?: boolean
+    seniorDiscount?: boolean
+    pwdDiscount?: boolean
+    promoDiscount?: boolean
+    cashTender?: boolean
+    grabSales?: boolean
+    gcashPayment?: boolean
+    refund?: boolean
+    vatSales?: boolean
+    vatCollected?: boolean
+    vatExempt?: boolean
+    pax?: boolean
+    tableCount?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employer?: boolean | SalesEntry$employerArgs<ExtArgs>
+    cardCollections?: boolean | SalesEntry$cardCollectionsArgs<ExtArgs>
+    refundItems?: boolean | SalesEntry$refundItemsArgs<ExtArgs>
+    _count?: boolean | SalesEntryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesEntry"]>
+
+  export type SalesEntrySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    date?: boolean
+    employerId?: boolean
+    branch?: boolean
+    grossSales?: boolean
+    serviceCharge?: boolean
+    deliveryCharge?: boolean
+    lessVat?: boolean
+    grossRefund?: boolean
+    localTax?: boolean
+    seniorDiscount?: boolean
+    pwdDiscount?: boolean
+    promoDiscount?: boolean
+    cashTender?: boolean
+    grabSales?: boolean
+    gcashPayment?: boolean
+    refund?: boolean
+    vatSales?: boolean
+    vatCollected?: boolean
+    vatExempt?: boolean
+    pax?: boolean
+    tableCount?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    employer?: boolean | SalesEntry$employerArgs<ExtArgs>
+  }, ExtArgs["result"]["salesEntry"]>
+
+  export type SalesEntrySelectScalar = {
+    id?: boolean
+    date?: boolean
+    employerId?: boolean
+    branch?: boolean
+    grossSales?: boolean
+    serviceCharge?: boolean
+    deliveryCharge?: boolean
+    lessVat?: boolean
+    grossRefund?: boolean
+    localTax?: boolean
+    seniorDiscount?: boolean
+    pwdDiscount?: boolean
+    promoDiscount?: boolean
+    cashTender?: boolean
+    grabSales?: boolean
+    gcashPayment?: boolean
+    refund?: boolean
+    vatSales?: boolean
+    vatCollected?: boolean
+    vatExempt?: boolean
+    pax?: boolean
+    tableCount?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SalesEntryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employer?: boolean | SalesEntry$employerArgs<ExtArgs>
+    cardCollections?: boolean | SalesEntry$cardCollectionsArgs<ExtArgs>
+    refundItems?: boolean | SalesEntry$refundItemsArgs<ExtArgs>
+    _count?: boolean | SalesEntryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SalesEntryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    employer?: boolean | SalesEntry$employerArgs<ExtArgs>
+  }
+
+  export type $SalesEntryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesEntry"
+    objects: {
+      employer: Prisma.$employerPayload<ExtArgs> | null
+      cardCollections: Prisma.$SalesEntryCardPayload<ExtArgs>[]
+      refundItems: Prisma.$SalesEntryRefundPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      date: Date
+      employerId: number | null
+      branch: string
+      grossSales: Prisma.Decimal
+      serviceCharge: Prisma.Decimal
+      deliveryCharge: Prisma.Decimal
+      lessVat: Prisma.Decimal
+      grossRefund: Prisma.Decimal
+      localTax: Prisma.Decimal
+      seniorDiscount: Prisma.Decimal
+      pwdDiscount: Prisma.Decimal
+      promoDiscount: Prisma.Decimal
+      cashTender: Prisma.Decimal
+      grabSales: Prisma.Decimal
+      gcashPayment: Prisma.Decimal
+      refund: Prisma.Decimal
+      vatSales: Prisma.Decimal
+      vatCollected: Prisma.Decimal
+      vatExempt: Prisma.Decimal
+      pax: number
+      tableCount: number
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["salesEntry"]>
+    composites: {}
+  }
+
+  type SalesEntryGetPayload<S extends boolean | null | undefined | SalesEntryDefaultArgs> = $Result.GetResult<Prisma.$SalesEntryPayload, S>
+
+  type SalesEntryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SalesEntryFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SalesEntryCountAggregateInputType | true
+    }
+
+  export interface SalesEntryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesEntry'], meta: { name: 'SalesEntry' } }
+    /**
+     * Find zero or one SalesEntry that matches the filter.
+     * @param {SalesEntryFindUniqueArgs} args - Arguments to find a SalesEntry
+     * @example
+     * // Get one SalesEntry
+     * const salesEntry = await prisma.salesEntry.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesEntryFindUniqueArgs>(args: SelectSubset<T, SalesEntryFindUniqueArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SalesEntry that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SalesEntryFindUniqueOrThrowArgs} args - Arguments to find a SalesEntry
+     * @example
+     * // Get one SalesEntry
+     * const salesEntry = await prisma.salesEntry.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesEntryFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesEntryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SalesEntry that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryFindFirstArgs} args - Arguments to find a SalesEntry
+     * @example
+     * // Get one SalesEntry
+     * const salesEntry = await prisma.salesEntry.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesEntryFindFirstArgs>(args?: SelectSubset<T, SalesEntryFindFirstArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SalesEntry that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryFindFirstOrThrowArgs} args - Arguments to find a SalesEntry
+     * @example
+     * // Get one SalesEntry
+     * const salesEntry = await prisma.salesEntry.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesEntryFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesEntryFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SalesEntries that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesEntries
+     * const salesEntries = await prisma.salesEntry.findMany()
+     * 
+     * // Get first 10 SalesEntries
+     * const salesEntries = await prisma.salesEntry.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesEntryWithIdOnly = await prisma.salesEntry.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesEntryFindManyArgs>(args?: SelectSubset<T, SalesEntryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SalesEntry.
+     * @param {SalesEntryCreateArgs} args - Arguments to create a SalesEntry.
+     * @example
+     * // Create one SalesEntry
+     * const SalesEntry = await prisma.salesEntry.create({
+     *   data: {
+     *     // ... data to create a SalesEntry
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesEntryCreateArgs>(args: SelectSubset<T, SalesEntryCreateArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SalesEntries.
+     * @param {SalesEntryCreateManyArgs} args - Arguments to create many SalesEntries.
+     * @example
+     * // Create many SalesEntries
+     * const salesEntry = await prisma.salesEntry.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesEntryCreateManyArgs>(args?: SelectSubset<T, SalesEntryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SalesEntries and returns the data saved in the database.
+     * @param {SalesEntryCreateManyAndReturnArgs} args - Arguments to create many SalesEntries.
+     * @example
+     * // Create many SalesEntries
+     * const salesEntry = await prisma.salesEntry.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SalesEntries and only return the `id`
+     * const salesEntryWithIdOnly = await prisma.salesEntry.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SalesEntryCreateManyAndReturnArgs>(args?: SelectSubset<T, SalesEntryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SalesEntry.
+     * @param {SalesEntryDeleteArgs} args - Arguments to delete one SalesEntry.
+     * @example
+     * // Delete one SalesEntry
+     * const SalesEntry = await prisma.salesEntry.delete({
+     *   where: {
+     *     // ... filter to delete one SalesEntry
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesEntryDeleteArgs>(args: SelectSubset<T, SalesEntryDeleteArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SalesEntry.
+     * @param {SalesEntryUpdateArgs} args - Arguments to update one SalesEntry.
+     * @example
+     * // Update one SalesEntry
+     * const salesEntry = await prisma.salesEntry.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesEntryUpdateArgs>(args: SelectSubset<T, SalesEntryUpdateArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SalesEntries.
+     * @param {SalesEntryDeleteManyArgs} args - Arguments to filter SalesEntries to delete.
+     * @example
+     * // Delete a few SalesEntries
+     * const { count } = await prisma.salesEntry.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesEntryDeleteManyArgs>(args?: SelectSubset<T, SalesEntryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesEntries
+     * const salesEntry = await prisma.salesEntry.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesEntryUpdateManyArgs>(args: SelectSubset<T, SalesEntryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SalesEntry.
+     * @param {SalesEntryUpsertArgs} args - Arguments to update or create a SalesEntry.
+     * @example
+     * // Update or create a SalesEntry
+     * const salesEntry = await prisma.salesEntry.upsert({
+     *   create: {
+     *     // ... data to create a SalesEntry
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesEntry we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesEntryUpsertArgs>(args: SelectSubset<T, SalesEntryUpsertArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SalesEntries.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCountArgs} args - Arguments to filter SalesEntries to count.
+     * @example
+     * // Count the number of SalesEntries
+     * const count = await prisma.salesEntry.count({
+     *   where: {
+     *     // ... the filter for the SalesEntries we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesEntryCountArgs>(
+      args?: Subset<T, SalesEntryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesEntryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesEntryAggregateArgs>(args: Subset<T, SalesEntryAggregateArgs>): Prisma.PrismaPromise<GetSalesEntryAggregateType<T>>
+
+    /**
+     * Group by SalesEntry.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesEntryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesEntryGroupByArgs['orderBy'] }
+        : { orderBy?: SalesEntryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesEntryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesEntryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesEntry model
+   */
+  readonly fields: SalesEntryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesEntry.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesEntryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    employer<T extends SalesEntry$employerArgs<ExtArgs> = {}>(args?: Subset<T, SalesEntry$employerArgs<ExtArgs>>): Prisma__employerClient<$Result.GetResult<Prisma.$employerPayload<ExtArgs>, T, "findUniqueOrThrow"> | null, null, ExtArgs>
+    cardCollections<T extends SalesEntry$cardCollectionsArgs<ExtArgs> = {}>(args?: Subset<T, SalesEntry$cardCollectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "findMany"> | Null>
+    refundItems<T extends SalesEntry$refundItemsArgs<ExtArgs> = {}>(args?: Subset<T, SalesEntry$refundItemsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesEntry model
+   */ 
+  interface SalesEntryFieldRefs {
+    readonly id: FieldRef<"SalesEntry", 'Int'>
+    readonly date: FieldRef<"SalesEntry", 'DateTime'>
+    readonly employerId: FieldRef<"SalesEntry", 'Int'>
+    readonly branch: FieldRef<"SalesEntry", 'String'>
+    readonly grossSales: FieldRef<"SalesEntry", 'Decimal'>
+    readonly serviceCharge: FieldRef<"SalesEntry", 'Decimal'>
+    readonly deliveryCharge: FieldRef<"SalesEntry", 'Decimal'>
+    readonly lessVat: FieldRef<"SalesEntry", 'Decimal'>
+    readonly grossRefund: FieldRef<"SalesEntry", 'Decimal'>
+    readonly localTax: FieldRef<"SalesEntry", 'Decimal'>
+    readonly seniorDiscount: FieldRef<"SalesEntry", 'Decimal'>
+    readonly pwdDiscount: FieldRef<"SalesEntry", 'Decimal'>
+    readonly promoDiscount: FieldRef<"SalesEntry", 'Decimal'>
+    readonly cashTender: FieldRef<"SalesEntry", 'Decimal'>
+    readonly grabSales: FieldRef<"SalesEntry", 'Decimal'>
+    readonly gcashPayment: FieldRef<"SalesEntry", 'Decimal'>
+    readonly refund: FieldRef<"SalesEntry", 'Decimal'>
+    readonly vatSales: FieldRef<"SalesEntry", 'Decimal'>
+    readonly vatCollected: FieldRef<"SalesEntry", 'Decimal'>
+    readonly vatExempt: FieldRef<"SalesEntry", 'Decimal'>
+    readonly pax: FieldRef<"SalesEntry", 'Int'>
+    readonly tableCount: FieldRef<"SalesEntry", 'Int'>
+    readonly createdAt: FieldRef<"SalesEntry", 'DateTime'>
+    readonly updatedAt: FieldRef<"SalesEntry", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesEntry findUnique
+   */
+  export type SalesEntryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntry to fetch.
+     */
+    where: SalesEntryWhereUniqueInput
+  }
+
+  /**
+   * SalesEntry findUniqueOrThrow
+   */
+  export type SalesEntryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntry to fetch.
+     */
+    where: SalesEntryWhereUniqueInput
+  }
+
+  /**
+   * SalesEntry findFirst
+   */
+  export type SalesEntryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntry to fetch.
+     */
+    where?: SalesEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntries to fetch.
+     */
+    orderBy?: SalesEntryOrderByWithRelationInput | SalesEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesEntries.
+     */
+    cursor?: SalesEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesEntries.
+     */
+    distinct?: SalesEntryScalarFieldEnum | SalesEntryScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntry findFirstOrThrow
+   */
+  export type SalesEntryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntry to fetch.
+     */
+    where?: SalesEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntries to fetch.
+     */
+    orderBy?: SalesEntryOrderByWithRelationInput | SalesEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesEntries.
+     */
+    cursor?: SalesEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntries.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesEntries.
+     */
+    distinct?: SalesEntryScalarFieldEnum | SalesEntryScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntry findMany
+   */
+  export type SalesEntryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntries to fetch.
+     */
+    where?: SalesEntryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntries to fetch.
+     */
+    orderBy?: SalesEntryOrderByWithRelationInput | SalesEntryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesEntries.
+     */
+    cursor?: SalesEntryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntries from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntries.
+     */
+    skip?: number
+    distinct?: SalesEntryScalarFieldEnum | SalesEntryScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntry create
+   */
+  export type SalesEntryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesEntry.
+     */
+    data: XOR<SalesEntryCreateInput, SalesEntryUncheckedCreateInput>
+  }
+
+  /**
+   * SalesEntry createMany
+   */
+  export type SalesEntryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesEntries.
+     */
+    data: SalesEntryCreateManyInput | SalesEntryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesEntry createManyAndReturn
+   */
+  export type SalesEntryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SalesEntries.
+     */
+    data: SalesEntryCreateManyInput | SalesEntryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesEntry update
+   */
+  export type SalesEntryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesEntry.
+     */
+    data: XOR<SalesEntryUpdateInput, SalesEntryUncheckedUpdateInput>
+    /**
+     * Choose, which SalesEntry to update.
+     */
+    where: SalesEntryWhereUniqueInput
+  }
+
+  /**
+   * SalesEntry updateMany
+   */
+  export type SalesEntryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesEntries.
+     */
+    data: XOR<SalesEntryUpdateManyMutationInput, SalesEntryUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesEntries to update
+     */
+    where?: SalesEntryWhereInput
+  }
+
+  /**
+   * SalesEntry upsert
+   */
+  export type SalesEntryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesEntry to update in case it exists.
+     */
+    where: SalesEntryWhereUniqueInput
+    /**
+     * In case the SalesEntry found by the `where` argument doesn't exist, create a new SalesEntry with this data.
+     */
+    create: XOR<SalesEntryCreateInput, SalesEntryUncheckedCreateInput>
+    /**
+     * In case the SalesEntry was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesEntryUpdateInput, SalesEntryUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesEntry delete
+   */
+  export type SalesEntryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+    /**
+     * Filter which SalesEntry to delete.
+     */
+    where: SalesEntryWhereUniqueInput
+  }
+
+  /**
+   * SalesEntry deleteMany
+   */
+  export type SalesEntryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesEntries to delete
+     */
+    where?: SalesEntryWhereInput
+  }
+
+  /**
+   * SalesEntry.employer
+   */
+  export type SalesEntry$employerArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the employer
+     */
+    select?: employerSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: employerInclude<ExtArgs> | null
+    where?: employerWhereInput
+  }
+
+  /**
+   * SalesEntry.cardCollections
+   */
+  export type SalesEntry$cardCollectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    where?: SalesEntryCardWhereInput
+    orderBy?: SalesEntryCardOrderByWithRelationInput | SalesEntryCardOrderByWithRelationInput[]
+    cursor?: SalesEntryCardWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesEntryCardScalarFieldEnum | SalesEntryCardScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntry.refundItems
+   */
+  export type SalesEntry$refundItemsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    where?: SalesEntryRefundWhereInput
+    orderBy?: SalesEntryRefundOrderByWithRelationInput | SalesEntryRefundOrderByWithRelationInput[]
+    cursor?: SalesEntryRefundWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesEntryRefundScalarFieldEnum | SalesEntryRefundScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntry without action
+   */
+  export type SalesEntryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntry
+     */
+    select?: SalesEntrySelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SalesCardType
+   */
+
+  export type AggregateSalesCardType = {
+    _count: SalesCardTypeCountAggregateOutputType | null
+    _avg: SalesCardTypeAvgAggregateOutputType | null
+    _sum: SalesCardTypeSumAggregateOutputType | null
+    _min: SalesCardTypeMinAggregateOutputType | null
+    _max: SalesCardTypeMaxAggregateOutputType | null
+  }
+
+  export type SalesCardTypeAvgAggregateOutputType = {
+    id: number | null
+  }
+
+  export type SalesCardTypeSumAggregateOutputType = {
+    id: number | null
+  }
+
+  export type SalesCardTypeMinAggregateOutputType = {
+    id: number | null
+    name: string | null
+    normalizedName: string | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type SalesCardTypeMaxAggregateOutputType = {
+    id: number | null
+    name: string | null
+    normalizedName: string | null
+    active: boolean | null
+    createdAt: Date | null
+  }
+
+  export type SalesCardTypeCountAggregateOutputType = {
+    id: number
+    name: number
+    normalizedName: number
+    active: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SalesCardTypeAvgAggregateInputType = {
+    id?: true
+  }
+
+  export type SalesCardTypeSumAggregateInputType = {
+    id?: true
+  }
+
+  export type SalesCardTypeMinAggregateInputType = {
+    id?: true
+    name?: true
+    normalizedName?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type SalesCardTypeMaxAggregateInputType = {
+    id?: true
+    name?: true
+    normalizedName?: true
+    active?: true
+    createdAt?: true
+  }
+
+  export type SalesCardTypeCountAggregateInputType = {
+    id?: true
+    name?: true
+    normalizedName?: true
+    active?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SalesCardTypeAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesCardType to aggregate.
+     */
+    where?: SalesCardTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCardTypes to fetch.
+     */
+    orderBy?: SalesCardTypeOrderByWithRelationInput | SalesCardTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesCardTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCardTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCardTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesCardTypes
+    **/
+    _count?: true | SalesCardTypeCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesCardTypeAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesCardTypeSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesCardTypeMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesCardTypeMaxAggregateInputType
+  }
+
+  export type GetSalesCardTypeAggregateType<T extends SalesCardTypeAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesCardType]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesCardType[P]>
+      : GetScalarType<T[P], AggregateSalesCardType[P]>
+  }
+
+
+
+
+  export type SalesCardTypeGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesCardTypeWhereInput
+    orderBy?: SalesCardTypeOrderByWithAggregationInput | SalesCardTypeOrderByWithAggregationInput[]
+    by: SalesCardTypeScalarFieldEnum[] | SalesCardTypeScalarFieldEnum
+    having?: SalesCardTypeScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesCardTypeCountAggregateInputType | true
+    _avg?: SalesCardTypeAvgAggregateInputType
+    _sum?: SalesCardTypeSumAggregateInputType
+    _min?: SalesCardTypeMinAggregateInputType
+    _max?: SalesCardTypeMaxAggregateInputType
+  }
+
+  export type SalesCardTypeGroupByOutputType = {
+    id: number
+    name: string
+    normalizedName: string
+    active: boolean
+    createdAt: Date
+    _count: SalesCardTypeCountAggregateOutputType | null
+    _avg: SalesCardTypeAvgAggregateOutputType | null
+    _sum: SalesCardTypeSumAggregateOutputType | null
+    _min: SalesCardTypeMinAggregateOutputType | null
+    _max: SalesCardTypeMaxAggregateOutputType | null
+  }
+
+  type GetSalesCardTypeGroupByPayload<T extends SalesCardTypeGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesCardTypeGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesCardTypeGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesCardTypeGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesCardTypeGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesCardTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    normalizedName?: boolean
+    active?: boolean
+    createdAt?: boolean
+    cardCollections?: boolean | SalesCardType$cardCollectionsArgs<ExtArgs>
+    _count?: boolean | SalesCardTypeCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesCardType"]>
+
+  export type SalesCardTypeSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    name?: boolean
+    normalizedName?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["salesCardType"]>
+
+  export type SalesCardTypeSelectScalar = {
+    id?: boolean
+    name?: boolean
+    normalizedName?: boolean
+    active?: boolean
+    createdAt?: boolean
+  }
+
+  export type SalesCardTypeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    cardCollections?: boolean | SalesCardType$cardCollectionsArgs<ExtArgs>
+    _count?: boolean | SalesCardTypeCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SalesCardTypeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $SalesCardTypePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesCardType"
+    objects: {
+      cardCollections: Prisma.$SalesEntryCardPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      name: string
+      normalizedName: string
+      active: boolean
+      createdAt: Date
+    }, ExtArgs["result"]["salesCardType"]>
+    composites: {}
+  }
+
+  type SalesCardTypeGetPayload<S extends boolean | null | undefined | SalesCardTypeDefaultArgs> = $Result.GetResult<Prisma.$SalesCardTypePayload, S>
+
+  type SalesCardTypeCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SalesCardTypeFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SalesCardTypeCountAggregateInputType | true
+    }
+
+  export interface SalesCardTypeDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesCardType'], meta: { name: 'SalesCardType' } }
+    /**
+     * Find zero or one SalesCardType that matches the filter.
+     * @param {SalesCardTypeFindUniqueArgs} args - Arguments to find a SalesCardType
+     * @example
+     * // Get one SalesCardType
+     * const salesCardType = await prisma.salesCardType.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesCardTypeFindUniqueArgs>(args: SelectSubset<T, SalesCardTypeFindUniqueArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SalesCardType that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SalesCardTypeFindUniqueOrThrowArgs} args - Arguments to find a SalesCardType
+     * @example
+     * // Get one SalesCardType
+     * const salesCardType = await prisma.salesCardType.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesCardTypeFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesCardTypeFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SalesCardType that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCardTypeFindFirstArgs} args - Arguments to find a SalesCardType
+     * @example
+     * // Get one SalesCardType
+     * const salesCardType = await prisma.salesCardType.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesCardTypeFindFirstArgs>(args?: SelectSubset<T, SalesCardTypeFindFirstArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SalesCardType that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCardTypeFindFirstOrThrowArgs} args - Arguments to find a SalesCardType
+     * @example
+     * // Get one SalesCardType
+     * const salesCardType = await prisma.salesCardType.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesCardTypeFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesCardTypeFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SalesCardTypes that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCardTypeFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesCardTypes
+     * const salesCardTypes = await prisma.salesCardType.findMany()
+     * 
+     * // Get first 10 SalesCardTypes
+     * const salesCardTypes = await prisma.salesCardType.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesCardTypeWithIdOnly = await prisma.salesCardType.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesCardTypeFindManyArgs>(args?: SelectSubset<T, SalesCardTypeFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SalesCardType.
+     * @param {SalesCardTypeCreateArgs} args - Arguments to create a SalesCardType.
+     * @example
+     * // Create one SalesCardType
+     * const SalesCardType = await prisma.salesCardType.create({
+     *   data: {
+     *     // ... data to create a SalesCardType
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesCardTypeCreateArgs>(args: SelectSubset<T, SalesCardTypeCreateArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SalesCardTypes.
+     * @param {SalesCardTypeCreateManyArgs} args - Arguments to create many SalesCardTypes.
+     * @example
+     * // Create many SalesCardTypes
+     * const salesCardType = await prisma.salesCardType.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesCardTypeCreateManyArgs>(args?: SelectSubset<T, SalesCardTypeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SalesCardTypes and returns the data saved in the database.
+     * @param {SalesCardTypeCreateManyAndReturnArgs} args - Arguments to create many SalesCardTypes.
+     * @example
+     * // Create many SalesCardTypes
+     * const salesCardType = await prisma.salesCardType.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SalesCardTypes and only return the `id`
+     * const salesCardTypeWithIdOnly = await prisma.salesCardType.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SalesCardTypeCreateManyAndReturnArgs>(args?: SelectSubset<T, SalesCardTypeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SalesCardType.
+     * @param {SalesCardTypeDeleteArgs} args - Arguments to delete one SalesCardType.
+     * @example
+     * // Delete one SalesCardType
+     * const SalesCardType = await prisma.salesCardType.delete({
+     *   where: {
+     *     // ... filter to delete one SalesCardType
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesCardTypeDeleteArgs>(args: SelectSubset<T, SalesCardTypeDeleteArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SalesCardType.
+     * @param {SalesCardTypeUpdateArgs} args - Arguments to update one SalesCardType.
+     * @example
+     * // Update one SalesCardType
+     * const salesCardType = await prisma.salesCardType.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesCardTypeUpdateArgs>(args: SelectSubset<T, SalesCardTypeUpdateArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SalesCardTypes.
+     * @param {SalesCardTypeDeleteManyArgs} args - Arguments to filter SalesCardTypes to delete.
+     * @example
+     * // Delete a few SalesCardTypes
+     * const { count } = await prisma.salesCardType.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesCardTypeDeleteManyArgs>(args?: SelectSubset<T, SalesCardTypeDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesCardTypes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCardTypeUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesCardTypes
+     * const salesCardType = await prisma.salesCardType.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesCardTypeUpdateManyArgs>(args: SelectSubset<T, SalesCardTypeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SalesCardType.
+     * @param {SalesCardTypeUpsertArgs} args - Arguments to update or create a SalesCardType.
+     * @example
+     * // Update or create a SalesCardType
+     * const salesCardType = await prisma.salesCardType.upsert({
+     *   create: {
+     *     // ... data to create a SalesCardType
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesCardType we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesCardTypeUpsertArgs>(args: SelectSubset<T, SalesCardTypeUpsertArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SalesCardTypes.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCardTypeCountArgs} args - Arguments to filter SalesCardTypes to count.
+     * @example
+     * // Count the number of SalesCardTypes
+     * const count = await prisma.salesCardType.count({
+     *   where: {
+     *     // ... the filter for the SalesCardTypes we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesCardTypeCountArgs>(
+      args?: Subset<T, SalesCardTypeCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesCardTypeCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesCardType.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCardTypeAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesCardTypeAggregateArgs>(args: Subset<T, SalesCardTypeAggregateArgs>): Prisma.PrismaPromise<GetSalesCardTypeAggregateType<T>>
+
+    /**
+     * Group by SalesCardType.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesCardTypeGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesCardTypeGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesCardTypeGroupByArgs['orderBy'] }
+        : { orderBy?: SalesCardTypeGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesCardTypeGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesCardTypeGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesCardType model
+   */
+  readonly fields: SalesCardTypeFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesCardType.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesCardTypeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    cardCollections<T extends SalesCardType$cardCollectionsArgs<ExtArgs> = {}>(args?: Subset<T, SalesCardType$cardCollectionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "findMany"> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesCardType model
+   */ 
+  interface SalesCardTypeFieldRefs {
+    readonly id: FieldRef<"SalesCardType", 'Int'>
+    readonly name: FieldRef<"SalesCardType", 'String'>
+    readonly normalizedName: FieldRef<"SalesCardType", 'String'>
+    readonly active: FieldRef<"SalesCardType", 'Boolean'>
+    readonly createdAt: FieldRef<"SalesCardType", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesCardType findUnique
+   */
+  export type SalesCardTypeFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCardType to fetch.
+     */
+    where: SalesCardTypeWhereUniqueInput
+  }
+
+  /**
+   * SalesCardType findUniqueOrThrow
+   */
+  export type SalesCardTypeFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCardType to fetch.
+     */
+    where: SalesCardTypeWhereUniqueInput
+  }
+
+  /**
+   * SalesCardType findFirst
+   */
+  export type SalesCardTypeFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCardType to fetch.
+     */
+    where?: SalesCardTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCardTypes to fetch.
+     */
+    orderBy?: SalesCardTypeOrderByWithRelationInput | SalesCardTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesCardTypes.
+     */
+    cursor?: SalesCardTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCardTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCardTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesCardTypes.
+     */
+    distinct?: SalesCardTypeScalarFieldEnum | SalesCardTypeScalarFieldEnum[]
+  }
+
+  /**
+   * SalesCardType findFirstOrThrow
+   */
+  export type SalesCardTypeFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCardType to fetch.
+     */
+    where?: SalesCardTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCardTypes to fetch.
+     */
+    orderBy?: SalesCardTypeOrderByWithRelationInput | SalesCardTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesCardTypes.
+     */
+    cursor?: SalesCardTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCardTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCardTypes.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesCardTypes.
+     */
+    distinct?: SalesCardTypeScalarFieldEnum | SalesCardTypeScalarFieldEnum[]
+  }
+
+  /**
+   * SalesCardType findMany
+   */
+  export type SalesCardTypeFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesCardTypes to fetch.
+     */
+    where?: SalesCardTypeWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesCardTypes to fetch.
+     */
+    orderBy?: SalesCardTypeOrderByWithRelationInput | SalesCardTypeOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesCardTypes.
+     */
+    cursor?: SalesCardTypeWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesCardTypes from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesCardTypes.
+     */
+    skip?: number
+    distinct?: SalesCardTypeScalarFieldEnum | SalesCardTypeScalarFieldEnum[]
+  }
+
+  /**
+   * SalesCardType create
+   */
+  export type SalesCardTypeCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesCardType.
+     */
+    data: XOR<SalesCardTypeCreateInput, SalesCardTypeUncheckedCreateInput>
+  }
+
+  /**
+   * SalesCardType createMany
+   */
+  export type SalesCardTypeCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesCardTypes.
+     */
+    data: SalesCardTypeCreateManyInput | SalesCardTypeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesCardType createManyAndReturn
+   */
+  export type SalesCardTypeCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SalesCardTypes.
+     */
+    data: SalesCardTypeCreateManyInput | SalesCardTypeCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesCardType update
+   */
+  export type SalesCardTypeUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesCardType.
+     */
+    data: XOR<SalesCardTypeUpdateInput, SalesCardTypeUncheckedUpdateInput>
+    /**
+     * Choose, which SalesCardType to update.
+     */
+    where: SalesCardTypeWhereUniqueInput
+  }
+
+  /**
+   * SalesCardType updateMany
+   */
+  export type SalesCardTypeUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesCardTypes.
+     */
+    data: XOR<SalesCardTypeUpdateManyMutationInput, SalesCardTypeUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesCardTypes to update
+     */
+    where?: SalesCardTypeWhereInput
+  }
+
+  /**
+   * SalesCardType upsert
+   */
+  export type SalesCardTypeUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesCardType to update in case it exists.
+     */
+    where: SalesCardTypeWhereUniqueInput
+    /**
+     * In case the SalesCardType found by the `where` argument doesn't exist, create a new SalesCardType with this data.
+     */
+    create: XOR<SalesCardTypeCreateInput, SalesCardTypeUncheckedCreateInput>
+    /**
+     * In case the SalesCardType was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesCardTypeUpdateInput, SalesCardTypeUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesCardType delete
+   */
+  export type SalesCardTypeDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+    /**
+     * Filter which SalesCardType to delete.
+     */
+    where: SalesCardTypeWhereUniqueInput
+  }
+
+  /**
+   * SalesCardType deleteMany
+   */
+  export type SalesCardTypeDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesCardTypes to delete
+     */
+    where?: SalesCardTypeWhereInput
+  }
+
+  /**
+   * SalesCardType.cardCollections
+   */
+  export type SalesCardType$cardCollectionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    where?: SalesEntryCardWhereInput
+    orderBy?: SalesEntryCardOrderByWithRelationInput | SalesEntryCardOrderByWithRelationInput[]
+    cursor?: SalesEntryCardWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesEntryCardScalarFieldEnum | SalesEntryCardScalarFieldEnum[]
+  }
+
+  /**
+   * SalesCardType without action
+   */
+  export type SalesCardTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCardType
+     */
+    select?: SalesCardTypeSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCardTypeInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SalesEntryCard
+   */
+
+  export type AggregateSalesEntryCard = {
+    _count: SalesEntryCardCountAggregateOutputType | null
+    _avg: SalesEntryCardAvgAggregateOutputType | null
+    _sum: SalesEntryCardSumAggregateOutputType | null
+    _min: SalesEntryCardMinAggregateOutputType | null
+    _max: SalesEntryCardMaxAggregateOutputType | null
+  }
+
+  export type SalesEntryCardAvgAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    cardTypeId: number | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryCardSumAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    cardTypeId: number | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryCardMinAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    cardTypeId: number | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryCardMaxAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    cardTypeId: number | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryCardCountAggregateOutputType = {
+    id: number
+    salesEntryId: number
+    cardTypeId: number
+    amount: number
+    _all: number
+  }
+
+
+  export type SalesEntryCardAvgAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    cardTypeId?: true
+    amount?: true
+  }
+
+  export type SalesEntryCardSumAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    cardTypeId?: true
+    amount?: true
+  }
+
+  export type SalesEntryCardMinAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    cardTypeId?: true
+    amount?: true
+  }
+
+  export type SalesEntryCardMaxAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    cardTypeId?: true
+    amount?: true
+  }
+
+  export type SalesEntryCardCountAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    cardTypeId?: true
+    amount?: true
+    _all?: true
+  }
+
+  export type SalesEntryCardAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesEntryCard to aggregate.
+     */
+    where?: SalesEntryCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryCards to fetch.
+     */
+    orderBy?: SalesEntryCardOrderByWithRelationInput | SalesEntryCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesEntryCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryCards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesEntryCards
+    **/
+    _count?: true | SalesEntryCardCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesEntryCardAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesEntryCardSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesEntryCardMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesEntryCardMaxAggregateInputType
+  }
+
+  export type GetSalesEntryCardAggregateType<T extends SalesEntryCardAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesEntryCard]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesEntryCard[P]>
+      : GetScalarType<T[P], AggregateSalesEntryCard[P]>
+  }
+
+
+
+
+  export type SalesEntryCardGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesEntryCardWhereInput
+    orderBy?: SalesEntryCardOrderByWithAggregationInput | SalesEntryCardOrderByWithAggregationInput[]
+    by: SalesEntryCardScalarFieldEnum[] | SalesEntryCardScalarFieldEnum
+    having?: SalesEntryCardScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesEntryCardCountAggregateInputType | true
+    _avg?: SalesEntryCardAvgAggregateInputType
+    _sum?: SalesEntryCardSumAggregateInputType
+    _min?: SalesEntryCardMinAggregateInputType
+    _max?: SalesEntryCardMaxAggregateInputType
+  }
+
+  export type SalesEntryCardGroupByOutputType = {
+    id: number
+    salesEntryId: number
+    cardTypeId: number
+    amount: Decimal
+    _count: SalesEntryCardCountAggregateOutputType | null
+    _avg: SalesEntryCardAvgAggregateOutputType | null
+    _sum: SalesEntryCardSumAggregateOutputType | null
+    _min: SalesEntryCardMinAggregateOutputType | null
+    _max: SalesEntryCardMaxAggregateOutputType | null
+  }
+
+  type GetSalesEntryCardGroupByPayload<T extends SalesEntryCardGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesEntryCardGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesEntryCardGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesEntryCardGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesEntryCardGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesEntryCardSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    salesEntryId?: boolean
+    cardTypeId?: boolean
+    amount?: boolean
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+    cardType?: boolean | SalesCardTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesEntryCard"]>
+
+  export type SalesEntryCardSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    salesEntryId?: boolean
+    cardTypeId?: boolean
+    amount?: boolean
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+    cardType?: boolean | SalesCardTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesEntryCard"]>
+
+  export type SalesEntryCardSelectScalar = {
+    id?: boolean
+    salesEntryId?: boolean
+    cardTypeId?: boolean
+    amount?: boolean
+  }
+
+  export type SalesEntryCardInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+    cardType?: boolean | SalesCardTypeDefaultArgs<ExtArgs>
+  }
+  export type SalesEntryCardIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+    cardType?: boolean | SalesCardTypeDefaultArgs<ExtArgs>
+  }
+
+  export type $SalesEntryCardPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesEntryCard"
+    objects: {
+      salesEntry: Prisma.$SalesEntryPayload<ExtArgs>
+      cardType: Prisma.$SalesCardTypePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      salesEntryId: number
+      cardTypeId: number
+      amount: Prisma.Decimal
+    }, ExtArgs["result"]["salesEntryCard"]>
+    composites: {}
+  }
+
+  type SalesEntryCardGetPayload<S extends boolean | null | undefined | SalesEntryCardDefaultArgs> = $Result.GetResult<Prisma.$SalesEntryCardPayload, S>
+
+  type SalesEntryCardCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SalesEntryCardFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SalesEntryCardCountAggregateInputType | true
+    }
+
+  export interface SalesEntryCardDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesEntryCard'], meta: { name: 'SalesEntryCard' } }
+    /**
+     * Find zero or one SalesEntryCard that matches the filter.
+     * @param {SalesEntryCardFindUniqueArgs} args - Arguments to find a SalesEntryCard
+     * @example
+     * // Get one SalesEntryCard
+     * const salesEntryCard = await prisma.salesEntryCard.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesEntryCardFindUniqueArgs>(args: SelectSubset<T, SalesEntryCardFindUniqueArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SalesEntryCard that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SalesEntryCardFindUniqueOrThrowArgs} args - Arguments to find a SalesEntryCard
+     * @example
+     * // Get one SalesEntryCard
+     * const salesEntryCard = await prisma.salesEntryCard.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesEntryCardFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesEntryCardFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SalesEntryCard that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCardFindFirstArgs} args - Arguments to find a SalesEntryCard
+     * @example
+     * // Get one SalesEntryCard
+     * const salesEntryCard = await prisma.salesEntryCard.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesEntryCardFindFirstArgs>(args?: SelectSubset<T, SalesEntryCardFindFirstArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SalesEntryCard that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCardFindFirstOrThrowArgs} args - Arguments to find a SalesEntryCard
+     * @example
+     * // Get one SalesEntryCard
+     * const salesEntryCard = await prisma.salesEntryCard.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesEntryCardFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesEntryCardFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SalesEntryCards that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCardFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesEntryCards
+     * const salesEntryCards = await prisma.salesEntryCard.findMany()
+     * 
+     * // Get first 10 SalesEntryCards
+     * const salesEntryCards = await prisma.salesEntryCard.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesEntryCardWithIdOnly = await prisma.salesEntryCard.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesEntryCardFindManyArgs>(args?: SelectSubset<T, SalesEntryCardFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SalesEntryCard.
+     * @param {SalesEntryCardCreateArgs} args - Arguments to create a SalesEntryCard.
+     * @example
+     * // Create one SalesEntryCard
+     * const SalesEntryCard = await prisma.salesEntryCard.create({
+     *   data: {
+     *     // ... data to create a SalesEntryCard
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesEntryCardCreateArgs>(args: SelectSubset<T, SalesEntryCardCreateArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SalesEntryCards.
+     * @param {SalesEntryCardCreateManyArgs} args - Arguments to create many SalesEntryCards.
+     * @example
+     * // Create many SalesEntryCards
+     * const salesEntryCard = await prisma.salesEntryCard.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesEntryCardCreateManyArgs>(args?: SelectSubset<T, SalesEntryCardCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SalesEntryCards and returns the data saved in the database.
+     * @param {SalesEntryCardCreateManyAndReturnArgs} args - Arguments to create many SalesEntryCards.
+     * @example
+     * // Create many SalesEntryCards
+     * const salesEntryCard = await prisma.salesEntryCard.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SalesEntryCards and only return the `id`
+     * const salesEntryCardWithIdOnly = await prisma.salesEntryCard.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SalesEntryCardCreateManyAndReturnArgs>(args?: SelectSubset<T, SalesEntryCardCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SalesEntryCard.
+     * @param {SalesEntryCardDeleteArgs} args - Arguments to delete one SalesEntryCard.
+     * @example
+     * // Delete one SalesEntryCard
+     * const SalesEntryCard = await prisma.salesEntryCard.delete({
+     *   where: {
+     *     // ... filter to delete one SalesEntryCard
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesEntryCardDeleteArgs>(args: SelectSubset<T, SalesEntryCardDeleteArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SalesEntryCard.
+     * @param {SalesEntryCardUpdateArgs} args - Arguments to update one SalesEntryCard.
+     * @example
+     * // Update one SalesEntryCard
+     * const salesEntryCard = await prisma.salesEntryCard.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesEntryCardUpdateArgs>(args: SelectSubset<T, SalesEntryCardUpdateArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SalesEntryCards.
+     * @param {SalesEntryCardDeleteManyArgs} args - Arguments to filter SalesEntryCards to delete.
+     * @example
+     * // Delete a few SalesEntryCards
+     * const { count } = await prisma.salesEntryCard.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesEntryCardDeleteManyArgs>(args?: SelectSubset<T, SalesEntryCardDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesEntryCards.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCardUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesEntryCards
+     * const salesEntryCard = await prisma.salesEntryCard.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesEntryCardUpdateManyArgs>(args: SelectSubset<T, SalesEntryCardUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SalesEntryCard.
+     * @param {SalesEntryCardUpsertArgs} args - Arguments to update or create a SalesEntryCard.
+     * @example
+     * // Update or create a SalesEntryCard
+     * const salesEntryCard = await prisma.salesEntryCard.upsert({
+     *   create: {
+     *     // ... data to create a SalesEntryCard
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesEntryCard we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesEntryCardUpsertArgs>(args: SelectSubset<T, SalesEntryCardUpsertArgs<ExtArgs>>): Prisma__SalesEntryCardClient<$Result.GetResult<Prisma.$SalesEntryCardPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SalesEntryCards.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCardCountArgs} args - Arguments to filter SalesEntryCards to count.
+     * @example
+     * // Count the number of SalesEntryCards
+     * const count = await prisma.salesEntryCard.count({
+     *   where: {
+     *     // ... the filter for the SalesEntryCards we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesEntryCardCountArgs>(
+      args?: Subset<T, SalesEntryCardCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesEntryCardCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesEntryCard.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCardAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesEntryCardAggregateArgs>(args: Subset<T, SalesEntryCardAggregateArgs>): Prisma.PrismaPromise<GetSalesEntryCardAggregateType<T>>
+
+    /**
+     * Group by SalesEntryCard.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryCardGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesEntryCardGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesEntryCardGroupByArgs['orderBy'] }
+        : { orderBy?: SalesEntryCardGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesEntryCardGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesEntryCardGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesEntryCard model
+   */
+  readonly fields: SalesEntryCardFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesEntryCard.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesEntryCardClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    salesEntry<T extends SalesEntryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SalesEntryDefaultArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    cardType<T extends SalesCardTypeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SalesCardTypeDefaultArgs<ExtArgs>>): Prisma__SalesCardTypeClient<$Result.GetResult<Prisma.$SalesCardTypePayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesEntryCard model
+   */ 
+  interface SalesEntryCardFieldRefs {
+    readonly id: FieldRef<"SalesEntryCard", 'Int'>
+    readonly salesEntryId: FieldRef<"SalesEntryCard", 'Int'>
+    readonly cardTypeId: FieldRef<"SalesEntryCard", 'Int'>
+    readonly amount: FieldRef<"SalesEntryCard", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesEntryCard findUnique
+   */
+  export type SalesEntryCardFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryCard to fetch.
+     */
+    where: SalesEntryCardWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryCard findUniqueOrThrow
+   */
+  export type SalesEntryCardFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryCard to fetch.
+     */
+    where: SalesEntryCardWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryCard findFirst
+   */
+  export type SalesEntryCardFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryCard to fetch.
+     */
+    where?: SalesEntryCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryCards to fetch.
+     */
+    orderBy?: SalesEntryCardOrderByWithRelationInput | SalesEntryCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesEntryCards.
+     */
+    cursor?: SalesEntryCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryCards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesEntryCards.
+     */
+    distinct?: SalesEntryCardScalarFieldEnum | SalesEntryCardScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntryCard findFirstOrThrow
+   */
+  export type SalesEntryCardFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryCard to fetch.
+     */
+    where?: SalesEntryCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryCards to fetch.
+     */
+    orderBy?: SalesEntryCardOrderByWithRelationInput | SalesEntryCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesEntryCards.
+     */
+    cursor?: SalesEntryCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryCards.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesEntryCards.
+     */
+    distinct?: SalesEntryCardScalarFieldEnum | SalesEntryCardScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntryCard findMany
+   */
+  export type SalesEntryCardFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryCards to fetch.
+     */
+    where?: SalesEntryCardWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryCards to fetch.
+     */
+    orderBy?: SalesEntryCardOrderByWithRelationInput | SalesEntryCardOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesEntryCards.
+     */
+    cursor?: SalesEntryCardWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryCards from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryCards.
+     */
+    skip?: number
+    distinct?: SalesEntryCardScalarFieldEnum | SalesEntryCardScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntryCard create
+   */
+  export type SalesEntryCardCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesEntryCard.
+     */
+    data: XOR<SalesEntryCardCreateInput, SalesEntryCardUncheckedCreateInput>
+  }
+
+  /**
+   * SalesEntryCard createMany
+   */
+  export type SalesEntryCardCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesEntryCards.
+     */
+    data: SalesEntryCardCreateManyInput | SalesEntryCardCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesEntryCard createManyAndReturn
+   */
+  export type SalesEntryCardCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SalesEntryCards.
+     */
+    data: SalesEntryCardCreateManyInput | SalesEntryCardCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesEntryCard update
+   */
+  export type SalesEntryCardUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesEntryCard.
+     */
+    data: XOR<SalesEntryCardUpdateInput, SalesEntryCardUncheckedUpdateInput>
+    /**
+     * Choose, which SalesEntryCard to update.
+     */
+    where: SalesEntryCardWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryCard updateMany
+   */
+  export type SalesEntryCardUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesEntryCards.
+     */
+    data: XOR<SalesEntryCardUpdateManyMutationInput, SalesEntryCardUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesEntryCards to update
+     */
+    where?: SalesEntryCardWhereInput
+  }
+
+  /**
+   * SalesEntryCard upsert
+   */
+  export type SalesEntryCardUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesEntryCard to update in case it exists.
+     */
+    where: SalesEntryCardWhereUniqueInput
+    /**
+     * In case the SalesEntryCard found by the `where` argument doesn't exist, create a new SalesEntryCard with this data.
+     */
+    create: XOR<SalesEntryCardCreateInput, SalesEntryCardUncheckedCreateInput>
+    /**
+     * In case the SalesEntryCard was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesEntryCardUpdateInput, SalesEntryCardUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesEntryCard delete
+   */
+  export type SalesEntryCardDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+    /**
+     * Filter which SalesEntryCard to delete.
+     */
+    where: SalesEntryCardWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryCard deleteMany
+   */
+  export type SalesEntryCardDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesEntryCards to delete
+     */
+    where?: SalesEntryCardWhereInput
+  }
+
+  /**
+   * SalesEntryCard without action
+   */
+  export type SalesEntryCardDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryCard
+     */
+    select?: SalesEntryCardSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryCardInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SalesEntryRefund
+   */
+
+  export type AggregateSalesEntryRefund = {
+    _count: SalesEntryRefundCountAggregateOutputType | null
+    _avg: SalesEntryRefundAvgAggregateOutputType | null
+    _sum: SalesEntryRefundSumAggregateOutputType | null
+    _min: SalesEntryRefundMinAggregateOutputType | null
+    _max: SalesEntryRefundMaxAggregateOutputType | null
+  }
+
+  export type SalesEntryRefundAvgAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryRefundSumAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryRefundMinAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    name: string | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryRefundMaxAggregateOutputType = {
+    id: number | null
+    salesEntryId: number | null
+    name: string | null
+    amount: Decimal | null
+  }
+
+  export type SalesEntryRefundCountAggregateOutputType = {
+    id: number
+    salesEntryId: number
+    name: number
+    amount: number
+    _all: number
+  }
+
+
+  export type SalesEntryRefundAvgAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    amount?: true
+  }
+
+  export type SalesEntryRefundSumAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    amount?: true
+  }
+
+  export type SalesEntryRefundMinAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    name?: true
+    amount?: true
+  }
+
+  export type SalesEntryRefundMaxAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    name?: true
+    amount?: true
+  }
+
+  export type SalesEntryRefundCountAggregateInputType = {
+    id?: true
+    salesEntryId?: true
+    name?: true
+    amount?: true
+    _all?: true
+  }
+
+  export type SalesEntryRefundAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesEntryRefund to aggregate.
+     */
+    where?: SalesEntryRefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryRefunds to fetch.
+     */
+    orderBy?: SalesEntryRefundOrderByWithRelationInput | SalesEntryRefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesEntryRefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryRefunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryRefunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesEntryRefunds
+    **/
+    _count?: true | SalesEntryRefundCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesEntryRefundAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesEntryRefundSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesEntryRefundMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesEntryRefundMaxAggregateInputType
+  }
+
+  export type GetSalesEntryRefundAggregateType<T extends SalesEntryRefundAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesEntryRefund]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesEntryRefund[P]>
+      : GetScalarType<T[P], AggregateSalesEntryRefund[P]>
+  }
+
+
+
+
+  export type SalesEntryRefundGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesEntryRefundWhereInput
+    orderBy?: SalesEntryRefundOrderByWithAggregationInput | SalesEntryRefundOrderByWithAggregationInput[]
+    by: SalesEntryRefundScalarFieldEnum[] | SalesEntryRefundScalarFieldEnum
+    having?: SalesEntryRefundScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesEntryRefundCountAggregateInputType | true
+    _avg?: SalesEntryRefundAvgAggregateInputType
+    _sum?: SalesEntryRefundSumAggregateInputType
+    _min?: SalesEntryRefundMinAggregateInputType
+    _max?: SalesEntryRefundMaxAggregateInputType
+  }
+
+  export type SalesEntryRefundGroupByOutputType = {
+    id: number
+    salesEntryId: number
+    name: string
+    amount: Decimal
+    _count: SalesEntryRefundCountAggregateOutputType | null
+    _avg: SalesEntryRefundAvgAggregateOutputType | null
+    _sum: SalesEntryRefundSumAggregateOutputType | null
+    _min: SalesEntryRefundMinAggregateOutputType | null
+    _max: SalesEntryRefundMaxAggregateOutputType | null
+  }
+
+  type GetSalesEntryRefundGroupByPayload<T extends SalesEntryRefundGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesEntryRefundGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesEntryRefundGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesEntryRefundGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesEntryRefundGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesEntryRefundSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    salesEntryId?: boolean
+    name?: boolean
+    amount?: boolean
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesEntryRefund"]>
+
+  export type SalesEntryRefundSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    salesEntryId?: boolean
+    name?: boolean
+    amount?: boolean
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesEntryRefund"]>
+
+  export type SalesEntryRefundSelectScalar = {
+    id?: boolean
+    salesEntryId?: boolean
+    name?: boolean
+    amount?: boolean
+  }
+
+  export type SalesEntryRefundInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+  }
+  export type SalesEntryRefundIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    salesEntry?: boolean | SalesEntryDefaultArgs<ExtArgs>
+  }
+
+  export type $SalesEntryRefundPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesEntryRefund"
+    objects: {
+      salesEntry: Prisma.$SalesEntryPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      salesEntryId: number
+      name: string
+      amount: Prisma.Decimal
+    }, ExtArgs["result"]["salesEntryRefund"]>
+    composites: {}
+  }
+
+  type SalesEntryRefundGetPayload<S extends boolean | null | undefined | SalesEntryRefundDefaultArgs> = $Result.GetResult<Prisma.$SalesEntryRefundPayload, S>
+
+  type SalesEntryRefundCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = 
+    Omit<SalesEntryRefundFindManyArgs, 'select' | 'include' | 'distinct'> & {
+      select?: SalesEntryRefundCountAggregateInputType | true
+    }
+
+  export interface SalesEntryRefundDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesEntryRefund'], meta: { name: 'SalesEntryRefund' } }
+    /**
+     * Find zero or one SalesEntryRefund that matches the filter.
+     * @param {SalesEntryRefundFindUniqueArgs} args - Arguments to find a SalesEntryRefund
+     * @example
+     * // Get one SalesEntryRefund
+     * const salesEntryRefund = await prisma.salesEntryRefund.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesEntryRefundFindUniqueArgs>(args: SelectSubset<T, SalesEntryRefundFindUniqueArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "findUnique"> | null, null, ExtArgs>
+
+    /**
+     * Find one SalesEntryRefund that matches the filter or throw an error with `error.code='P2025'` 
+     * if no matches were found.
+     * @param {SalesEntryRefundFindUniqueOrThrowArgs} args - Arguments to find a SalesEntryRefund
+     * @example
+     * // Get one SalesEntryRefund
+     * const salesEntryRefund = await prisma.salesEntryRefund.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesEntryRefundFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesEntryRefundFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "findUniqueOrThrow">, never, ExtArgs>
+
+    /**
+     * Find the first SalesEntryRefund that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryRefundFindFirstArgs} args - Arguments to find a SalesEntryRefund
+     * @example
+     * // Get one SalesEntryRefund
+     * const salesEntryRefund = await prisma.salesEntryRefund.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesEntryRefundFindFirstArgs>(args?: SelectSubset<T, SalesEntryRefundFindFirstArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "findFirst"> | null, null, ExtArgs>
+
+    /**
+     * Find the first SalesEntryRefund that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryRefundFindFirstOrThrowArgs} args - Arguments to find a SalesEntryRefund
+     * @example
+     * // Get one SalesEntryRefund
+     * const salesEntryRefund = await prisma.salesEntryRefund.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesEntryRefundFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesEntryRefundFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "findFirstOrThrow">, never, ExtArgs>
+
+    /**
+     * Find zero or more SalesEntryRefunds that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryRefundFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesEntryRefunds
+     * const salesEntryRefunds = await prisma.salesEntryRefund.findMany()
+     * 
+     * // Get first 10 SalesEntryRefunds
+     * const salesEntryRefunds = await prisma.salesEntryRefund.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesEntryRefundWithIdOnly = await prisma.salesEntryRefund.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesEntryRefundFindManyArgs>(args?: SelectSubset<T, SalesEntryRefundFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "findMany">>
+
+    /**
+     * Create a SalesEntryRefund.
+     * @param {SalesEntryRefundCreateArgs} args - Arguments to create a SalesEntryRefund.
+     * @example
+     * // Create one SalesEntryRefund
+     * const SalesEntryRefund = await prisma.salesEntryRefund.create({
+     *   data: {
+     *     // ... data to create a SalesEntryRefund
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesEntryRefundCreateArgs>(args: SelectSubset<T, SalesEntryRefundCreateArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "create">, never, ExtArgs>
+
+    /**
+     * Create many SalesEntryRefunds.
+     * @param {SalesEntryRefundCreateManyArgs} args - Arguments to create many SalesEntryRefunds.
+     * @example
+     * // Create many SalesEntryRefunds
+     * const salesEntryRefund = await prisma.salesEntryRefund.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesEntryRefundCreateManyArgs>(args?: SelectSubset<T, SalesEntryRefundCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SalesEntryRefunds and returns the data saved in the database.
+     * @param {SalesEntryRefundCreateManyAndReturnArgs} args - Arguments to create many SalesEntryRefunds.
+     * @example
+     * // Create many SalesEntryRefunds
+     * const salesEntryRefund = await prisma.salesEntryRefund.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SalesEntryRefunds and only return the `id`
+     * const salesEntryRefundWithIdOnly = await prisma.salesEntryRefund.createManyAndReturn({ 
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SalesEntryRefundCreateManyAndReturnArgs>(args?: SelectSubset<T, SalesEntryRefundCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "createManyAndReturn">>
+
+    /**
+     * Delete a SalesEntryRefund.
+     * @param {SalesEntryRefundDeleteArgs} args - Arguments to delete one SalesEntryRefund.
+     * @example
+     * // Delete one SalesEntryRefund
+     * const SalesEntryRefund = await prisma.salesEntryRefund.delete({
+     *   where: {
+     *     // ... filter to delete one SalesEntryRefund
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesEntryRefundDeleteArgs>(args: SelectSubset<T, SalesEntryRefundDeleteArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "delete">, never, ExtArgs>
+
+    /**
+     * Update one SalesEntryRefund.
+     * @param {SalesEntryRefundUpdateArgs} args - Arguments to update one SalesEntryRefund.
+     * @example
+     * // Update one SalesEntryRefund
+     * const salesEntryRefund = await prisma.salesEntryRefund.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesEntryRefundUpdateArgs>(args: SelectSubset<T, SalesEntryRefundUpdateArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "update">, never, ExtArgs>
+
+    /**
+     * Delete zero or more SalesEntryRefunds.
+     * @param {SalesEntryRefundDeleteManyArgs} args - Arguments to filter SalesEntryRefunds to delete.
+     * @example
+     * // Delete a few SalesEntryRefunds
+     * const { count } = await prisma.salesEntryRefund.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesEntryRefundDeleteManyArgs>(args?: SelectSubset<T, SalesEntryRefundDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesEntryRefunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryRefundUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesEntryRefunds
+     * const salesEntryRefund = await prisma.salesEntryRefund.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesEntryRefundUpdateManyArgs>(args: SelectSubset<T, SalesEntryRefundUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create or update one SalesEntryRefund.
+     * @param {SalesEntryRefundUpsertArgs} args - Arguments to update or create a SalesEntryRefund.
+     * @example
+     * // Update or create a SalesEntryRefund
+     * const salesEntryRefund = await prisma.salesEntryRefund.upsert({
+     *   create: {
+     *     // ... data to create a SalesEntryRefund
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesEntryRefund we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesEntryRefundUpsertArgs>(args: SelectSubset<T, SalesEntryRefundUpsertArgs<ExtArgs>>): Prisma__SalesEntryRefundClient<$Result.GetResult<Prisma.$SalesEntryRefundPayload<ExtArgs>, T, "upsert">, never, ExtArgs>
+
+
+    /**
+     * Count the number of SalesEntryRefunds.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryRefundCountArgs} args - Arguments to filter SalesEntryRefunds to count.
+     * @example
+     * // Count the number of SalesEntryRefunds
+     * const count = await prisma.salesEntryRefund.count({
+     *   where: {
+     *     // ... the filter for the SalesEntryRefunds we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesEntryRefundCountArgs>(
+      args?: Subset<T, SalesEntryRefundCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesEntryRefundCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesEntryRefund.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryRefundAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesEntryRefundAggregateArgs>(args: Subset<T, SalesEntryRefundAggregateArgs>): Prisma.PrismaPromise<GetSalesEntryRefundAggregateType<T>>
+
+    /**
+     * Group by SalesEntryRefund.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesEntryRefundGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesEntryRefundGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesEntryRefundGroupByArgs['orderBy'] }
+        : { orderBy?: SalesEntryRefundGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesEntryRefundGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesEntryRefundGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesEntryRefund model
+   */
+  readonly fields: SalesEntryRefundFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesEntryRefund.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesEntryRefundClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    salesEntry<T extends SalesEntryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SalesEntryDefaultArgs<ExtArgs>>): Prisma__SalesEntryClient<$Result.GetResult<Prisma.$SalesEntryPayload<ExtArgs>, T, "findUniqueOrThrow"> | Null, Null, ExtArgs>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesEntryRefund model
+   */ 
+  interface SalesEntryRefundFieldRefs {
+    readonly id: FieldRef<"SalesEntryRefund", 'Int'>
+    readonly salesEntryId: FieldRef<"SalesEntryRefund", 'Int'>
+    readonly name: FieldRef<"SalesEntryRefund", 'String'>
+    readonly amount: FieldRef<"SalesEntryRefund", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesEntryRefund findUnique
+   */
+  export type SalesEntryRefundFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryRefund to fetch.
+     */
+    where: SalesEntryRefundWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryRefund findUniqueOrThrow
+   */
+  export type SalesEntryRefundFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryRefund to fetch.
+     */
+    where: SalesEntryRefundWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryRefund findFirst
+   */
+  export type SalesEntryRefundFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryRefund to fetch.
+     */
+    where?: SalesEntryRefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryRefunds to fetch.
+     */
+    orderBy?: SalesEntryRefundOrderByWithRelationInput | SalesEntryRefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesEntryRefunds.
+     */
+    cursor?: SalesEntryRefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryRefunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryRefunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesEntryRefunds.
+     */
+    distinct?: SalesEntryRefundScalarFieldEnum | SalesEntryRefundScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntryRefund findFirstOrThrow
+   */
+  export type SalesEntryRefundFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryRefund to fetch.
+     */
+    where?: SalesEntryRefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryRefunds to fetch.
+     */
+    orderBy?: SalesEntryRefundOrderByWithRelationInput | SalesEntryRefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesEntryRefunds.
+     */
+    cursor?: SalesEntryRefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryRefunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryRefunds.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesEntryRefunds.
+     */
+    distinct?: SalesEntryRefundScalarFieldEnum | SalesEntryRefundScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntryRefund findMany
+   */
+  export type SalesEntryRefundFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesEntryRefunds to fetch.
+     */
+    where?: SalesEntryRefundWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesEntryRefunds to fetch.
+     */
+    orderBy?: SalesEntryRefundOrderByWithRelationInput | SalesEntryRefundOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesEntryRefunds.
+     */
+    cursor?: SalesEntryRefundWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesEntryRefunds from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesEntryRefunds.
+     */
+    skip?: number
+    distinct?: SalesEntryRefundScalarFieldEnum | SalesEntryRefundScalarFieldEnum[]
+  }
+
+  /**
+   * SalesEntryRefund create
+   */
+  export type SalesEntryRefundCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesEntryRefund.
+     */
+    data: XOR<SalesEntryRefundCreateInput, SalesEntryRefundUncheckedCreateInput>
+  }
+
+  /**
+   * SalesEntryRefund createMany
+   */
+  export type SalesEntryRefundCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesEntryRefunds.
+     */
+    data: SalesEntryRefundCreateManyInput | SalesEntryRefundCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesEntryRefund createManyAndReturn
+   */
+  export type SalesEntryRefundCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * The data used to create many SalesEntryRefunds.
+     */
+    data: SalesEntryRefundCreateManyInput | SalesEntryRefundCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesEntryRefund update
+   */
+  export type SalesEntryRefundUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesEntryRefund.
+     */
+    data: XOR<SalesEntryRefundUpdateInput, SalesEntryRefundUncheckedUpdateInput>
+    /**
+     * Choose, which SalesEntryRefund to update.
+     */
+    where: SalesEntryRefundWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryRefund updateMany
+   */
+  export type SalesEntryRefundUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesEntryRefunds.
+     */
+    data: XOR<SalesEntryRefundUpdateManyMutationInput, SalesEntryRefundUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesEntryRefunds to update
+     */
+    where?: SalesEntryRefundWhereInput
+  }
+
+  /**
+   * SalesEntryRefund upsert
+   */
+  export type SalesEntryRefundUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesEntryRefund to update in case it exists.
+     */
+    where: SalesEntryRefundWhereUniqueInput
+    /**
+     * In case the SalesEntryRefund found by the `where` argument doesn't exist, create a new SalesEntryRefund with this data.
+     */
+    create: XOR<SalesEntryRefundCreateInput, SalesEntryRefundUncheckedCreateInput>
+    /**
+     * In case the SalesEntryRefund was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesEntryRefundUpdateInput, SalesEntryRefundUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesEntryRefund delete
+   */
+  export type SalesEntryRefundDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
+    /**
+     * Filter which SalesEntryRefund to delete.
+     */
+    where: SalesEntryRefundWhereUniqueInput
+  }
+
+  /**
+   * SalesEntryRefund deleteMany
+   */
+  export type SalesEntryRefundDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesEntryRefunds to delete
+     */
+    where?: SalesEntryRefundWhereInput
+  }
+
+  /**
+   * SalesEntryRefund without action
+   */
+  export type SalesEntryRefundDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesEntryRefund
+     */
+    select?: SalesEntryRefundSelect<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesEntryRefundInclude<ExtArgs> | null
   }
 
 
@@ -55344,6 +60112,7 @@ export namespace Prisma {
     employeeCode: 'employeeCode',
     employeeSssNumber: 'employeeSssNumber',
     sssLoanId: 'sssLoanId',
+    loanId: 'loanId',
     loanAccountNumber: 'loanAccountNumber',
     employeeEmployerId: 'employeeEmployerId',
     employeeEmployerName: 'employeeEmployerName',
@@ -55711,6 +60480,67 @@ export namespace Prisma {
   };
 
   export type GrabSaleScalarFieldEnum = (typeof GrabSaleScalarFieldEnum)[keyof typeof GrabSaleScalarFieldEnum]
+
+
+  export const SalesEntryScalarFieldEnum: {
+    id: 'id',
+    date: 'date',
+    employerId: 'employerId',
+    branch: 'branch',
+    grossSales: 'grossSales',
+    serviceCharge: 'serviceCharge',
+    deliveryCharge: 'deliveryCharge',
+    lessVat: 'lessVat',
+    grossRefund: 'grossRefund',
+    localTax: 'localTax',
+    seniorDiscount: 'seniorDiscount',
+    pwdDiscount: 'pwdDiscount',
+    promoDiscount: 'promoDiscount',
+    cashTender: 'cashTender',
+    grabSales: 'grabSales',
+    gcashPayment: 'gcashPayment',
+    refund: 'refund',
+    vatSales: 'vatSales',
+    vatCollected: 'vatCollected',
+    vatExempt: 'vatExempt',
+    pax: 'pax',
+    tableCount: 'tableCount',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SalesEntryScalarFieldEnum = (typeof SalesEntryScalarFieldEnum)[keyof typeof SalesEntryScalarFieldEnum]
+
+
+  export const SalesCardTypeScalarFieldEnum: {
+    id: 'id',
+    name: 'name',
+    normalizedName: 'normalizedName',
+    active: 'active',
+    createdAt: 'createdAt'
+  };
+
+  export type SalesCardTypeScalarFieldEnum = (typeof SalesCardTypeScalarFieldEnum)[keyof typeof SalesCardTypeScalarFieldEnum]
+
+
+  export const SalesEntryCardScalarFieldEnum: {
+    id: 'id',
+    salesEntryId: 'salesEntryId',
+    cardTypeId: 'cardTypeId',
+    amount: 'amount'
+  };
+
+  export type SalesEntryCardScalarFieldEnum = (typeof SalesEntryCardScalarFieldEnum)[keyof typeof SalesEntryCardScalarFieldEnum]
+
+
+  export const SalesEntryRefundScalarFieldEnum: {
+    id: 'id',
+    salesEntryId: 'salesEntryId',
+    name: 'name',
+    amount: 'amount'
+  };
+
+  export type SalesEntryRefundScalarFieldEnum = (typeof SalesEntryRefundScalarFieldEnum)[keyof typeof SalesEntryRefundScalarFieldEnum]
 
 
   export const OfficeContactScalarFieldEnum: {
@@ -57337,6 +62167,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordListRelationFilter
     philHealthReports?: PhilHealthReportListRelationFilter
     grabSales?: GrabSaleListRelationFilter
+    salesEntries?: SalesEntryListRelationFilter
   }
 
   export type employerOrderByWithRelationInput = {
@@ -57372,6 +62203,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordOrderByRelationAggregateInput
     philHealthReports?: PhilHealthReportOrderByRelationAggregateInput
     grabSales?: GrabSaleOrderByRelationAggregateInput
+    salesEntries?: SalesEntryOrderByRelationAggregateInput
   }
 
   export type employerWhereUniqueInput = Prisma.AtLeast<{
@@ -57410,6 +62242,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordListRelationFilter
     philHealthReports?: PhilHealthReportListRelationFilter
     grabSales?: GrabSaleListRelationFilter
+    salesEntries?: SalesEntryListRelationFilter
   }, "id" | "secDti">
 
   export type employerOrderByWithAggregationInput = {
@@ -57727,6 +62560,7 @@ export namespace Prisma {
     employeeCode?: StringFilter<"SssReportEntry"> | string
     employeeSssNumber?: StringNullableFilter<"SssReportEntry"> | string | null
     sssLoanId?: IntNullableFilter<"SssReportEntry"> | number | null
+    loanId?: StringNullableFilter<"SssReportEntry"> | string | null
     loanAccountNumber?: StringNullableFilter<"SssReportEntry"> | string | null
     employeeEmployerId?: IntNullableFilter<"SssReportEntry"> | number | null
     employeeEmployerName?: StringNullableFilter<"SssReportEntry"> | string | null
@@ -57742,6 +62576,7 @@ export namespace Prisma {
     report?: XOR<SssReportRelationFilter, SssReportWhereInput>
     employee?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
     sssLoan?: XOR<SssLoanNullableRelationFilter, SssLoanWhereInput> | null
+    loan?: XOR<LoanNullableRelationFilter, LoanWhereInput> | null
   }
 
   export type SssReportEntryOrderByWithRelationInput = {
@@ -57752,6 +62587,7 @@ export namespace Prisma {
     employeeCode?: SortOrder
     employeeSssNumber?: SortOrderInput | SortOrder
     sssLoanId?: SortOrderInput | SortOrder
+    loanId?: SortOrderInput | SortOrder
     loanAccountNumber?: SortOrderInput | SortOrder
     employeeEmployerId?: SortOrderInput | SortOrder
     employeeEmployerName?: SortOrderInput | SortOrder
@@ -57767,6 +62603,7 @@ export namespace Prisma {
     report?: SssReportOrderByWithRelationInput
     employee?: employeeOrderByWithRelationInput
     sssLoan?: SssLoanOrderByWithRelationInput
+    loan?: LoanOrderByWithRelationInput
   }
 
   export type SssReportEntryWhereUniqueInput = Prisma.AtLeast<{
@@ -57780,6 +62617,7 @@ export namespace Prisma {
     employeeCode?: StringFilter<"SssReportEntry"> | string
     employeeSssNumber?: StringNullableFilter<"SssReportEntry"> | string | null
     sssLoanId?: IntNullableFilter<"SssReportEntry"> | number | null
+    loanId?: StringNullableFilter<"SssReportEntry"> | string | null
     loanAccountNumber?: StringNullableFilter<"SssReportEntry"> | string | null
     employeeEmployerId?: IntNullableFilter<"SssReportEntry"> | number | null
     employeeEmployerName?: StringNullableFilter<"SssReportEntry"> | string | null
@@ -57795,6 +62633,7 @@ export namespace Prisma {
     report?: XOR<SssReportRelationFilter, SssReportWhereInput>
     employee?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
     sssLoan?: XOR<SssLoanNullableRelationFilter, SssLoanWhereInput> | null
+    loan?: XOR<LoanNullableRelationFilter, LoanWhereInput> | null
   }, "id">
 
   export type SssReportEntryOrderByWithAggregationInput = {
@@ -57805,6 +62644,7 @@ export namespace Prisma {
     employeeCode?: SortOrder
     employeeSssNumber?: SortOrderInput | SortOrder
     sssLoanId?: SortOrderInput | SortOrder
+    loanId?: SortOrderInput | SortOrder
     loanAccountNumber?: SortOrderInput | SortOrder
     employeeEmployerId?: SortOrderInput | SortOrder
     employeeEmployerName?: SortOrderInput | SortOrder
@@ -57835,6 +62675,7 @@ export namespace Prisma {
     employeeCode?: StringWithAggregatesFilter<"SssReportEntry"> | string
     employeeSssNumber?: StringNullableWithAggregatesFilter<"SssReportEntry"> | string | null
     sssLoanId?: IntNullableWithAggregatesFilter<"SssReportEntry"> | number | null
+    loanId?: StringNullableWithAggregatesFilter<"SssReportEntry"> | string | null
     loanAccountNumber?: StringNullableWithAggregatesFilter<"SssReportEntry"> | string | null
     employeeEmployerId?: IntNullableWithAggregatesFilter<"SssReportEntry"> | number | null
     employeeEmployerName?: StringNullableWithAggregatesFilter<"SssReportEntry"> | string | null
@@ -59212,6 +64053,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Loan"> | Date | string
     employee?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
     payments?: LoanPaymentListRelationFilter
+    reportEntries?: SssReportEntryListRelationFilter
   }
 
   export type LoanOrderByWithRelationInput = {
@@ -59231,6 +64073,7 @@ export namespace Prisma {
     updatedAt?: SortOrder
     employee?: employeeOrderByWithRelationInput
     payments?: LoanPaymentOrderByRelationAggregateInput
+    reportEntries?: SssReportEntryOrderByRelationAggregateInput
   }
 
   export type LoanWhereUniqueInput = Prisma.AtLeast<{
@@ -59253,6 +64096,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFilter<"Loan"> | Date | string
     employee?: XOR<EmployeeNullableRelationFilter, employeeWhereInput> | null
     payments?: LoanPaymentListRelationFilter
+    reportEntries?: SssReportEntryListRelationFilter
   }, "id" | "loanAccountNumber">
 
   export type LoanOrderByWithAggregationInput = {
@@ -59699,6 +64543,329 @@ export namespace Prisma {
     createdBy?: IntNullableWithAggregatesFilter<"GrabSale"> | number | null
     createdAt?: DateTimeWithAggregatesFilter<"GrabSale"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"GrabSale"> | Date | string
+  }
+
+  export type SalesEntryWhereInput = {
+    AND?: SalesEntryWhereInput | SalesEntryWhereInput[]
+    OR?: SalesEntryWhereInput[]
+    NOT?: SalesEntryWhereInput | SalesEntryWhereInput[]
+    id?: IntFilter<"SalesEntry"> | number
+    date?: DateTimeFilter<"SalesEntry"> | Date | string
+    employerId?: IntNullableFilter<"SalesEntry"> | number | null
+    branch?: StringFilter<"SalesEntry"> | string
+    grossSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pax?: IntFilter<"SalesEntry"> | number
+    tableCount?: IntFilter<"SalesEntry"> | number
+    createdAt?: DateTimeFilter<"SalesEntry"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesEntry"> | Date | string
+    employer?: XOR<EmployerNullableRelationFilter, employerWhereInput> | null
+    cardCollections?: SalesEntryCardListRelationFilter
+    refundItems?: SalesEntryRefundListRelationFilter
+  }
+
+  export type SalesEntryOrderByWithRelationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    employerId?: SortOrderInput | SortOrder
+    branch?: SortOrder
+    grossSales?: SortOrder
+    serviceCharge?: SortOrder
+    deliveryCharge?: SortOrder
+    lessVat?: SortOrder
+    grossRefund?: SortOrder
+    localTax?: SortOrder
+    seniorDiscount?: SortOrder
+    pwdDiscount?: SortOrder
+    promoDiscount?: SortOrder
+    cashTender?: SortOrder
+    grabSales?: SortOrder
+    gcashPayment?: SortOrder
+    refund?: SortOrder
+    vatSales?: SortOrder
+    vatCollected?: SortOrder
+    vatExempt?: SortOrder
+    pax?: SortOrder
+    tableCount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    employer?: employerOrderByWithRelationInput
+    cardCollections?: SalesEntryCardOrderByRelationAggregateInput
+    refundItems?: SalesEntryRefundOrderByRelationAggregateInput
+  }
+
+  export type SalesEntryWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: SalesEntryWhereInput | SalesEntryWhereInput[]
+    OR?: SalesEntryWhereInput[]
+    NOT?: SalesEntryWhereInput | SalesEntryWhereInput[]
+    date?: DateTimeFilter<"SalesEntry"> | Date | string
+    employerId?: IntNullableFilter<"SalesEntry"> | number | null
+    branch?: StringFilter<"SalesEntry"> | string
+    grossSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pax?: IntFilter<"SalesEntry"> | number
+    tableCount?: IntFilter<"SalesEntry"> | number
+    createdAt?: DateTimeFilter<"SalesEntry"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesEntry"> | Date | string
+    employer?: XOR<EmployerNullableRelationFilter, employerWhereInput> | null
+    cardCollections?: SalesEntryCardListRelationFilter
+    refundItems?: SalesEntryRefundListRelationFilter
+  }, "id">
+
+  export type SalesEntryOrderByWithAggregationInput = {
+    id?: SortOrder
+    date?: SortOrder
+    employerId?: SortOrderInput | SortOrder
+    branch?: SortOrder
+    grossSales?: SortOrder
+    serviceCharge?: SortOrder
+    deliveryCharge?: SortOrder
+    lessVat?: SortOrder
+    grossRefund?: SortOrder
+    localTax?: SortOrder
+    seniorDiscount?: SortOrder
+    pwdDiscount?: SortOrder
+    promoDiscount?: SortOrder
+    cashTender?: SortOrder
+    grabSales?: SortOrder
+    gcashPayment?: SortOrder
+    refund?: SortOrder
+    vatSales?: SortOrder
+    vatCollected?: SortOrder
+    vatExempt?: SortOrder
+    pax?: SortOrder
+    tableCount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SalesEntryCountOrderByAggregateInput
+    _avg?: SalesEntryAvgOrderByAggregateInput
+    _max?: SalesEntryMaxOrderByAggregateInput
+    _min?: SalesEntryMinOrderByAggregateInput
+    _sum?: SalesEntrySumOrderByAggregateInput
+  }
+
+  export type SalesEntryScalarWhereWithAggregatesInput = {
+    AND?: SalesEntryScalarWhereWithAggregatesInput | SalesEntryScalarWhereWithAggregatesInput[]
+    OR?: SalesEntryScalarWhereWithAggregatesInput[]
+    NOT?: SalesEntryScalarWhereWithAggregatesInput | SalesEntryScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SalesEntry"> | number
+    date?: DateTimeWithAggregatesFilter<"SalesEntry"> | Date | string
+    employerId?: IntNullableWithAggregatesFilter<"SalesEntry"> | number | null
+    branch?: StringWithAggregatesFilter<"SalesEntry"> | string
+    grossSales?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    refund?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalWithAggregatesFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pax?: IntWithAggregatesFilter<"SalesEntry"> | number
+    tableCount?: IntWithAggregatesFilter<"SalesEntry"> | number
+    createdAt?: DateTimeWithAggregatesFilter<"SalesEntry"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SalesEntry"> | Date | string
+  }
+
+  export type SalesCardTypeWhereInput = {
+    AND?: SalesCardTypeWhereInput | SalesCardTypeWhereInput[]
+    OR?: SalesCardTypeWhereInput[]
+    NOT?: SalesCardTypeWhereInput | SalesCardTypeWhereInput[]
+    id?: IntFilter<"SalesCardType"> | number
+    name?: StringFilter<"SalesCardType"> | string
+    normalizedName?: StringFilter<"SalesCardType"> | string
+    active?: BoolFilter<"SalesCardType"> | boolean
+    createdAt?: DateTimeFilter<"SalesCardType"> | Date | string
+    cardCollections?: SalesEntryCardListRelationFilter
+  }
+
+  export type SalesCardTypeOrderByWithRelationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    normalizedName?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    cardCollections?: SalesEntryCardOrderByRelationAggregateInput
+  }
+
+  export type SalesCardTypeWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    normalizedName?: string
+    AND?: SalesCardTypeWhereInput | SalesCardTypeWhereInput[]
+    OR?: SalesCardTypeWhereInput[]
+    NOT?: SalesCardTypeWhereInput | SalesCardTypeWhereInput[]
+    name?: StringFilter<"SalesCardType"> | string
+    active?: BoolFilter<"SalesCardType"> | boolean
+    createdAt?: DateTimeFilter<"SalesCardType"> | Date | string
+    cardCollections?: SalesEntryCardListRelationFilter
+  }, "id" | "normalizedName">
+
+  export type SalesCardTypeOrderByWithAggregationInput = {
+    id?: SortOrder
+    name?: SortOrder
+    normalizedName?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+    _count?: SalesCardTypeCountOrderByAggregateInput
+    _avg?: SalesCardTypeAvgOrderByAggregateInput
+    _max?: SalesCardTypeMaxOrderByAggregateInput
+    _min?: SalesCardTypeMinOrderByAggregateInput
+    _sum?: SalesCardTypeSumOrderByAggregateInput
+  }
+
+  export type SalesCardTypeScalarWhereWithAggregatesInput = {
+    AND?: SalesCardTypeScalarWhereWithAggregatesInput | SalesCardTypeScalarWhereWithAggregatesInput[]
+    OR?: SalesCardTypeScalarWhereWithAggregatesInput[]
+    NOT?: SalesCardTypeScalarWhereWithAggregatesInput | SalesCardTypeScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SalesCardType"> | number
+    name?: StringWithAggregatesFilter<"SalesCardType"> | string
+    normalizedName?: StringWithAggregatesFilter<"SalesCardType"> | string
+    active?: BoolWithAggregatesFilter<"SalesCardType"> | boolean
+    createdAt?: DateTimeWithAggregatesFilter<"SalesCardType"> | Date | string
+  }
+
+  export type SalesEntryCardWhereInput = {
+    AND?: SalesEntryCardWhereInput | SalesEntryCardWhereInput[]
+    OR?: SalesEntryCardWhereInput[]
+    NOT?: SalesEntryCardWhereInput | SalesEntryCardWhereInput[]
+    id?: IntFilter<"SalesEntryCard"> | number
+    salesEntryId?: IntFilter<"SalesEntryCard"> | number
+    cardTypeId?: IntFilter<"SalesEntryCard"> | number
+    amount?: DecimalFilter<"SalesEntryCard"> | Decimal | DecimalJsLike | number | string
+    salesEntry?: XOR<SalesEntryRelationFilter, SalesEntryWhereInput>
+    cardType?: XOR<SalesCardTypeRelationFilter, SalesCardTypeWhereInput>
+  }
+
+  export type SalesEntryCardOrderByWithRelationInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    cardTypeId?: SortOrder
+    amount?: SortOrder
+    salesEntry?: SalesEntryOrderByWithRelationInput
+    cardType?: SalesCardTypeOrderByWithRelationInput
+  }
+
+  export type SalesEntryCardWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    salesEntryId_cardTypeId?: SalesEntryCardSalesEntryIdCardTypeIdCompoundUniqueInput
+    AND?: SalesEntryCardWhereInput | SalesEntryCardWhereInput[]
+    OR?: SalesEntryCardWhereInput[]
+    NOT?: SalesEntryCardWhereInput | SalesEntryCardWhereInput[]
+    salesEntryId?: IntFilter<"SalesEntryCard"> | number
+    cardTypeId?: IntFilter<"SalesEntryCard"> | number
+    amount?: DecimalFilter<"SalesEntryCard"> | Decimal | DecimalJsLike | number | string
+    salesEntry?: XOR<SalesEntryRelationFilter, SalesEntryWhereInput>
+    cardType?: XOR<SalesCardTypeRelationFilter, SalesCardTypeWhereInput>
+  }, "id" | "salesEntryId_cardTypeId">
+
+  export type SalesEntryCardOrderByWithAggregationInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    cardTypeId?: SortOrder
+    amount?: SortOrder
+    _count?: SalesEntryCardCountOrderByAggregateInput
+    _avg?: SalesEntryCardAvgOrderByAggregateInput
+    _max?: SalesEntryCardMaxOrderByAggregateInput
+    _min?: SalesEntryCardMinOrderByAggregateInput
+    _sum?: SalesEntryCardSumOrderByAggregateInput
+  }
+
+  export type SalesEntryCardScalarWhereWithAggregatesInput = {
+    AND?: SalesEntryCardScalarWhereWithAggregatesInput | SalesEntryCardScalarWhereWithAggregatesInput[]
+    OR?: SalesEntryCardScalarWhereWithAggregatesInput[]
+    NOT?: SalesEntryCardScalarWhereWithAggregatesInput | SalesEntryCardScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SalesEntryCard"> | number
+    salesEntryId?: IntWithAggregatesFilter<"SalesEntryCard"> | number
+    cardTypeId?: IntWithAggregatesFilter<"SalesEntryCard"> | number
+    amount?: DecimalWithAggregatesFilter<"SalesEntryCard"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundWhereInput = {
+    AND?: SalesEntryRefundWhereInput | SalesEntryRefundWhereInput[]
+    OR?: SalesEntryRefundWhereInput[]
+    NOT?: SalesEntryRefundWhereInput | SalesEntryRefundWhereInput[]
+    id?: IntFilter<"SalesEntryRefund"> | number
+    salesEntryId?: IntFilter<"SalesEntryRefund"> | number
+    name?: StringFilter<"SalesEntryRefund"> | string
+    amount?: DecimalFilter<"SalesEntryRefund"> | Decimal | DecimalJsLike | number | string
+    salesEntry?: XOR<SalesEntryRelationFilter, SalesEntryWhereInput>
+  }
+
+  export type SalesEntryRefundOrderByWithRelationInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    name?: SortOrder
+    amount?: SortOrder
+    salesEntry?: SalesEntryOrderByWithRelationInput
+  }
+
+  export type SalesEntryRefundWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    AND?: SalesEntryRefundWhereInput | SalesEntryRefundWhereInput[]
+    OR?: SalesEntryRefundWhereInput[]
+    NOT?: SalesEntryRefundWhereInput | SalesEntryRefundWhereInput[]
+    salesEntryId?: IntFilter<"SalesEntryRefund"> | number
+    name?: StringFilter<"SalesEntryRefund"> | string
+    amount?: DecimalFilter<"SalesEntryRefund"> | Decimal | DecimalJsLike | number | string
+    salesEntry?: XOR<SalesEntryRelationFilter, SalesEntryWhereInput>
+  }, "id">
+
+  export type SalesEntryRefundOrderByWithAggregationInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    name?: SortOrder
+    amount?: SortOrder
+    _count?: SalesEntryRefundCountOrderByAggregateInput
+    _avg?: SalesEntryRefundAvgOrderByAggregateInput
+    _max?: SalesEntryRefundMaxOrderByAggregateInput
+    _min?: SalesEntryRefundMinOrderByAggregateInput
+    _sum?: SalesEntryRefundSumOrderByAggregateInput
+  }
+
+  export type SalesEntryRefundScalarWhereWithAggregatesInput = {
+    AND?: SalesEntryRefundScalarWhereWithAggregatesInput | SalesEntryRefundScalarWhereWithAggregatesInput[]
+    OR?: SalesEntryRefundScalarWhereWithAggregatesInput[]
+    NOT?: SalesEntryRefundScalarWhereWithAggregatesInput | SalesEntryRefundScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SalesEntryRefund"> | number
+    salesEntryId?: IntWithAggregatesFilter<"SalesEntryRefund"> | number
+    name?: StringWithAggregatesFilter<"SalesEntryRefund"> | string
+    amount?: DecimalWithAggregatesFilter<"SalesEntryRefund"> | Decimal | DecimalJsLike | number | string
   }
 
   export type OfficeContactWhereInput = {
@@ -61730,6 +66897,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateInput = {
@@ -61765,6 +66933,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUpdateInput = {
@@ -61799,6 +66968,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateInput = {
@@ -61834,6 +67004,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerCreateManyInput = {
@@ -62207,6 +67378,7 @@ export namespace Prisma {
     report: SssReportCreateNestedOneWithoutEntriesInput
     employee?: employeeCreateNestedOneWithoutSssReportEntriesInput
     sssLoan?: SssLoanCreateNestedOneWithoutReportEntriesInput
+    loan?: LoanCreateNestedOneWithoutReportEntriesInput
   }
 
   export type SssReportEntryUncheckedCreateInput = {
@@ -62217,6 +67389,7 @@ export namespace Prisma {
     employeeCode: string
     employeeSssNumber?: string | null
     sssLoanId?: number | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -62250,6 +67423,7 @@ export namespace Prisma {
     report?: SssReportUpdateOneRequiredWithoutEntriesNestedInput
     employee?: employeeUpdateOneWithoutSssReportEntriesNestedInput
     sssLoan?: SssLoanUpdateOneWithoutReportEntriesNestedInput
+    loan?: LoanUpdateOneWithoutReportEntriesNestedInput
   }
 
   export type SssReportEntryUncheckedUpdateInput = {
@@ -62260,6 +67434,7 @@ export namespace Prisma {
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
     sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -62282,6 +67457,7 @@ export namespace Prisma {
     employeeCode: string
     employeeSssNumber?: string | null
     sssLoanId?: number | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -62322,6 +67498,7 @@ export namespace Prisma {
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
     sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -63827,6 +69004,7 @@ export namespace Prisma {
     updatedAt?: Date | string
     employee?: employeeCreateNestedOneWithoutLoansInput
     payments?: LoanPaymentCreateNestedManyWithoutLoanInput
+    reportEntries?: SssReportEntryCreateNestedManyWithoutLoanInput
   }
 
   export type LoanUncheckedCreateInput = {
@@ -63845,6 +69023,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: LoanPaymentUncheckedCreateNestedManyWithoutLoanInput
+    reportEntries?: SssReportEntryUncheckedCreateNestedManyWithoutLoanInput
   }
 
   export type LoanUpdateInput = {
@@ -63863,6 +69042,7 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     employee?: employeeUpdateOneWithoutLoansNestedInput
     payments?: LoanPaymentUpdateManyWithoutLoanNestedInput
+    reportEntries?: SssReportEntryUpdateManyWithoutLoanNestedInput
   }
 
   export type LoanUncheckedUpdateInput = {
@@ -63881,6 +69061,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: LoanPaymentUncheckedUpdateManyWithoutLoanNestedInput
+    reportEntries?: SssReportEntryUncheckedUpdateManyWithoutLoanNestedInput
   }
 
   export type LoanCreateManyInput = {
@@ -64389,6 +69570,345 @@ export namespace Prisma {
     createdBy?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesEntryCreateInput = {
+    date: Date | string
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employer?: employerCreateNestedOneWithoutSalesEntriesInput
+    cardCollections?: SalesEntryCardCreateNestedManyWithoutSalesEntryInput
+    refundItems?: SalesEntryRefundCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryUncheckedCreateInput = {
+    id?: number
+    date: Date | string
+    employerId?: number | null
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cardCollections?: SalesEntryCardUncheckedCreateNestedManyWithoutSalesEntryInput
+    refundItems?: SalesEntryRefundUncheckedCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryUpdateInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employer?: employerUpdateOneWithoutSalesEntriesNestedInput
+    cardCollections?: SalesEntryCardUpdateManyWithoutSalesEntryNestedInput
+    refundItems?: SalesEntryRefundUpdateManyWithoutSalesEntryNestedInput
+  }
+
+  export type SalesEntryUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cardCollections?: SalesEntryCardUncheckedUpdateManyWithoutSalesEntryNestedInput
+    refundItems?: SalesEntryRefundUncheckedUpdateManyWithoutSalesEntryNestedInput
+  }
+
+  export type SalesEntryCreateManyInput = {
+    id?: number
+    date: Date | string
+    employerId?: number | null
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesEntryUpdateManyMutationInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesEntryUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCardTypeCreateInput = {
+    name: string
+    normalizedName: string
+    active?: boolean
+    createdAt?: Date | string
+    cardCollections?: SalesEntryCardCreateNestedManyWithoutCardTypeInput
+  }
+
+  export type SalesCardTypeUncheckedCreateInput = {
+    id?: number
+    name: string
+    normalizedName: string
+    active?: boolean
+    createdAt?: Date | string
+    cardCollections?: SalesEntryCardUncheckedCreateNestedManyWithoutCardTypeInput
+  }
+
+  export type SalesCardTypeUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    normalizedName?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cardCollections?: SalesEntryCardUpdateManyWithoutCardTypeNestedInput
+  }
+
+  export type SalesCardTypeUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    normalizedName?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cardCollections?: SalesEntryCardUncheckedUpdateManyWithoutCardTypeNestedInput
+  }
+
+  export type SalesCardTypeCreateManyInput = {
+    id?: number
+    name: string
+    normalizedName: string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SalesCardTypeUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    normalizedName?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCardTypeUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    normalizedName?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesEntryCardCreateInput = {
+    amount: Decimal | DecimalJsLike | number | string
+    salesEntry: SalesEntryCreateNestedOneWithoutCardCollectionsInput
+    cardType: SalesCardTypeCreateNestedOneWithoutCardCollectionsInput
+  }
+
+  export type SalesEntryCardUncheckedCreateInput = {
+    id?: number
+    salesEntryId: number
+    cardTypeId: number
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardUpdateInput = {
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    salesEntry?: SalesEntryUpdateOneRequiredWithoutCardCollectionsNestedInput
+    cardType?: SalesCardTypeUpdateOneRequiredWithoutCardCollectionsNestedInput
+  }
+
+  export type SalesEntryCardUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    salesEntryId?: IntFieldUpdateOperationsInput | number
+    cardTypeId?: IntFieldUpdateOperationsInput | number
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardCreateManyInput = {
+    id?: number
+    salesEntryId: number
+    cardTypeId: number
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardUpdateManyMutationInput = {
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    salesEntryId?: IntFieldUpdateOperationsInput | number
+    cardTypeId?: IntFieldUpdateOperationsInput | number
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundCreateInput = {
+    name: string
+    amount: Decimal | DecimalJsLike | number | string
+    salesEntry: SalesEntryCreateNestedOneWithoutRefundItemsInput
+  }
+
+  export type SalesEntryRefundUncheckedCreateInput = {
+    id?: number
+    salesEntryId: number
+    name: string
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUpdateInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    salesEntry?: SalesEntryUpdateOneRequiredWithoutRefundItemsNestedInput
+  }
+
+  export type SalesEntryRefundUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    salesEntryId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundCreateManyInput = {
+    id?: number
+    salesEntryId: number
+    name: string
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUpdateManyMutationInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    salesEntryId?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type OfficeContactCreateInput = {
@@ -66348,7 +71868,17 @@ export namespace Prisma {
     none?: PagibigEmployeeLoanWhereInput
   }
 
+  export type SalesEntryListRelationFilter = {
+    every?: SalesEntryWhereInput
+    some?: SalesEntryWhereInput
+    none?: SalesEntryWhereInput
+  }
+
   export type PagibigEmployeeLoanOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SalesEntryOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -66665,6 +72195,11 @@ export namespace Prisma {
     isNot?: SssLoanWhereInput | null
   }
 
+  export type LoanNullableRelationFilter = {
+    is?: LoanWhereInput | null
+    isNot?: LoanWhereInput | null
+  }
+
   export type SssReportEntryCountOrderByAggregateInput = {
     id?: SortOrder
     reportId?: SortOrder
@@ -66673,6 +72208,7 @@ export namespace Prisma {
     employeeCode?: SortOrder
     employeeSssNumber?: SortOrder
     sssLoanId?: SortOrder
+    loanId?: SortOrder
     loanAccountNumber?: SortOrder
     employeeEmployerId?: SortOrder
     employeeEmployerName?: SortOrder
@@ -66711,6 +72247,7 @@ export namespace Prisma {
     employeeCode?: SortOrder
     employeeSssNumber?: SortOrder
     sssLoanId?: SortOrder
+    loanId?: SortOrder
     loanAccountNumber?: SortOrder
     employeeEmployerId?: SortOrder
     employeeEmployerName?: SortOrder
@@ -66733,6 +72270,7 @@ export namespace Prisma {
     employeeCode?: SortOrder
     employeeSssNumber?: SortOrder
     sssLoanId?: SortOrder
+    loanId?: SortOrder
     loanAccountNumber?: SortOrder
     employeeEmployerId?: SortOrder
     employeeEmployerName?: SortOrder
@@ -68206,6 +73744,268 @@ export namespace Prisma {
     applicableMonth?: SortOrder
     applicableYear?: SortOrder
     createdBy?: SortOrder
+  }
+
+  export type SalesEntryCardListRelationFilter = {
+    every?: SalesEntryCardWhereInput
+    some?: SalesEntryCardWhereInput
+    none?: SalesEntryCardWhereInput
+  }
+
+  export type SalesEntryRefundListRelationFilter = {
+    every?: SalesEntryRefundWhereInput
+    some?: SalesEntryRefundWhereInput
+    none?: SalesEntryRefundWhereInput
+  }
+
+  export type SalesEntryCardOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SalesEntryRefundOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SalesEntryCountOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    employerId?: SortOrder
+    branch?: SortOrder
+    grossSales?: SortOrder
+    serviceCharge?: SortOrder
+    deliveryCharge?: SortOrder
+    lessVat?: SortOrder
+    grossRefund?: SortOrder
+    localTax?: SortOrder
+    seniorDiscount?: SortOrder
+    pwdDiscount?: SortOrder
+    promoDiscount?: SortOrder
+    cashTender?: SortOrder
+    grabSales?: SortOrder
+    gcashPayment?: SortOrder
+    refund?: SortOrder
+    vatSales?: SortOrder
+    vatCollected?: SortOrder
+    vatExempt?: SortOrder
+    pax?: SortOrder
+    tableCount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesEntryAvgOrderByAggregateInput = {
+    id?: SortOrder
+    employerId?: SortOrder
+    grossSales?: SortOrder
+    serviceCharge?: SortOrder
+    deliveryCharge?: SortOrder
+    lessVat?: SortOrder
+    grossRefund?: SortOrder
+    localTax?: SortOrder
+    seniorDiscount?: SortOrder
+    pwdDiscount?: SortOrder
+    promoDiscount?: SortOrder
+    cashTender?: SortOrder
+    grabSales?: SortOrder
+    gcashPayment?: SortOrder
+    refund?: SortOrder
+    vatSales?: SortOrder
+    vatCollected?: SortOrder
+    vatExempt?: SortOrder
+    pax?: SortOrder
+    tableCount?: SortOrder
+  }
+
+  export type SalesEntryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    employerId?: SortOrder
+    branch?: SortOrder
+    grossSales?: SortOrder
+    serviceCharge?: SortOrder
+    deliveryCharge?: SortOrder
+    lessVat?: SortOrder
+    grossRefund?: SortOrder
+    localTax?: SortOrder
+    seniorDiscount?: SortOrder
+    pwdDiscount?: SortOrder
+    promoDiscount?: SortOrder
+    cashTender?: SortOrder
+    grabSales?: SortOrder
+    gcashPayment?: SortOrder
+    refund?: SortOrder
+    vatSales?: SortOrder
+    vatCollected?: SortOrder
+    vatExempt?: SortOrder
+    pax?: SortOrder
+    tableCount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesEntryMinOrderByAggregateInput = {
+    id?: SortOrder
+    date?: SortOrder
+    employerId?: SortOrder
+    branch?: SortOrder
+    grossSales?: SortOrder
+    serviceCharge?: SortOrder
+    deliveryCharge?: SortOrder
+    lessVat?: SortOrder
+    grossRefund?: SortOrder
+    localTax?: SortOrder
+    seniorDiscount?: SortOrder
+    pwdDiscount?: SortOrder
+    promoDiscount?: SortOrder
+    cashTender?: SortOrder
+    grabSales?: SortOrder
+    gcashPayment?: SortOrder
+    refund?: SortOrder
+    vatSales?: SortOrder
+    vatCollected?: SortOrder
+    vatExempt?: SortOrder
+    pax?: SortOrder
+    tableCount?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SalesEntrySumOrderByAggregateInput = {
+    id?: SortOrder
+    employerId?: SortOrder
+    grossSales?: SortOrder
+    serviceCharge?: SortOrder
+    deliveryCharge?: SortOrder
+    lessVat?: SortOrder
+    grossRefund?: SortOrder
+    localTax?: SortOrder
+    seniorDiscount?: SortOrder
+    pwdDiscount?: SortOrder
+    promoDiscount?: SortOrder
+    cashTender?: SortOrder
+    grabSales?: SortOrder
+    gcashPayment?: SortOrder
+    refund?: SortOrder
+    vatSales?: SortOrder
+    vatCollected?: SortOrder
+    vatExempt?: SortOrder
+    pax?: SortOrder
+    tableCount?: SortOrder
+  }
+
+  export type SalesCardTypeCountOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    normalizedName?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SalesCardTypeAvgOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type SalesCardTypeMaxOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    normalizedName?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SalesCardTypeMinOrderByAggregateInput = {
+    id?: SortOrder
+    name?: SortOrder
+    normalizedName?: SortOrder
+    active?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SalesCardTypeSumOrderByAggregateInput = {
+    id?: SortOrder
+  }
+
+  export type SalesEntryRelationFilter = {
+    is?: SalesEntryWhereInput
+    isNot?: SalesEntryWhereInput
+  }
+
+  export type SalesCardTypeRelationFilter = {
+    is?: SalesCardTypeWhereInput
+    isNot?: SalesCardTypeWhereInput
+  }
+
+  export type SalesEntryCardSalesEntryIdCardTypeIdCompoundUniqueInput = {
+    salesEntryId: number
+    cardTypeId: number
+  }
+
+  export type SalesEntryCardCountOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    cardTypeId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryCardAvgOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    cardTypeId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryCardMaxOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    cardTypeId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryCardMinOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    cardTypeId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryCardSumOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    cardTypeId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryRefundCountOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    name?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryRefundAvgOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryRefundMaxOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    name?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryRefundMinOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    name?: SortOrder
+    amount?: SortOrder
+  }
+
+  export type SalesEntryRefundSumOrderByAggregateInput = {
+    id?: SortOrder
+    salesEntryId?: SortOrder
+    amount?: SortOrder
   }
 
   export type OfficeContactCountOrderByAggregateInput = {
@@ -70424,6 +76224,13 @@ export namespace Prisma {
     connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
   }
 
+  export type SalesEntryCreateNestedManyWithoutEmployerInput = {
+    create?: XOR<SalesEntryCreateWithoutEmployerInput, SalesEntryUncheckedCreateWithoutEmployerInput> | SalesEntryCreateWithoutEmployerInput[] | SalesEntryUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutEmployerInput | SalesEntryCreateOrConnectWithoutEmployerInput[]
+    createMany?: SalesEntryCreateManyEmployerInputEnvelope
+    connect?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+  }
+
   export type employeeUncheckedCreateNestedManyWithoutEmployerInput = {
     create?: XOR<employeeCreateWithoutEmployerInput, employeeUncheckedCreateWithoutEmployerInput> | employeeCreateWithoutEmployerInput[] | employeeUncheckedCreateWithoutEmployerInput[]
     connectOrCreate?: employeeCreateOrConnectWithoutEmployerInput | employeeCreateOrConnectWithoutEmployerInput[]
@@ -70492,6 +76299,13 @@ export namespace Prisma {
     connectOrCreate?: GrabSaleCreateOrConnectWithoutEmployerInput | GrabSaleCreateOrConnectWithoutEmployerInput[]
     createMany?: GrabSaleCreateManyEmployerInputEnvelope
     connect?: GrabSaleWhereUniqueInput | GrabSaleWhereUniqueInput[]
+  }
+
+  export type SalesEntryUncheckedCreateNestedManyWithoutEmployerInput = {
+    create?: XOR<SalesEntryCreateWithoutEmployerInput, SalesEntryUncheckedCreateWithoutEmployerInput> | SalesEntryCreateWithoutEmployerInput[] | SalesEntryUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutEmployerInput | SalesEntryCreateOrConnectWithoutEmployerInput[]
+    createMany?: SalesEntryCreateManyEmployerInputEnvelope
+    connect?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
   }
 
   export type employeeUpdateManyWithoutEmployerNestedInput = {
@@ -70634,6 +76448,20 @@ export namespace Prisma {
     deleteMany?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
   }
 
+  export type SalesEntryUpdateManyWithoutEmployerNestedInput = {
+    create?: XOR<SalesEntryCreateWithoutEmployerInput, SalesEntryUncheckedCreateWithoutEmployerInput> | SalesEntryCreateWithoutEmployerInput[] | SalesEntryUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutEmployerInput | SalesEntryCreateOrConnectWithoutEmployerInput[]
+    upsert?: SalesEntryUpsertWithWhereUniqueWithoutEmployerInput | SalesEntryUpsertWithWhereUniqueWithoutEmployerInput[]
+    createMany?: SalesEntryCreateManyEmployerInputEnvelope
+    set?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    disconnect?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    delete?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    connect?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    update?: SalesEntryUpdateWithWhereUniqueWithoutEmployerInput | SalesEntryUpdateWithWhereUniqueWithoutEmployerInput[]
+    updateMany?: SalesEntryUpdateManyWithWhereWithoutEmployerInput | SalesEntryUpdateManyWithWhereWithoutEmployerInput[]
+    deleteMany?: SalesEntryScalarWhereInput | SalesEntryScalarWhereInput[]
+  }
+
   export type employeeUncheckedUpdateManyWithoutEmployerNestedInput = {
     create?: XOR<employeeCreateWithoutEmployerInput, employeeUncheckedCreateWithoutEmployerInput> | employeeCreateWithoutEmployerInput[] | employeeUncheckedCreateWithoutEmployerInput[]
     connectOrCreate?: employeeCreateOrConnectWithoutEmployerInput | employeeCreateOrConnectWithoutEmployerInput[]
@@ -70772,6 +76600,20 @@ export namespace Prisma {
     update?: GrabSaleUpdateWithWhereUniqueWithoutEmployerInput | GrabSaleUpdateWithWhereUniqueWithoutEmployerInput[]
     updateMany?: GrabSaleUpdateManyWithWhereWithoutEmployerInput | GrabSaleUpdateManyWithWhereWithoutEmployerInput[]
     deleteMany?: GrabSaleScalarWhereInput | GrabSaleScalarWhereInput[]
+  }
+
+  export type SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput = {
+    create?: XOR<SalesEntryCreateWithoutEmployerInput, SalesEntryUncheckedCreateWithoutEmployerInput> | SalesEntryCreateWithoutEmployerInput[] | SalesEntryUncheckedCreateWithoutEmployerInput[]
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutEmployerInput | SalesEntryCreateOrConnectWithoutEmployerInput[]
+    upsert?: SalesEntryUpsertWithWhereUniqueWithoutEmployerInput | SalesEntryUpsertWithWhereUniqueWithoutEmployerInput[]
+    createMany?: SalesEntryCreateManyEmployerInputEnvelope
+    set?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    disconnect?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    delete?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    connect?: SalesEntryWhereUniqueInput | SalesEntryWhereUniqueInput[]
+    update?: SalesEntryUpdateWithWhereUniqueWithoutEmployerInput | SalesEntryUpdateWithWhereUniqueWithoutEmployerInput[]
+    updateMany?: SalesEntryUpdateManyWithWhereWithoutEmployerInput | SalesEntryUpdateManyWithWhereWithoutEmployerInput[]
+    deleteMany?: SalesEntryScalarWhereInput | SalesEntryScalarWhereInput[]
   }
 
   export type employerCreateNestedOneWithoutSssLoansInput = {
@@ -70952,6 +76794,12 @@ export namespace Prisma {
     connect?: SssLoanWhereUniqueInput
   }
 
+  export type LoanCreateNestedOneWithoutReportEntriesInput = {
+    create?: XOR<LoanCreateWithoutReportEntriesInput, LoanUncheckedCreateWithoutReportEntriesInput>
+    connectOrCreate?: LoanCreateOrConnectWithoutReportEntriesInput
+    connect?: LoanWhereUniqueInput
+  }
+
   export type SssReportUpdateOneRequiredWithoutEntriesNestedInput = {
     create?: XOR<SssReportCreateWithoutEntriesInput, SssReportUncheckedCreateWithoutEntriesInput>
     connectOrCreate?: SssReportCreateOrConnectWithoutEntriesInput
@@ -70978,6 +76826,16 @@ export namespace Prisma {
     delete?: SssLoanWhereInput | boolean
     connect?: SssLoanWhereUniqueInput
     update?: XOR<XOR<SssLoanUpdateToOneWithWhereWithoutReportEntriesInput, SssLoanUpdateWithoutReportEntriesInput>, SssLoanUncheckedUpdateWithoutReportEntriesInput>
+  }
+
+  export type LoanUpdateOneWithoutReportEntriesNestedInput = {
+    create?: XOR<LoanCreateWithoutReportEntriesInput, LoanUncheckedCreateWithoutReportEntriesInput>
+    connectOrCreate?: LoanCreateOrConnectWithoutReportEntriesInput
+    upsert?: LoanUpsertWithoutReportEntriesInput
+    disconnect?: LoanWhereInput | boolean
+    delete?: LoanWhereInput | boolean
+    connect?: LoanWhereUniqueInput
+    update?: XOR<XOR<LoanUpdateToOneWithWhereWithoutReportEntriesInput, LoanUpdateWithoutReportEntriesInput>, LoanUncheckedUpdateWithoutReportEntriesInput>
   }
 
   export type ImportedSssLoanReportEntryCreateNestedManyWithoutReportInput = {
@@ -71539,11 +77397,25 @@ export namespace Prisma {
     connect?: LoanPaymentWhereUniqueInput | LoanPaymentWhereUniqueInput[]
   }
 
+  export type SssReportEntryCreateNestedManyWithoutLoanInput = {
+    create?: XOR<SssReportEntryCreateWithoutLoanInput, SssReportEntryUncheckedCreateWithoutLoanInput> | SssReportEntryCreateWithoutLoanInput[] | SssReportEntryUncheckedCreateWithoutLoanInput[]
+    connectOrCreate?: SssReportEntryCreateOrConnectWithoutLoanInput | SssReportEntryCreateOrConnectWithoutLoanInput[]
+    createMany?: SssReportEntryCreateManyLoanInputEnvelope
+    connect?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+  }
+
   export type LoanPaymentUncheckedCreateNestedManyWithoutLoanInput = {
     create?: XOR<LoanPaymentCreateWithoutLoanInput, LoanPaymentUncheckedCreateWithoutLoanInput> | LoanPaymentCreateWithoutLoanInput[] | LoanPaymentUncheckedCreateWithoutLoanInput[]
     connectOrCreate?: LoanPaymentCreateOrConnectWithoutLoanInput | LoanPaymentCreateOrConnectWithoutLoanInput[]
     createMany?: LoanPaymentCreateManyLoanInputEnvelope
     connect?: LoanPaymentWhereUniqueInput | LoanPaymentWhereUniqueInput[]
+  }
+
+  export type SssReportEntryUncheckedCreateNestedManyWithoutLoanInput = {
+    create?: XOR<SssReportEntryCreateWithoutLoanInput, SssReportEntryUncheckedCreateWithoutLoanInput> | SssReportEntryCreateWithoutLoanInput[] | SssReportEntryUncheckedCreateWithoutLoanInput[]
+    connectOrCreate?: SssReportEntryCreateOrConnectWithoutLoanInput | SssReportEntryCreateOrConnectWithoutLoanInput[]
+    createMany?: SssReportEntryCreateManyLoanInputEnvelope
+    connect?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
   }
 
   export type EnumLoanProviderFieldUpdateOperationsInput = {
@@ -71578,6 +77450,20 @@ export namespace Prisma {
     deleteMany?: LoanPaymentScalarWhereInput | LoanPaymentScalarWhereInput[]
   }
 
+  export type SssReportEntryUpdateManyWithoutLoanNestedInput = {
+    create?: XOR<SssReportEntryCreateWithoutLoanInput, SssReportEntryUncheckedCreateWithoutLoanInput> | SssReportEntryCreateWithoutLoanInput[] | SssReportEntryUncheckedCreateWithoutLoanInput[]
+    connectOrCreate?: SssReportEntryCreateOrConnectWithoutLoanInput | SssReportEntryCreateOrConnectWithoutLoanInput[]
+    upsert?: SssReportEntryUpsertWithWhereUniqueWithoutLoanInput | SssReportEntryUpsertWithWhereUniqueWithoutLoanInput[]
+    createMany?: SssReportEntryCreateManyLoanInputEnvelope
+    set?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    disconnect?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    delete?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    connect?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    update?: SssReportEntryUpdateWithWhereUniqueWithoutLoanInput | SssReportEntryUpdateWithWhereUniqueWithoutLoanInput[]
+    updateMany?: SssReportEntryUpdateManyWithWhereWithoutLoanInput | SssReportEntryUpdateManyWithWhereWithoutLoanInput[]
+    deleteMany?: SssReportEntryScalarWhereInput | SssReportEntryScalarWhereInput[]
+  }
+
   export type LoanPaymentUncheckedUpdateManyWithoutLoanNestedInput = {
     create?: XOR<LoanPaymentCreateWithoutLoanInput, LoanPaymentUncheckedCreateWithoutLoanInput> | LoanPaymentCreateWithoutLoanInput[] | LoanPaymentUncheckedCreateWithoutLoanInput[]
     connectOrCreate?: LoanPaymentCreateOrConnectWithoutLoanInput | LoanPaymentCreateOrConnectWithoutLoanInput[]
@@ -71590,6 +77476,20 @@ export namespace Prisma {
     update?: LoanPaymentUpdateWithWhereUniqueWithoutLoanInput | LoanPaymentUpdateWithWhereUniqueWithoutLoanInput[]
     updateMany?: LoanPaymentUpdateManyWithWhereWithoutLoanInput | LoanPaymentUpdateManyWithWhereWithoutLoanInput[]
     deleteMany?: LoanPaymentScalarWhereInput | LoanPaymentScalarWhereInput[]
+  }
+
+  export type SssReportEntryUncheckedUpdateManyWithoutLoanNestedInput = {
+    create?: XOR<SssReportEntryCreateWithoutLoanInput, SssReportEntryUncheckedCreateWithoutLoanInput> | SssReportEntryCreateWithoutLoanInput[] | SssReportEntryUncheckedCreateWithoutLoanInput[]
+    connectOrCreate?: SssReportEntryCreateOrConnectWithoutLoanInput | SssReportEntryCreateOrConnectWithoutLoanInput[]
+    upsert?: SssReportEntryUpsertWithWhereUniqueWithoutLoanInput | SssReportEntryUpsertWithWhereUniqueWithoutLoanInput[]
+    createMany?: SssReportEntryCreateManyLoanInputEnvelope
+    set?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    disconnect?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    delete?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    connect?: SssReportEntryWhereUniqueInput | SssReportEntryWhereUniqueInput[]
+    update?: SssReportEntryUpdateWithWhereUniqueWithoutLoanInput | SssReportEntryUpdateWithWhereUniqueWithoutLoanInput[]
+    updateMany?: SssReportEntryUpdateManyWithWhereWithoutLoanInput | SssReportEntryUpdateManyWithWhereWithoutLoanInput[]
+    deleteMany?: SssReportEntryScalarWhereInput | SssReportEntryScalarWhereInput[]
   }
 
   export type UserCreateNestedOneWithoutLoanMonitorReportsInput = {
@@ -71708,6 +77608,190 @@ export namespace Prisma {
     delete?: employerWhereInput | boolean
     connect?: employerWhereUniqueInput
     update?: XOR<XOR<employerUpdateToOneWithWhereWithoutGrabSalesInput, employerUpdateWithoutGrabSalesInput>, employerUncheckedUpdateWithoutGrabSalesInput>
+  }
+
+  export type employerCreateNestedOneWithoutSalesEntriesInput = {
+    create?: XOR<employerCreateWithoutSalesEntriesInput, employerUncheckedCreateWithoutSalesEntriesInput>
+    connectOrCreate?: employerCreateOrConnectWithoutSalesEntriesInput
+    connect?: employerWhereUniqueInput
+  }
+
+  export type SalesEntryCardCreateNestedManyWithoutSalesEntryInput = {
+    create?: XOR<SalesEntryCardCreateWithoutSalesEntryInput, SalesEntryCardUncheckedCreateWithoutSalesEntryInput> | SalesEntryCardCreateWithoutSalesEntryInput[] | SalesEntryCardUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutSalesEntryInput | SalesEntryCardCreateOrConnectWithoutSalesEntryInput[]
+    createMany?: SalesEntryCardCreateManySalesEntryInputEnvelope
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+  }
+
+  export type SalesEntryRefundCreateNestedManyWithoutSalesEntryInput = {
+    create?: XOR<SalesEntryRefundCreateWithoutSalesEntryInput, SalesEntryRefundUncheckedCreateWithoutSalesEntryInput> | SalesEntryRefundCreateWithoutSalesEntryInput[] | SalesEntryRefundUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryRefundCreateOrConnectWithoutSalesEntryInput | SalesEntryRefundCreateOrConnectWithoutSalesEntryInput[]
+    createMany?: SalesEntryRefundCreateManySalesEntryInputEnvelope
+    connect?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+  }
+
+  export type SalesEntryCardUncheckedCreateNestedManyWithoutSalesEntryInput = {
+    create?: XOR<SalesEntryCardCreateWithoutSalesEntryInput, SalesEntryCardUncheckedCreateWithoutSalesEntryInput> | SalesEntryCardCreateWithoutSalesEntryInput[] | SalesEntryCardUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutSalesEntryInput | SalesEntryCardCreateOrConnectWithoutSalesEntryInput[]
+    createMany?: SalesEntryCardCreateManySalesEntryInputEnvelope
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+  }
+
+  export type SalesEntryRefundUncheckedCreateNestedManyWithoutSalesEntryInput = {
+    create?: XOR<SalesEntryRefundCreateWithoutSalesEntryInput, SalesEntryRefundUncheckedCreateWithoutSalesEntryInput> | SalesEntryRefundCreateWithoutSalesEntryInput[] | SalesEntryRefundUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryRefundCreateOrConnectWithoutSalesEntryInput | SalesEntryRefundCreateOrConnectWithoutSalesEntryInput[]
+    createMany?: SalesEntryRefundCreateManySalesEntryInputEnvelope
+    connect?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+  }
+
+  export type employerUpdateOneWithoutSalesEntriesNestedInput = {
+    create?: XOR<employerCreateWithoutSalesEntriesInput, employerUncheckedCreateWithoutSalesEntriesInput>
+    connectOrCreate?: employerCreateOrConnectWithoutSalesEntriesInput
+    upsert?: employerUpsertWithoutSalesEntriesInput
+    disconnect?: employerWhereInput | boolean
+    delete?: employerWhereInput | boolean
+    connect?: employerWhereUniqueInput
+    update?: XOR<XOR<employerUpdateToOneWithWhereWithoutSalesEntriesInput, employerUpdateWithoutSalesEntriesInput>, employerUncheckedUpdateWithoutSalesEntriesInput>
+  }
+
+  export type SalesEntryCardUpdateManyWithoutSalesEntryNestedInput = {
+    create?: XOR<SalesEntryCardCreateWithoutSalesEntryInput, SalesEntryCardUncheckedCreateWithoutSalesEntryInput> | SalesEntryCardCreateWithoutSalesEntryInput[] | SalesEntryCardUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutSalesEntryInput | SalesEntryCardCreateOrConnectWithoutSalesEntryInput[]
+    upsert?: SalesEntryCardUpsertWithWhereUniqueWithoutSalesEntryInput | SalesEntryCardUpsertWithWhereUniqueWithoutSalesEntryInput[]
+    createMany?: SalesEntryCardCreateManySalesEntryInputEnvelope
+    set?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    disconnect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    delete?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    update?: SalesEntryCardUpdateWithWhereUniqueWithoutSalesEntryInput | SalesEntryCardUpdateWithWhereUniqueWithoutSalesEntryInput[]
+    updateMany?: SalesEntryCardUpdateManyWithWhereWithoutSalesEntryInput | SalesEntryCardUpdateManyWithWhereWithoutSalesEntryInput[]
+    deleteMany?: SalesEntryCardScalarWhereInput | SalesEntryCardScalarWhereInput[]
+  }
+
+  export type SalesEntryRefundUpdateManyWithoutSalesEntryNestedInput = {
+    create?: XOR<SalesEntryRefundCreateWithoutSalesEntryInput, SalesEntryRefundUncheckedCreateWithoutSalesEntryInput> | SalesEntryRefundCreateWithoutSalesEntryInput[] | SalesEntryRefundUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryRefundCreateOrConnectWithoutSalesEntryInput | SalesEntryRefundCreateOrConnectWithoutSalesEntryInput[]
+    upsert?: SalesEntryRefundUpsertWithWhereUniqueWithoutSalesEntryInput | SalesEntryRefundUpsertWithWhereUniqueWithoutSalesEntryInput[]
+    createMany?: SalesEntryRefundCreateManySalesEntryInputEnvelope
+    set?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    disconnect?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    delete?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    connect?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    update?: SalesEntryRefundUpdateWithWhereUniqueWithoutSalesEntryInput | SalesEntryRefundUpdateWithWhereUniqueWithoutSalesEntryInput[]
+    updateMany?: SalesEntryRefundUpdateManyWithWhereWithoutSalesEntryInput | SalesEntryRefundUpdateManyWithWhereWithoutSalesEntryInput[]
+    deleteMany?: SalesEntryRefundScalarWhereInput | SalesEntryRefundScalarWhereInput[]
+  }
+
+  export type SalesEntryCardUncheckedUpdateManyWithoutSalesEntryNestedInput = {
+    create?: XOR<SalesEntryCardCreateWithoutSalesEntryInput, SalesEntryCardUncheckedCreateWithoutSalesEntryInput> | SalesEntryCardCreateWithoutSalesEntryInput[] | SalesEntryCardUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutSalesEntryInput | SalesEntryCardCreateOrConnectWithoutSalesEntryInput[]
+    upsert?: SalesEntryCardUpsertWithWhereUniqueWithoutSalesEntryInput | SalesEntryCardUpsertWithWhereUniqueWithoutSalesEntryInput[]
+    createMany?: SalesEntryCardCreateManySalesEntryInputEnvelope
+    set?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    disconnect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    delete?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    update?: SalesEntryCardUpdateWithWhereUniqueWithoutSalesEntryInput | SalesEntryCardUpdateWithWhereUniqueWithoutSalesEntryInput[]
+    updateMany?: SalesEntryCardUpdateManyWithWhereWithoutSalesEntryInput | SalesEntryCardUpdateManyWithWhereWithoutSalesEntryInput[]
+    deleteMany?: SalesEntryCardScalarWhereInput | SalesEntryCardScalarWhereInput[]
+  }
+
+  export type SalesEntryRefundUncheckedUpdateManyWithoutSalesEntryNestedInput = {
+    create?: XOR<SalesEntryRefundCreateWithoutSalesEntryInput, SalesEntryRefundUncheckedCreateWithoutSalesEntryInput> | SalesEntryRefundCreateWithoutSalesEntryInput[] | SalesEntryRefundUncheckedCreateWithoutSalesEntryInput[]
+    connectOrCreate?: SalesEntryRefundCreateOrConnectWithoutSalesEntryInput | SalesEntryRefundCreateOrConnectWithoutSalesEntryInput[]
+    upsert?: SalesEntryRefundUpsertWithWhereUniqueWithoutSalesEntryInput | SalesEntryRefundUpsertWithWhereUniqueWithoutSalesEntryInput[]
+    createMany?: SalesEntryRefundCreateManySalesEntryInputEnvelope
+    set?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    disconnect?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    delete?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    connect?: SalesEntryRefundWhereUniqueInput | SalesEntryRefundWhereUniqueInput[]
+    update?: SalesEntryRefundUpdateWithWhereUniqueWithoutSalesEntryInput | SalesEntryRefundUpdateWithWhereUniqueWithoutSalesEntryInput[]
+    updateMany?: SalesEntryRefundUpdateManyWithWhereWithoutSalesEntryInput | SalesEntryRefundUpdateManyWithWhereWithoutSalesEntryInput[]
+    deleteMany?: SalesEntryRefundScalarWhereInput | SalesEntryRefundScalarWhereInput[]
+  }
+
+  export type SalesEntryCardCreateNestedManyWithoutCardTypeInput = {
+    create?: XOR<SalesEntryCardCreateWithoutCardTypeInput, SalesEntryCardUncheckedCreateWithoutCardTypeInput> | SalesEntryCardCreateWithoutCardTypeInput[] | SalesEntryCardUncheckedCreateWithoutCardTypeInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutCardTypeInput | SalesEntryCardCreateOrConnectWithoutCardTypeInput[]
+    createMany?: SalesEntryCardCreateManyCardTypeInputEnvelope
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+  }
+
+  export type SalesEntryCardUncheckedCreateNestedManyWithoutCardTypeInput = {
+    create?: XOR<SalesEntryCardCreateWithoutCardTypeInput, SalesEntryCardUncheckedCreateWithoutCardTypeInput> | SalesEntryCardCreateWithoutCardTypeInput[] | SalesEntryCardUncheckedCreateWithoutCardTypeInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutCardTypeInput | SalesEntryCardCreateOrConnectWithoutCardTypeInput[]
+    createMany?: SalesEntryCardCreateManyCardTypeInputEnvelope
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+  }
+
+  export type SalesEntryCardUpdateManyWithoutCardTypeNestedInput = {
+    create?: XOR<SalesEntryCardCreateWithoutCardTypeInput, SalesEntryCardUncheckedCreateWithoutCardTypeInput> | SalesEntryCardCreateWithoutCardTypeInput[] | SalesEntryCardUncheckedCreateWithoutCardTypeInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutCardTypeInput | SalesEntryCardCreateOrConnectWithoutCardTypeInput[]
+    upsert?: SalesEntryCardUpsertWithWhereUniqueWithoutCardTypeInput | SalesEntryCardUpsertWithWhereUniqueWithoutCardTypeInput[]
+    createMany?: SalesEntryCardCreateManyCardTypeInputEnvelope
+    set?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    disconnect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    delete?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    update?: SalesEntryCardUpdateWithWhereUniqueWithoutCardTypeInput | SalesEntryCardUpdateWithWhereUniqueWithoutCardTypeInput[]
+    updateMany?: SalesEntryCardUpdateManyWithWhereWithoutCardTypeInput | SalesEntryCardUpdateManyWithWhereWithoutCardTypeInput[]
+    deleteMany?: SalesEntryCardScalarWhereInput | SalesEntryCardScalarWhereInput[]
+  }
+
+  export type SalesEntryCardUncheckedUpdateManyWithoutCardTypeNestedInput = {
+    create?: XOR<SalesEntryCardCreateWithoutCardTypeInput, SalesEntryCardUncheckedCreateWithoutCardTypeInput> | SalesEntryCardCreateWithoutCardTypeInput[] | SalesEntryCardUncheckedCreateWithoutCardTypeInput[]
+    connectOrCreate?: SalesEntryCardCreateOrConnectWithoutCardTypeInput | SalesEntryCardCreateOrConnectWithoutCardTypeInput[]
+    upsert?: SalesEntryCardUpsertWithWhereUniqueWithoutCardTypeInput | SalesEntryCardUpsertWithWhereUniqueWithoutCardTypeInput[]
+    createMany?: SalesEntryCardCreateManyCardTypeInputEnvelope
+    set?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    disconnect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    delete?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    connect?: SalesEntryCardWhereUniqueInput | SalesEntryCardWhereUniqueInput[]
+    update?: SalesEntryCardUpdateWithWhereUniqueWithoutCardTypeInput | SalesEntryCardUpdateWithWhereUniqueWithoutCardTypeInput[]
+    updateMany?: SalesEntryCardUpdateManyWithWhereWithoutCardTypeInput | SalesEntryCardUpdateManyWithWhereWithoutCardTypeInput[]
+    deleteMany?: SalesEntryCardScalarWhereInput | SalesEntryCardScalarWhereInput[]
+  }
+
+  export type SalesEntryCreateNestedOneWithoutCardCollectionsInput = {
+    create?: XOR<SalesEntryCreateWithoutCardCollectionsInput, SalesEntryUncheckedCreateWithoutCardCollectionsInput>
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutCardCollectionsInput
+    connect?: SalesEntryWhereUniqueInput
+  }
+
+  export type SalesCardTypeCreateNestedOneWithoutCardCollectionsInput = {
+    create?: XOR<SalesCardTypeCreateWithoutCardCollectionsInput, SalesCardTypeUncheckedCreateWithoutCardCollectionsInput>
+    connectOrCreate?: SalesCardTypeCreateOrConnectWithoutCardCollectionsInput
+    connect?: SalesCardTypeWhereUniqueInput
+  }
+
+  export type SalesEntryUpdateOneRequiredWithoutCardCollectionsNestedInput = {
+    create?: XOR<SalesEntryCreateWithoutCardCollectionsInput, SalesEntryUncheckedCreateWithoutCardCollectionsInput>
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutCardCollectionsInput
+    upsert?: SalesEntryUpsertWithoutCardCollectionsInput
+    connect?: SalesEntryWhereUniqueInput
+    update?: XOR<XOR<SalesEntryUpdateToOneWithWhereWithoutCardCollectionsInput, SalesEntryUpdateWithoutCardCollectionsInput>, SalesEntryUncheckedUpdateWithoutCardCollectionsInput>
+  }
+
+  export type SalesCardTypeUpdateOneRequiredWithoutCardCollectionsNestedInput = {
+    create?: XOR<SalesCardTypeCreateWithoutCardCollectionsInput, SalesCardTypeUncheckedCreateWithoutCardCollectionsInput>
+    connectOrCreate?: SalesCardTypeCreateOrConnectWithoutCardCollectionsInput
+    upsert?: SalesCardTypeUpsertWithoutCardCollectionsInput
+    connect?: SalesCardTypeWhereUniqueInput
+    update?: XOR<XOR<SalesCardTypeUpdateToOneWithWhereWithoutCardCollectionsInput, SalesCardTypeUpdateWithoutCardCollectionsInput>, SalesCardTypeUncheckedUpdateWithoutCardCollectionsInput>
+  }
+
+  export type SalesEntryCreateNestedOneWithoutRefundItemsInput = {
+    create?: XOR<SalesEntryCreateWithoutRefundItemsInput, SalesEntryUncheckedCreateWithoutRefundItemsInput>
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutRefundItemsInput
+    connect?: SalesEntryWhereUniqueInput
+  }
+
+  export type SalesEntryUpdateOneRequiredWithoutRefundItemsNestedInput = {
+    create?: XOR<SalesEntryCreateWithoutRefundItemsInput, SalesEntryUncheckedCreateWithoutRefundItemsInput>
+    connectOrCreate?: SalesEntryCreateOrConnectWithoutRefundItemsInput
+    upsert?: SalesEntryUpsertWithoutRefundItemsInput
+    connect?: SalesEntryWhereUniqueInput
+    update?: XOR<XOR<SalesEntryUpdateToOneWithWhereWithoutRefundItemsInput, SalesEntryUpdateWithoutRefundItemsInput>, SalesEntryUncheckedUpdateWithoutRefundItemsInput>
   }
 
   export type employeeCreateNestedOneWithoutOfficeContactsInput = {
@@ -74016,6 +80100,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutEmployeesInput = {
@@ -74050,6 +80135,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutEmployeesInput = {
@@ -74507,6 +80593,7 @@ export namespace Prisma {
     totalAmount: Decimal | DecimalJsLike | number | string
     report: SssReportCreateNestedOneWithoutEntriesInput
     sssLoan?: SssLoanCreateNestedOneWithoutReportEntriesInput
+    loan?: LoanCreateNestedOneWithoutReportEntriesInput
   }
 
   export type SssReportEntryUncheckedCreateWithoutEmployeeInput = {
@@ -74516,6 +80603,7 @@ export namespace Prisma {
     employeeCode: string
     employeeSssNumber?: string | null
     sssLoanId?: number | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -74787,6 +80875,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: LoanPaymentCreateNestedManyWithoutLoanInput
+    reportEntries?: SssReportEntryCreateNestedManyWithoutLoanInput
   }
 
   export type LoanUncheckedCreateWithoutEmployeeInput = {
@@ -74804,6 +80893,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     payments?: LoanPaymentUncheckedCreateNestedManyWithoutLoanInput
+    reportEntries?: SssReportEntryUncheckedCreateNestedManyWithoutLoanInput
   }
 
   export type LoanCreateOrConnectWithoutEmployeeInput = {
@@ -74858,6 +80948,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutEmployeesInput = {
@@ -74892,6 +80983,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employeeUpsertWithoutDirectReportsInput = {
@@ -75304,6 +81396,7 @@ export namespace Prisma {
     employeeCode?: StringFilter<"SssReportEntry"> | string
     employeeSssNumber?: StringNullableFilter<"SssReportEntry"> | string | null
     sssLoanId?: IntNullableFilter<"SssReportEntry"> | number | null
+    loanId?: StringNullableFilter<"SssReportEntry"> | string | null
     loanAccountNumber?: StringNullableFilter<"SssReportEntry"> | string | null
     employeeEmployerId?: IntNullableFilter<"SssReportEntry"> | number | null
     employeeEmployerName?: StringNullableFilter<"SssReportEntry"> | string | null
@@ -77515,6 +83608,71 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SalesEntryCreateWithoutEmployerInput = {
+    date: Date | string
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cardCollections?: SalesEntryCardCreateNestedManyWithoutSalesEntryInput
+    refundItems?: SalesEntryRefundCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryUncheckedCreateWithoutEmployerInput = {
+    id?: number
+    date: Date | string
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cardCollections?: SalesEntryCardUncheckedCreateNestedManyWithoutSalesEntryInput
+    refundItems?: SalesEntryRefundUncheckedCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryCreateOrConnectWithoutEmployerInput = {
+    where: SalesEntryWhereUniqueInput
+    create: XOR<SalesEntryCreateWithoutEmployerInput, SalesEntryUncheckedCreateWithoutEmployerInput>
+  }
+
+  export type SalesEntryCreateManyEmployerInputEnvelope = {
+    data: SalesEntryCreateManyEmployerInput | SalesEntryCreateManyEmployerInput[]
+    skipDuplicates?: boolean
+  }
+
   export type employeeUpsertWithWhereUniqueWithoutEmployerInput = {
     where: employeeWhereUniqueInput
     update: XOR<employeeUpdateWithoutEmployerInput, employeeUncheckedUpdateWithoutEmployerInput>
@@ -77694,6 +83852,52 @@ export namespace Prisma {
     data: XOR<GrabSaleUpdateManyMutationInput, GrabSaleUncheckedUpdateManyWithoutEmployerInput>
   }
 
+  export type SalesEntryUpsertWithWhereUniqueWithoutEmployerInput = {
+    where: SalesEntryWhereUniqueInput
+    update: XOR<SalesEntryUpdateWithoutEmployerInput, SalesEntryUncheckedUpdateWithoutEmployerInput>
+    create: XOR<SalesEntryCreateWithoutEmployerInput, SalesEntryUncheckedCreateWithoutEmployerInput>
+  }
+
+  export type SalesEntryUpdateWithWhereUniqueWithoutEmployerInput = {
+    where: SalesEntryWhereUniqueInput
+    data: XOR<SalesEntryUpdateWithoutEmployerInput, SalesEntryUncheckedUpdateWithoutEmployerInput>
+  }
+
+  export type SalesEntryUpdateManyWithWhereWithoutEmployerInput = {
+    where: SalesEntryScalarWhereInput
+    data: XOR<SalesEntryUpdateManyMutationInput, SalesEntryUncheckedUpdateManyWithoutEmployerInput>
+  }
+
+  export type SalesEntryScalarWhereInput = {
+    AND?: SalesEntryScalarWhereInput | SalesEntryScalarWhereInput[]
+    OR?: SalesEntryScalarWhereInput[]
+    NOT?: SalesEntryScalarWhereInput | SalesEntryScalarWhereInput[]
+    id?: IntFilter<"SalesEntry"> | number
+    date?: DateTimeFilter<"SalesEntry"> | Date | string
+    employerId?: IntNullableFilter<"SalesEntry"> | number | null
+    branch?: StringFilter<"SalesEntry"> | string
+    grossSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFilter<"SalesEntry"> | Decimal | DecimalJsLike | number | string
+    pax?: IntFilter<"SalesEntry"> | number
+    tableCount?: IntFilter<"SalesEntry"> | number
+    createdAt?: DateTimeFilter<"SalesEntry"> | Date | string
+    updatedAt?: DateTimeFilter<"SalesEntry"> | Date | string
+  }
+
   export type employerCreateWithoutSssLoansInput = {
     name: string
     company?: string | null
@@ -77725,6 +83929,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutSssLoansInput = {
@@ -77759,6 +83964,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutSssLoansInput = {
@@ -77896,6 +84102,7 @@ export namespace Prisma {
     totalAmount: Decimal | DecimalJsLike | number | string
     report: SssReportCreateNestedOneWithoutEntriesInput
     employee?: employeeCreateNestedOneWithoutSssReportEntriesInput
+    loan?: LoanCreateNestedOneWithoutReportEntriesInput
   }
 
   export type SssReportEntryUncheckedCreateWithoutSssLoanInput = {
@@ -77905,6 +84112,7 @@ export namespace Prisma {
     employeeName: string
     employeeCode: string
     employeeSssNumber?: string | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -77971,6 +84179,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutSssLoansInput = {
@@ -78005,6 +84214,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employeeUpsertWithoutSssLoansInput = {
@@ -78172,6 +84382,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutSssReportsInput = {
@@ -78206,6 +84417,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutSssReportsInput = {
@@ -78283,6 +84495,7 @@ export namespace Prisma {
     totalAmount: Decimal | DecimalJsLike | number | string
     employee?: employeeCreateNestedOneWithoutSssReportEntriesInput
     sssLoan?: SssLoanCreateNestedOneWithoutReportEntriesInput
+    loan?: LoanCreateNestedOneWithoutReportEntriesInput
   }
 
   export type SssReportEntryUncheckedCreateWithoutReportInput = {
@@ -78292,6 +84505,7 @@ export namespace Prisma {
     employeeCode: string
     employeeSssNumber?: string | null
     sssLoanId?: number | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -78358,6 +84572,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutSssReportsInput = {
@@ -78392,6 +84607,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type UserUpsertWithoutSssReportsInput = {
@@ -78668,6 +84884,47 @@ export namespace Prisma {
     create: XOR<SssLoanCreateWithoutReportEntriesInput, SssLoanUncheckedCreateWithoutReportEntriesInput>
   }
 
+  export type LoanCreateWithoutReportEntriesInput = {
+    id?: string
+    provider: $Enums.LoanProvider
+    loanType: string
+    loanAccountNumber: string
+    loanDate?: Date | string | null
+    terms?: number | null
+    statusReason?: string | null
+    totalAmount?: Decimal | DecimalJsLike | number | string | null
+    monthlyAmortization: Decimal | DecimalJsLike | number | string
+    outstandingBalance?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.LoanStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employee?: employeeCreateNestedOneWithoutLoansInput
+    payments?: LoanPaymentCreateNestedManyWithoutLoanInput
+  }
+
+  export type LoanUncheckedCreateWithoutReportEntriesInput = {
+    id?: string
+    employeeId?: number | null
+    provider: $Enums.LoanProvider
+    loanType: string
+    loanAccountNumber: string
+    loanDate?: Date | string | null
+    terms?: number | null
+    statusReason?: string | null
+    totalAmount?: Decimal | DecimalJsLike | number | string | null
+    monthlyAmortization: Decimal | DecimalJsLike | number | string
+    outstandingBalance?: Decimal | DecimalJsLike | number | string | null
+    status?: $Enums.LoanStatus
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    payments?: LoanPaymentUncheckedCreateNestedManyWithoutLoanInput
+  }
+
+  export type LoanCreateOrConnectWithoutReportEntriesInput = {
+    where: LoanWhereUniqueInput
+    create: XOR<LoanCreateWithoutReportEntriesInput, LoanUncheckedCreateWithoutReportEntriesInput>
+  }
+
   export type SssReportUpsertWithoutEntriesInput = {
     update: XOR<SssReportUpdateWithoutEntriesInput, SssReportUncheckedUpdateWithoutEntriesInput>
     create: XOR<SssReportCreateWithoutEntriesInput, SssReportUncheckedCreateWithoutEntriesInput>
@@ -78884,6 +85141,53 @@ export namespace Prisma {
     statusReason?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type LoanUpsertWithoutReportEntriesInput = {
+    update: XOR<LoanUpdateWithoutReportEntriesInput, LoanUncheckedUpdateWithoutReportEntriesInput>
+    create: XOR<LoanCreateWithoutReportEntriesInput, LoanUncheckedCreateWithoutReportEntriesInput>
+    where?: LoanWhereInput
+  }
+
+  export type LoanUpdateToOneWithWhereWithoutReportEntriesInput = {
+    where?: LoanWhereInput
+    data: XOR<LoanUpdateWithoutReportEntriesInput, LoanUncheckedUpdateWithoutReportEntriesInput>
+  }
+
+  export type LoanUpdateWithoutReportEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    provider?: EnumLoanProviderFieldUpdateOperationsInput | $Enums.LoanProvider
+    loanType?: StringFieldUpdateOperationsInput | string
+    loanAccountNumber?: StringFieldUpdateOperationsInput | string
+    loanDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms?: NullableIntFieldUpdateOperationsInput | number | null
+    statusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    totalAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyAmortization?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    outstandingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumLoanStatusFieldUpdateOperationsInput | $Enums.LoanStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employee?: employeeUpdateOneWithoutLoansNestedInput
+    payments?: LoanPaymentUpdateManyWithoutLoanNestedInput
+  }
+
+  export type LoanUncheckedUpdateWithoutReportEntriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    employeeId?: NullableIntFieldUpdateOperationsInput | number | null
+    provider?: EnumLoanProviderFieldUpdateOperationsInput | $Enums.LoanProvider
+    loanType?: StringFieldUpdateOperationsInput | string
+    loanAccountNumber?: StringFieldUpdateOperationsInput | string
+    loanDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    terms?: NullableIntFieldUpdateOperationsInput | number | null
+    statusReason?: NullableStringFieldUpdateOperationsInput | string | null
+    totalAmount?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    monthlyAmortization?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    outstandingBalance?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    status?: EnumLoanStatusFieldUpdateOperationsInput | $Enums.LoanStatus
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    payments?: LoanPaymentUncheckedUpdateManyWithoutLoanNestedInput
   }
 
   export type ImportedSssLoanReportEntryCreateWithoutReportInput = {
@@ -79224,6 +85528,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigEmployeeLoansInput = {
@@ -79258,6 +85563,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigEmployeeLoansInput = {
@@ -79339,6 +85645,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigEmployeeLoansInput = {
@@ -79373,6 +85680,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type PagibigEmployeeRecordUpsertWithoutPagibigEmployeeLoanInput = {
@@ -79595,6 +85903,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigEmployeeRecordsInput = {
@@ -79629,6 +85938,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigEmployeeRecordsInput = {
@@ -79812,6 +86122,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigEmployeeRecordsInput = {
@@ -79846,6 +86157,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employeeCreateWithoutPagibigLoansInput = {
@@ -79991,6 +86303,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigLoansInput = {
@@ -80025,6 +86338,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigLoansInput = {
@@ -80243,6 +86557,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigLoansInput = {
@@ -80277,6 +86592,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type PagibigReportEntryUpsertWithWhereUniqueWithoutPagibigLoanInput = {
@@ -80378,6 +86694,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPagibigReportsInput = {
@@ -80412,6 +86729,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPagibigReportsInput = {
@@ -80570,6 +86888,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPagibigReportsInput = {
@@ -80604,6 +86923,7 @@ export namespace Prisma {
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type PagibigReportEntryUpsertWithWhereUniqueWithoutPagibigReportInput = {
@@ -81289,6 +87609,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPhilHealthEmployeeRecordsInput = {
@@ -81323,6 +87644,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPhilHealthEmployeeRecordsInput = {
@@ -81490,6 +87812,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPhilHealthEmployeeRecordsInput = {
@@ -81524,6 +87847,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerCreateWithoutPhilHealthReportsInput = {
@@ -81557,6 +87881,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutPhilHealthReportsInput = {
@@ -81591,6 +87916,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutPhilHealthReportsInput = {
@@ -81755,6 +88081,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutPhilHealthReportsInput = {
@@ -81789,6 +88116,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
   }
 
   export type UserUpsertWithoutPhilHealthReportsInput = {
@@ -82417,6 +88745,59 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SssReportEntryCreateWithoutLoanInput = {
+    employeeName: string
+    employeeCode: string
+    employeeSssNumber?: string | null
+    loanAccountNumber?: string | null
+    employeeEmployerId?: number | null
+    employeeEmployerName?: string | null
+    salaryRange?: string | null
+    monthlySalaryCredit?: Decimal | DecimalJsLike | number | string | null
+    employeeSs?: Decimal | DecimalJsLike | number | string
+    employerSs?: Decimal | DecimalJsLike | number | string
+    employeeMpf?: Decimal | DecimalJsLike | number | string
+    employerMpf?: Decimal | DecimalJsLike | number | string
+    ec?: Decimal | DecimalJsLike | number | string
+    loanAmount?: Decimal | DecimalJsLike | number | string
+    totalAmount: Decimal | DecimalJsLike | number | string
+    report: SssReportCreateNestedOneWithoutEntriesInput
+    employee?: employeeCreateNestedOneWithoutSssReportEntriesInput
+    sssLoan?: SssLoanCreateNestedOneWithoutReportEntriesInput
+  }
+
+  export type SssReportEntryUncheckedCreateWithoutLoanInput = {
+    id?: number
+    reportId: number
+    employeeId?: number | null
+    employeeName: string
+    employeeCode: string
+    employeeSssNumber?: string | null
+    sssLoanId?: number | null
+    loanAccountNumber?: string | null
+    employeeEmployerId?: number | null
+    employeeEmployerName?: string | null
+    salaryRange?: string | null
+    monthlySalaryCredit?: Decimal | DecimalJsLike | number | string | null
+    employeeSs?: Decimal | DecimalJsLike | number | string
+    employerSs?: Decimal | DecimalJsLike | number | string
+    employeeMpf?: Decimal | DecimalJsLike | number | string
+    employerMpf?: Decimal | DecimalJsLike | number | string
+    ec?: Decimal | DecimalJsLike | number | string
+    loanAmount?: Decimal | DecimalJsLike | number | string
+    totalAmount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SssReportEntryCreateOrConnectWithoutLoanInput = {
+    where: SssReportEntryWhereUniqueInput
+    create: XOR<SssReportEntryCreateWithoutLoanInput, SssReportEntryUncheckedCreateWithoutLoanInput>
+  }
+
+  export type SssReportEntryCreateManyLoanInputEnvelope = {
+    data: SssReportEntryCreateManyLoanInput | SssReportEntryCreateManyLoanInput[]
+    skipDuplicates?: boolean
+  }
+
   export type employeeUpsertWithoutLoansInput = {
     update: XOR<employeeUpdateWithoutLoansInput, employeeUncheckedUpdateWithoutLoansInput>
     create: XOR<employeeCreateWithoutLoansInput, employeeUncheckedCreateWithoutLoansInput>
@@ -82562,6 +88943,22 @@ export namespace Prisma {
     paymentDate?: DateTimeFilter<"LoanPayment"> | Date | string
     source?: StringFilter<"LoanPayment"> | string
     createdAt?: DateTimeFilter<"LoanPayment"> | Date | string
+  }
+
+  export type SssReportEntryUpsertWithWhereUniqueWithoutLoanInput = {
+    where: SssReportEntryWhereUniqueInput
+    update: XOR<SssReportEntryUpdateWithoutLoanInput, SssReportEntryUncheckedUpdateWithoutLoanInput>
+    create: XOR<SssReportEntryCreateWithoutLoanInput, SssReportEntryUncheckedCreateWithoutLoanInput>
+  }
+
+  export type SssReportEntryUpdateWithWhereUniqueWithoutLoanInput = {
+    where: SssReportEntryWhereUniqueInput
+    data: XOR<SssReportEntryUpdateWithoutLoanInput, SssReportEntryUncheckedUpdateWithoutLoanInput>
+  }
+
+  export type SssReportEntryUpdateManyWithWhereWithoutLoanInput = {
+    where: SssReportEntryScalarWhereInput
+    data: XOR<SssReportEntryUpdateManyMutationInput, SssReportEntryUncheckedUpdateManyWithoutLoanInput>
   }
 
   export type UserCreateWithoutLoanMonitorReportsInput = {
@@ -82860,6 +89257,7 @@ export namespace Prisma {
     createdAt?: Date | string
     updatedAt?: Date | string
     employee?: employeeCreateNestedOneWithoutLoansInput
+    reportEntries?: SssReportEntryCreateNestedManyWithoutLoanInput
   }
 
   export type LoanUncheckedCreateWithoutPaymentsInput = {
@@ -82877,6 +89275,7 @@ export namespace Prisma {
     status?: $Enums.LoanStatus
     createdAt?: Date | string
     updatedAt?: Date | string
+    reportEntries?: SssReportEntryUncheckedCreateNestedManyWithoutLoanInput
   }
 
   export type LoanCreateOrConnectWithoutPaymentsInput = {
@@ -82910,6 +89309,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     employee?: employeeUpdateOneWithoutLoansNestedInput
+    reportEntries?: SssReportEntryUpdateManyWithoutLoanNestedInput
   }
 
   export type LoanUncheckedUpdateWithoutPaymentsInput = {
@@ -82927,6 +89327,7 @@ export namespace Prisma {
     status?: EnumLoanStatusFieldUpdateOperationsInput | $Enums.LoanStatus
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    reportEntries?: SssReportEntryUncheckedUpdateManyWithoutLoanNestedInput
   }
 
   export type UserCreateWithoutGrabSalesInput = {
@@ -83012,6 +89413,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryCreateNestedManyWithoutEmployerInput
   }
 
   export type employerUncheckedCreateWithoutGrabSalesInput = {
@@ -83046,6 +89448,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
     philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    salesEntries?: SalesEntryUncheckedCreateNestedManyWithoutEmployerInput
   }
 
   export type employerCreateOrConnectWithoutGrabSalesInput = {
@@ -83153,6 +89556,7 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUpdateManyWithoutEmployerNestedInput
   }
 
   export type employerUncheckedUpdateWithoutGrabSalesInput = {
@@ -83187,6 +89591,590 @@ export namespace Prisma {
     pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
     philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    salesEntries?: SalesEntryUncheckedUpdateManyWithoutEmployerNestedInput
+  }
+
+  export type employerCreateWithoutSalesEntriesInput = {
+    name: string
+    company?: string | null
+    branches?: string | null
+    status?: string
+    email?: string | null
+    contactNumber?: string | null
+    branchStatus?: string
+    president?: string | null
+    longAddress?: string | null
+    shortAddress?: string | null
+    logo?: string | null
+    secDti?: string | null
+    secDtiRegistrationDate?: Date | string | null
+    tin?: string | null
+    tinRegistrationDate?: Date | string | null
+    sss?: string | null
+    sssRegistrationDate?: Date | string | null
+    hdmf?: string | null
+    hdmfRegistrationDate?: Date | string | null
+    phic?: string | null
+    phicRegistrationDate?: Date | string | null
+    employees?: employeeCreateNestedManyWithoutEmployerInput
+    sssReports?: SssReportCreateNestedManyWithoutEmployerInput
+    sssLoans?: SssLoanCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordCreateNestedManyWithoutEmployerInput
+    pagibigLoans?: PagibigLoanCreateNestedManyWithoutEmployerInput
+    pagibigReports?: PagibigReportCreateNestedManyWithoutEmployerInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordCreateNestedManyWithoutEmployerInput
+    philHealthReports?: PhilHealthReportCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleCreateNestedManyWithoutEmployerInput
+  }
+
+  export type employerUncheckedCreateWithoutSalesEntriesInput = {
+    id?: number
+    name: string
+    company?: string | null
+    branches?: string | null
+    status?: string
+    email?: string | null
+    contactNumber?: string | null
+    branchStatus?: string
+    president?: string | null
+    longAddress?: string | null
+    shortAddress?: string | null
+    logo?: string | null
+    secDti?: string | null
+    secDtiRegistrationDate?: Date | string | null
+    tin?: string | null
+    tinRegistrationDate?: Date | string | null
+    sss?: string | null
+    sssRegistrationDate?: Date | string | null
+    hdmf?: string | null
+    hdmfRegistrationDate?: Date | string | null
+    phic?: string | null
+    phicRegistrationDate?: Date | string | null
+    employees?: employeeUncheckedCreateNestedManyWithoutEmployerInput
+    sssReports?: SssReportUncheckedCreateNestedManyWithoutEmployerInput
+    sssLoans?: SssLoanUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigLoans?: PagibigLoanUncheckedCreateNestedManyWithoutEmployerInput
+    pagibigReports?: PagibigReportUncheckedCreateNestedManyWithoutEmployerInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedCreateNestedManyWithoutEmployerInput
+    philHealthReports?: PhilHealthReportUncheckedCreateNestedManyWithoutEmployerInput
+    grabSales?: GrabSaleUncheckedCreateNestedManyWithoutEmployerInput
+  }
+
+  export type employerCreateOrConnectWithoutSalesEntriesInput = {
+    where: employerWhereUniqueInput
+    create: XOR<employerCreateWithoutSalesEntriesInput, employerUncheckedCreateWithoutSalesEntriesInput>
+  }
+
+  export type SalesEntryCardCreateWithoutSalesEntryInput = {
+    amount: Decimal | DecimalJsLike | number | string
+    cardType: SalesCardTypeCreateNestedOneWithoutCardCollectionsInput
+  }
+
+  export type SalesEntryCardUncheckedCreateWithoutSalesEntryInput = {
+    id?: number
+    cardTypeId: number
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardCreateOrConnectWithoutSalesEntryInput = {
+    where: SalesEntryCardWhereUniqueInput
+    create: XOR<SalesEntryCardCreateWithoutSalesEntryInput, SalesEntryCardUncheckedCreateWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryCardCreateManySalesEntryInputEnvelope = {
+    data: SalesEntryCardCreateManySalesEntryInput | SalesEntryCardCreateManySalesEntryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesEntryRefundCreateWithoutSalesEntryInput = {
+    name: string
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUncheckedCreateWithoutSalesEntryInput = {
+    id?: number
+    name: string
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundCreateOrConnectWithoutSalesEntryInput = {
+    where: SalesEntryRefundWhereUniqueInput
+    create: XOR<SalesEntryRefundCreateWithoutSalesEntryInput, SalesEntryRefundUncheckedCreateWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryRefundCreateManySalesEntryInputEnvelope = {
+    data: SalesEntryRefundCreateManySalesEntryInput | SalesEntryRefundCreateManySalesEntryInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type employerUpsertWithoutSalesEntriesInput = {
+    update: XOR<employerUpdateWithoutSalesEntriesInput, employerUncheckedUpdateWithoutSalesEntriesInput>
+    create: XOR<employerCreateWithoutSalesEntriesInput, employerUncheckedCreateWithoutSalesEntriesInput>
+    where?: employerWhereInput
+  }
+
+  export type employerUpdateToOneWithWhereWithoutSalesEntriesInput = {
+    where?: employerWhereInput
+    data: XOR<employerUpdateWithoutSalesEntriesInput, employerUncheckedUpdateWithoutSalesEntriesInput>
+  }
+
+  export type employerUpdateWithoutSalesEntriesInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
+    branches?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    contactNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    branchStatus?: StringFieldUpdateOperationsInput | string
+    president?: NullableStringFieldUpdateOperationsInput | string | null
+    longAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    shortAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    secDti?: NullableStringFieldUpdateOperationsInput | string | null
+    secDtiRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tin?: NullableStringFieldUpdateOperationsInput | string | null
+    tinRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sss?: NullableStringFieldUpdateOperationsInput | string | null
+    sssRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hdmf?: NullableStringFieldUpdateOperationsInput | string | null
+    hdmfRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phic?: NullableStringFieldUpdateOperationsInput | string | null
+    phicRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: employeeUpdateManyWithoutEmployerNestedInput
+    sssReports?: SssReportUpdateManyWithoutEmployerNestedInput
+    sssLoans?: SssLoanUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUpdateManyWithoutEmployerNestedInput
+    pagibigLoans?: PagibigLoanUpdateManyWithoutEmployerNestedInput
+    pagibigReports?: PagibigReportUpdateManyWithoutEmployerNestedInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUpdateManyWithoutEmployerNestedInput
+    philHealthReports?: PhilHealthReportUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUpdateManyWithoutEmployerNestedInput
+  }
+
+  export type employerUncheckedUpdateWithoutSalesEntriesInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    company?: NullableStringFieldUpdateOperationsInput | string | null
+    branches?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    contactNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    branchStatus?: StringFieldUpdateOperationsInput | string
+    president?: NullableStringFieldUpdateOperationsInput | string | null
+    longAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    shortAddress?: NullableStringFieldUpdateOperationsInput | string | null
+    logo?: NullableStringFieldUpdateOperationsInput | string | null
+    secDti?: NullableStringFieldUpdateOperationsInput | string | null
+    secDtiRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    tin?: NullableStringFieldUpdateOperationsInput | string | null
+    tinRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sss?: NullableStringFieldUpdateOperationsInput | string | null
+    sssRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    hdmf?: NullableStringFieldUpdateOperationsInput | string | null
+    hdmfRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    phic?: NullableStringFieldUpdateOperationsInput | string | null
+    phicRegistrationDate?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    employees?: employeeUncheckedUpdateManyWithoutEmployerNestedInput
+    sssReports?: SssReportUncheckedUpdateManyWithoutEmployerNestedInput
+    sssLoans?: SssLoanUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeLoans?: PagibigEmployeeLoanUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigEmployeeRecords?: PagibigEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigLoans?: PagibigLoanUncheckedUpdateManyWithoutEmployerNestedInput
+    pagibigReports?: PagibigReportUncheckedUpdateManyWithoutEmployerNestedInput
+    philHealthEmployeeRecords?: PhilHealthEmployeeRecordUncheckedUpdateManyWithoutEmployerNestedInput
+    philHealthReports?: PhilHealthReportUncheckedUpdateManyWithoutEmployerNestedInput
+    grabSales?: GrabSaleUncheckedUpdateManyWithoutEmployerNestedInput
+  }
+
+  export type SalesEntryCardUpsertWithWhereUniqueWithoutSalesEntryInput = {
+    where: SalesEntryCardWhereUniqueInput
+    update: XOR<SalesEntryCardUpdateWithoutSalesEntryInput, SalesEntryCardUncheckedUpdateWithoutSalesEntryInput>
+    create: XOR<SalesEntryCardCreateWithoutSalesEntryInput, SalesEntryCardUncheckedCreateWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryCardUpdateWithWhereUniqueWithoutSalesEntryInput = {
+    where: SalesEntryCardWhereUniqueInput
+    data: XOR<SalesEntryCardUpdateWithoutSalesEntryInput, SalesEntryCardUncheckedUpdateWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryCardUpdateManyWithWhereWithoutSalesEntryInput = {
+    where: SalesEntryCardScalarWhereInput
+    data: XOR<SalesEntryCardUpdateManyMutationInput, SalesEntryCardUncheckedUpdateManyWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryCardScalarWhereInput = {
+    AND?: SalesEntryCardScalarWhereInput | SalesEntryCardScalarWhereInput[]
+    OR?: SalesEntryCardScalarWhereInput[]
+    NOT?: SalesEntryCardScalarWhereInput | SalesEntryCardScalarWhereInput[]
+    id?: IntFilter<"SalesEntryCard"> | number
+    salesEntryId?: IntFilter<"SalesEntryCard"> | number
+    cardTypeId?: IntFilter<"SalesEntryCard"> | number
+    amount?: DecimalFilter<"SalesEntryCard"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUpsertWithWhereUniqueWithoutSalesEntryInput = {
+    where: SalesEntryRefundWhereUniqueInput
+    update: XOR<SalesEntryRefundUpdateWithoutSalesEntryInput, SalesEntryRefundUncheckedUpdateWithoutSalesEntryInput>
+    create: XOR<SalesEntryRefundCreateWithoutSalesEntryInput, SalesEntryRefundUncheckedCreateWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryRefundUpdateWithWhereUniqueWithoutSalesEntryInput = {
+    where: SalesEntryRefundWhereUniqueInput
+    data: XOR<SalesEntryRefundUpdateWithoutSalesEntryInput, SalesEntryRefundUncheckedUpdateWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryRefundUpdateManyWithWhereWithoutSalesEntryInput = {
+    where: SalesEntryRefundScalarWhereInput
+    data: XOR<SalesEntryRefundUpdateManyMutationInput, SalesEntryRefundUncheckedUpdateManyWithoutSalesEntryInput>
+  }
+
+  export type SalesEntryRefundScalarWhereInput = {
+    AND?: SalesEntryRefundScalarWhereInput | SalesEntryRefundScalarWhereInput[]
+    OR?: SalesEntryRefundScalarWhereInput[]
+    NOT?: SalesEntryRefundScalarWhereInput | SalesEntryRefundScalarWhereInput[]
+    id?: IntFilter<"SalesEntryRefund"> | number
+    salesEntryId?: IntFilter<"SalesEntryRefund"> | number
+    name?: StringFilter<"SalesEntryRefund"> | string
+    amount?: DecimalFilter<"SalesEntryRefund"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardCreateWithoutCardTypeInput = {
+    amount: Decimal | DecimalJsLike | number | string
+    salesEntry: SalesEntryCreateNestedOneWithoutCardCollectionsInput
+  }
+
+  export type SalesEntryCardUncheckedCreateWithoutCardTypeInput = {
+    id?: number
+    salesEntryId: number
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardCreateOrConnectWithoutCardTypeInput = {
+    where: SalesEntryCardWhereUniqueInput
+    create: XOR<SalesEntryCardCreateWithoutCardTypeInput, SalesEntryCardUncheckedCreateWithoutCardTypeInput>
+  }
+
+  export type SalesEntryCardCreateManyCardTypeInputEnvelope = {
+    data: SalesEntryCardCreateManyCardTypeInput | SalesEntryCardCreateManyCardTypeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesEntryCardUpsertWithWhereUniqueWithoutCardTypeInput = {
+    where: SalesEntryCardWhereUniqueInput
+    update: XOR<SalesEntryCardUpdateWithoutCardTypeInput, SalesEntryCardUncheckedUpdateWithoutCardTypeInput>
+    create: XOR<SalesEntryCardCreateWithoutCardTypeInput, SalesEntryCardUncheckedCreateWithoutCardTypeInput>
+  }
+
+  export type SalesEntryCardUpdateWithWhereUniqueWithoutCardTypeInput = {
+    where: SalesEntryCardWhereUniqueInput
+    data: XOR<SalesEntryCardUpdateWithoutCardTypeInput, SalesEntryCardUncheckedUpdateWithoutCardTypeInput>
+  }
+
+  export type SalesEntryCardUpdateManyWithWhereWithoutCardTypeInput = {
+    where: SalesEntryCardScalarWhereInput
+    data: XOR<SalesEntryCardUpdateManyMutationInput, SalesEntryCardUncheckedUpdateManyWithoutCardTypeInput>
+  }
+
+  export type SalesEntryCreateWithoutCardCollectionsInput = {
+    date: Date | string
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employer?: employerCreateNestedOneWithoutSalesEntriesInput
+    refundItems?: SalesEntryRefundCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryUncheckedCreateWithoutCardCollectionsInput = {
+    id?: number
+    date: Date | string
+    employerId?: number | null
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    refundItems?: SalesEntryRefundUncheckedCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryCreateOrConnectWithoutCardCollectionsInput = {
+    where: SalesEntryWhereUniqueInput
+    create: XOR<SalesEntryCreateWithoutCardCollectionsInput, SalesEntryUncheckedCreateWithoutCardCollectionsInput>
+  }
+
+  export type SalesCardTypeCreateWithoutCardCollectionsInput = {
+    name: string
+    normalizedName: string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SalesCardTypeUncheckedCreateWithoutCardCollectionsInput = {
+    id?: number
+    name: string
+    normalizedName: string
+    active?: boolean
+    createdAt?: Date | string
+  }
+
+  export type SalesCardTypeCreateOrConnectWithoutCardCollectionsInput = {
+    where: SalesCardTypeWhereUniqueInput
+    create: XOR<SalesCardTypeCreateWithoutCardCollectionsInput, SalesCardTypeUncheckedCreateWithoutCardCollectionsInput>
+  }
+
+  export type SalesEntryUpsertWithoutCardCollectionsInput = {
+    update: XOR<SalesEntryUpdateWithoutCardCollectionsInput, SalesEntryUncheckedUpdateWithoutCardCollectionsInput>
+    create: XOR<SalesEntryCreateWithoutCardCollectionsInput, SalesEntryUncheckedCreateWithoutCardCollectionsInput>
+    where?: SalesEntryWhereInput
+  }
+
+  export type SalesEntryUpdateToOneWithWhereWithoutCardCollectionsInput = {
+    where?: SalesEntryWhereInput
+    data: XOR<SalesEntryUpdateWithoutCardCollectionsInput, SalesEntryUncheckedUpdateWithoutCardCollectionsInput>
+  }
+
+  export type SalesEntryUpdateWithoutCardCollectionsInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employer?: employerUpdateOneWithoutSalesEntriesNestedInput
+    refundItems?: SalesEntryRefundUpdateManyWithoutSalesEntryNestedInput
+  }
+
+  export type SalesEntryUncheckedUpdateWithoutCardCollectionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    refundItems?: SalesEntryRefundUncheckedUpdateManyWithoutSalesEntryNestedInput
+  }
+
+  export type SalesCardTypeUpsertWithoutCardCollectionsInput = {
+    update: XOR<SalesCardTypeUpdateWithoutCardCollectionsInput, SalesCardTypeUncheckedUpdateWithoutCardCollectionsInput>
+    create: XOR<SalesCardTypeCreateWithoutCardCollectionsInput, SalesCardTypeUncheckedCreateWithoutCardCollectionsInput>
+    where?: SalesCardTypeWhereInput
+  }
+
+  export type SalesCardTypeUpdateToOneWithWhereWithoutCardCollectionsInput = {
+    where?: SalesCardTypeWhereInput
+    data: XOR<SalesCardTypeUpdateWithoutCardCollectionsInput, SalesCardTypeUncheckedUpdateWithoutCardCollectionsInput>
+  }
+
+  export type SalesCardTypeUpdateWithoutCardCollectionsInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    normalizedName?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesCardTypeUncheckedUpdateWithoutCardCollectionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    normalizedName?: StringFieldUpdateOperationsInput | string
+    active?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SalesEntryCreateWithoutRefundItemsInput = {
+    date: Date | string
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    employer?: employerCreateNestedOneWithoutSalesEntriesInput
+    cardCollections?: SalesEntryCardCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryUncheckedCreateWithoutRefundItemsInput = {
+    id?: number
+    date: Date | string
+    employerId?: number | null
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    cardCollections?: SalesEntryCardUncheckedCreateNestedManyWithoutSalesEntryInput
+  }
+
+  export type SalesEntryCreateOrConnectWithoutRefundItemsInput = {
+    where: SalesEntryWhereUniqueInput
+    create: XOR<SalesEntryCreateWithoutRefundItemsInput, SalesEntryUncheckedCreateWithoutRefundItemsInput>
+  }
+
+  export type SalesEntryUpsertWithoutRefundItemsInput = {
+    update: XOR<SalesEntryUpdateWithoutRefundItemsInput, SalesEntryUncheckedUpdateWithoutRefundItemsInput>
+    create: XOR<SalesEntryCreateWithoutRefundItemsInput, SalesEntryUncheckedCreateWithoutRefundItemsInput>
+    where?: SalesEntryWhereInput
+  }
+
+  export type SalesEntryUpdateToOneWithWhereWithoutRefundItemsInput = {
+    where?: SalesEntryWhereInput
+    data: XOR<SalesEntryUpdateWithoutRefundItemsInput, SalesEntryUncheckedUpdateWithoutRefundItemsInput>
+  }
+
+  export type SalesEntryUpdateWithoutRefundItemsInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    employer?: employerUpdateOneWithoutSalesEntriesNestedInput
+    cardCollections?: SalesEntryCardUpdateManyWithoutSalesEntryNestedInput
+  }
+
+  export type SalesEntryUncheckedUpdateWithoutRefundItemsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    employerId?: NullableIntFieldUpdateOperationsInput | number | null
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cardCollections?: SalesEntryCardUncheckedUpdateManyWithoutSalesEntryNestedInput
   }
 
   export type employeeCreateWithoutOfficeContactsInput = {
@@ -85192,6 +92180,7 @@ export namespace Prisma {
     employeeCode: string
     employeeSssNumber?: string | null
     sssLoanId?: number | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -85661,6 +92650,7 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     report?: SssReportUpdateOneRequiredWithoutEntriesNestedInput
     sssLoan?: SssLoanUpdateOneWithoutReportEntriesNestedInput
+    loan?: LoanUpdateOneWithoutReportEntriesNestedInput
   }
 
   export type SssReportEntryUncheckedUpdateWithoutEmployeeInput = {
@@ -85670,6 +92660,7 @@ export namespace Prisma {
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
     sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85691,6 +92682,7 @@ export namespace Prisma {
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
     sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -85978,6 +92970,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: LoanPaymentUpdateManyWithoutLoanNestedInput
+    reportEntries?: SssReportEntryUpdateManyWithoutLoanNestedInput
   }
 
   export type LoanUncheckedUpdateWithoutEmployeeInput = {
@@ -85995,6 +92988,7 @@ export namespace Prisma {
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     payments?: LoanPaymentUncheckedUpdateManyWithoutLoanNestedInput
+    reportEntries?: SssReportEntryUncheckedUpdateManyWithoutLoanNestedInput
   }
 
   export type LoanUncheckedUpdateManyWithoutEmployeeInput = {
@@ -86317,6 +93311,32 @@ export namespace Prisma {
     applicableMonth: number
     applicableYear: number
     createdBy?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SalesEntryCreateManyEmployerInput = {
+    id?: number
+    date: Date | string
+    branch: string
+    grossSales: Decimal | DecimalJsLike | number | string
+    serviceCharge: Decimal | DecimalJsLike | number | string
+    deliveryCharge?: Decimal | DecimalJsLike | number | string
+    lessVat: Decimal | DecimalJsLike | number | string
+    grossRefund?: Decimal | DecimalJsLike | number | string
+    localTax?: Decimal | DecimalJsLike | number | string
+    seniorDiscount: Decimal | DecimalJsLike | number | string
+    pwdDiscount: Decimal | DecimalJsLike | number | string
+    promoDiscount: Decimal | DecimalJsLike | number | string
+    cashTender: Decimal | DecimalJsLike | number | string
+    grabSales?: Decimal | DecimalJsLike | number | string
+    gcashPayment: Decimal | DecimalJsLike | number | string
+    refund: Decimal | DecimalJsLike | number | string
+    vatSales: Decimal | DecimalJsLike | number | string
+    vatCollected: Decimal | DecimalJsLike | number | string
+    vatExempt: Decimal | DecimalJsLike | number | string
+    pax: number
+    tableCount: number
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -86894,6 +93914,87 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type SalesEntryUpdateWithoutEmployerInput = {
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cardCollections?: SalesEntryCardUpdateManyWithoutSalesEntryNestedInput
+    refundItems?: SalesEntryRefundUpdateManyWithoutSalesEntryNestedInput
+  }
+
+  export type SalesEntryUncheckedUpdateWithoutEmployerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    cardCollections?: SalesEntryCardUncheckedUpdateManyWithoutSalesEntryNestedInput
+    refundItems?: SalesEntryRefundUncheckedUpdateManyWithoutSalesEntryNestedInput
+  }
+
+  export type SalesEntryUncheckedUpdateManyWithoutEmployerInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    date?: DateTimeFieldUpdateOperationsInput | Date | string
+    branch?: StringFieldUpdateOperationsInput | string
+    grossSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    serviceCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    deliveryCharge?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    lessVat?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grossRefund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    localTax?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    seniorDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pwdDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    promoDiscount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cashTender?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    grabSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gcashPayment?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    refund?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatSales?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatCollected?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vatExempt?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    pax?: IntFieldUpdateOperationsInput | number
+    tableCount?: IntFieldUpdateOperationsInput | number
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type SssReportEntryCreateManySssLoanInput = {
     id?: number
     reportId: number
@@ -86901,6 +94002,7 @@ export namespace Prisma {
     employeeName: string
     employeeCode: string
     employeeSssNumber?: string | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -86933,6 +94035,7 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     report?: SssReportUpdateOneRequiredWithoutEntriesNestedInput
     employee?: employeeUpdateOneWithoutSssReportEntriesNestedInput
+    loan?: LoanUpdateOneWithoutReportEntriesNestedInput
   }
 
   export type SssReportEntryUncheckedUpdateWithoutSssLoanInput = {
@@ -86942,6 +94045,7 @@ export namespace Prisma {
     employeeName?: StringFieldUpdateOperationsInput | string
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86963,6 +94067,7 @@ export namespace Prisma {
     employeeName?: StringFieldUpdateOperationsInput | string
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -86984,6 +94089,7 @@ export namespace Prisma {
     employeeCode: string
     employeeSssNumber?: string | null
     sssLoanId?: number | null
+    loanId?: string | null
     loanAccountNumber?: string | null
     employeeEmployerId?: number | null
     employeeEmployerName?: string | null
@@ -87016,6 +94122,7 @@ export namespace Prisma {
     totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     employee?: employeeUpdateOneWithoutSssReportEntriesNestedInput
     sssLoan?: SssLoanUpdateOneWithoutReportEntriesNestedInput
+    loan?: LoanUpdateOneWithoutReportEntriesNestedInput
   }
 
   export type SssReportEntryUncheckedUpdateWithoutReportInput = {
@@ -87025,6 +94132,7 @@ export namespace Prisma {
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
     sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87046,6 +94154,7 @@ export namespace Prisma {
     employeeCode?: StringFieldUpdateOperationsInput | string
     employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
     sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanId?: NullableStringFieldUpdateOperationsInput | string | null
     loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
     employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
@@ -87413,6 +94522,28 @@ export namespace Prisma {
     createdAt?: Date | string
   }
 
+  export type SssReportEntryCreateManyLoanInput = {
+    id?: number
+    reportId: number
+    employeeId?: number | null
+    employeeName: string
+    employeeCode: string
+    employeeSssNumber?: string | null
+    sssLoanId?: number | null
+    loanAccountNumber?: string | null
+    employeeEmployerId?: number | null
+    employeeEmployerName?: string | null
+    salaryRange?: string | null
+    monthlySalaryCredit?: Decimal | DecimalJsLike | number | string | null
+    employeeSs?: Decimal | DecimalJsLike | number | string
+    employerSs?: Decimal | DecimalJsLike | number | string
+    employeeMpf?: Decimal | DecimalJsLike | number | string
+    employerMpf?: Decimal | DecimalJsLike | number | string
+    ec?: Decimal | DecimalJsLike | number | string
+    loanAmount?: Decimal | DecimalJsLike | number | string
+    totalAmount: Decimal | DecimalJsLike | number | string
+  }
+
   export type LoanPaymentUpdateWithoutLoanInput = {
     id?: StringFieldUpdateOperationsInput | string
     payrollPeriodId?: StringFieldUpdateOperationsInput | string
@@ -87438,6 +94569,71 @@ export namespace Prisma {
     paymentDate?: DateTimeFieldUpdateOperationsInput | Date | string
     source?: StringFieldUpdateOperationsInput | string
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SssReportEntryUpdateWithoutLoanInput = {
+    employeeName?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
+    employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryRange?: NullableStringFieldUpdateOperationsInput | string | null
+    monthlySalaryCredit?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    employeeSs?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employerSs?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employeeMpf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employerMpf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loanAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    report?: SssReportUpdateOneRequiredWithoutEntriesNestedInput
+    employee?: employeeUpdateOneWithoutSssReportEntriesNestedInput
+    sssLoan?: SssLoanUpdateOneWithoutReportEntriesNestedInput
+  }
+
+  export type SssReportEntryUncheckedUpdateWithoutLoanInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reportId?: IntFieldUpdateOperationsInput | number
+    employeeId?: NullableIntFieldUpdateOperationsInput | number | null
+    employeeName?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
+    employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryRange?: NullableStringFieldUpdateOperationsInput | string | null
+    monthlySalaryCredit?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    employeeSs?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employerSs?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employeeMpf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employerMpf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loanAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SssReportEntryUncheckedUpdateManyWithoutLoanInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    reportId?: IntFieldUpdateOperationsInput | number
+    employeeId?: NullableIntFieldUpdateOperationsInput | number | null
+    employeeName?: StringFieldUpdateOperationsInput | string
+    employeeCode?: StringFieldUpdateOperationsInput | string
+    employeeSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    sssLoanId?: NullableIntFieldUpdateOperationsInput | number | null
+    loanAccountNumber?: NullableStringFieldUpdateOperationsInput | string | null
+    employeeEmployerId?: NullableIntFieldUpdateOperationsInput | number | null
+    employeeEmployerName?: NullableStringFieldUpdateOperationsInput | string | null
+    salaryRange?: NullableStringFieldUpdateOperationsInput | string | null
+    monthlySalaryCredit?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    employeeSs?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employerSs?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employeeMpf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    employerMpf?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    loanAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    totalAmount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type LoanMonitorReportEntryCreateManyReportInput = {
@@ -87514,6 +94710,75 @@ export namespace Prisma {
     employerName?: StringFieldUpdateOperationsInput | string
     employerSssNumber?: NullableStringFieldUpdateOperationsInput | string | null
     employerAddress?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type SalesEntryCardCreateManySalesEntryInput = {
+    id?: number
+    cardTypeId: number
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundCreateManySalesEntryInput = {
+    id?: number
+    name: string
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardUpdateWithoutSalesEntryInput = {
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cardType?: SalesCardTypeUpdateOneRequiredWithoutCardCollectionsNestedInput
+  }
+
+  export type SalesEntryCardUncheckedUpdateWithoutSalesEntryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cardTypeId?: IntFieldUpdateOperationsInput | number
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardUncheckedUpdateManyWithoutSalesEntryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    cardTypeId?: IntFieldUpdateOperationsInput | number
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUpdateWithoutSalesEntryInput = {
+    name?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUncheckedUpdateWithoutSalesEntryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryRefundUncheckedUpdateManyWithoutSalesEntryInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    name?: StringFieldUpdateOperationsInput | string
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardCreateManyCardTypeInput = {
+    id?: number
+    salesEntryId: number
+    amount: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardUpdateWithoutCardTypeInput = {
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    salesEntry?: SalesEntryUpdateOneRequiredWithoutCardCollectionsNestedInput
+  }
+
+  export type SalesEntryCardUncheckedUpdateWithoutCardTypeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    salesEntryId?: IntFieldUpdateOperationsInput | number
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesEntryCardUncheckedUpdateManyWithoutCardTypeInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    salesEntryId?: IntFieldUpdateOperationsInput | number
+    amount?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PurchasingSubCategoryCreateManyCategoryInput = {
@@ -87850,6 +95115,14 @@ export namespace Prisma {
      */
     export type LoanMonitorReportCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = LoanMonitorReportCountOutputTypeDefaultArgs<ExtArgs>
     /**
+     * @deprecated Use SalesEntryCountOutputTypeDefaultArgs instead
+     */
+    export type SalesEntryCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SalesEntryCountOutputTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SalesCardTypeCountOutputTypeDefaultArgs instead
+     */
+    export type SalesCardTypeCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SalesCardTypeCountOutputTypeDefaultArgs<ExtArgs>
+    /**
      * @deprecated Use PurchasingCategoryCountOutputTypeDefaultArgs instead
      */
     export type PurchasingCategoryCountOutputTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = PurchasingCategoryCountOutputTypeDefaultArgs<ExtArgs>
@@ -88009,6 +95282,22 @@ export namespace Prisma {
      * @deprecated Use GrabSaleDefaultArgs instead
      */
     export type GrabSaleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = GrabSaleDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SalesEntryDefaultArgs instead
+     */
+    export type SalesEntryArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SalesEntryDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SalesCardTypeDefaultArgs instead
+     */
+    export type SalesCardTypeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SalesCardTypeDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SalesEntryCardDefaultArgs instead
+     */
+    export type SalesEntryCardArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SalesEntryCardDefaultArgs<ExtArgs>
+    /**
+     * @deprecated Use SalesEntryRefundDefaultArgs instead
+     */
+    export type SalesEntryRefundArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = SalesEntryRefundDefaultArgs<ExtArgs>
     /**
      * @deprecated Use OfficeContactDefaultArgs instead
      */

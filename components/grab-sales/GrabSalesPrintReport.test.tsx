@@ -16,7 +16,7 @@ function buildEntry(partial: Partial<GrabSaleEntry>): GrabSaleEntry {
     adjustments: 500,
     commission: 1350,
     earnings: 7650,
-    totalEarnings: 7150,
+    totalEarnings: 8150,
     employerId: null,
     ...partial,
   } as GrabSaleEntry;
@@ -73,7 +73,7 @@ describe("GrabSalesPrintReport", () => {
     const march5 = rows[4];
     expect(march5.textContent).toContain("03/05/26");
     expect(march5.textContent).toContain("12");
-    expect(march5.textContent).toContain("7,150.00");
+    expect(march5.textContent).toContain("8,150.00");
     // A blank day (March 6) shows the date with zero values.
     const march6 = rows[5];
     expect(march6.textContent).toContain("03/06/26");
@@ -205,7 +205,7 @@ describe("GrabSalesPrintReport", () => {
 
   it("right-aligns the money columns and bolds the Total Earnings column", () => {
     const { container } = render(<GrabSalesPrintReport data={buildData({ entries: [buildEntry({})] })} />);
-    const totalCell = Array.from(container.querySelectorAll("tbody td")).find((node) => node.textContent === "7,150.00");
+    const totalCell = Array.from(container.querySelectorAll("tbody td")).find((node) => node.textContent === "8,150.00");
     expect(totalCell?.className).toContain("grab-sales-print-col-money");
     expect(totalCell?.className).toContain("grab-sales-print-col-total");
   });

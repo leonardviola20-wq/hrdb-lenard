@@ -30,5 +30,5 @@ export function LoanDetail({ label, value }: { label: string; value: string }) {
 }
 
 export function Info({ label, value }: { label: string; value: string | null }) {
-  return <div><p className="text-xs font-semibold text-slate-500">{label}</p><p className="mt-1 font-medium text-slate-900">{value || "—"}</p></div>;
+  return <div><p className="text-xs font-semibold text-slate-700">{label}</p><p className="mt-1 font-medium text-slate-900">{value || "—"}</p></div>;
 }

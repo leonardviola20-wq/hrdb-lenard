@@ -34,6 +34,7 @@ export function ReportsPanelHeading(props: {
           saving={props.saving}
           resumeReportDraft={props.onResumeDraft}
           deleteReportDraft={props.onDeleteDraft}
+          align="right"
         />
         {props.kind === "CONTRIBUTION"
           ? <button type="button" onClick={props.onOpenContributionTable} className="inline-flex h-10 items-center justify-center rounded-lg border border-blue-200 bg-white px-3 text-sm font-semibold text-blue-700 transition hover:bg-blue-50">SSS Table</button>

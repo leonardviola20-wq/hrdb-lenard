@@ -5,7 +5,7 @@
  * type, and keeps taking its full monthly amortization every month from then on:
  *
  *   Salary (S) / Calamity (C): loan month + 2
- *   Emergency (R):             loan month + 7
+ *   Emergency (R):             loan month + 6
  *
  * This mirrors `getSssLoanFirstAmortizationDate` in `lib/sssLoanBalance.ts` \u2014 the report is
  * built from the same rule the rest of the app uses, never from a UI override.

@@ -65,7 +65,7 @@ export function useSaveAccount({
         ?? members.find((member) => member.id === Number(accountForm.employeeId))
         ?? previewMembers.find((member) => member.id === Number(accountForm.employeeId));
       if (previousMember) {
-        const updatedMember = { ...previousMember, pagIbigNumber: data.account.employee.pagIbigNumber, pagIbigAccount: data.account as Account };
+        const updatedMember = { ...previousMember, pagIbigNumber: data.account.employee.pagIbigNumber, pagIbigAccount: data.account as Account, belongsToEmployer: true };
         setMembers((current) => current.map((member) => member.id === updatedMember.id ? updatedMember : member));
         setPreviewMembers((current) => current.map((member) => member.id === updatedMember.id ? updatedMember : member));
       } else {
@@ -78,6 +78,7 @@ export function useSaveAccount({
           status: data.account.employee.status,
           pagIbigNumber: data.account.employee.pagIbigNumber,
           pagIbigAccount: data.account as Account,
+          belongsToEmployer: true,
         };
         setMembers((current) => sortPagibigPreviewMembers([...current, newMember]));
         setPreviewMembers((current) => sortPagibigPreviewMembers([...current, newMember]));

@@ -4,12 +4,14 @@ import bcrypt from "bcryptjs";
 import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { createSessionToken, SESSION_COOKIE_NAME, sessionCookieOptions } from "@/lib/auth";
 import { getSessionTokenLifetimeSeconds } from "@/lib/sessionIdle";
+import { isBreachedPassword } from "@/lib/passwordPolicy";
+import { PASSWORD_BREACH_COOKIE_NAME, passwordBreachCookieOptions } from "@/lib/passwordBreachCookie";
 
 export async function POST(req: Request) {
   try {
     const body = await req.json();
     const email = String(body.email || "").trim().toLowerCase();
-    const password = body.password;
+    const password = String(body.password || "");
 
     // Basic validation
     if (!email || !password) {
@@ -62,6 +64,10 @@ export async function POST(req: Request) {
       );
     }
 
+    // A breached password never blocks a valid sign-in; the user is prompted to
+    // change it instead (AppShell notice → Settings → Password).
+    const passwordBreach = isBreachedPassword(password);
+
     // Create JWT payload
     const payload = {
       id: user.id,
@@ -80,10 +86,17 @@ export async function POST(req: Request) {
     // Send cookie + role
     const response = NextResponse.json({
       message: "Login successful",
-      role: user.role
+      role: user.role,
+      passwordBreach,
     });
 
     response.cookies.set(SESSION_COOKIE_NAME, token, sessionCookieOptions(getSessionTokenLifetimeSeconds(user.role)));
+    if (passwordBreach) {
+      response.cookies.set(PASSWORD_BREACH_COOKIE_NAME, "1", passwordBreachCookieOptions());
+    } else {
+      // A clean password retires an earlier prompt from this browser.
+      response.cookies.set(PASSWORD_BREACH_COOKIE_NAME, "", passwordBreachCookieOptions(0));
+    }
 
     return response;
   } catch (err) {

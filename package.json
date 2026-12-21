@@ -5,14 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "predev": "npm run prisma:generate:sss",
-    "prebuild": "node scripts/check-port-free.mjs && npm run prisma:generate:sss",
+    "predev": "node scripts/turbopack-ignore-generated-prisma.mjs",
+    "prebuild": "node scripts/check-port-free.mjs && node scripts/turbopack-ignore-generated-prisma.mjs",
     "build": "next build",
     "start": "next start",
     "test": "tsx --test \"lib/**/*.test.ts\"",
     "lint": "eslint",
-    "prisma:generate:sss": "node scripts/generate-sss-prisma-clients.mjs && node scripts/turbopack-ignore-generated-prisma.mjs",
-    "postinstall": "prisma generate && npm run prisma:generate:sss || exit 0",
+    "prisma:generate:sss": "node scripts/turbopack-ignore-generated-prisma.mjs",
+    "postinstall": "prisma generate && node scripts/turbopack-ignore-generated-prisma.mjs || exit 0",
     "contract:emit": "prisma contract emit"
   },
   "prisma": {

@@ -22,6 +22,12 @@ import {
 } from "@/lib/loanReportDisplay";
 import { findHistoricalSssImportDuplicate } from "@/lib/historicalSssLoanImport";
 import { canViewPage } from "@/lib/pageAccess";
+import { mapLegacySssLoanToRow } from "@/lib/sssLegacyLoanList";
+import { INACTIVE_LOAN_REASONS, isInactiveLoanReason } from "@/lib/loanStatusReason";
+import {
+  isLoanEmployeeEligibleForProvider,
+  LOAN_ELIGIBLE_EMPLOYEE_STATUSES,
+} from "@/lib/loanEmployeeEligibility";
 import {
   findLoanMonitorReportDatabase,
   getCentralSssLoansPrisma,
@@ -31,6 +37,8 @@ import {
 export type LoanEmployee = {
   id: number;
   fullName: string;
+  biometricNo: string | null;
+  sssNumber: string | null;
 };
 
 export type LoanRow = {
@@ -48,8 +56,14 @@ export type LoanRow = {
   employeeName: string;
   employeeNameMiddleInitial: string;
   employeeSssNumber: string | null;
+  employeeBiometricNumber?: string | null;
   employeeId: number | null;
+  employeeEmployerId: number | null;
   employerName: string;
+  employerSssNumber?: string | null;
+  employerAddress?: string | null;
+  source?: "LOAN_LIST" | "LEGACY_SSS_LOAN";
+  legacySssLoanId?: number;
 };
 
 export type LoanReportRow = {
@@ -199,7 +213,8 @@ export async function getLoans(): Promise<LoanRow[]> {
             middleName: true,
             lastName: true,
             sssNumber: true,
-            employer: { select: { name: true, company: true } },
+            biometricNo: true,
+            employer: { select: { id: true, name: true, company: true, sss: true } },
           },
         },
       },
@@ -216,7 +231,17 @@ export async function getLoans(): Promise<LoanRow[]> {
         middleName: true,
         lastName: true,
         sssNumber: true,
-        employer: { select: { name: true, company: true } },
+        biometricNo: true,
+        employer: {
+          select: {
+            id: true,
+            name: true,
+            company: true,
+            sss: true,
+            longAddress: true,
+            shortAddress: true,
+          },
+        },
       },
     })
     : [];
@@ -236,8 +261,11 @@ export async function getLoans(): Promise<LoanRow[]> {
     employeeName: loan.employee ? fullName(loan.employee) : "Detached employee",
     employeeNameMiddleInitial: loan.employee ? fullNameWithMiddleInitial(loan.employee) : "Detached employee",
     employeeSssNumber: loan.employee?.sssNumber ?? null,
+    employeeBiometricNumber: loan.employee?.biometricNo ?? null,
     employeeId: loan.employee?.id ?? null,
+    employeeEmployerId: loan.employee?.employer?.id ?? null,
     employerName: loan.employee?.employer?.name || loan.employee?.employer?.company || "",
+    employerSssNumber: loan.employee?.employer?.sss ?? null,
     createdAt: loan.createdAt,
   }));
   const mappedSss = sssLoans.map((loan) => {
@@ -245,6 +273,7 @@ export async function getLoans(): Promise<LoanRow[]> {
     return {
       id: loan.id,
       provider: loan.provider,
+      source: "LOAN_LIST" as const,
       loanType: loan.loanType,
       loanAccountNumber: loan.loanAccountNumber,
       loanDate: loan.loanDate ? loan.loanDate.toISOString().slice(0, 10) : null,
@@ -257,8 +286,15 @@ export async function getLoans(): Promise<LoanRow[]> {
       employeeName: employee ? fullName(employee) : "Detached employee",
       employeeNameMiddleInitial: employee ? fullNameWithMiddleInitial(employee) : "Detached employee",
       employeeSssNumber: employee?.sssNumber ?? null,
+      employeeBiometricNumber: employee?.biometricNo ?? null,
       employeeId: employee?.id ?? null,
+      employeeEmployerId: employee?.employer?.id ?? null,
       employerName: employee?.employer?.name || employee?.employer?.company || "",
+      employerSssNumber: employee?.employer?.sss ?? null,
+      employerAddress:
+        employee?.employer?.longAddress?.trim() ||
+        employee?.employer?.shortAddress?.trim() ||
+        null,
       createdAt: loan.createdAt,
     };
   });
@@ -267,14 +303,86 @@ export async function getLoans(): Promise<LoanRow[]> {
     .map(({ createdAt: _createdAt, ...loan }) => loan);
 }
 
-export async function getEmployeesLookup(): Promise<LoanEmployee[]> {
+export async function getLegacySssLoansForEmployeeList(): Promise<LoanRow[]> {
+  await requireAdmin();
+  const legacyLoans = await getSssLoansPrisma().sssLoan.findMany({
+    where: { employeeId: { not: null } },
+    orderBy: [{ employeeName: "asc" }, { loanAccountNumber: "asc" }],
+  });
+  const employeeIds = [...new Set(
+    legacyLoans.flatMap((loan) => loan.employeeId === null ? [] : [loan.employeeId]),
+  )];
+  const employees = employeeIds.length
+    ? await prisma.employee.findMany({
+      where: { id: { in: employeeIds } },
+      select: {
+        id: true,
+        firstName: true,
+        middleName: true,
+        lastName: true,
+        sssNumber: true,
+        biometricNo: true,
+        employer: {
+          select: {
+            id: true,
+            name: true,
+            company: true,
+            sss: true,
+            longAddress: true,
+            shortAddress: true,
+          },
+        },
+      },
+    })
+    : [];
+  const employeeById = new Map(employees.map((employee) => [employee.id, employee]));
+
+  return legacyLoans.flatMap((loan) => {
+    if (loan.employeeId === null) return [];
+    const employee = employeeById.get(loan.employeeId);
+    if (!employee) return [];
+    return [mapLegacySssLoanToRow({
+      id: loan.id,
+      loanType: loan.loanType,
+      loanAccountNumber: loan.loanAccountNumber,
+      loanDate: loan.loanDate.toISOString().slice(0, 10),
+      loanAmount: loan.loanAmount?.toString() ?? null,
+      monthlyAmortization: loan.monthlyAmortization.toString(),
+      status: loan.status,
+      statusReason: loan.statusReason,
+      employee: {
+        id: employee.id,
+        name: fullName(employee),
+        nameMiddleInitial: fullNameWithMiddleInitial(employee),
+        sssNumber: employee.sssNumber,
+        biometricNumber: employee.biometricNo,
+        employerId: employee.employer?.id ?? null,
+        employerName: employee.employer?.name || employee.employer?.company || "",
+        employerSssNumber: employee.employer?.sss ?? null,
+        employerAddress:
+          employee.employer?.longAddress?.trim() ||
+          employee.employer?.shortAddress?.trim() ||
+          null,
+      },
+    })];
+  });
+}
+
+export async function getEmployeesLookup(options: { includeAllStatuses?: boolean } = {}): Promise<LoanEmployee[]> {
   await requireAdmin();
   const employees = await prisma.employee.findMany({
-    where: { status: { in: ["Regular", "Contractual", "Trainee", "Leave"] } },
+    where: options.includeAllStatuses
+      ? undefined
+      : { status: { in: [...LOAN_ELIGIBLE_EMPLOYEE_STATUSES] } },
     orderBy: [{ lastName: "asc" }, { firstName: "asc" }],
-    select: { id: true, firstName: true, middleName: true, lastName: true },
+    select: { id: true, firstName: true, middleName: true, lastName: true, biometricNo: true, sssNumber: true },
   });
-  return employees.map((row) => ({ id: row.id, fullName: fullName(row) }));
+  return employees.map((row) => ({
+    id: row.id,
+    fullName: fullName(row),
+    biometricNo: row.biometricNo,
+    sssNumber: row.sssNumber,
+  }));
 }
 
 const sssLoanTypes = new Set(["Salary", "Calamity", "Emergency"]);
@@ -330,8 +438,8 @@ function validateLoanInput(input: LoanDetailsInput) {
   ) {
     throw new Error("Enter a valid loan date.");
   }
-  if (input.status === "INACTIVE" && !["Fully Paid", "Closed"].includes(input.statusReason ?? "")) {
-    throw new Error("Select a reason for inactive loans: Fully Paid or Closed.");
+  if (input.status === "INACTIVE" && !isInactiveLoanReason(input.statusReason)) {
+    throw new Error(`Select a reason for inactive loans: ${INACTIVE_LOAN_REASONS.join(", ")}.`);
   }
   if (provider === "PAGIBIG" && input.terms && ![1, 2, 3].includes(terms!)) {
     throw new Error("Terms must be 1, 2, or 3 years.");
@@ -355,14 +463,17 @@ function validateLoanInput(input: LoanDetailsInput) {
 export async function createLoan(input: LoanDetailsInput): Promise<{ ok: true }> {
   await requireAdmin();
   const data = validateLoanInput(input);
-  const employee = await prisma.employee.findFirst({
-    where: {
-      id: data.employeeId,
-      status: { in: ["Regular", "Contractual", "Trainee", "Leave"] },
-    },
-    select: { id: true },
+  const employee = await prisma.employee.findUnique({
+    where: { id: data.employeeId },
+    select: { id: true, status: true, biometricNo: true },
   });
-  if (!employee) throw new Error("Select an active employee.");
+  if (!employee) throw new Error("Select a valid employee.");
+  if (!isLoanEmployeeEligibleForProvider(employee.status, data.provider)) {
+    throw new Error("Select an active employee.");
+  }
+  if (data.provider === "SSS" && !employee.biometricNo?.trim()) {
+    throw new Error("A Biometric Number is required before adding an SSS loan.");
+  }
 
   try {
     if (data.provider === "SSS") {
@@ -419,6 +530,23 @@ export async function deleteLoan(loanId: string): Promise<{ ok: true }> {
     throw error;
   }
   revalidatePath("/loans");
+  return { ok: true };
+}
+
+export async function deleteLegacySssLoan(id: number): Promise<{ ok: true }> {
+  await requireAdmin();
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    throw new Error("Invalid SSS loan id.");
+  }
+  try {
+    await getSssLoansPrisma().sssLoan.delete({ where: { id } });
+  } catch (error) {
+    if (error && typeof error === "object" && "code" in error && error.code === "P2025") {
+      throw new Error("SSS loan not found. It may have already been deleted.");
+    }
+    throw error;
+  }
+  revalidatePath("/payments/loans/sss-list");
   return { ok: true };
 }
 

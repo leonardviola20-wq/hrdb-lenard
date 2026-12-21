@@ -1,8 +1,9 @@
 "use client";
 
-import { EllipsisVerticalIcon, EyeIcon, PencilSquareIcon, PrinterIcon, TrashIcon } from "@heroicons/react/24/outline";
+import { PencilSquareIcon, PrinterIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useEffect, useRef, useState } from "react";
 import {
+  computeNetSales,
   formatGrabSaleMoney,
   grabSaleBranchCode,
   sumGrabSaleEntries,
@@ -24,6 +25,7 @@ type GrabSalesListProps = {
   loading: boolean;
   error: string | null;
   employerName?: string;
+  resolveBranchAddress?: (branch: string | null) => string | null;
   selectedBranch?: string | null;
   selectedMonth: number | null;
   selectedYear: number;
@@ -63,6 +65,7 @@ export function GrabSalesList({
   loading,
   error,
   employerName,
+  resolveBranchAddress,
   selectedBranch,
   selectedMonth,
   selectedYear,
@@ -70,7 +73,6 @@ export function GrabSalesList({
   onDelete,
   onPrint,
 }: GrabSalesListProps) {
-  const [openMenuId, setOpenMenuId] = useState<number | null>(null);
   const [printMenuOpen, setPrintMenuOpen] = useState(false);
   const [viewingEntry, setViewingEntry] = useState<GrabSaleEntry | null>(null);
   const [printScope, setPrintScope] = useState<GrabSalesPrintScopeChoice>("monthly");
@@ -87,24 +89,21 @@ export function GrabSalesList({
     setPrintedKey(filterKey);
     setPrintPeriod(defaultPeriod(printScope, selectedMonth, selectedYear));
   }
-  const menuRef = useRef<HTMLDivElement>(null);
   const printMenuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const isNode = (value: EventTarget | null): value is Node => value instanceof Node;
     const closeOnOutsidePointer = (event: PointerEvent) => {
       if (!isNode(event.target)) return;
-      if (openMenuId !== null && !menuRef.current?.contains(event.target)) setOpenMenuId(null);
       if (printMenuOpen && !printMenuRef.current?.contains(event.target)) setPrintMenuOpen(false);
     };
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setOpenMenuId(null);
         setPrintMenuOpen(false);
         setViewingEntry(null);
       }
     };
-    if (openMenuId !== null || printMenuOpen || viewingEntry !== null) {
+    if (printMenuOpen || viewingEntry !== null) {
       document.addEventListener("pointerdown", closeOnOutsidePointer);
       document.addEventListener("keydown", closeOnEscape);
     }
@@ -112,7 +111,7 @@ export function GrabSalesList({
       document.removeEventListener("pointerdown", closeOnOutsidePointer);
       document.removeEventListener("keydown", closeOnEscape);
     };
-  }, [openMenuId, printMenuOpen, viewingEntry]);
+  }, [printMenuOpen, viewingEntry]);
 
   const sortedEntries = [...entries].sort((a, b) => {
     const dateOrder = String(a.date).slice(0, 10).localeCompare(String(b.date).slice(0, 10));
@@ -122,8 +121,8 @@ export function GrabSalesList({
   const showBranchColumn = !selectedBranch;
 
   return (
-    <section className="flex max-h-[min(calc(100dvh-19rem),calc(10*2.9rem+6rem))] min-h-[320px] flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <header className="flex shrink-0 flex-wrap items-start justify-between gap-2 border-b border-slate-200 px-4 pb-3 pt-3 sm:px-5">
+    <section className="flex min-h-0 max-h-[calc(100dvh-13rem)] flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:max-h-[697px]">
+      <header className="flex shrink-0 flex-wrap items-start justify-between gap-2 border-b border-slate-200 px-4 py-4 sm:px-5">
         <div>
           <h2 className="text-base font-semibold text-slate-900">Daily sales entries</h2>
           {selectedBranch && <p className="mt-0.5 text-sm font-medium text-slate-700">{selectedBranch}</p>}
@@ -286,8 +285,8 @@ export function GrabSalesList({
               <th scope="col" className="whitespace-nowrap px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Commission 15%</th>
               <th scope="col" className="whitespace-nowrap px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Merchant Promo</th>
               <th scope="col" className="whitespace-nowrap px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Adjustments</th>
+              <th scope="col" className="whitespace-nowrap px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Net Sales</th>
               <th scope="col" className="whitespace-nowrap px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-600">Total Earnings</th>
-              <th scope="col" className="whitespace-nowrap px-4 py-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">Action</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -299,7 +298,19 @@ export function GrabSalesList({
               </tr>
             ) : (
               sortedEntries.map((entry, index) => (
-                <tr key={entry.id ?? `${entry.date}-${index}`} className={index % 2 === 1 ? "bg-slate-50 transition-colors hover:bg-slate-100" : "transition-colors hover:bg-slate-50"}>
+                <tr
+                  key={entry.id ?? `${entry.date}-${index}`}
+                  tabIndex={0}
+                  aria-label={`View sales entry ${formatDate(entry.date)}`}
+                  onClick={() => setViewingEntry(entry)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      setViewingEntry(entry);
+                    }
+                  }}
+                  className={`cursor-pointer ${index % 2 === 1 ? "bg-slate-50 transition-colors hover:bg-slate-100" : "transition-colors hover:bg-slate-50"} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-blue-600`}
+                >
                   <td className="whitespace-nowrap px-4 py-3 font-medium text-slate-900">{formatDate(entry.date)}</td>
                   {showBranchColumn && (
                     <td className="whitespace-nowrap px-4 py-3 text-left font-medium text-slate-700">{grabSaleBranchCode(entry.branch) ?? "—"}</td>
@@ -309,34 +320,8 @@ export function GrabSalesList({
                   <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{money(entry.commission)}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{money(entry.merchantPromo)}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-right tabular-nums">{money(entry.adjustments)}</td>
+                  <td className="whitespace-nowrap px-4 py-3 text-right font-medium tabular-nums">{money(computeNetSales(entry.orderValue, entry.merchantPromo))}</td>
                   <td className="whitespace-nowrap px-4 py-3 text-right font-semibold tabular-nums text-slate-900">{money(entry.totalEarnings)}</td>
-                  <td className="whitespace-nowrap px-4 py-2 text-center">
-                    <div className="relative inline-flex" ref={openMenuId === (entry.id ?? index) ? menuRef : null}>
-                      <button
-                        type="button"
-                        aria-label={`More actions for sales entry ${formatDate(entry.date)}`}
-                        aria-haspopup="menu"
-                        aria-expanded={openMenuId === (entry.id ?? index)}
-                        onClick={() => setOpenMenuId((current) => current === (entry.id ?? index) ? null : (entry.id ?? index))}
-                        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-                      >
-                        <EllipsisVerticalIcon className="h-5 w-5" aria-hidden="true" />
-                      </button>
-                      {openMenuId === (entry.id ?? index) && (
-                        <div role="menu" aria-label={`Sales entry actions ${formatDate(entry.date)}`} className="absolute right-0 top-full z-30 mt-1 w-36 rounded-lg border-slate-200 bg-white p-1 text-left shadow-xl">
-                          <button type="button" role="menuitem" onClick={() => { setViewingEntry(entry); setOpenMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-50">
-                            <EyeIcon className="h-4 w-4" aria-hidden="true" /> View
-                          </button>
-                          <button type="button" role="menuitem" onClick={() => { onEdit(entry); setOpenMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-blue-700 hover:bg-blue-50">
-                            <PencilSquareIcon className="h-4 w-4" aria-hidden="true" /> Edit
-                          </button>
-                          <button type="button" role="menuitem" onClick={() => { onDelete(entry); setOpenMenuId(null); }} className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-rose-700 hover:bg-rose-50">
-                            <TrashIcon className="h-4 w-4" aria-hidden="true" /> Delete
-                          </button>
-                        </div>
-                      )}
-                    </div>
-                  </td>
                 </tr>
               ))
             )}
@@ -352,8 +337,8 @@ export function GrabSalesList({
               <th className="whitespace-nowrap px-4 py-3 text-right text-sm font-semibold tabular-nums text-slate-700">{money(totals.commission)}</th>
               <th className="whitespace-nowrap px-4 py-3 text-right text-sm font-semibold tabular-nums text-slate-700">{money(totals.merchantPromo)}</th>
               <th className="whitespace-nowrap px-4 py-3 text-right text-sm font-semibold tabular-nums text-slate-700">{money(totals.adjustments)}</th>
+              <th className="whitespace-nowrap px-4 py-3 text-right text-sm font-semibold tabular-nums text-slate-700">{money(computeNetSales(totals.orderValue, totals.merchantPromo))}</th>
               <th className="whitespace-nowrap px-4 py-3 text-right text-sm font-semibold tabular-nums text-slate-900">{money(totals.totalEarnings)}</th>
-              <th aria-hidden="true" />
             </tr>
           </tfoot>
         </table>
@@ -366,42 +351,93 @@ export function GrabSalesList({
           <section role="dialog" aria-modal="true" aria-labelledby="grab-sale-view-title" onClick={(event) => event.stopPropagation()} className="w-full max-w-lg overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl">
             <header className="flex items-start justify-between gap-4 border-b border-slate-200 bg-slate-50 px-5 py-4">
               <div>
-                <h2 id="grab-sale-view-title" className="text-lg font-semibold text-slate-900">Sales entry</h2>
-                <p className="mt-0.5 text-sm text-slate-600">{formatDate(viewingEntry.date)}</p>
+                <h2 id="grab-sale-view-title" className="text-lg font-semibold text-slate-900">View Sales Entry</h2>
+                <div className="mt-2 space-y-2 text-sm">
+                  <p className="text-lg font-semibold text-slate-900">{viewingEntry.branch || "No branch"}</p>
+                  <p className="text-slate-700">
+                    {resolveBranchAddress?.(viewingEntry.branch)?.trim() || "Address not set"}
+                  </p>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                {grabSaleBranchCode(viewingEntry.branch) ? (
-                  <span className="inline-flex items-center rounded-full border border-blue-200 bg-blue-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-blue-800" title={viewingEntry.branch ?? ""}>
-                    {grabSaleBranchCode(viewingEntry.branch)} · {viewingEntry.branch}
-                  </span>
-                ) : (
-                  <span className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-600">No branch</span>
-                )}
-                <button type="button" aria-label="Close sales entry details" onClick={() => setViewingEntry(null)} className="rounded-lg px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-100">Close</button>
-              </div>
+              <button
+                type="button"
+                aria-label="Close sales entry details"
+                title="Close sales entry details"
+                onClick={() => setViewingEntry(null)}
+                className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+              >
+                <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+              </button>
             </header>
             <div className="space-y-4 px-5 py-4">
               <section>
+                <div className="mb-3 border-b border-slate-200 pb-2">
+                  <p className="text-base font-semibold text-slate-700">
+                    <span>Date:</span>{" "}
+                    {formatDate(viewingEntry.date)}
+                  </p>
+                </div>
                 <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Sales</h3>
                 <dl className="grid grid-cols-2 gap-x-5 gap-y-2 rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm">
                   <dt className="text-slate-500"># Orders</dt><dd className="text-right font-medium tabular-nums text-slate-900">{viewingEntry.numberOfOrders}</dd>
                   <dt className="text-slate-500">Order Value</dt><dd className="text-right font-medium tabular-nums text-slate-900">{money(viewingEntry.orderValue)}</dd>
-                  <dt className="text-slate-500">Commission 15%</dt><dd className="text-right font-medium tabular-nums text-slate-900">{money(viewingEntry.commission)}</dd>
                   <dt className="text-slate-500">Merchant Promo</dt><dd className="text-right font-medium tabular-nums text-slate-900">{money(viewingEntry.merchantPromo)}</dd>
                 </dl>
+                <div className="mt-2 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-4 py-3 text-sm">
+                  <div>
+                    <p className="font-semibold text-slate-700">Net Sales</p>
+                    <p className="mt-0.5 text-xs text-slate-600">Order Value less Merchant Promo</p>
+                  </div>
+                  <p className="text-base font-bold tabular-nums text-slate-900">{money(viewingEntry.orderValue - viewingEntry.merchantPromo)}</p>
+                </div>
               </section>
               <section>
-                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Result</h3>
+                <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">Commission and Earnings</h3>
                 <dl className="grid grid-cols-2 gap-x-5 gap-y-2 rounded-lg border border-slate-200 bg-white p-4 text-sm">
+                  <dt className="text-slate-500">Commission 15%</dt><dd className="text-right font-medium tabular-nums text-slate-900">{money(viewingEntry.commission)}</dd>
                   <dt className="text-slate-500">Earnings</dt><dd className="text-right font-medium tabular-nums text-slate-900">{money(viewingEntry.earnings)}</dd>
                   <dt className="text-slate-500">Adjustments</dt><dd className="text-right font-medium tabular-nums text-slate-900">{money(viewingEntry.adjustments)}</dd>
                 </dl>
                 <div className="mt-2 flex items-center justify-between rounded-lg border border-blue-100 bg-blue-50 px-4 py-3 text-sm">
-                  <dt className="font-semibold text-slate-700">Total Earnings</dt>
-                  <dd className="text-base font-bold tabular-nums text-blue-900">{money(viewingEntry.totalEarnings)}</dd>
+                  <div>
+                    <p className="font-semibold text-slate-700">Total Earnings</p>
+                    <p className="mt-0.5 text-xs text-slate-600">Earnings plus Adjustments</p>
+                  </div>
+                  <p className="text-base font-bold tabular-nums text-blue-900">{money(viewingEntry.totalEarnings)}</p>
                 </div>
               </section>
             </div>
+            <footer className="flex flex-col-reverse gap-2 border-t border-slate-200 px-5 py-4 sm:flex-row sm:justify-end">
+              <button
+                type="button"
+                onClick={() => setViewingEntry(null)}
+                className="inline-flex items-center justify-center rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-500"
+              >
+                Close
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onDelete(viewingEntry);
+                  setViewingEntry(null);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-rose-200 px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+              >
+                <TrashIcon className="h-4 w-4" aria-hidden="true" />
+                Delete
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onEdit(viewingEntry);
+                  setViewingEntry(null);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
+              >
+                <PencilSquareIcon className="h-4 w-4" aria-hidden="true" />
+                Update
+              </button>
+            </footer>
           </section>
         </div>
       )}

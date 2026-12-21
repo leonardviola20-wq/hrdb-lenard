@@ -12,6 +12,11 @@ import { EditorTabBar } from "./tabs/EditorTabBar";
 import { PersonalTab } from "./tabs/PersonalTab";
 import { EmploymentTab } from "./tabs/EmploymentTab";
 import { GovernmentTab } from "./tabs/GovernmentTab";
+import {
+  DEFAULT_SSS_LOAN_LIST_RETURN_CONTEXT,
+  getSssLoanListHref,
+  type SssLoanListReturnContext,
+} from "@/lib/sssLoanEmployeeWorkflow";
 
 const editorTabs: { label: EditorTab; icon: React.ElementType }[] = [
   { label: "Personal Information", icon: UserCircleIcon },
@@ -22,12 +27,18 @@ const editorTabs: { label: EditorTab; icon: React.ElementType }[] = [
 type ProfileEditorProps = {
   /** Existing employee id (update) or null (create). */
   employeeId: number | null;
+  returnToSssLoanList?: boolean;
+  sssLoanListReturnContext?: SssLoanListReturnContext;
 };
 
-function EmployeeProfileEditor({ employeeId }: ProfileEditorProps) {
+function EmployeeProfileEditor({
+  employeeId,
+  returnToSssLoanList = false,
+  sssLoanListReturnContext,
+}: ProfileEditorProps) {
   const [activeTab, setActiveTab] = useState<EditorTab>("Personal Information");
 
-  const editor = useEmployeeEditorForm(employeeId);
+  const editor = useEmployeeEditorForm(employeeId, returnToSssLoanList, sssLoanListReturnContext);
   const { form, error, setError, submit, loadingEmployee, saving } = editor;
 
   const cardEditing = useCardEditing(employeeId, editor.setForm, editor.submit, setError);
@@ -48,7 +59,11 @@ function EmployeeProfileEditor({ employeeId }: ProfileEditorProps) {
   );
 
   const activeTabIndex = editorTabs.findIndex((tab) => tab.label === activeTab);
-  const backHref = employeeId === null ? "/employees" : `/employees/${employeeId}`;
+  const backHref = employeeId === null
+    ? returnToSssLoanList
+      ? getSssLoanListHref(sssLoanListReturnContext ?? DEFAULT_SSS_LOAN_LIST_RETURN_CONTEXT)
+      : "/employees"
+    : `/employees/${employeeId}`;
 
   return (
     <main className="flex min-h-0 flex-1 flex-col bg-gray-50 p-4 sm:p-6">
@@ -85,6 +100,7 @@ function EmployeeProfileEditor({ employeeId }: ProfileEditorProps) {
               <EditorFooter
                 cancelHref={backHref}
                 pagibigReturnContext={editor.pagibigReturnContext}
+                returnToSssLoanList={editor.returnToSssLoanList}
                 showCardHint={employeeId !== null && cardEditing.editingCard === null}
                 saving={saving}
                 loadingEmployee={loadingEmployee}
@@ -99,10 +115,20 @@ function EmployeeProfileEditor({ employeeId }: ProfileEditorProps) {
   );
 }
 
-export default function EmployeeProfileEditorPage() {
+export default function EmployeeProfileEditorPage({
+  returnToSssLoanList = false,
+  sssLoanListReturnContext,
+}: {
+  returnToSssLoanList?: boolean;
+  sssLoanListReturnContext?: SssLoanListReturnContext;
+}) {
   return (
     <Suspense fallback={<main className="flex min-h-0 flex-1 flex-col bg-gray-50 p-4 sm:p-6" />}>
-      <EmployeeProfileEditor employeeId={null} />
+      <EmployeeProfileEditor
+        employeeId={null}
+        returnToSssLoanList={returnToSssLoanList}
+        sssLoanListReturnContext={sssLoanListReturnContext}
+      />
     </Suspense>
   );
 }

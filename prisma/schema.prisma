@@ -300,6 +300,7 @@ model employer {
   philHealthEmployeeRecords PhilHealthEmployeeRecord[]
   philHealthReports         PhilHealthReport[]
   grabSales                 GrabSale[]
+  salesEntries              SalesEntry[]
 }
 
 model SssLoan {
@@ -362,6 +363,7 @@ model SssReportEntry {
   employeeCode         String
   employeeSssNumber    String?
   sssLoanId            Int?
+  loanId               String?
   loanAccountNumber    String?
   employeeEmployerId   Int?
   employeeEmployerName String?
@@ -377,9 +379,11 @@ model SssReportEntry {
   report               SssReport @relation(fields: [reportId], references: [id], onDelete: Cascade)
   employee             employee? @relation(fields: [employeeId], references: [id], onDelete: SetNull)
   sssLoan              SssLoan?  @relation(fields: [sssLoanId], references: [id], onDelete: SetNull)
+  loan                 Loan?     @relation(fields: [loanId], references: [id], onDelete: SetNull)
 
   @@index([employeeId, reportId])
   @@index([sssLoanId])
+  @@index([loanId])
 }
 
 model ImportedSssLoanReport {
@@ -689,8 +693,9 @@ model Loan {
   status              LoanStatus    @default(ACTIVE)
   createdAt           DateTime      @default(now())
   updatedAt           DateTime      @updatedAt
-  employee            employee?     @relation(fields: [employeeId], references: [id], onDelete: SetNull)
+  employee            employee?        @relation(fields: [employeeId], references: [id], onDelete: SetNull)
   payments            LoanPayment[]
+  reportEntries       SssReportEntry[]
 
   @@index([employeeId])
   @@index([provider, status])
@@ -777,6 +782,69 @@ model GrabSale {
   @@index([employerId])
   @@index([branch])
   @@index([date])
+}
+
+model SalesEntry {
+  id              Int              @id @default(autoincrement())
+  date            DateTime         @db.Date
+  employerId      Int?
+  branch          String
+  grossSales      Decimal          @db.Decimal(12, 2)
+  serviceCharge   Decimal          @db.Decimal(12, 2)
+  deliveryCharge  Decimal          @default(0) @db.Decimal(12, 2)
+  lessVat         Decimal          @db.Decimal(12, 2)
+  grossRefund     Decimal          @default(0) @db.Decimal(12, 2)
+  localTax        Decimal          @default(0) @db.Decimal(12, 2)
+  seniorDiscount  Decimal          @db.Decimal(12, 2)
+  pwdDiscount     Decimal          @db.Decimal(12, 2)
+  promoDiscount   Decimal          @db.Decimal(12, 2)
+  cashTender      Decimal          @db.Decimal(12, 2)
+  grabSales       Decimal          @default(0) @db.Decimal(12, 2)
+  gcashPayment    Decimal          @db.Decimal(12, 2)
+  refund          Decimal          @db.Decimal(12, 2)
+  vatSales        Decimal          @db.Decimal(12, 2)
+  vatCollected    Decimal          @db.Decimal(12, 2)
+  vatExempt       Decimal          @db.Decimal(12, 2)
+  pax             Int
+  tableCount      Int
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  employer        employer?            @relation(fields: [employerId], references: [id], onDelete: SetNull)
+  cardCollections SalesEntryCard[]
+  refundItems     SalesEntryRefund[]
+
+  @@index([date, employerId, branch])
+}
+
+model SalesCardType {
+  id              Int              @id @default(autoincrement())
+  name            String
+  normalizedName  String           @unique
+  active          Boolean          @default(true)
+  createdAt       DateTime         @default(now())
+  cardCollections SalesEntryCard[]
+}
+
+model SalesEntryCard {
+  id           Int           @id @default(autoincrement())
+  salesEntryId Int
+  cardTypeId   Int
+  amount       Decimal       @db.Decimal(12, 2)
+  salesEntry   SalesEntry    @relation(fields: [salesEntryId], references: [id], onDelete: Cascade)
+  cardType     SalesCardType @relation(fields: [cardTypeId], references: [id], onDelete: Restrict)
+
+  @@unique([salesEntryId, cardTypeId])
+  @@index([cardTypeId])
+}
+
+model SalesEntryRefund {
+  id           Int        @id @default(autoincrement())
+  salesEntryId Int
+  name         String
+  amount       Decimal    @db.Decimal(12, 2)
+  salesEntry   SalesEntry @relation(fields: [salesEntryId], references: [id], onDelete: Cascade)
+
+  @@index([salesEntryId])
 }
 
 model OfficeContact {

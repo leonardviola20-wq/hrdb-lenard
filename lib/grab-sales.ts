@@ -35,13 +35,13 @@ export function computeEarnings(orderValue: number, commission: number, merchant
   return roundCents(orderValue - commission - merchantPromo);
 }
 
-/** Result (Earnings) less Adjustment. */
+/** Result (Earnings) plus Adjustments. */
 export function computeTotalEarnings(earnings: number, adjustments: number): number {
-  return roundCents(earnings - adjustments);
+  return roundCents(earnings + adjustments);
 }
 
 /** Computes the full money breakdown for a Grab Sales entry.
- * Total Earnings = (Order Value − Merchant Promo) − 15% commission − Adjustments,
+ * Total Earnings = (Order Value − Merchant Promo) − 15% commission + Adjustments,
  * i.e. commission is 15% of the net sales after the promo deduction. */
 export function computeGrabSaleMoney(input: GrabSaleMoneyInput): GrabSaleMoney {
   const netSales = computeNetSales(input.orderValue, input.merchantPromo);
@@ -153,10 +153,11 @@ export function sumGrabSaleEntries(entries: readonly GrabSaleEntry[]): GrabSaleM
   );
 }
 
-export const GRAB_SALES_BRANCHES = ["Greenhills", "Shangri-la", "Arya 2", "Magnolia", "Yasuo"] as const;
+export const GRAB_SALES_BRANCHES = ["Greenhills", "Shangri-la", "Arya 1", "Arya 2", "Magnolia", "Yasuo"] as const;
 
 const GRAB_SALES_BRANCH_CODES: Record<string, string> = {
   "Arya 2": "A2",
+  "Arya 1": "A1",
   Greenhills: "GH",
   "Shangri-la": "AS",
   Magnolia: "AM",
@@ -167,7 +168,7 @@ const GRAB_SALES_BRANCH_CODES: Record<string, string> = {
  *  Keys are stored lowercase so lookups can be case-insensitive.
  *  Greenhills belongs to Persiphila Inc whose employer branch is named "Arya Greenhills". */
 const GRAB_SALES_EMPLOYER_BRANCH_BY_BRANCH: Record<string, string> = {
-  "arya 2": "Arya Level 1",
+  "arya 2": "Arya 2",
   "arya 1": "Arya 1",
   magnolia: "Arya Magnolia",
   "shangri-la": "Arya Shangri-la",
@@ -200,16 +201,42 @@ export function resolveGrabSalePrintAddress(
   branch: string | null | undefined,
   employers: readonly GrabSaleEmployerOption[],
 ): string | null {
-  const employerBranch = getGrabSaleEmployerBranch(branch);
-  if (!employerBranch) return null;
-  const target = employerBranch.trim().toLocaleLowerCase("en-US");
+  const matchingEmployers = getGrabSaleEmployersForBranch(branch, employers);
   const addresses = new Set(
-    employers
-      .filter((employer) => (employer.branches ?? "").trim().toLocaleLowerCase("en-US") === target)
+    matchingEmployers
       .map((employer) => employer.longAddress?.trim() || employer.shortAddress?.trim() || "")
       .filter(Boolean),
   );
   return addresses.size === 1 ? [...addresses][0] : null;
+}
+
+/** Resolves the matching Employer branch's short address for the Sales Entry header. */
+export function resolveGrabSaleBranchShortAddress(
+  branch: string | null | undefined,
+  employers: readonly GrabSaleEmployerOption[],
+): string | null {
+  const addresses = new Set(
+    getGrabSaleEmployersForBranch(branch, employers)
+      .map((employer) => employer.shortAddress?.trim() || "")
+      .filter(Boolean),
+  );
+  return addresses.size === 1 ? [...addresses][0] : null;
+}
+
+export function getGrabSaleEmployersForBranch(
+  branch: string | null | undefined,
+  employers: readonly GrabSaleEmployerOption[],
+): readonly GrabSaleEmployerOption[] {
+  const employerBranch = getGrabSaleEmployerBranch(branch);
+  if (!employerBranch) return [];
+  const target = employerBranch.trim().toLocaleLowerCase("en-US");
+  return employers.filter((employer) =>
+    (employer.branches ?? "")
+      .split(/\s*[,;/|]\s*|\n/)
+      .map((value) => value.trim().toLocaleLowerCase("en-US"))
+      .filter(Boolean)
+      .includes(target),
+  );
 }
 
 /** Abbreviated branch code shown in the Grab Sales list (null for blank/legacy branches). */

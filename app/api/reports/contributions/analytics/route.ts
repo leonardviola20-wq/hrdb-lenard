@@ -44,6 +44,15 @@ export async function GET(request: NextRequest) {
   const access = await authorizeReports(request);
   if (access.error) return access.error;
 
+  const employerIdParam = request.nextUrl.searchParams.get("employerId");
+  const employerId = employerIdParam ? Number(employerIdParam) : null;
+  if (
+    employerIdParam
+    && (!/^\d+$/.test(employerIdParam) || !Number.isSafeInteger(employerId) || employerId === null || employerId <= 0)
+  ) {
+    return NextResponse.json({ error: "Select a valid employer." }, { status: 400 });
+  }
+
   const dateParts = new Intl.DateTimeFormat("en-PH", {
     timeZone: "Asia/Manila",
     year: "numeric",
@@ -53,6 +62,9 @@ export async function GET(request: NextRequest) {
   const currentMonth = Number(dateParts.find((part) => part.type === "month")?.value);
   const previousYear = currentYear - 1;
   const periodWhere = getApplicablePeriodWhere(previousYear, currentYear, currentMonth);
+  const philhealthEmployerFilter = employerId === null
+    ? Prisma.empty
+    : Prisma.sql`AND report."employerId" = ${employerId}`;
 
   try {
     const [sssGroups, pagibigGroups, philhealthGroups] = await Promise.all([
@@ -63,6 +75,7 @@ export async function GET(request: NextRequest) {
           kind: "CONTRIBUTION",
           amountPaid: { not: null },
           payDate: { not: null },
+          ...(employerId === null ? {} : { employerId }),
         },
         _sum: { amountPaid: true },
         _count: { _all: true },
@@ -74,6 +87,7 @@ export async function GET(request: NextRequest) {
           kind: "CONTRIBUTION",
           amountPaid: { not: null },
           payDate: { not: null },
+          ...(employerId === null ? {} : { employerId }),
         },
         _sum: { amountPaid: true },
         _count: { _all: true },
@@ -89,8 +103,10 @@ export async function GET(request: NextRequest) {
           COUNT(*)::int AS "reportCount"
         FROM "PhilHealthReport" AS report
         INNER JOIN "PhilHealthPayment" AS payment ON payment."reportId" = report."id"
-        WHERE report."applicableYear" = ${previousYear}
+        WHERE (report."applicableYear" = ${previousYear}
           OR (report."applicableYear" = ${currentYear} AND report."applicableMonth" <= ${currentMonth})
+        )
+        ${philhealthEmployerFilter}
         GROUP BY report."applicableYear", report."applicableMonth"
       `),
     ]);

@@ -17,6 +17,7 @@ import {
 import { isSssLoanStatus } from "@/lib/sssLoanStatus";
 import { getSssLoanFirstAmortizationDate, parseSssLoanDateOnly } from "@/lib/sssLoanBalance";
 import BackButton from "@/components/ui/BackButton";
+import { SssLoanReportDetailsSection, SssLoanReportMobileList } from "@/components/sss/loans/SssLoanReportShared";
 
 export function LoanReportDialog({
   activeLoanReport, filteredLoans, activeLoanReportFilter, setActiveLoanReportFilter, currentMonth, currentYear, onClose,
@@ -32,33 +33,57 @@ export function LoanReportDialog({
   return <Modal
     title="SSS Loan Report"
     subtitle={`Loan status as of ${monthNames[currentMonth - 1]} ${currentYear}`}
-    meta={<div className="flex items-center gap-2"><label className="flex items-center gap-2 text-xs font-semibold text-slate-600"><span>Filter</span><select aria-label="Loan report filter" value={activeLoanReportFilter} onChange={(event) => setActiveLoanReportFilter(event.target.value as typeof activeLoanReportFilter)} className="h-9 min-w-28 rounded-lg border border-slate-300 bg-white px-2 text-sm font-medium text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"><option value="ALL">All</option><option value="ACTIVE">Active</option><option value="UPCOMING">Upcoming</option><option value="INACTIVE">Inactive</option></select></label><button type="button" onClick={() => window.print()} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#172554] px-3 text-xs font-semibold text-white hover:bg-blue-900 print:hidden"><PrinterIcon className="h-4 w-4" /> Print</button></div>}
+    meta={<div className="flex items-center gap-2"><label className="flex items-center gap-2 text-xs font-semibold text-slate-700"><span>Filter</span><select aria-label="Loan report filter" value={activeLoanReportFilter} onChange={(event) => setActiveLoanReportFilter(event.target.value as typeof activeLoanReportFilter)} className="h-9 min-w-28 rounded-lg border border-slate-300 bg-white px-2 text-sm font-medium text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"><option value="ALL">All</option><option value="ACTIVE">Active</option><option value="UPCOMING">Upcoming</option><option value="INACTIVE">Inactive</option></select></label><button type="button" onClick={() => window.print()} className="hidden h-9 items-center gap-1.5 rounded-lg bg-[#172554] px-3 text-xs font-semibold text-white hover:bg-blue-900 print:hidden sm:inline-flex"><PrinterIcon className="h-4 w-4" /> Print</button></div>}
     onClose={onClose}
     wide
     fullWidth
     printOnly
     footer={<div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:px-7 print:hidden"><p className="text-xs font-medium text-slate-500">Read-only report · This report has not been saved.</p><BackButton onClick={onClose} label="Back to SSS Loans" /></div>}
   >
-    <div className="mb-5 grid gap-3 sm:grid-cols-3">
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Employer</p><p className="mt-1 font-semibold text-slate-900">{activeLoanReport.employerName}</p></div>
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">Loan Accounts</p><p className="mt-1 font-semibold text-slate-900">{filteredLoans.length}</p></div>
-      <div className="rounded-xl border border-blue-200 bg-blue-50 p-4"><p className="text-xs font-semibold uppercase tracking-wide text-blue-700">Combined Monthly Amortization</p><p className="mt-1 text-lg font-bold tabular-nums text-blue-950">{formatMoney(filteredLoans.reduce((total, loan) => total + Math.round(Number(loan.monthlyAmortization) * 100), 0) / 100)}</p></div>
+    <div className="sss-loan-report-print-details sss-loan-account-report-details mb-5 rounded-xl border border-slate-200 bg-white p-3">
+      <SssLoanReportDetailsSection title="Report Details">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Employer</p><p className="mt-1 font-semibold text-slate-900">{activeLoanReport.employerName}</p></div>
+          <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Loan Accounts</p><p className="mt-1 font-semibold text-slate-900">{filteredLoans.length}</p></div>
+          <div className="rounded-lg bg-slate-50 p-3"><p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Combined Monthly Amortization</p><p className="mt-1 font-bold tabular-nums text-slate-900">{formatMoney(filteredLoans.reduce((total, loan) => total + Math.round(Number(loan.monthlyAmortization) * 100), 0) / 100)}</p></div>
+        </div>
+      </SssLoanReportDetailsSection>
     </div>
     {filteredLoans.length === 0
       ? <p className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-12 text-center text-sm text-slate-600">No {activeLoanReportFilter === "ALL" ? "" : `${activeLoanReportFilter.toLocaleLowerCase()} `}loan accounts match this filter.</p>
-      : <div className="sss-loan-report-table overflow-x-auto rounded-xl border border-slate-200"><table className="min-w-[900px] w-full text-left text-sm">
-        <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="w-12 px-4 py-3 text-center">#</th><th className="px-4 py-3">Member</th><th className="px-4 py-3">Loan Type</th><th className="px-4 py-3">Loan Account Number</th><th className="px-4 py-3">Date Started</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Monthly</th><th className="px-4 py-3 text-right">Semi-Monthly</th></tr></thead>
-        <tbody className="divide-y divide-slate-100">{filteredLoans.map((loan, index) => <tr key={loan.id} className="text-slate-700">
-          <td className="px-4 py-3 text-center text-slate-500">{index + 1}</td>
-          <td className="px-4 py-3"><div className="flex flex-col gap-0.5"><span className="font-semibold text-slate-900">{loan.employeeName}</span><span className="font-mono text-xs text-slate-600">{loan.employeeSssNumber || "—"}</span></div></td>
-          <td className="px-4 py-3">{getSssLoanTypeShortLabel(loan.loanType)}</td>
-          <td className="px-4 py-3 font-mono text-xs text-slate-700">{loan.loanAccountNumber}</td>
-          <td className="px-4 py-3">{formatLoanStartDate(loan)}</td>
-          <td className="px-4 py-3">{loan.status}</td>
-          <td className="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">{formatMoney(loan.monthlyAmortization)}</td>
-          <td className="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">{formatMoney(Math.round(Number(loan.monthlyAmortization) * 100 / 2) / 100)}</td>
-        </tr>)}</tbody>
-      </table></div>}
+      : <>
+        <div className="sss-loan-report-table sss-loan-account-report-table hidden overflow-x-auto rounded-xl border border-slate-200 sm:block"><table className="min-w-[900px] w-full text-left text-sm">
+          <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-700"><tr><th className="w-12 px-4 py-3 text-center">#</th><th className="px-4 py-3">Member</th><th className="px-4 py-3">Loan Type</th><th className="px-4 py-3">Loan Account Number</th><th className="px-4 py-3">Date Started</th><th className="px-4 py-3">Status</th><th className="px-4 py-3 text-right">Monthly</th><th className="px-4 py-3 text-right">Semi-Monthly</th></tr></thead>
+          <tbody className="divide-y divide-slate-100">{filteredLoans.map((loan, index) => <tr key={loan.id} className="text-slate-900">
+            <td className="px-4 py-3 text-center text-slate-700">{index + 1}</td>
+            <td className="px-4 py-3"><div className="flex flex-col gap-0.5"><span className="font-semibold text-slate-900">{loan.employeeName}</span><span className="font-mono text-xs text-slate-700">{loan.employeeSssNumber || "—"}</span></div></td>
+            <td className="px-4 py-3">{getSssLoanTypeShortLabel(loan.loanType)}</td>
+            <td className="px-4 py-3 font-mono text-xs text-slate-700">{loan.loanAccountNumber}</td>
+            <td className="px-4 py-3">{formatLoanStartDate(loan)}</td>
+            <td className="px-4 py-3">{loan.status}</td>
+            <td className="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">{formatMoney(loan.monthlyAmortization)}</td>
+            <td className="px-4 py-3 text-right font-semibold tabular-nums text-slate-900">{formatMoney(Math.round(Number(loan.monthlyAmortization) * 100 / 2) / 100)}</td>
+          </tr>)}</tbody>
+        </table></div>
+        <SssLoanReportMobileList
+          ariaLabel="SSS loan report accounts"
+          entries={filteredLoans.map((loan) => ({
+            id: loan.id,
+            employeeName: loan.employeeName,
+            employeeSssNumber: loan.employeeSssNumber,
+            details: [
+              getSssLoanTypeShortLabel(loan.loanType),
+              `Account: ${loan.loanAccountNumber}`,
+              `Start: ${formatLoanStartDate(loan)}`,
+              `Status: ${loan.status}`,
+            ],
+            amounts: [
+              { label: "Monthly", value: formatMoney(loan.monthlyAmortization) },
+              { label: "Semi-Monthly", value: formatMoney(Math.round(Number(loan.monthlyAmortization) * 100 / 2) / 100) },
+            ],
+          }))}
+        />
+      </>}
   </Modal>;
 }
 

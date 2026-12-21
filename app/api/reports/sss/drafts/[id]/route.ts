@@ -30,10 +30,14 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
         where: { id, OR: [{ continuedBy: null }, { continuedAt: { lt: claimExpiry } }] },
         data: { continuedBy: userId, continuedAt: new Date() },
       });
-      if (claimed.count > 0) return NextResponse.json({ success: true });
-      const existing = await draftDatabase.sssReportDraft.findUnique({ where: { id }, select: { continuedBy: true } });
+      if (claimed.count > 0) {
+        const claimedDraft = await draftDatabase.sssReportDraft.findUnique({ where: { id } });
+        return NextResponse.json({ success: true, draft: claimedDraft ?? undefined });
+      }
+      const existing = await draftDatabase.sssReportDraft.findUnique({ where: { id } });
       if (!existing) return NextResponse.json({ error: "SSS report draft not found" }, { status: 404 });
-      if (existing.continuedBy === userId) return NextResponse.json({ success: true });
+      // Idempotent: the same user may re-claim a draft they already own (e.g. reloading the editor).
+      if (existing.continuedBy === userId) return NextResponse.json({ success: true, draft: existing });
       return NextResponse.json({ error: "Another user is currently continuing this draft" }, { status: 409 });
     }
     if (action === "release") {

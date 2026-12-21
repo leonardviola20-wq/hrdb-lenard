@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
       });
       const created = await tx.purchasingDelivery.create({
         data: {
-          deliveryNumber: formatPurchasingDeliveryNumber(createdAt, counter.lastNumber),
+          deliveryNumber: formatPurchasingDeliveryNumber(createdAt, counter.lastNumber, destinationBranch),
           destinationBranch,
           deliveryMethod,
           courierDetails,

@@ -33,9 +33,9 @@ export function ReportsTable({
   setManualViewReturnReports,
 }: Props) {
   return (
-    <>
+    <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
       <div className="min-h-0 flex-1 overflow-auto overscroll-contain [scrollbar-gutter:stable]">
-        <table className="benefit-report-table w-full table-fixed text-left text-sm text-slate-900">
+        <table className="benefit-report-table w-full min-w-[62rem] table-fixed text-left text-sm text-slate-900">
           <colgroup>
             <col style={{ width: "13%" }} />
             <col style={{ width: "5%" }} />
@@ -91,6 +91,6 @@ export function ReportsTable({
           </table>
         </div>
         <div className="benefit-report-footer"><span>Showing all {displayedPagibigReports.length} report{displayedPagibigReports.length === 1 ? "" : "s"} · Total {formatMoney(displayedPagibigReports.reduce((sum, report) => sum + Number(report.amountDue), 0))}</span></div>
-      </>
+    </div>
   );
 }

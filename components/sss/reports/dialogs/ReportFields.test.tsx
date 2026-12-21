@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import type { Dispatch, SetStateAction } from "react";
 import type { DraftFormState, Report } from "../shared/types";
@@ -55,16 +55,18 @@ function renderFields(overrides: Partial<Parameters<typeof ReportFields>[0]> = {
 }
 
 describe("ReportFields Applicable Month", () => {
-  it("keeps an occupied contribution month visible but disabled", () => {
+  it("shows only available contribution months without the unavailable-month helper", () => {
     renderFields();
 
-    expect(screen.getByRole("option", { name: "January (Report exists)" })).toBeDisabled();
+    expect(screen.queryByRole("option", { name: "January" })).not.toBeInTheDocument();
     expect(screen.getByRole("option", { name: "February" })).not.toBeDisabled();
+    expect(screen.queryByText(/Months marked/)).not.toBeInTheDocument();
   });
 
-  it("shows a clear message when every contribution month is occupied", () => {
+  it("shows a clear message when every month is occupied", () => {
     renderFields({ existingContributionReportMonths: new Set(Array.from({ length: 12 }, (_, index) => index + 1)) });
 
+    expect(within(screen.getByRole("combobox", { name: /Applicable Month/ })).getAllByRole("option")).toHaveLength(1);
     expect(screen.getByRole("status")).toHaveTextContent("No months are available for this employer and year.");
   });
 
@@ -74,13 +76,26 @@ describe("ReportFields Applicable Month", () => {
     expect(screen.getByRole("option", { name: "January" })).not.toBeDisabled();
   });
 
-  it("preserves the existing loan month availability treatment", () => {
+  it("shows only available loan months without the unavailable-month helper", () => {
     renderFields({
       kind: "LOAN",
       existingLoanReportMonths: new Set([1]),
       existingContributionReportMonths: new Set(),
     });
 
-    expect(screen.getByRole("option", { name: "January (Paid)" })).toBeDisabled();
+    expect(screen.queryByRole("option", { name: "January" })).not.toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "February" })).not.toBeDisabled();
+    expect(screen.queryByText(/Months marked/)).not.toBeInTheDocument();
+  });
+
+  it("shows a clear message when every loan month is occupied", () => {
+    renderFields({
+      kind: "LOAN",
+      existingLoanReportMonths: new Set(Array.from({ length: 12 }, (_, index) => index + 1)),
+      existingContributionReportMonths: new Set(),
+    });
+
+    expect(within(screen.getByRole("combobox", { name: /Applicable Month/ })).getAllByRole("option")).toHaveLength(1);
+    expect(screen.getByRole("status")).toHaveTextContent("No months are available for this employer and year.");
   });
 });

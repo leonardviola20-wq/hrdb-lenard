@@ -3,14 +3,8 @@ import type { NextRequest } from "next/server";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
 import { getAuthenticatedUserId } from "@/lib/auth";
-
-function meetsPasswordRequirements(password: string) {
-  return password.length >= 8
-    && Buffer.byteLength(password, "utf8") <= 72
-    && /[A-Z]/.test(password)
-    && /[0-9]/.test(password)
-    && /[^\p{L}\p{N}\s]/u.test(password);
-}
+import { BREACHED_PASSWORD_MESSAGE, isBreachedPassword, passwordRuleMessage, validatePassword } from "@/lib/passwordPolicy";
+import { PASSWORD_BREACH_COOKIE_NAME, passwordBreachCookieOptions } from "@/lib/passwordBreachCookie";
 
 export async function POST(req: NextRequest) {
   const userId = getAuthenticatedUserId(req);
@@ -42,11 +36,15 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "New passwords do not match" }, { status: 400 });
   }
 
-  if (!meetsPasswordRequirements(newPassword)) {
+  if (!validatePassword(newPassword).ok) {
     return NextResponse.json(
-      { error: "Password must be 8-72 bytes and include an uppercase letter, a number, and a special character" },
+      { error: passwordRuleMessage().replace("characters", "bytes") },
       { status: 400 }
     );
+  }
+
+  if (isBreachedPassword(newPassword)) {
+    return NextResponse.json({ error: BREACHED_PASSWORD_MESSAGE }, { status: 400 });
   }
 
   if (currentPassword === newPassword) {
@@ -72,7 +70,10 @@ export async function POST(req: NextRequest) {
       data: { password: hashedPassword },
     });
 
-    return NextResponse.json({ message: "Password changed successfully" });
+    const response = NextResponse.json({ message: "Password changed successfully" });
+    // A new password retires any pending breach prompt.
+    response.cookies.set(PASSWORD_BREACH_COOKIE_NAME, "", passwordBreachCookieOptions(0));
+    return response;
   } catch (error) {
     console.error("Change password error:", error);
     return NextResponse.json({ error: "Unable to change password" }, { status: 500 });

@@ -34,7 +34,7 @@ export default function ProviderLoansToolbar({
   return (
     <>
       {showBack && (
-        <BackButton fallbackHref="/loans" label="Back to Loans Monitoring" />
+        <BackButton fallbackHref="/payments" label="Back to Payments" />
       )}
       {showBackToLoanList && onBackToLoanList && (
         <BackButton onClick={onBackToLoanList} label="Back to Loan List" />

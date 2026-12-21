@@ -1,6 +1,36 @@
 import type { ContributionReport } from "@/components/contribution-provider/types";
-import type { Report } from "@/components/sss/reports/shared/types";
+import type { Report, SssReportDraft } from "@/components/sss/reports/shared/types";
 import type { SssPaymentsRow } from "./useSssPaymentsData";
+
+/**
+ * Maps a saved draft to a list row so drafts and finalized reports share one list card.
+ * Drafts never carry payment details; those are recorded only after the report is saved.
+ */
+export function draftAsRow(
+  draft: SssReportDraft,
+  employer: { name: string; shortAddress: string | null; longAddress: string | null; sss: string | null } | null,
+): SssPaymentsRow {
+  return {
+    id: draft.id,
+    kind: draft.kind,
+    status: "DRAFT",
+    employerName: employer?.name ?? "",
+    employerAddress: employer ? employer.longAddress || employer.shortAddress : null,
+    employerSssNumber: employer?.sss ?? null,
+    prn: draft.prn,
+    applicableMonth: draft.applicableMonth,
+    applicableYear: draft.applicableYear,
+    amountDue: draft.amountDue || "0",
+    amountPaid: null,
+    paymentType: null,
+    payDate: null,
+    sssBranch: null,
+    transactionReference: null,
+    employeeCount: draft.entries.length,
+    // Draft entries are form rows; the list rows carry the same shape as saved-report entries.
+    entries: draft.entries as unknown as SssPaymentsRow["entries"],
+  };
+}
 
 /** Maps an API-normalized SSS payments row back to the saved-report shape used by the report dialogs. */
 export function rowAsReport(row: SssPaymentsRow): Report {
@@ -25,6 +55,11 @@ export function rowAsReport(row: SssPaymentsRow): Report {
     creator: null,
     entries: row.entries,
   };
+}
+
+/** Maps a saved draft to the saved-report shape so the report editor can open it pre-filled. */
+export function draftAsReport(row: SssPaymentsRow): Report {
+  return rowAsReport(row);
 }
 
 /** Maps a saved report into the Contribution-list shape used by the shared Record Payment dialog. */

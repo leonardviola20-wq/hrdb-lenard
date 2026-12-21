@@ -21,6 +21,7 @@ import useRefreshOnRestore from "@/components/loans/useRefreshOnRestore";
 type Props = {
   loans: LoanRow[];
   employees: LoanEmployee[];
+  sssEmployees: LoanEmployee[];
   employers: { id: number; name: string }[];
   reports: LoanReportRow[];
   postedReports: LoanReportRow[];
@@ -30,6 +31,7 @@ type Props = {
 export default function LoansClient({
   loans,
   employees,
+  sssEmployees,
   employers,
   reports,
   postedReports,
@@ -78,7 +80,6 @@ export default function LoansClient({
         <EmployerProviderLauncher
           employers={employers}
           providers={[
-            { label: "SSS", href: "/loans/sss" },
             { label: "Pag-IBIG", href: "/loans/hdmf" },
           ]}
         />
@@ -102,11 +103,13 @@ export default function LoansClient({
                   loans={loans}
                   employees={employees}
                   employers={employers}
-                  addDisabled={employees.length === 0}
+                  addDisabled={provider === "SSS"
+                    ? !sssEmployees.some((employee) => Boolean(employee.biometricNo?.trim()))
+                    : employees.length === 0}
                   reports={reports}
                   postedReports={postedReports}
                   historicalSssPayments={provider === "SSS" ? historicalSssPayments : []}
-                  buttonHref={provider === "SSS" ? "/loans/sss" : "/loans/hdmf"}
+                  buttonHref={provider === "PAGIBIG" ? "/loans/hdmf" : undefined}
                   onGenerateReport={(_provider, employerId, applicableDate, entries) =>
                     handleGenerate(employerId, applicableDate, entries)}
                   onAddLoan={setAddingProvider}
@@ -120,7 +123,7 @@ export default function LoansClient({
 
         {addingProvider && (
           <LoanDialog
-            employees={employees}
+            employees={addingProvider === "SSS" ? sssEmployees : employees}
             provider={addingProvider}
             onClose={() => setAddingProvider(null)}
             onSaved={() => {

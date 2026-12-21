@@ -5,6 +5,7 @@ import { MagnifyingGlassIcon, PencilSquareIcon, PlusIcon, TrashIcon, TruckIcon, 
 import { getPurchasingAggregateAvailableStock, getPurchasingAvailableStock, getPurchasingProductDeletionBlockReason, getPurchasingTotalOnHand } from "@/lib/purchasingInventory";
 import { formatPurchasingStockQuantity, generatePurchasingSku, isPurchasingAssignedLocation, MAX_PURCHASING_QUANTITY, PURCHASING_ASSIGNED_LOCATIONS, PURCHASING_PIECES_PER_CASE, PURCHASING_UNITS, type PurchasingStockUpdateAction } from "@/lib/purchasingProductInput";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
+import { PurchasingInventorySummaryCards } from "./PurchasingInventorySummaryCards";
 
 type SubCategory = { id: number; categoryId: number; name: string; code: string | null; active: boolean };
 type Category = { id: number; name: string; code: string | null; description: string | null; active: boolean; subCategories: SubCategory[] };
@@ -20,7 +21,7 @@ function availableStock(product: Product, branch: string) {
   return stock ? getPurchasingAvailableStock(stock.onHand, stock.reserved) : 0;
 }
 
-function stockStatus(product: Product, selectedBranch: string) {
+function stockStatus(product: Product, selectedBranch?: string) {
   if (product.catalogOnly) return "CATALOG_ONLY";
   const quantity = selectedBranch ? availableStock(product, selectedBranch) : getPurchasingAggregateAvailableStock(product.stocks);
   if (quantity <= 0) return "OUT_OF_STOCK";
@@ -50,7 +51,6 @@ export function PurchasingWorkspace({ inventoryArea = "STOCKROOM", hideDeliveryW
   const [search, setSearch] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("");
   const [subCategoryFilter, setSubCategoryFilter] = useState("");
-  const [branchFilter, setBranchFilter] = useState("");
   const [stockFilter, setStockFilter] = useState("");
   const [mobileFiltersOpen, setMobileFiltersOpen] = useState(false);
 
@@ -148,7 +148,6 @@ export function PurchasingWorkspace({ inventoryArea = "STOCKROOM", hideDeliveryW
   const editCategories = categories.filter((category) => category.active || category.id === editingProduct?.categoryId);
   const editCategoryObject = editCategories.find((category) => String(category.id) === editCategory);
   const editSubCategories = editCategoryObject?.subCategories.filter((item) => item.active || item.id === editingProduct?.subCategoryId) || [];
-  const selectedBranchFilter = inventoryArea === "STOCKROOM" ? "" : branchFilter;
   const stockUpdateCurrent = stockUpdateProduct?.stocks.find((stock) => stock.branch === stockUpdateProduct.branch);
 
   const filteredProducts = useMemo(() => products.filter((product) => {
@@ -156,14 +155,13 @@ export function PurchasingWorkspace({ inventoryArea = "STOCKROOM", hideDeliveryW
     if (needle && !product.name.toLowerCase().includes(needle) && !product.sku.toLowerCase().includes(needle)) return false;
     if (categoryFilter && String(product.categoryId) !== categoryFilter) return false;
     if (subCategoryFilter && String(product.subCategoryId) !== subCategoryFilter) return false;
-    if (selectedBranchFilter && !product.stocks.some((stock) => stock.branch === selectedBranchFilter)) return false;
-    if (stockFilter && stockStatus(product, selectedBranchFilter) !== stockFilter) return false;
+    if (stockFilter && stockStatus(product) !== stockFilter) return false;
     return true;
-  }), [products, search, categoryFilter, subCategoryFilter, selectedBranchFilter, stockFilter]);
+  }), [products, search, categoryFilter, subCategoryFilter, stockFilter]);
 
   const managedProducts = products.filter((product) => !product.catalogOnly);
-  const lowStockCount = managedProducts.filter((product) => stockStatus(product, "") === "LOW_STOCK").length;
-  const outOfStockCount = managedProducts.filter((product) => stockStatus(product, "") === "OUT_OF_STOCK").length;
+  const lowStockCount = managedProducts.filter((product) => stockStatus(product) === "LOW_STOCK").length;
+  const outOfStockCount = managedProducts.filter((product) => stockStatus(product) === "OUT_OF_STOCK").length;
   const productDeleteBlockReason = productToDelete
     ? getPurchasingProductDeletionBlockReason(productToDelete.stocks, productToDelete._count?.deliveryItems ?? -1)
     : null;
@@ -373,24 +371,20 @@ export function PurchasingWorkspace({ inventoryArea = "STOCKROOM", hideDeliveryW
       {error && <div role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{error}</div>}
       {notice && <div role="status" className="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>}
 
-      <div className="mb-5 hidden grid-cols-1 gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3">
-        {[
-          ["Total Products", String(products.length), "text-blue-700"],
-          ["Categories", String(categories.length), "text-violet-700"],
-          ["Stock Alerts", String(lowStockCount + outOfStockCount), "text-amber-700"],
-        ].map(([label, value, color]) => (
-          <div key={label} className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-            <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-            <p className={`mt-2 text-2xl font-bold ${color}`}>{value}</p>
-          </div>
-        ))}
-      </div>
+      <PurchasingInventorySummaryCards
+        categoryCount={categories.length}
+        productCount={products.length}
+        lowStockCount={lowStockCount}
+        outOfStockCount={outOfStockCount}
+        stockFilter={stockFilter}
+        onStockFilterChange={setStockFilter}
+      />
 
       {!hideDeliveryWorkspace && <div className="mb-4 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => openDelivery()} className="rounded-lg border border-blue-700 px-3 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50"><span className="inline-flex items-center gap-1.5"><TruckIcon className="h-4 w-4" />Branch Delivery</span></button>
       </div>}
 
-      <div className="mb-4 rounded-xl border border-slate-200 bg-white p-3">
+      <div className="mb-4">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex w-full items-center gap-2 sm:contents">
             <button type="button" onClick={openProduct} className="inline-flex h-[38px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-blue-700 px-3 text-sm font-semibold text-white hover:bg-blue-800 sm:flex-none"><PlusIcon className="h-4 w-4" aria-hidden="true" />Add Product</button>
@@ -400,8 +394,6 @@ export function PurchasingWorkspace({ inventoryArea = "STOCKROOM", hideDeliveryW
             <input value={search} onChange={(event) => setSearch(event.target.value)} className={`${fieldClass.replace("mt-1.5 ", "")} min-w-[12rem] flex-[2_1_16rem]`} placeholder="Search name or SKU" />
             <select value={categoryFilter} onChange={(event) => { setCategoryFilter(event.target.value); setSubCategoryFilter(""); }} className={`${fieldClass.replace("mt-1.5 ", "")} min-w-[8rem] flex-1`}><option value="">All categories</option>{activeCategories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}</select>
             <select value={subCategoryFilter} onChange={(event) => setSubCategoryFilter(event.target.value)} className={`${fieldClass.replace("mt-1.5 ", "")} min-w-[8rem] flex-1`}><option value="">All sub-categories</option>{selectedCategory?.subCategories.filter((item) => item.active).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select>
-            {inventoryArea === "COMMISSARY" && <select value={branchFilter} onChange={(event) => setBranchFilter(event.target.value)} className={`${fieldClass.replace("mt-1.5 ", "")} min-w-[8rem] flex-1`}><option value="">All locations</option>{branches.map((branch) => <option key={branch}>{branch}</option>)}</select>}
-            <select value={stockFilter} onChange={(event) => setStockFilter(event.target.value)} className={`${fieldClass.replace("mt-1.5 ", "")} min-w-[8rem] flex-1`}><option value="">All stock status</option><option value="IN_STOCK">In Stock</option><option value="LOW_STOCK">Low Stock</option><option value="OUT_OF_STOCK">Out of Stock</option></select>
           </div>
         </div>
       </div>
@@ -410,17 +402,17 @@ export function PurchasingWorkspace({ inventoryArea = "STOCKROOM", hideDeliveryW
         {loading ? <div className="p-8 text-center text-sm text-slate-500">Loading inventory...</div> : (
           <div role="region" aria-label="Inventory product list" tabIndex={0} className="max-h-[34rem] overflow-auto overscroll-contain">
             <table className="w-full min-w-0 text-left text-sm sm:min-w-[900px]">
-              <thead className="sticky top-0 z-10 bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr>{inventoryArea === "STOCKROOM" && <th className="hidden w-12 px-3 py-3 sm:table-cell"><span className="sr-only">Update stock</span></th>}<th className="px-4 py-3">Product</th><th className="hidden px-4 py-3 xl:table-cell">Category</th><th className="hidden px-4 py-3 sm:table-cell">{inventoryArea === "STOCKROOM" ? "Current Stock" : "Branch Stock"}</th><th className="hidden px-4 py-3 sm:table-cell">Reorder</th><th className="px-4 py-3">Status</th><th className="hidden px-4 py-3 sm:table-cell">Action</th></tr></thead>
+              <thead className="sticky top-0 z-10 bg-slate-50 text-xs uppercase tracking-wide text-slate-500"><tr><th className="hidden w-12 px-3 py-3 sm:table-cell"><span className="sr-only">Update stock</span></th><th className="px-4 py-3">Product</th><th className="hidden px-4 py-3 xl:table-cell">Category</th><th className="hidden px-4 py-3 sm:table-cell">{inventoryArea === "STOCKROOM" ? "Current Stock" : "Branch Stock"}</th><th className="hidden px-4 py-3 sm:table-cell">Reorder</th><th className="px-4 py-3">Status</th><th className="hidden px-4 py-3 sm:table-cell">Action</th></tr></thead>
               <tbody className="divide-y divide-slate-100">
                 {filteredProducts.map((product) => {
-                  const status = stockStatus(product, selectedBranchFilter);
+                  const status = stockStatus(product);
                   const canUpdateStock = !product.catalogOnly && Boolean(product.branch && isPurchasingAssignedLocation(product.branch));
                   return (
                     <tr key={product.id} className="h-[61px] hover:bg-slate-50">
-                      {inventoryArea === "STOCKROOM" && <td className="hidden w-12 px-3 py-3 sm:table-cell">{canUpdateStock && <button type="button" onClick={() => openStockUpdate(product)} aria-label={`Add stock for ${product.name}`} title="Update stock" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-200 text-blue-700 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"><PlusIcon className="h-4 w-4" aria-hidden="true" /></button>}</td>}
+                      <td className="hidden w-12 px-3 py-3 sm:table-cell">{canUpdateStock && <button type="button" onClick={() => openStockUpdate(product)} aria-label={`Add stock for ${product.name}`} title="Update stock" className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-blue-200 text-blue-700 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"><PlusIcon className="h-4 w-4" aria-hidden="true" /></button>}</td>
                       <td className="px-4 py-3">{canUpdateStock ? <><button type="button" onClick={() => openStockUpdate(product)} aria-label={`Update stock for ${product.name}`} className="font-semibold text-left text-slate-900 underline-offset-2 hover:underline focus-visible:underline sm:hidden">{product.name}</button><p className="hidden font-semibold text-slate-900 sm:block">{product.name}</p></> : <p className="font-semibold text-slate-900">{product.name}</p>}<p className="text-xs text-slate-500">{product.sku}</p></td>
                       <td className="hidden px-4 py-3 xl:table-cell"><p>{product.category.name}</p><p className="text-xs text-slate-500">{product.subCategory.name}</p></td>
-                      <td className="hidden px-4 py-3 sm:table-cell">{product.catalogOnly ? "Catalog only" : formatPurchasingStockQuantity(inventoryArea === "STOCKROOM" ? getPurchasingTotalOnHand(product.stocks) : selectedBranchFilter ? availableStock(product, selectedBranchFilter) : getPurchasingAggregateAvailableStock(product.stocks), product.unit)}</td>
+                      <td className="hidden px-4 py-3 sm:table-cell">{product.catalogOnly ? "Catalog only" : formatPurchasingStockQuantity(inventoryArea === "STOCKROOM" ? getPurchasingTotalOnHand(product.stocks) : getPurchasingAggregateAvailableStock(product.stocks), product.unit)}</td>
                       <td className="hidden px-4 py-3 sm:table-cell">{product.catalogOnly ? "Not set" : `${product.reorderLevel} ${product.unit}`}</td>
                       <td className="px-2 py-3 sm:px-4"><span className={`rounded-full whitespace-nowrap px-1.5 py-1 text-[10px] font-bold sm:px-2 sm:text-xs ${status === "IN_STOCK" ? "bg-emerald-100 text-emerald-700" : status === "LOW_STOCK" ? "bg-amber-100 text-amber-700" : status === "CATALOG_ONLY" ? "bg-blue-100 text-blue-800" : "bg-red-100 text-red-700"}`}>{status === "CATALOG_ONLY" ? "CATALOG ONLY" : status.replaceAll("_", " ")}</span></td>
                       <td className="hidden px-4 py-3 sm:table-cell">
@@ -436,7 +428,7 @@ export function PurchasingWorkspace({ inventoryArea = "STOCKROOM", hideDeliveryW
                     </tr>
                   );
                 })}
-                {!filteredProducts.length && <tr><td colSpan={2} className="px-4 py-10 text-center text-slate-500 sm:hidden">No products match the current filters.</td><td colSpan={inventoryArea === "STOCKROOM" ? 6 : 5} className="hidden px-4 py-10 text-center text-slate-500 sm:table-cell xl:hidden">No products match the current filters.</td><td colSpan={inventoryArea === "STOCKROOM" ? 7 : 6} className="hidden px-4 py-10 text-center text-slate-500 xl:table-cell">No products match the current filters.</td></tr>}
+                {!filteredProducts.length && <tr><td colSpan={2} className="px-4 py-10 text-center text-slate-500 sm:hidden">No products match the current filters.</td><td colSpan={6} className="hidden px-4 py-10 text-center text-slate-500 sm:table-cell xl:hidden">No products match the current filters.</td><td colSpan={7} className="hidden px-4 py-10 text-center text-slate-500 xl:table-cell">No products match the current filters.</td></tr>}
               </tbody>
             </table>
           </div>

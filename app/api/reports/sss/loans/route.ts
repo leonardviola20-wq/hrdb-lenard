@@ -2,9 +2,10 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { authorizeSssReports } from "@/lib/sssReportAccess";
 import { calculateSssLoanOutstandingBalanceCents, calculateSssLoanPaymentAmountCents, getSssLoanReportTiming, parseSssLoanDateOnly } from "@/lib/sssLoanBalance";
-import { isSssLoanType } from "@/lib/sssLoanTypes";
+import { isSssLoanType, toSssLoanTypeCode } from "@/lib/sssLoanTypes";
 import { prisma } from "@/lib/prisma";
 import { getSssLoansPrisma } from "@/lib/sssReportPrisma";
+import { normalizeSssLoanAccountNumber } from "@/lib/sssReportLoanEntry";
 
 const parseMoneyCents = (value: unknown) => {
   if (typeof value !== "number" && typeof value !== "string") return null;
@@ -16,9 +17,119 @@ const parseMoneyCents = (value: unknown) => {
 const decimalToCents = (value: { toString(): string }) => Math.round(Number(value.toString()) * 100);
 const centsToMoney = (value: number) => (value / 100).toFixed(2);
 
+function formatEmployeeName(employee: { firstName: string; middleName: string | null; lastName: string }) {
+  const middleInitial = employee.middleName?.trim().charAt(0);
+  return `${employee.lastName}, ${employee.firstName}${middleInitial ? ` ${middleInitial.toLocaleUpperCase()}.` : ""}`;
+}
+
+async function loadReportEntryLoanAccounts() {
+  try {
+    const loansDb = getSssLoansPrisma();
+    const [loanListRows, sssLoanRows] = await Promise.all([
+      loansDb.loan.findMany({
+        where: { provider: "SSS", employeeId: { not: null } },
+        orderBy: [{ employeeId: "asc" }, { loanAccountNumber: "asc" }],
+      }),
+      loansDb.sssLoan.findMany({
+        where: { employeeId: { not: null } },
+        orderBy: [{ employeeName: "asc" }, { loanAccountNumber: "asc" }],
+      }),
+    ]);
+    const employeeIds = [...new Set([
+      ...loanListRows.flatMap((loan) => loan.employeeId === null ? [] : [loan.employeeId]),
+      ...sssLoanRows.flatMap((loan) => loan.employeeId === null ? [] : [loan.employeeId]),
+    ])];
+    const employees = await prisma.employee.findMany({
+      where: { id: { in: employeeIds } },
+      select: {
+        id: true,
+        employeeCode: true,
+        firstName: true,
+        middleName: true,
+        lastName: true,
+        sssNumber: true,
+        employerId: true,
+        employer: { select: { name: true } },
+      },
+    });
+    const employeeById = new Map(employees.map((employee) => [employee.id, employee]));
+    const loanListOptions = loanListRows.flatMap((loan) => {
+      if (loan.employeeId === null) return [];
+      const employee = employeeById.get(loan.employeeId);
+      if (!employee || !loan.loanAccountNumber.trim()) return [];
+      return [{
+        key: `loan:${loan.id}`,
+        loanId: loan.id,
+        sssLoanId: null,
+        employeeId: employee.id,
+        employeeCode: employee.employeeCode,
+        employeeName: formatEmployeeName(employee),
+        employeeSssNumber: employee.sssNumber,
+        employeeEmployerId: employee.employerId,
+        employeeEmployerName: employee.employer?.name ?? null,
+        loanAccountNumber: loan.loanAccountNumber,
+        loanType: toSssLoanTypeCode(loan.loanType),
+        loanDate: loan.loanDate?.toISOString().slice(0, 10) ?? null,
+        loanAmount: loan.totalAmount?.toString() ?? null,
+        monthlyAmortization: loan.monthlyAmortization.toString(),
+        monthlyPayment: loan.monthlyAmortization.toString(),
+        status: loan.status,
+      }];
+    });
+    const asOfDate = new Date();
+    const sssLoanOptions = sssLoanRows.flatMap((loan) => {
+      if (loan.employeeId === null) return [];
+      const employee = employeeById.get(loan.employeeId);
+      if (!employee || !loan.loanAccountNumber.trim()) return [];
+      const loanType = toSssLoanTypeCode(loan.loanType);
+      const monthlyPaymentCents = calculateSssLoanPaymentAmountCents(
+        decimalToCents(loan.monthlyAmortization),
+        loan.loanDate,
+        asOfDate,
+        loanType ?? "S",
+      );
+      return [{
+        key: `sss:${loan.id}`,
+        loanId: null,
+        sssLoanId: loan.id,
+        employeeId: employee.id,
+        employeeCode: employee.employeeCode,
+        employeeName: formatEmployeeName(employee),
+        employeeSssNumber: employee.sssNumber,
+        employeeEmployerId: employee.employerId,
+        employeeEmployerName: employee.employer?.name ?? null,
+        loanAccountNumber: loan.loanAccountNumber,
+        loanType,
+        loanDate: loan.loanDate.toISOString().slice(0, 10),
+        loanAmount: loan.loanAmount?.toString() ?? null,
+        monthlyAmortization: loan.monthlyAmortization.toString(),
+        monthlyPayment: centsToMoney(monthlyPaymentCents),
+        status: loan.status,
+      }];
+    });
+    const seenAccountNumbers = new Set<string>();
+    const loanAccounts = [...loanListOptions, ...sssLoanOptions].filter((loan) => {
+      const accountKey = normalizeSssLoanAccountNumber(loan.loanAccountNumber);
+      if (!accountKey || seenAccountNumbers.has(accountKey)) return false;
+      seenAccountNumbers.add(accountKey);
+      return true;
+    }).sort((left, right) =>
+      left.employeeName.localeCompare(right.employeeName)
+      || left.loanAccountNumber.localeCompare(right.loanAccountNumber),
+    );
+    return NextResponse.json({ loanAccounts }, { headers: { "Cache-Control": "private, no-store" } });
+  } catch (error) {
+    console.error("Load report-entry SSS loan accounts error:", error);
+    return NextResponse.json({ error: "Unable to load SSS loan accounts" }, { status: 500 });
+  }
+}
+
 export async function GET(request: NextRequest) {
   const access = await authorizeSssReports(request);
   if (access.error) return access.error;
+  if (request.nextUrl.searchParams.get("forReportEntryPicker") === "true") {
+    return loadReportEntryLoanAccounts();
+  }
   const requestedEmployerId = request.nextUrl.searchParams.get("employerId");
   const employerId = requestedEmployerId === null ? null : Number(requestedEmployerId);
   const requestedMonth = request.nextUrl.searchParams.get("month");

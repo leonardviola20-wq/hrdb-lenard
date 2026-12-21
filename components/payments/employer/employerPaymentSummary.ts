@@ -16,6 +16,9 @@ export type EmployerPaymentSummary = {
   history: EmployerPaymentRow[];
   pending: EmployerPaymentRow[];
   pendingCount: number;
+  loanHistory: EmployerPaymentRow[];
+  loanPending: EmployerPaymentRow[];
+  loanPendingCount: number;
 };
 
 const HISTORY_LIMIT = 5;
@@ -75,17 +78,26 @@ export function buildEmployerPaymentSummary(value: unknown, agency: PaymentsAgen
     };
   });
 
-  const pending = rows
+  const sortPending = (items: EmployerPaymentRow[]) => items
     .filter((row) => !row.paid)
     .sort((a, b) => b.applicableYear - a.applicableYear || b.applicableMonth - a.applicableMonth || b.id - a.id);
-  // Two reports can cover the same month (SSS contribution + loan): keep both,
-  // so the history is capped by count, not by month.
-  const history = rows
+  const sortHistory = (items: EmployerPaymentRow[]) => items
     .filter((row) => row.paid)
     .sort((a, b) => (b.payDate ?? "").localeCompare(a.payDate ?? "") || periodKey(b).localeCompare(periodKey(a)) || b.id - a.id)
     .slice(0, HISTORY_LIMIT);
+  const contributionRows = rows.filter((row) => row.kind !== "LOAN");
+  const loanRows = rows.filter((row) => row.kind === "LOAN");
+  const pending = sortPending(contributionRows);
+  const loanPending = sortPending(loanRows);
 
-  return { history, pending: pending.slice(0, PENDING_LIMIT), pendingCount: pending.length };
+  return {
+    history: sortHistory(contributionRows),
+    pending: pending.slice(0, PENDING_LIMIT),
+    pendingCount: pending.length,
+    loanHistory: sortHistory(loanRows),
+    loanPending: loanPending.slice(0, PENDING_LIMIT),
+    loanPendingCount: loanPending.length,
+  };
 }
 
 export function employerSummaryUrl(agency: PaymentsAgency, employerId: string): string {

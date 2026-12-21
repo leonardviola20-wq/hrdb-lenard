@@ -5,6 +5,7 @@ import { PrinterIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { formatHistoricalSssMoney, formatHistoricalSssPeriod } from "@/components/sss/loans/sssHistoricalReportFormat";
 import { formatLoanStartDate, loanStartDateClass, formatMoney } from "@/components/sss/reports/shared/format";
 import { getSssLoanTypeListLabel, isSssLoanType } from "@/lib/sssLoanTypes";
+import { SssLoanReportDetailsSection, SssLoanReportMobileList } from "./SssLoanReportShared";
 
 /** The subset of a loan record the preview needs (satisfied by `SssLoan` and `LoanRow`). */
 export type PreviewLoan = {
@@ -16,6 +17,7 @@ export type PreviewLoan = {
   loanDate: string | null;
   status: string;
   monthlyAmortization: string;
+  employerName?: string;
 };
 
 function half(value: string) {
@@ -37,12 +39,16 @@ function formatPrintAmount(value: string) {
 export default function SssCurrentLoanReportPreview({
   loans,
   employerName,
+  employerSssNumber,
+  employerAddress,
   month,
   year,
   onClose,
 }: {
   loans: PreviewLoan[];
   employerName: string;
+  employerSssNumber?: string | null;
+  employerAddress?: string | null;
   month: number;
   year: number;
   onClose: () => void;
@@ -68,22 +74,19 @@ export default function SssCurrentLoanReportPreview({
         role="dialog"
         aria-modal="true"
         aria-labelledby="current-sss-loan-report-title"
-        className="sss-loan-report-print-dialog flex max-h-[92vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+        className="sss-loan-report-print-dialog flex max-h-[92vh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
       >
-        <header className="loan-report-preview-header page-header-surface sss-loan-report-print-header flex shrink-0 items-start justify-between gap-3 border-b border-slate-200 px-5 py-4">
-          <div>
+        <header className="loan-report-preview-header page-header-surface sss-loan-report-print-header flex shrink-0 flex-col items-start justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row">
+          <div className="min-w-0 w-full sm:flex-1">
             <p className="text-xs font-bold uppercase tracking-wide text-blue-700">Current loan accounts {"\u00B7"} not saved</p>
             <h2 id="current-sss-loan-report-title" className="text-lg font-bold text-slate-900">SSS Loan Report Preview</h2>
             <div className="loan-report-preview-employer sss-loan-report-print-employer mt-2 space-y-0.5 text-sm">
-              <p className="font-semibold text-slate-900">
-                <span className="sss-loan-report-print-label">Employer Name: </span>{employerName}
-              </p>
-              <p className="text-slate-700">
-                <span className="sss-loan-report-print-label">Applicable Month: </span>{formatHistoricalSssPeriod(month, year)}
-              </p>
+              {employerSssNumber && <p className="font-mono font-bold text-slate-900">{employerSssNumber}</p>}
+              <p className="font-semibold text-slate-900">{employerName}</p>
+              {employerAddress && <p className="text-slate-700">{employerAddress}</p>}
             </div>
           </div>
-          <div className="loan-report-preview-actions flex shrink-0 items-center gap-2 print:hidden">
+          <div className="loan-report-preview-actions flex w-full shrink-0 items-center justify-between gap-2 print:hidden sm:w-auto sm:justify-end">
             <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
               <span>Status</span>
               <select
@@ -100,7 +103,7 @@ export default function SssCurrentLoanReportPreview({
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex h-9 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="hidden h-9 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:inline-flex"
             >
               <PrinterIcon aria-hidden="true" className="h-4 w-4" />
               Print
@@ -117,19 +120,27 @@ export default function SssCurrentLoanReportPreview({
         </header>
 
         <div className="loan-report-print-content sss-loan-report-print-content min-h-0 flex-1 overflow-y-auto px-5 py-4">
-          <div className="loan-report-preview-details sss-loan-report-print-details mb-4 grid gap-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3 sm:grid-cols-3">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Number of Employees</p>
-              <p className="mt-1 font-semibold tabular-nums text-slate-900">{eligible.length}</p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Total Monthly Amortization</p>
-              <p className="mt-1 font-semibold tabular-nums text-slate-900">{formatMoney(totalCents / 100)}</p>
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Per Cut-off (15 days)</p>
-              <p className="mt-1 font-semibold tabular-nums text-slate-900">{formatMoney(Math.round(totalCents / 2) / 100)}</p>
-            </div>
+          <div className="loan-report-preview-details sss-loan-report-print-details sss-current-loan-report-details mb-4 rounded-lg border border-slate-200 bg-slate-50 px-4 py-3">
+            <SssLoanReportDetailsSection title="Report Details">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Month</p>
+                  <p className="mt-1 font-semibold text-slate-900">{formatHistoricalSssPeriod(month, year)}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Number of Employees</p>
+                  <p className="mt-1 font-semibold tabular-nums text-slate-900">{eligible.length}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Total Monthly Amortization</p>
+                  <p className="mt-1 font-semibold tabular-nums text-slate-900">{formatMoney(totalCents / 100)}</p>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wide text-slate-700">Per Cut-off (15 days)</p>
+                  <p className="mt-1 font-semibold tabular-nums text-slate-900">{formatMoney(Math.round(totalCents / 2) / 100)}</p>
+                </div>
+              </div>
+            </SssLoanReportDetailsSection>
           </div>
 
           {visible.length === 0 ? (
@@ -137,7 +148,8 @@ export default function SssCurrentLoanReportPreview({
               No {statusFilter === "ALL" ? "" : `${statusFilter.toLocaleLowerCase()} `}loan accounts match this filter.
             </p>
           ) : (
-            <div className="loan-report-preview-table sss-loan-report-table overflow-x-auto rounded-xl border border-slate-200">
+            <>
+            <div className="loan-report-preview-table sss-loan-report-table sss-current-loan-report-table hidden overflow-x-auto rounded-xl border border-slate-200 sm:block">
               <table className="w-full min-w-[900px] text-left text-sm">
                 <thead className="border-b border-slate-200 bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-800">
                   <tr>
@@ -159,6 +171,9 @@ export default function SssCurrentLoanReportPreview({
                         <div className="flex flex-col gap-0.5">
                           <span className="font-semibold text-slate-900">{loan.employeeName}</span>
                           <span className="font-mono text-xs text-slate-700">{loan.employeeSssNumber || "\u2014"}</span>
+                          {loan.employerName && (
+                            <span className="text-xs text-slate-700">Employer: {loan.employerName}</span>
+                          )}
                         </div>
                       </td>
                       <td className="px-4 py-3">{isSssLoanType(loan.loanType) ? getSssLoanTypeListLabel(loan.loanType) : loan.loanType}</td>
@@ -180,6 +195,26 @@ export default function SssCurrentLoanReportPreview({
                 </tbody>
               </table>
             </div>
+            <SssLoanReportMobileList
+              ariaLabel="Current SSS loan entries"
+              entries={visible.map((loan) => ({
+                id: loan.id,
+                employeeName: loan.employeeName,
+                employeeSssNumber: loan.employeeSssNumber,
+                details: [
+                  isSssLoanType(loan.loanType) ? getSssLoanTypeListLabel(loan.loanType) : loan.loanType,
+                  `Account: ${loan.loanAccountNumber}`,
+                  `Start: ${isSssLoanType(loan.loanType) ? formatLoanStartDate({ loanDate: loan.loanDate ?? "", loanType: loan.loanType }) : "—"}`,
+                  `Status: ${loan.status}`,
+                  ...(loan.employerName ? [`Employer: ${loan.employerName}`] : []),
+                ],
+                amounts: [
+                  { label: "Monthly", value: formatMoney(loan.monthlyAmortization) },
+                  { label: "Per Cut-off", value: formatMoney(half(loan.monthlyAmortization)) },
+                ],
+              }))}
+            />
+            </>
           )}
         </div>
 

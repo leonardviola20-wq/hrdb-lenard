@@ -1,63 +1,41 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { ChevronDownIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { getSssContributionBracketForYear } from "@/lib/sssContributionTable";
+import { sssReportLoanEntryReferenceKey } from "@/lib/sssReportLoanEntry";
+import { sumSssContributionReportTotals } from "@/lib/sssReportHelpers";
+import { SssLoanReportDetailsSection, SssLoanReportMobileList } from "@/components/sss/loans/SssLoanReportShared";
 import { Info, MoneyInput } from "../shared/SmallComponents";
-import { formatMoney, monthEnd, monthNames } from "../shared/format";
-import type { DraftEntry, DraftFormState, Employer, PaymentKind, Report, SssReportDraft } from "../shared/types";
+import { formatLoanDateMdy, formatMoney, monthEnd, monthNames } from "../shared/format";
+import { DraftsMenu as DraftsMenuPopover } from "../page/DraftsMenu";
+import type { DraftEntry, DraftFormState, Employer, PaymentKind, Report, SavedEntry, SssReportDraft } from "../shared/types";
 
-export function DraftsMenu({
-  visibleReportDrafts, draftMenuOpen, setDraftMenuOpen, kind, employers, saving, resumeReportDraft, deleteReportDraft,
-}: {
+/**
+ * Saved reports key rows by entry id; draft rows (adapted through draftAsRow) carry no id yet,
+ * so fall back to the loan id or employee + position to keep every row keyed.
+ */
+function savedEntryKey(entry: SavedEntry, index: number) {
+  if (typeof entry.id === "number" && Number.isFinite(entry.id)) return `entry-${entry.id}`;
+  if (entry.loanId) return `loan-${entry.loanId}`;
+  if (entry.sssLoanId != null) return `loan-${entry.sssLoanId}`;
+  return `row-${entry.employeeId}-${index}`;
+}
+
+/** Saved-drafts control shared by the reports panel and the SSS payments list. */
+export function DraftsMenu(props: {
   visibleReportDrafts: SssReportDraft[];
   draftMenuOpen: boolean;
   setDraftMenuOpen: (open: boolean) => void;
   kind: PaymentKind;
-  employers: Employer[];
+  /** Report employers used to label drafts; `employees` is optional for summary-only lists. */
+  employers: Array<Pick<Employer, "id" | "name">>;
   saving: boolean;
   resumeReportDraft: (draft: SssReportDraft) => void;
   deleteReportDraft: (draft: SssReportDraft) => void;
+  /** Opens the popup to the right edge (reports panel) or the left edge (payments toolbar). */
+  align?: "left" | "right";
 }) {
-  const draftMenuRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    if (!draftMenuOpen) return;
-    const closeOnOutsideClick = (event: MouseEvent) => {
-      if (event.target instanceof Node && !draftMenuRef.current?.contains(event.target)) setDraftMenuOpen(false);
-    };
-    const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setDraftMenuOpen(false);
-    };
-    document.addEventListener("mousedown", closeOnOutsideClick);
-    document.addEventListener("keydown", closeOnEscape);
-    return () => {
-      document.removeEventListener("mousedown", closeOnOutsideClick);
-      document.removeEventListener("keydown", closeOnEscape);
-    };
-  }, [draftMenuOpen, setDraftMenuOpen]);
-  return (
-    <div ref={draftMenuRef} className="relative">
-      <button type="button" aria-expanded={draftMenuOpen} aria-controls="sss-drafts-menu" onClick={() => setDraftMenuOpen(!draftMenuOpen)} className={`inline-flex h-10 items-center gap-2 rounded-lg border px-3 text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 focus:ring-amber-500 ${visibleReportDrafts.length ? "border-amber-400 bg-amber-100 text-amber-950 hover:bg-amber-200" : "border-slate-300 bg-white text-slate-700 hover:bg-slate-50"}`}>
-        Drafts
-        <span className={`inline-flex min-w-6 items-center justify-center rounded-full px-1.5 py-0.5 text-xs ${visibleReportDrafts.length ? "bg-amber-600 text-white" : "bg-slate-100 text-slate-700"}`}>{visibleReportDrafts.length}</span>
-        <ChevronDownIcon className={`h-4 w-4 transition-transform ${draftMenuOpen ? "rotate-180" : ""}`} />
-      </button>
-      {draftMenuOpen && <div id="sss-drafts-menu" className="absolute right-0 z-30 mt-2 max-h-[min(70vh,32rem)] w-[min(24rem,calc(100vw-2rem))] overflow-y-auto rounded-xl border border-amber-200 bg-white shadow-xl">
-        <div className="sticky top-0 border-b border-amber-100 bg-amber-50 px-4 py-3">
-          <h2 className="font-bold text-slate-900">Saved Drafts</h2>
-          <p className="mt-0.5 text-xs text-slate-600">Select a {kind === "CONTRIBUTION" ? "contribution" : "loan"} draft to continue.</p>
-        </div>
-        {visibleReportDrafts.length ? <ul className="divide-y divide-slate-100">{visibleReportDrafts.map((savedDraft) => <li key={savedDraft.id} className="flex items-start gap-3 px-4 py-3">
-          <button type="button" disabled={saving} onClick={() => void resumeReportDraft(savedDraft)} className="min-w-0 flex-1 rounded-md text-left focus:outline-none focus:ring-2 focus:ring-blue-500 disabled:opacity-50">
-            <span className="block truncate text-sm font-semibold text-slate-800">{employers.find((employer) => employer.id === savedDraft.employerId)?.name || "Employer not selected"}</span>
-            <span className="mt-1 block text-xs text-slate-600">{savedDraft.prn ? `PRN ${savedDraft.prn} · ` : ""}{monthNames[savedDraft.applicableMonth - 1]} {savedDraft.applicableYear} · {savedDraft.entries.length} {savedDraft.kind === "LOAN" ? `loan account${savedDraft.entries.length === 1 ? "" : "s"}` : `employee${savedDraft.entries.length === 1 ? "" : "s"}`}</span>
-            <span className="mt-1 block text-[11px] text-slate-500">Updated {new Date(savedDraft.updatedAt).toLocaleString()}</span>
-          </button>
-          <button type="button" disabled={saving} onClick={() => void deleteReportDraft(savedDraft)} className="shrink-0 rounded-md border border-slate-300 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-50"><TrashIcon className="h-3.5 w-3.5" /></button>
-        </li>)}</ul> : <p className="px-4 py-6 text-center text-sm text-slate-500">No saved drafts for this report type.</p>}
-      </div>}
-    </div>
-  );
+  return <DraftsMenuPopover {...props} />;
 }
 
 export function EntriesTable({
@@ -67,7 +45,7 @@ export function EntriesTable({
   draftYear: string;
   entries: DraftEntry[];
   employeeTotal: (entry: DraftEntry, year: number) => number;
-  updateLoanEntry: (sssLoanId: number, changes: Partial<DraftEntry>) => void;
+  updateLoanEntry: (loanKey: string, changes: Partial<DraftEntry>) => void;
   removeEntry: (index: number, entry: DraftEntry) => void;
   setRangePickerTarget: (target: number) => void;
 }) {
@@ -79,10 +57,11 @@ export function EntriesTable({
         <tbody className="divide-y divide-slate-100">
           {entries.map((entry, index) => {
             const bracket = bracketFor(entry.monthlySalaryCredit);
-            return <tr key={kind === "LOAN" ? entry.sssLoanId ?? `${entry.employeeId}-${index}` : entry.employeeId}>
+            const loanKey = sssReportLoanEntryReferenceKey(entry);
+            return <tr key={kind === "LOAN" ? loanKey ?? `${entry.employeeId}-${index}` : entry.employeeId}>
               <td className="px-1.5 py-2 text-center font-medium text-slate-600">{index + 1}</td>
               <td className="px-2 py-2"><span className="font-semibold text-slate-800">{entry.employeeName}</span></td>
-              {kind === "CONTRIBUTION" ? <><td className="px-1.5 py-2 font-mono text-slate-700">{entry.employeeSssNumber || "—"}</td><td className="px-3 py-2"><button type="button" aria-label={`Choose compensation range for ${entry.employeeName}`} onClick={() => setRangePickerTarget(entry.employeeId)} className="flex h-9 w-full min-w-0 items-center justify-between gap-1 rounded-md border border-slate-300 bg-white px-1.5 text-left text-xs font-semibold text-slate-900 hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"><span className="min-w-0 break-words">{bracket ? formatMoney(bracket.monthlySalaryCredit) : "Select range"}</span><ChevronDownIcon className="h-3 w-3 shrink-0 text-slate-600" /></button></td><td className="px-1.5 py-2 text-right font-semibold text-slate-900">{bracket ? formatMoney(bracket.employerSs + bracket.employerMpf + bracket.employeeSs + bracket.employeeMpf) : "—"}</td><td className="px-1.5 py-2 text-right font-medium text-slate-900">{bracket ? formatMoney(bracket.ec) : "—"}</td><td className="px-1.5 py-2 text-right font-bold text-slate-950">{bracket ? formatMoney(bracket.total) : "—"}</td></> : <><td className="px-1.5 py-2 font-mono text-slate-700">{entry.employeeSssNumber || "—"}</td><td className="px-1.5 py-2 font-mono text-slate-700">{entry.loanAccountNumber || "—"}</td><td className="px-1.5 py-2"><MoneyInput value={entry.loanAmount} disabled={!entry.sssLoanId} onChange={(value) => entry.sssLoanId != null && updateLoanEntry(entry.sssLoanId, { loanAmount: value })} /></td><td className="px-1.5 py-2 text-right font-bold text-slate-800">{employeeTotal(entry, Number(draftYear)) ? formatMoney(employeeTotal(entry, Number(draftYear))) : "—"}</td></>}
+              {kind === "CONTRIBUTION" ? <><td className="px-1.5 py-2 font-mono text-slate-700">{entry.employeeSssNumber || "—"}</td><td className="px-3 py-2"><button type="button" aria-label={`Choose compensation range for ${entry.employeeName}`} onClick={() => setRangePickerTarget(entry.employeeId)} className="flex h-9 w-full min-w-0 items-center justify-between gap-1 rounded-md border border-slate-300 bg-white px-1.5 text-left text-xs font-semibold text-slate-900 hover:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200"><span className="min-w-0 break-words">{bracket ? formatMoney(bracket.monthlySalaryCredit) : "Select range"}</span><ChevronDownIcon className="h-3 w-3 shrink-0 text-slate-600" /></button></td><td className="px-1.5 py-2 text-right font-semibold text-slate-900">{bracket ? formatMoney(bracket.employerSs + bracket.employerMpf + bracket.employeeSs + bracket.employeeMpf) : "—"}</td><td className="px-1.5 py-2 text-right font-medium text-slate-900">{bracket ? formatMoney(bracket.ec) : "—"}</td><td className="px-1.5 py-2 text-right font-bold text-slate-950">{bracket ? formatMoney(bracket.total) : "—"}</td></> : <><td className="px-1.5 py-2 font-mono text-slate-700">{entry.employeeSssNumber || "—"}</td><td className="px-1.5 py-2 font-mono text-slate-700">{entry.loanAccountNumber || "—"}</td><td className="px-1.5 py-2"><MoneyInput value={entry.loanAmount} disabled={!loanKey} onChange={(value) => loanKey && updateLoanEntry(loanKey, { loanAmount: value })} /></td><td className="px-1.5 py-2 text-right font-bold text-slate-800">{employeeTotal(entry, Number(draftYear)) ? formatMoney(employeeTotal(entry, Number(draftYear))) : "—"}</td></>}
               <td className="px-2 py-2"><button type="button" onClick={() => removeEntry(index, entry)} aria-label={`Remove ${entry.employeeName}${kind === "LOAN" ? ` loan ${entry.loanAccountNumber ?? ""}` : ""}`} className="rounded p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"><XMarkIcon className="h-4 w-4" /></button></td>
             </tr>;
           })}
@@ -110,86 +89,254 @@ export function ReportPreview({
   </div>;
 }
 
-export function ReportSavedView({ report }: { report: Report }) {
-  const employerLabel = report.employerName;
-  return <div className="space-y-5">
-    <div className="sss-contribution-report-details grid gap-6 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6 lg:grid-cols-[minmax(0,7fr)_minmax(320px,3fr)]">
-      <div className="grid content-start gap-x-8 gap-y-5 sm:grid-cols-2">
-        <div className="space-y-2 sm:col-span-2"><p className="text-base font-semibold leading-snug text-slate-900">{employerLabel}</p><p className="text-sm leading-relaxed text-slate-700">{report.employerAddress || "?"}</p><p className="font-mono text-sm text-slate-700">{report.employerSssNumber || "?"}</p></div>
-        <div className="grid gap-4 sm:col-span-2 sm:grid-cols-2"><Info label="PRN:" value={report.prn} /><Info label="Applicable Date:" value={monthEnd(report.applicableMonth, report.applicableYear)} /></div>
-      </div>
-      <div className="border-t border-slate-200 pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
-        <h3 className="mb-4 text-sm font-bold text-slate-800">Payment Details</h3>
-        <div className="grid gap-x-5 gap-y-4 sm:grid-cols-2">
-          <Info label="Trans Ref#" value={report.transactionReference} />
-          <Info label="Pay Date" value={report.payDate} />
-          <Info label="Branch" value={report.sssBranch} />
-          <Info label="Pay Type" value={report.paymentType} />
-        </div>
-      </div>
-      <div className="grid gap-5 border-t border-slate-200 pt-5 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-[minmax(0,7fr)_minmax(320px,3fr)]">
-        <div><p className="text-xs font-semibold text-slate-500">Amount Due:</p><p className="mt-1 text-xl font-bold tabular-nums text-slate-950">{formatMoney(report.amountDue)}</p></div>
-        <div className="border-slate-200 sm:border-l sm:pl-5 lg:pl-6">
-          <div className="grid grid-cols-2 gap-4">
-            <div><p className="text-xs font-semibold text-slate-500">Amount Paid:</p><p className="mt-1 text-xl font-bold tabular-nums text-slate-950">{report.amountPaid ? formatMoney(report.amountPaid) : "Not entered"}</p></div>
-            <div className="text-right">
-              <p className="text-xs font-semibold text-slate-500">Total Employees:</p>
-              <p className="mt-1 text-xl font-bold tabular-nums text-slate-950">{report.entries.length}</p>
-            </div>
-          </div>
-        </div>
-      </div>
+function InlineReportInfo({
+  label,
+  value,
+  className = "",
+  valueClassName = "font-medium",
+}: {
+  label: string;
+  value: string | null;
+  className?: string;
+  valueClassName?: string;
+}) {
+  return (
+    <div className={`sss-contribution-inline-info grid min-w-0 grid-cols-[7rem_minmax(0,1fr)] items-baseline gap-x-2 ${className}`}>
+      <span className="shrink-0 text-xs font-semibold text-slate-700">{label}</span>
+      {" "}
+      <span className={`min-w-0 break-words text-sm text-slate-900 ${valueClassName}`}>{value || "—"}</span>
     </div>
-    <div className="sss-contribution-report-table overflow-x-auto rounded-xl border border-slate-200">
-      <table className="min-w-[940px] w-full table-fixed text-left text-xs">
-        <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-500">
-          <tr>
-            <th className="w-12 px-3 py-2.5 text-center">#</th>
-            <th className="px-3 py-2.5">Name</th>
-            {report.kind === "CONTRIBUTION" ? (
+  );
+}
+
+export function ReportSavedView({ report }: { report: Report }) {
+  const isContribution = report.kind === "CONTRIBUTION";
+  const contributionTotals = isContribution
+    ? sumSssContributionReportTotals(report.entries)
+    : { ssCents: 0, ecCents: 0 };
+  return <div className="space-y-5">
+    <div className={`grid ${isContribution ? "sss-contribution-report-details gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:grid-cols-2" : "sss-loan-report-details gap-3 rounded-xl border border-slate-200 bg-white p-3 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]"}`}>
+      {isContribution ? (
+        <section className="space-y-2">
+          <h3 className="text-sm font-bold text-slate-900">Report Details</h3>
+          <div className="grid gap-y-2 sm:grid-cols-2">
+            <InlineReportInfo label="Month:" value={`${monthNames[report.applicableMonth - 1]} ${report.applicableYear}`} className="sm:row-start-1 sm:col-start-1 sss-contribution-print-left-result" />
+            <InlineReportInfo label="PRN:" value={report.prn} className="sm:row-start-2 sm:col-start-1 sss-contribution-print-left-result" />
+            <InlineReportInfo label="SS:" value={formatMoney(contributionTotals.ssCents / 100)} className="sm:row-start-1 sm:col-start-2" valueClassName="text-right" />
+            <InlineReportInfo label="EC:" value={formatMoney(contributionTotals.ecCents / 100)} className="sm:row-start-2 sm:col-start-2" valueClassName="text-right" />
+            <InlineReportInfo
+              label="Amount Due:"
+              value={formatMoney(report.amountDue)}
+              className="sm:row-start-3 sm:col-start-2"
+              valueClassName="text-right font-bold tabular-nums"
+            />
+          </div>
+        </section>
+      ) : (
+        <SssLoanReportDetailsSection title="Report Details">
+          <div className="grid gap-y-2 sm:grid-cols-1">
+            <InlineReportInfo label="Month:" value={`${monthNames[report.applicableMonth - 1]} ${report.applicableYear}`} className="sm:row-start-1 sm:col-start-1" />
+            <InlineReportInfo label="PRN:" value={report.prn} className="sm:row-start-2 sm:col-start-1" />
+            <InlineReportInfo
+              label="Amount Due:"
+              value={formatMoney(report.amountDue)}
+              className="sm:row-start-3 sm:col-start-1 sss-loan-report-amount-due"
+              valueClassName="text-left font-bold tabular-nums"
+            />
+          </div>
+        </SssLoanReportDetailsSection>
+      )}
+      <div className={`hidden border-t border-slate-200 sm:block ${isContribution ? "pt-3 lg:border-l lg:border-t-0 lg:pl-3 lg:pt-0" : "pt-3 lg:border-l lg:border-t-0 lg:pl-3 lg:pt-0"}`}>
+        <SssLoanReportDetailsSection title="Payment Details">
+          <div className="grid gap-y-2 sm:grid-cols-2">
+            {isContribution ? (
               <>
-                <th className="px-3 py-2.5">SS Number</th>
-                <th className="px-3 py-2.5">MSC</th>
-                <th className="px-3 py-2.5 text-right">SS</th>
-                <th className="px-3 py-2.5 text-right">EC</th>
-                <th className="px-3 py-2.5 text-right">Total Contribution</th>
+              <InlineReportInfo label="Pay Date:" value={formatLoanDateMdy(report.payDate)} className="sm:row-start-1 sm:col-start-1 sss-contribution-print-left-result" />
+              <InlineReportInfo label="Ref#:" value={report.transactionReference} className="sm:row-start-1 sm:col-start-2" valueClassName="text-right font-medium" />
+              <InlineReportInfo label="Pay Type:" value={report.paymentType} className="sm:row-start-2 sm:col-start-1 sss-contribution-print-left-result" />
+              <InlineReportInfo label="Branch:" value={report.sssBranch} className="sm:row-start-2 sm:col-start-2" valueClassName="text-right font-medium" />
+              <InlineReportInfo
+                label="Amount Paid:"
+                value={report.amountPaid ? formatMoney(report.amountPaid) : "—"}
+                className="sm:row-start-3 sm:col-start-2"
+                valueClassName="text-right font-bold tabular-nums"
+              />
               </>
             ) : (
               <>
-                <th className="px-3 py-2.5">SS Number</th>
-                <th className="px-3 py-2.5 text-right">Loan Amount Due</th>
-                <th className="px-3 py-2.5 text-right">Total</th>
+              <InlineReportInfo label="Pay Date:" value={formatLoanDateMdy(report.payDate)} className="sm:row-start-1 sm:col-start-1" />
+              <InlineReportInfo label="Ref#:" value={report.transactionReference} className="sm:row-start-1 sm:col-start-2" valueClassName="text-right font-medium" />
+              <InlineReportInfo label="Pay Type:" value={report.paymentType} className="sm:row-start-2 sm:col-start-1" />
+              <InlineReportInfo label="Branch:" value={report.sssBranch} className="sm:row-start-2 sm:col-start-2" valueClassName="text-right" />
+              <InlineReportInfo
+                label="Amount Paid:"
+                value={report.amountPaid ? formatMoney(report.amountPaid) : "—"}
+                className="sm:row-start-3 sm:col-start-2"
+                valueClassName="text-right font-bold tabular-nums"
+              />
               </>
             )}
+          </div>
+        </SssLoanReportDetailsSection>
+      </div>
+      {!isContribution && <div className="sss-loan-report-mobile-summary grid gap-2 border-t border-slate-300 bg-slate-50 px-3 py-2 sm:hidden">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs font-semibold text-slate-700">Loan Entries</span>
+          <span className="text-xs font-bold tabular-nums text-slate-900">{report.entries.length}</span>
+        </div>
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-xs font-semibold text-slate-700">Amount Paid</span>
+          <span className="text-xs font-bold tabular-nums text-slate-900">{report.amountPaid ? formatMoney(report.amountPaid) : "Not entered"}</span>
+        </div>
+      </div>}
+    </div>
+    <div className={`overflow-x-auto rounded-xl border border-slate-200 ${isContribution ? "sss-contribution-report-table sss-contribution-saved-table" : "sss-loan-report-table sss-loan-payment-report-table"}`}>
+      <table className="hidden min-w-full w-full table-fixed text-left text-xs sm:min-w-[940px] sm:table">
+        <thead className="bg-slate-50 text-[11px] uppercase tracking-wide text-slate-700">
+          <tr>
+            {isContribution ? (
+              <>
+                <th className="hidden w-12 px-3 py-2.5 text-center sm:table-cell">#</th>
+                <th className="w-[70%] px-3 py-2.5 sm:w-auto">Name</th>
+                <th className="hidden px-3 py-2.5 sm:table-cell">SS Number</th>
+                <th className="hidden px-3 py-2.5 text-right sm:table-cell">SS</th>
+                <th className="hidden px-3 py-2.5 text-right sm:table-cell">EC</th>
+                <th className="hidden px-3 py-2.5 text-right sm:table-cell">Total Contribution</th>
+              </>
+            ) : (
+              <>
+                <th className="hidden w-[15%] px-3 py-2.5 sm:table-cell">SSS Number</th>
+                <th className="hidden w-[27%] px-3 py-2.5 sm:table-cell">Name</th>
+                <th className="hidden w-[9%] px-3 py-2.5 sm:table-cell">Loan Type</th>
+                <th className="hidden w-[22%] px-3 py-2.5 sm:table-cell">Loan Account Number</th>
+                <th className="hidden w-[12%] px-3 py-2.5 sm:table-cell">Date</th>
+                <th className="hidden w-[15%] px-3 py-2.5 text-right sm:table-cell">Total</th>
+              </>
+            )}
+            {isContribution && <th className="w-[30%] px-3 py-2.5 text-right sm:hidden">Amount</th>}
           </tr>
         </thead>
         <tbody className="divide-y divide-slate-100">
           {report.entries.map((entry, index) => {
             const ss = Number(entry.employerSs) + Number(entry.employerMpf) + Number(entry.employeeSs) + Number(entry.employeeMpf);
             return (
-              <tr key={entry.id}>
-                <td className="px-3 py-2.5 text-center text-slate-600">{index + 1}</td>
-                <td className="px-3 py-2.5 font-medium text-slate-800">{entry.employeeName}</td>
-                {report.kind === "CONTRIBUTION" ? (
+              <tr key={savedEntryKey(entry, index)}>
+                {isContribution ? (
                   <>
-                    <td className="px-3 py-2.5 font-mono text-slate-800">{entry.employeeSssNumber || "—"}</td>
-                    <td className="px-3 py-2.5 text-sm font-semibold text-slate-900">{entry.monthlySalaryCredit ? formatMoney(entry.monthlySalaryCredit) : "—"}</td>
-                    <td className="px-3 py-2.5 text-right font-medium text-slate-900">{formatMoney(ss)}</td>
-                    <td className="px-3 py-2.5 text-right font-medium text-slate-900">{formatMoney(entry.ec)}</td>
-                    <td className="px-3 py-2.5 text-right font-bold text-slate-950">{formatMoney(ss + Number(entry.ec))}</td>
+                    <td className="hidden px-3 py-2.5 text-center text-slate-600 sm:table-cell">{index + 1}</td>
+                    <td className="px-3 py-2.5 font-medium text-slate-800">{entry.employeeName}</td>
+                    <td className="hidden px-3 py-2.5 font-mono text-slate-800 sm:table-cell">{entry.employeeSssNumber || "—"}</td>
+                    <td className="hidden px-3 py-2.5 text-right font-medium text-slate-900 sm:table-cell">{formatMoney(ss)}</td>
+                    <td className="hidden px-3 py-2.5 text-right font-medium text-slate-900 sm:table-cell">{formatMoney(entry.ec)}</td>
+                    <td className="hidden px-3 py-2.5 text-right font-bold text-slate-950 sm:table-cell">{formatMoney(ss + Number(entry.ec))}</td>
                   </>
                 ) : (
                   <>
-                    <td className="px-3 py-2.5 font-mono text-slate-800">{entry.employeeSssNumber || "—"}</td>
-                    <td className="px-3 py-2.5 text-right font-medium text-slate-800">{formatMoney(entry.loanAmount)}</td>
-                    <td className="px-3 py-2.5 text-right font-semibold text-slate-900">{formatMoney(entry.totalAmount)}</td>
+                    <td className="hidden px-3 py-2.5 font-mono text-slate-800 sm:table-cell">{entry.employeeSssNumber || "—"}</td>
+                    <td className="hidden break-words px-3 py-2.5 font-medium leading-snug text-slate-800 sm:table-cell">{entry.employeeName}</td>
+                    <td className="hidden px-3 py-2.5 text-slate-800 sm:table-cell">{entry.loanType || "—"}</td>
+                    <td className="hidden break-words px-3 py-2.5 font-mono text-slate-800 sm:table-cell">{entry.loanAccountNumber || "—"}</td>
+                    <td className="hidden px-3 py-2.5 text-slate-800 sm:table-cell">{formatLoanDateMdy(entry.loanDate ?? null)}</td>
+                    <td className="hidden px-3 py-2.5 text-right font-semibold text-slate-900 sm:table-cell">{formatMoney(entry.totalAmount)}</td>
                   </>
                 )}
+                {isContribution && <td className="px-3 py-2.5 text-right font-semibold text-slate-900 sm:hidden">{formatMoney(ss + Number(entry.ec))}</td>}
               </tr>
             );
           })}
         </tbody>
+        {isContribution ? (
+          <tfoot className="border-t border-slate-300 bg-slate-50">
+            <tr>
+              <th scope="row" colSpan={3} className="px-3 py-2.5 text-left font-bold text-slate-900">
+                <div className="flex items-center justify-between gap-3">
+                  <span>Totals</span>
+                  <span className="text-xs font-semibold text-slate-700">Total Employees: {report.entries.length}</span>
+                </div>
+              </th>
+              <td className="px-3 py-2.5 text-right font-bold text-slate-950">{formatMoney(contributionTotals.ssCents / 100)}</td>
+              <td className="px-3 py-2.5 text-right font-bold text-slate-950">{formatMoney(contributionTotals.ecCents / 100)}</td>
+              <td className="px-3 py-2.5 text-right font-bold text-slate-950">{formatMoney(report.amountDue)}</td>
+            </tr>
+          </tfoot>
+        ) : <tfoot className="border-t border-slate-300 bg-slate-50">
+          <tr>
+            <th scope="row" colSpan={5} className="px-3 py-2.5 text-left font-bold text-slate-900">
+              <div className="flex items-center justify-between gap-3">
+                <span>Totals</span>
+                <span className="text-xs font-semibold text-slate-700">Loan Entries: {report.entries.length}</span>
+              </div>
+            </th>
+            <td className="px-3 py-2.5 text-right font-bold text-slate-950">{formatMoney(report.amountDue)}</td>
+          </tr>
+        </tfoot>}
       </table>
+      {isContribution && (
+        <>
+          <ul aria-label="Employee contributions mobile list" className="sss-contribution-mobile-list divide-y divide-slate-100 sm:hidden">
+            {report.entries.map((entry, index) => {
+              return (
+                <li key={savedEntryKey(entry, index)} className="flex items-center justify-between gap-4 px-4 py-3.5">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-slate-900">{entry.employeeName}</p>
+                    <p className="mt-1 break-words text-[11px] font-medium text-slate-700">{entry.employeeSssNumber || "—"}</p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="text-[11px] font-medium text-slate-700">Contribution</p>
+                    <p className="mt-0.5 text-sm font-bold tabular-nums text-slate-900">{formatMoney(entry.totalAmount)}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          <div className="sss-contribution-mobile-totals grid grid-cols-2 gap-x-4 gap-y-2 border-t border-slate-300 bg-slate-50 px-4 py-3 sm:hidden">
+            <div className="col-span-2 flex items-center justify-between gap-3">
+              <p className="text-xs font-bold text-slate-900">Totals</p>
+              <p className="text-xs font-semibold text-slate-700">Total Employees: {report.entries.length}</p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-slate-700">SS</p>
+              <p className="mt-0.5 text-xs font-bold tabular-nums text-slate-950">{formatMoney(contributionTotals.ssCents / 100)}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-xs font-semibold text-slate-700">EC</p>
+              <p className="mt-0.5 text-xs font-bold tabular-nums text-slate-950">{formatMoney(contributionTotals.ecCents / 100)}</p>
+            </div>
+            <div className="col-span-2 flex items-center justify-between gap-3 border-t border-slate-300 pt-2">
+              <p className="text-xs font-semibold text-slate-700">Total Contribution</p>
+              <p className="text-xs font-bold tabular-nums text-slate-950">{formatMoney(report.amountDue)}</p>
+            </div>
+          </div>
+        </>
+      )}
+      {!isContribution && (
+        <>
+          <SssLoanReportMobileList
+            ariaLabel="SSS loan report entries"
+            entries={report.entries.map((entry, index) => ({
+              id: savedEntryKey(entry, index),
+              employeeName: entry.employeeName,
+              employeeSssNumber: entry.employeeSssNumber,
+              details: [
+                `Loan Type: ${entry.loanType || "—"}`,
+                `Loan Account Number: ${entry.loanAccountNumber || "—"}`,
+                `Date: ${formatLoanDateMdy(entry.loanDate ?? null)}`,
+              ],
+              amounts: [{ label: "Total", value: formatMoney(entry.totalAmount) }],
+            }))}
+          />
+          <div className="sss-loan-report-mobile-totals grid gap-2 border-t border-slate-300 bg-slate-50 px-4 py-3 sm:hidden">
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs font-bold text-slate-900">Loan Entries</p>
+              <p className="text-xs font-semibold text-slate-700">{report.entries.length}</p>
+            </div>
+            <div className="flex items-center justify-between gap-3">
+              <p className="text-xs font-semibold text-slate-700">Amount Due</p>
+              <p className="text-xs font-bold tabular-nums text-slate-950">{formatMoney(report.amountDue)}</p>
+            </div>
+          </div>
+        </>
+      )}
     </div>
   </div>;
 }

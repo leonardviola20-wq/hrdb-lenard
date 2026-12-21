@@ -31,8 +31,43 @@ export function ReportDeleteDialog({
   </Modal>;
 }
 
+export function PaymentAlreadyRecordedDialog({
+  report,
+  isPaid,
+  onUpdatePayment,
+  onCancel,
+}: {
+  report: Report;
+  isPaid: boolean;
+  onUpdatePayment: () => void;
+  onCancel: () => void;
+}) {
+  return (
+    <Modal
+      title="Payment already recorded"
+      subtitle={isPaid ? "This SSS report is already fully paid." : "Payment details have already been recorded for this report."}
+      onClose={onCancel}
+      footer={
+        <div className="flex justify-end gap-2 border-t border-slate-200 bg-white px-5 py-3 sm:px-7">
+          <button type="button" onClick={onCancel} className="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+          <button type="button" onClick={onUpdatePayment} className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700">Update Payment</button>
+        </div>
+      }
+    >
+      <div className="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
+        <p>
+          {isPaid
+            ? "Do not add another payment. Update the existing payment details only if they need correction."
+            : "Do not record a duplicate. Update the existing payment details instead."}
+        </p>
+        <p className="mt-2 font-semibold">{report.employerName} · {monthNames[report.applicableMonth - 1]} {report.applicableYear}</p>
+      </div>
+    </Modal>
+  );
+}
+
 export function PaymentDialog({
-  report, paymentForm, setPaymentForm, saving, error, onSubmit, onClose,
+  report, paymentForm, setPaymentForm, saving, error, onSubmit, onClose, mode = "record",
 }: {
   report: Report;
   paymentForm: PaymentFormState;
@@ -41,8 +76,14 @@ export function PaymentDialog({
   error: string;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   onClose: () => void;
+  mode?: "record" | "update";
 }) {
-  return <Modal title="Record Payment" subtitle="Enter these details after the SSS payment has been made." onClose={onClose}>
+  const isUpdating = mode === "update";
+  return <Modal
+    title={isUpdating ? "Update Payment" : "Record Payment"}
+    subtitle={isUpdating ? "Correct the existing payment details." : "Enter these details after the SSS payment has been made."}
+    onClose={onClose}
+  >
     {error && <div role="alert" className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
     <div className="mb-4 rounded-lg bg-slate-50 p-3 text-sm"><p className="font-semibold text-slate-800">{report.employerName}</p><p className="mt-1 text-slate-500">Amount Due: {formatMoney(report.amountDue)} · {monthNames[report.applicableMonth - 1]} {report.applicableYear}</p></div>
     <form onSubmit={onSubmit} className="space-y-4">
@@ -51,7 +92,7 @@ export function PaymentDialog({
       <Field label="Pay Date" required><input required type="date" value={paymentForm.payDate} onChange={(event) => setPaymentForm((current) => ({ ...current, payDate: event.target.value }))} className={inputClass} /></Field>
       <Field label="SSS Branch" required><input required value={paymentForm.sssBranch} onChange={(event) => setPaymentForm((current) => ({ ...current, sssBranch: event.target.value }))} className={inputClass} placeholder="Branch where payment was made" /></Field>
       <Field label="Transaction Reference" required><input required value={paymentForm.transactionReference} onChange={(event) => setPaymentForm((current) => ({ ...current, transactionReference: event.target.value }))} className={inputClass} /></Field>
-      <div className="flex justify-end gap-2 pt-2"><button type="button" onClick={onClose} className="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button><button type="submit" disabled={saving} className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">{saving ? "Saving..." : "Save Payment"}</button></div>
+      <div className="flex justify-end gap-2 pt-2"><button type="button" onClick={onClose} className="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button><button type="submit" disabled={saving} className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50">{saving ? (isUpdating ? "Updating..." : "Saving...") : (isUpdating ? "Save Changes" : "Save Payment")}</button></div>
     </form>
   </Modal>;
 }

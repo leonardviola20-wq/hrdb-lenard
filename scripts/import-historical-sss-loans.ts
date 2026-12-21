@@ -3,10 +3,6 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { parse } from "dotenv";
 import { Prisma, PrismaClient } from "../prisma/generated/client/index.js";
-import {
-  Prisma as SssLoansPrisma,
-  PrismaClient as SssLoansPrismaClient,
-} from "../prisma/generated/sss-loans/index.js";
 import { hasCompleteHistoricalSssPayment } from "../lib/loanReportDisplay.js";
 import {
   findHistoricalSssImportDuplicate,
@@ -351,7 +347,7 @@ function toImportMatch(
 }
 
 async function loadExistingReports(
-  client: SssLoansPrismaClient | SssLoansPrisma.TransactionClient,
+  client: PrismaClient | Prisma.TransactionClient,
   source: PrismaClient,
   includeLegacy = true,
 ): Promise<HistoricalSssImportMatch[]> {
@@ -432,7 +428,7 @@ async function main() {
   }
 
   const source = new PrismaClient({ datasources: { db: { url: sourceUrl } } });
-  const target = new SssLoansPrismaClient({ datasources: { db: { url: targetUrl } } });
+  const target = new PrismaClient({ datasources: { db: { url: targetUrl } } });
 
   try {
     const sourceReports = await source.sssReport.findMany({
@@ -486,7 +482,7 @@ async function main() {
     }
 
     const persistReport = async (
-      transaction: SssLoansPrisma.TransactionClient,
+      transaction: Prisma.TransactionClient,
       sourceReport: (typeof sourceReports)[number],
     ) => {
       const imported = await transaction.importedSssLoanReport.create({
@@ -588,7 +584,7 @@ async function main() {
 
         return { importedReportCount, importedEntryCount, alreadyImportedCount };
       }, {
-        isolationLevel: SssLoansPrisma.TransactionIsolationLevel.Serializable,
+        isolationLevel: Prisma.TransactionIsolationLevel.Serializable,
         maxWait: 5_000,
         timeout: 30_000,
       });

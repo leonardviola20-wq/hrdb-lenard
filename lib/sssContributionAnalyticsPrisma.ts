@@ -1,22 +1,6 @@
-import { PrismaClient } from "@/prisma/generated/client";
-import { getSssReportDatabaseUrl } from "@/lib/sssReportDatabaseUrl";
+import { prisma } from "@/lib/prisma";
 
-type GlobalSssAnalyticsPrisma = typeof globalThis & {
-  sssContributionAnalyticsPrisma?: PrismaClient;
-};
-
-const globalForSssAnalyticsPrisma = globalThis as GlobalSssAnalyticsPrisma;
-
+/** Contribution analytics read from the single central database. */
 export function getSssContributionAnalyticsPrisma() {
-  if (!globalForSssAnalyticsPrisma.sssContributionAnalyticsPrisma) {
-    globalForSssAnalyticsPrisma.sssContributionAnalyticsPrisma = new PrismaClient({
-      datasources: {
-        db: {
-          url: getSssReportDatabaseUrl("SSS_CONTRIBUTIONS_DATABASE_URL", "hrdb_sss_contributions"),
-        },
-      },
-      log: ["error"],
-    });
-  }
-  return globalForSssAnalyticsPrisma.sssContributionAnalyticsPrisma;
+  return prisma;
 }

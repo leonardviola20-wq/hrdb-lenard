@@ -9,12 +9,17 @@ import { GrabSalesEntryForm } from "@/components/grab-sales/GrabSalesEntryForm";
 import { GrabSalesList } from "@/components/grab-sales/GrabSalesList";
 import { GrabSalesPrintReport } from "@/components/grab-sales/GrabSalesPrintReport";
 import { GrabSalesToolbar } from "@/components/grab-sales/GrabSalesToolbar";
+import { GrabSalesViewTabs } from "@/components/grab-sales/GrabSalesViewTabs";
+import type { GrabSalesView } from "@/components/grab-sales/GrabSalesViewTabs";
 import type { GrabSalesComparisonView } from "@/components/grab-sales/_hooks/useGrabSalesComparison";
-import PurchasingPageHeader from "@/components/purchasing/PurchasingPageHeader";
-import { getGrabSaleRefreshFilters, resolveGrabSalePrintAddress, type GrabSaleEntry } from "@/lib/grab-sales";
+import PageHeader from "@/components/ui/PageHeader";
+import {
+  getGrabSaleRefreshFilters,
+  resolveGrabSaleBranchShortAddress,
+  resolveGrabSalePrintAddress,
+  type GrabSaleEntry,
+} from "@/lib/grab-sales";
 import { defaultGrabSalesComparisonView } from "@/lib/grabSalesDates";
-
-type GrabSalesView = "entries" | "compare";
 
 export default function GrabSalesPage() {
   const [month, setMonth] = useState<number | null>(new Date().getMonth() + 1);
@@ -78,7 +83,6 @@ export default function GrabSalesPage() {
   }, [deleteEntry, fetchEntries, month, year, branch, employerId, setError]);
 
   const selectedEmployer = employers.find((employer) => String(employer.id) === employerId);
-
   const { printData, handlePrint } = useGrabSalesPrint(employers, { resolveGrabSalePrintAddress });
 
   // Opening the comparison seeds its branches/period from the entries filters
@@ -91,111 +95,121 @@ export default function GrabSalesPage() {
   };
 
   return (
-    <main className="min-h-0 w-full flex-1 bg-slate-50 p-4 sm:p-6">
-      <div className="w-full">
-        <PurchasingPageHeader
+    <main className="flex min-h-0 w-full flex-1 flex-col bg-slate-50 p-3 sm:p-5">
+      <div className="flex min-h-0 w-full flex-1 flex-col">
+        <PageHeader
           title="Grab Sales"
           subtitle="Record daily sales entries and view earnings by applicable month and branch."
         />
 
-        <div className="mb-4 inline-flex rounded-lg border border-slate-300 bg-white p-0.5 shadow-sm" role="group" aria-label="Grab Sales view">
-          {([
-            { id: "entries", label: "Daily entries" },
-            { id: "compare", label: "Compare branches" },
-          ] as const).map((tab) => (
-            <button
-              key={tab.id}
-              type="button"
-              aria-pressed={view === tab.id}
-              onClick={() => openView(tab.id)}
-              className={`rounded-md px-4 py-1.5 text-sm font-semibold transition ${view === tab.id ? "bg-[#172554] text-white" : "text-slate-700 hover:bg-slate-100"}`}
-            >
-              {tab.label}
-            </button>
-          ))}
+        <GrabSalesViewTabs selectedView={view} onChange={openView} />
+
+        <div
+          id="grab-sales-entries-panel"
+          role="tabpanel"
+          aria-labelledby="grab-sales-entries-tab"
+          tabIndex={0}
+          hidden={view !== "entries"}
+          className={`${view === "entries" ? "flex" : "hidden"} min-h-0 flex-1 flex-col`}
+        >
+          {view === "entries" && (
+            <>
+              <GrabSalesToolbar
+                month={month}
+                year={year}
+                branch={branch}
+                loading={loading}
+                onMonthChange={setMonth}
+                onYearChange={setYear}
+                onBranchChange={setBranch}
+                onRefresh={() =>
+                  void fetchEntries({ month, year, branch, employerId })
+                }
+                onAddClick={() => { setEditingEntry(null); setShowForm(true); }}
+              />
+
+              {showForm && (
+                <div
+                  className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"
+                  onClick={() => { setShowForm(false); setEditingEntry(null); }}
+                >
+                  <section
+                    role="dialog"
+                    aria-modal="true"
+                    aria-labelledby="new-sales-entry-title"
+                    onClick={(event) => event.stopPropagation()}
+                    className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"
+                  >
+                    <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4">
+                      <h2 id="new-sales-entry-title" className="text-xl font-bold text-slate-900">
+                        {editingEntry ? "Edit Sales Entry" : "New Sales Entry"}
+                      </h2>
+                      <button
+                        type="button"
+                        onClick={() => { setShowForm(false); setEditingEntry(null); }}
+                        aria-label="Close"
+                        className="rounded-full p-2 text-slate-500 hover:bg-slate-100"
+                      >
+                        <XMarkIcon className="h-5 w-5" aria-hidden="true" />
+                      </button>
+                    </div>
+                    <GrabSalesEntryForm
+                      key={editingEntry?.id ?? "new"}
+                      onClose={() => { setShowForm(false); setEditingEntry(null); }}
+                      onSave={handleSave}
+                      defaultBranch={branch}
+                      resolveBranchAddress={(value) =>
+                        resolveGrabSaleBranchShortAddress(value, employers)
+                      }
+                      employerId={editingEntry?.employerId ?? (employerId ? Number(employerId) : null)}
+                      initialEntry={editingEntry ?? undefined}
+                    />
+                  </section>
+                </div>
+              )}
+
+              <GrabSalesList
+                entries={entries}
+                totals={totals}
+                total={entries.length}
+                loading={loading}
+                error={error}
+                employerName={selectedEmployer?.name}
+                resolveBranchAddress={(value) =>
+                  resolveGrabSaleBranchShortAddress(value, employers)
+                }
+                selectedBranch={branch || null}
+                selectedMonth={month}
+                selectedYear={year}
+                onPrint={(selection) => void handlePrint({
+                  scope: selection.scope,
+                  period: selection.period,
+                  branch,
+                  employerId,
+                })}
+                onEdit={(entry) => { setEditingEntry(entry); setShowForm(true); }}
+                onDelete={(entry) => void handleDelete(entry)}
+              />
+            </>
+          )}
         </div>
 
-        {view === "compare" ? (
-          <GrabSalesComparison
-            value={comparisonView}
-            onChange={setComparisonView}
-            year={year}
-            onPrint={(snapshot) => void handlePrint(snapshot)}
-          />
-        ) : (
-          <>
-        <GrabSalesToolbar
-          month={month}
-          year={year}
-          branch={branch}
-          loading={loading}
-          onMonthChange={setMonth}
-          onYearChange={setYear}
-          onBranchChange={setBranch}
-          onRefresh={() =>
-            void fetchEntries({ month, year, branch, employerId })
-          }
-          onAddClick={() => { setEditingEntry(null); setShowForm(true); }}
-        />
-
-        {showForm && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"
-            onClick={() => { setShowForm(false); setEditingEntry(null); }}
-          >
-            <section
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="new-sales-entry-title"
-              onClick={(event) => event.stopPropagation()}
-              className="my-auto max-h-[calc(100dvh-2rem)] w-full max-w-2xl overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl"
-            >
-              <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4">
-                <h2 id="new-sales-entry-title" className="text-xl font-bold text-slate-900">
-                  {editingEntry ? "Edit sales entry" : "New sales entry"}
-                </h2>
-                <button
-                  type="button"
-                  onClick={() => { setShowForm(false); setEditingEntry(null); }}
-                  aria-label="Close"
-                  className="rounded-full p-2 text-slate-500 hover:bg-slate-100"
-                >
-                  <XMarkIcon className="h-5 w-5" aria-hidden="true" />
-                </button>
-              </div>
-              <GrabSalesEntryForm
-                key={editingEntry?.id ?? "new"}
-                onClose={() => { setShowForm(false); setEditingEntry(null); }}
-                onSave={handleSave}
-                defaultBranch={branch}
-                employerId={editingEntry?.employerId ?? (employerId ? Number(employerId) : null)}
-                initialEntry={editingEntry ?? undefined}
-              />
-            </section>
-          </div>
-        )}
-
-        <GrabSalesList
-          entries={entries}
-          totals={totals}
-          total={entries.length}
-          loading={loading}
-          error={error}
-          employerName={selectedEmployer?.name}
-          selectedBranch={branch || null}
-          selectedMonth={month}
-          selectedYear={year}
-          onPrint={(selection) => void handlePrint({
-            scope: selection.scope,
-            period: selection.period,
-            branch,
-            employerId,
-          })}
-          onEdit={(entry) => { setEditingEntry(entry); setShowForm(true); }}
-          onDelete={(entry) => void handleDelete(entry)}
-        />
-          </>
-        )}
+        <div
+          id="grab-sales-compare-panel"
+          role="tabpanel"
+          aria-labelledby="grab-sales-compare-tab"
+          tabIndex={0}
+          hidden={view !== "compare"}
+        >
+          {view === "compare" && (
+            <GrabSalesComparison
+              value={comparisonView}
+              onChange={setComparisonView}
+              year={year}
+              onPrint={(snapshot) => void handlePrint(snapshot)}
+            />
+          )}
+        </div>
       </div>
       {printData && <GrabSalesPrintReport data={printData} key="grab-sales-print" />}
     </main>

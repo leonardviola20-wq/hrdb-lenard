@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline";
 import { clearSessionStartedAt } from "@/lib/sessionIdle";
+import { passwordRuleMessage, validatePassword } from "@/lib/passwordPolicy";
+import { setPasswordBreachNotice } from "@/lib/passwordBreachNotice";
 
 export default function AuthPage() {
   const [activeTab, setActiveTab] = useState<"login" | "register">("login");
@@ -33,6 +35,10 @@ export default function AuthPage() {
       // A sign-in starts a fresh 12-hour hard-cap window; a leftover value from a
       // previous session would otherwise shorten the new one.
       clearSessionStartedAt();
+      if (data.passwordBreach) {
+        // The flag is read by the AppShell after the redirect; it is cleared on dismiss.
+        setPasswordBreachNotice();
+      }
       router.push("/dashboard");
     }
   } catch {
@@ -50,15 +56,8 @@ export default function AuthPage() {
     }
 
     // Mirror the server's password policy so the user sees the rule immediately.
-    const passwordBytes = new TextEncoder().encode(form.password).length;
-    const passwordOkay =
-      form.password.length >= 8
-      && passwordBytes <= 72
-      && /[A-Z]/.test(form.password)
-      && /[0-9]/.test(form.password)
-      && /[^\p{L}\p{N}\s]/u.test(form.password);
-    if (!passwordOkay) {
-      setError("Password must be 8-72 characters and include an uppercase letter, a number, and a special character");
+    if (!validatePassword(form.password).ok) {
+      setError(passwordRuleMessage());
       return;
     }
 

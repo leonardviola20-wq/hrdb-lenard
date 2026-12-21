@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { PASSWORD_BREACH_COOKIE_NAME, passwordBreachCookieOptions } from "@/lib/passwordBreachCookie";
 
 export async function POST() {
   const response = NextResponse.json({ message: "Logged out" });
@@ -8,5 +9,6 @@ export async function POST() {
     sameSite: "strict",
     path: "/",
   });
+  response.cookies.set(PASSWORD_BREACH_COOKIE_NAME, "", passwordBreachCookieOptions(0));
   return response;
 }

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 
 import type { Member } from "@/components/pagibig/contributions/pagibig-reports/shared/types";
-import { filterAndSortPagibigMembers, paginateMembers } from "./pagibigReportMembers";
+import { canDeletePagibigAccount, filterAndSortPagibigMembers, pagibigMemberAccountAction, paginateMembers } from "./pagibigReportMembers";
 
 function makeMember(overrides: Partial<Member>): Member {
   return {
@@ -63,4 +63,16 @@ test("paginateMembers computes pages", () => {
   const empty = paginateMembers([], 1, 2);
   assert.equal(empty.pageCount, 1);
   assert.equal(empty.firstResult, 0);
+});
+test("pagibigMemberAccountAction picks the row action", () => {
+  assert.equal(pagibigMemberAccountAction({ pagIbigAccount: {} as Member["pagIbigAccount"], belongsToEmployer: false }), "edit");
+  assert.equal(pagibigMemberAccountAction({ pagIbigAccount: null, belongsToEmployer: true }), "setup");
+  assert.equal(pagibigMemberAccountAction({ pagIbigAccount: null }), "setup");
+  assert.equal(pagibigMemberAccountAction({ pagIbigAccount: null, belongsToEmployer: false }), "none");
+});
+
+test("canDeletePagibigAccount is admin-only and needs a saved account", () => {
+  assert.equal(canDeletePagibigAccount({ pagIbigAccount: {} as Member["pagIbigAccount"] }, true), true);
+  assert.equal(canDeletePagibigAccount({ pagIbigAccount: {} as Member["pagIbigAccount"] }, false), false);
+  assert.equal(canDeletePagibigAccount({ pagIbigAccount: null }, true), false);
 });

@@ -52,6 +52,12 @@ type Delivery = {
   createdAt: string;
   items: DeliveryItem[];
 };
+const deliveryStatusLabels: Record<Delivery["status"], string> = {
+  PENDING: "Pending",
+  IN_TRANSIT: "In Transit",
+  DELIVERED: "Delivered",
+  CANCELLED: "Cancelled",
+};
 type DeliveryLine = { productId: number; sourceInventoryArea: PurchasingInventoryArea; sourceBranch: string; quantity: string; quantityUnit: string };
 type DeliveryDriver = { id: number; name: string };
 type DriverDefaults = { driver: DeliveryDriver | null; motorcycleDriverName: string };
@@ -83,6 +89,10 @@ function parseDeliveryReceiptBranding(value: unknown): DeliveryReceiptBranding |
 }
 
 const fieldClass = "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900";
+
+function isDeliveryStatus(value: string): value is Delivery["status"] {
+  return value === "PENDING" || value === "IN_TRANSIT" || value === "DELIVERED" || value === "CANCELLED";
+}
 
 function convertQuantityEntry(value: string, fromUnit: string, toUnit: string, productUnit: string | null): string {
   if (!value.trim()) return "";
@@ -470,11 +480,14 @@ export function DeliveryWorkspace() {
     }
   }
 
-  async function updateStatus(id: number, status: string) {
+  async function updateStatus(delivery: Delivery, status: Delivery["status"]) {
+    if (!window.confirm(
+      `Change delivery ${delivery.deliveryNumber} status from ${deliveryStatusLabels[delivery.status]} to ${deliveryStatusLabels[status]}?`,
+    )) return;
     setError("");
     setNotice("");
     try {
-      const response = await fetch(`/api/purchasing/deliveries/${id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
+      const response = await fetch(`/api/purchasing/deliveries/${delivery.id}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ status }) });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Unable to update delivery");
       setNotice("Delivery status updated.");
@@ -564,7 +577,10 @@ export function DeliveryWorkspace() {
                     <td className="px-4 py-3">{getPurchasingDeliveryMethodLabel(delivery.deliveryMethod)}</td>
                     <td className="px-4 py-3">{delivery.courierDetails || "No driver assigned"}</td>
                     <td className="px-4 py-3">{delivery.items.length} / {delivery.items.reduce((sum, item) => sum + item.quantity, 0)}</td>
-                    <td className="px-4 py-3"><select value={delivery.status} onChange={(event) => updateStatus(delivery.id, event.target.value)} className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold"><option value="PENDING">Pending</option><option value="IN_TRANSIT">In Transit</option><option value="DELIVERED">Delivered</option><option value="CANCELLED">Cancelled</option></select></td>
+                    <td className="px-4 py-3"><select value={delivery.status} onChange={(event) => {
+                      const nextStatus = event.currentTarget.value;
+                      if (isDeliveryStatus(nextStatus)) void updateStatus(delivery, nextStatus);
+                    }} className="rounded-lg border border-slate-300 px-2 py-1.5 text-xs font-semibold"><option value="PENDING">Pending</option><option value="IN_TRANSIT">In Transit</option><option value="DELIVERED">Delivered</option><option value="CANCELLED">Cancelled</option></select></td>
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-1">
                         <button type="button" onClick={() => void openDeliveryDetails(delivery)} aria-label={`View delivery ${delivery.deliveryNumber}`} title="View delivery" className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700">

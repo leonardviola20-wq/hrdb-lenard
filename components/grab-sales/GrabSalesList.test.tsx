@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sumGrabSaleEntries, type GrabSaleEntry } from "@/lib/grab-sales";
 import { GrabSalesList, type GrabSalesPrintSelection } from "./GrabSalesList";
@@ -19,7 +19,7 @@ const entry: GrabSaleEntry = {
   merchantPromo: 2,
   earnings: 83,
   adjustments: 1,
-  totalEarnings: 82,
+  totalEarnings: 84,
   branch: "Greenhills",
   employerId: 4,
 };
@@ -38,6 +38,32 @@ const laterEntry: GrabSaleEntry = {
 };
 
 describe("GrabSalesList", () => {
+  it("caps the list card at 11 visible data rows without paginating entries", () => {
+    const entries = Array.from({ length: 12 }, (_, index) => ({
+      ...entry,
+      id: index + 10,
+      date: `2026-11-${String(index + 1).padStart(2, "0")}T00:00:00.000Z`,
+    }));
+
+    render(
+      <GrabSalesList
+        entries={entries}
+        totals={sumGrabSaleEntries(entries)}
+        total={entries.length}
+        loading={false}
+        error={null}
+        {...defaultProps}
+        onPrint={vi.fn()}
+        onEdit={vi.fn()}
+        onDelete={vi.fn()}
+      />,
+    );
+
+    const card = screen.getByRole("heading", { name: "Daily sales entries" }).closest("section");
+    expect(card).toHaveClass("flex-1", "min-h-0", "max-h-[calc(100dvh-13rem)]", "md:max-h-[697px]");
+    expect(screen.getAllByRole("row")).toHaveLength(14);
+  });
+
   it("shows the branch label under the heading and entries count at the right when a branch is selected, without a Branch column", () => {
     render(
       <GrabSalesList
@@ -61,7 +87,7 @@ describe("GrabSalesList", () => {
     expect(screen.queryByText("GH")).not.toBeInTheDocument();
     expect(screen.getByText("Greenhills")).toBeInTheDocument();
     expect(screen.getByText("1 entry")).toBeInTheDocument();
-    expect(screen.getByRole("columnheader", { name: "Action" })).toBeInTheDocument();
+    expect(screen.queryByRole("columnheader", { name: "Action" })).not.toBeInTheDocument();
     expect(screen.queryByRole("columnheader", { name: "Earnings" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Previous|Next/ })).not.toBeInTheDocument();
   });
@@ -88,9 +114,38 @@ describe("GrabSalesList", () => {
     expect(screen.getByText("2 entries")).toBeInTheDocument();
   });
 
-  it("sorts entries by date ascending and exposes View/Edit/Delete through the ellipsis menu", () => {
-    const onEdit = vi.fn();
-    const onDelete = vi.fn();
+  it("shows Net Sales immediately before Total Earnings and includes its footer total", () => {
+    const entries = [entry, laterEntry];
+    render(
+      <GrabSalesList
+        entries={entries}
+        totals={sumGrabSaleEntries(entries)}
+        total={entries.length}
+        loading={false}
+        error={null}
+        {...defaultProps}
+        onPrint={vi.fn()}
+        onEdit={vi.fn()}
+        onDelete={vi.fn()}
+      />,
+    );
+
+    const table = screen.getByRole("table");
+    const headers = Array.from(table.querySelectorAll("thead th")).map((header) => header.textContent?.trim());
+    expect(headers.slice(-2)).toEqual(["Net Sales", "Total Earnings"]);
+
+    const rows = Array.from(table.querySelectorAll("tbody tr"));
+    expect(rows[0].children).toHaveLength(9);
+    expect(rows[0].children[7]).toHaveTextContent("98.00");
+    expect(rows[0].children[8]).toHaveTextContent("84.00");
+
+    const footerCells = table.querySelector("tfoot tr")?.children;
+    expect(footerCells).toHaveLength(9);
+    expect(footerCells?.[7]).toHaveTextContent("148.00");
+    expect(footerCells?.[8]).toHaveTextContent("126.50");
+  });
+
+  it("sorts entries by date ascending and has no Action column or row menu", () => {
     render(
       <GrabSalesList
         entries={[laterEntry, entry]}
@@ -100,8 +155,8 @@ describe("GrabSalesList", () => {
         error={null}
         {...defaultProps}
         onPrint={vi.fn()}
-        onEdit={onEdit}
-        onDelete={onDelete}
+        onEdit={vi.fn()}
+        onDelete={vi.fn()}
       />,
     );
 
@@ -109,18 +164,57 @@ describe("GrabSalesList", () => {
     const bodyRows = rows.filter((row) => row.querySelectorAll("td").length > 0);
     expect(bodyRows[0]).toHaveTextContent("11/25/2026");
     expect(bodyRows[1]).toHaveTextContent("12/01/2026");
-
+    expect(screen.queryByRole("columnheader", { name: "Action" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /More actions for sales entry/ })).not.toBeInTheDocument();
     expect(screen.queryByRole("menu", { name: /Sales entry actions/ })).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "More actions for sales entry 11/25/2026" }));
-    expect(screen.getByRole("menu", { name: "Sales entry actions 11/25/2026" })).toBeInTheDocument();
+  });
 
-    fireEvent.click(screen.getByRole("menuitem", { name: "Edit" }));
+  it("runs Update from the View Sales Entry dialog", () => {
+    const onEdit = vi.fn();
+    render(
+      <GrabSalesList
+        entries={[entry]}
+        totals={sumGrabSaleEntries([entry])}
+        total={1}
+        loading={false}
+        error={null}
+        {...defaultProps}
+        onPrint={vi.fn()}
+        onEdit={onEdit}
+        onDelete={vi.fn()}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("row", { name: "View sales entry 11/25/2026" }));
+    const dialog = screen.getByRole("dialog", { name: "View Sales Entry" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Update" }));
+
     expect(onEdit).toHaveBeenCalledWith(entry);
-    expect(screen.queryByRole("menu", { name: "Sales entry actions 11/25/2026" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "View Sales Entry" })).not.toBeInTheDocument();
+  });
 
-    fireEvent.click(screen.getByRole("button", { name: "More actions for sales entry 12/01/2026" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: "Delete" }));
-    expect(onDelete).toHaveBeenCalledWith(laterEntry);
+  it("runs Delete from the View Sales Entry dialog", () => {
+    const onDelete = vi.fn();
+    render(
+      <GrabSalesList
+        entries={[entry]}
+        totals={sumGrabSaleEntries([entry])}
+        total={1}
+        loading={false}
+        error={null}
+        {...defaultProps}
+        onPrint={vi.fn()}
+        onEdit={vi.fn()}
+        onDelete={onDelete}
+      />,
+    );
+
+    fireEvent.click(screen.getByRole("row", { name: "View sales entry 11/25/2026" }));
+    const dialog = screen.getByRole("dialog", { name: "View Sales Entry" });
+    fireEvent.click(within(dialog).getByRole("button", { name: "Delete" }));
+
+    expect(onDelete).toHaveBeenCalledWith(entry);
+    expect(screen.queryByRole("dialog", { name: "View Sales Entry" })).not.toBeInTheDocument();
   });
 
   it("shows entry details in the View dialog", () => {
@@ -138,17 +232,37 @@ describe("GrabSalesList", () => {
       />,
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "More actions for sales entry 11/25/2026" }));
-    fireEvent.click(screen.getByRole("menuitem", { name: "View" }));
-    const dialog = screen.getByRole("dialog", { name: "Sales entry" });
-    expect(screen.getByText("GH · Greenhills")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("row", { name: "View sales entry 11/25/2026" }));
+    const dialog = screen.getByRole("dialog", { name: "View Sales Entry" });
+    const header = within(dialog).getByRole("heading", { name: "View Sales Entry" }).parentElement;
+    const headerItems = header?.querySelectorAll(":scope > div.mt-2 > p");
+
+    expect(headerItems).toHaveLength(2);
+    expect(headerItems?.[0]).toHaveTextContent("Greenhills");
+    expect(headerItems?.[1]).toHaveTextContent("Address not set");
+    expect(header).not.toHaveTextContent("11/25/2026");
+    expect(header).not.toHaveTextContent("Date:");
+    expect(within(header as HTMLElement).queryByText("Branch")).not.toBeInTheDocument();
+    expect(within(header as HTMLElement).queryByText("Address")).not.toBeInTheDocument();
+    const salesSection = within(dialog).getByRole("heading", { name: "Sales" }).parentElement;
+    const dateRow = salesSection?.children[0];
+    expect(dateRow).toHaveTextContent(/^Date: 11\/25\/2026$/);
+    expect(dateRow).toHaveClass("border-b", "border-slate-200", "pb-2");
+    expect(dateRow?.firstElementChild).toHaveClass("text-base", "font-semibold");
+    expect(salesSection?.children[1]).toHaveTextContent("Sales");
+    expect(screen.getByText("Greenhills")).toBeInTheDocument();
     expect(screen.getByText("Sales")).toBeInTheDocument();
-    expect(screen.getByText("Result")).toBeInTheDocument();
+    expect(screen.getByText("Commission and Earnings")).toBeInTheDocument();
+    expect(within(dialog).getByText("Net Sales")).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Update" })).toBeInTheDocument();
+    expect(within(dialog).getByRole("button", { name: "Delete" })).toBeInTheDocument();
+    expect(dialog).toHaveTextContent("98.00");
     expect(dialog).toHaveTextContent("100.00");
     expect(dialog).toHaveTextContent("83.00");
-    expect(dialog).toHaveTextContent("82.00");
-    fireEvent.click(screen.getByRole("button", { name: "Close sales entry details" }));
-    expect(screen.queryByRole("dialog", { name: "Sales entry" })).not.toBeInTheDocument();
+    expect(dialog).toHaveTextContent("84.00");
+    expect(dialog).toHaveTextContent("Earnings plus Adjustments");
+    fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog", { name: "View Sales Entry" })).not.toBeInTheDocument();
   });
 
   it("exposes a popup print selector with Monthly/Annual toggles and Period Covered date inputs", () => {
@@ -420,8 +534,10 @@ describe("GrabSalesList banded rows", () => {
     );
     const rows = Array.from(document.querySelectorAll("tbody tr"));
     expect(rows.length).toBe(3);
-    expect(rows[0].className).toBe("transition-colors hover:bg-slate-50");
-    expect(rows[1].className).toContain("bg-slate-50");
-    expect(rows[2].className).toBe("transition-colors hover:bg-slate-50");
+    expect(rows[0].className).toContain("cursor-pointer");
+    expect(rows[0].className.split(" ")).not.toContain("bg-slate-50");
+    expect(rows[1].className.split(" ")).toContain("bg-slate-50");
+    expect(rows[2].className).toContain("cursor-pointer");
+    expect(rows[2].className.split(" ")).not.toContain("bg-slate-50");
   });
 });

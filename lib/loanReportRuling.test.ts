@@ -20,14 +20,15 @@ const loan = (overrides: Partial<LoanRow>): LoanRow => ({
   employeeNameMiddleInitial: "Dela Cruz, Juan P.",
   employeeSssNumber: null,
   employeeId: 1,
+  employeeEmployerId: null,
   employerName: "Arya 1",
   ...overrides,
 });
 
-test("salary and calamity loans start two months after the loan date, emergency after seven", () => {
+test("salary and calamity loans start two months after the loan date, emergency after six", () => {
   assert.equal(loanReportStartMonth(loan({ loanType: "S", loanDate: "2026-01-10" })), "2026-03");
   assert.equal(loanReportStartMonth(loan({ loanType: "C", loanDate: "2026-01-10" })), "2026-03");
-  assert.equal(loanReportStartMonth(loan({ loanType: "R", loanDate: "2026-01-10" })), "2026-08");
+  assert.equal(loanReportStartMonth(loan({ loanType: "R", loanDate: "2026-01-10" })), "2026-07");
   // Year rollover.
   assert.equal(loanReportStartMonth(loan({ loanType: "S", loanDate: "2025-12-05" })), "2026-02");
 });

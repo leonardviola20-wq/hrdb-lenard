@@ -4,8 +4,6 @@ import { useCallback, useState } from "react";
 import type { PaymentFormState, Report } from "@/components/sss/reports/shared/types";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 import { deleteReport as deleteReportRoutine } from "@/components/sss/reports/routines/reportCrud";
-import type { SssPaymentsRow } from "./useSssPaymentsData";
-import { rowAsReport } from "./paymentsRowAdapter";
 
 /** Dialog state and handlers for the Payments / SSS list actions. */
 export function useSssPaymentsActions({ refresh }: { refresh: () => void }) {
@@ -29,8 +27,7 @@ export function useSssPaymentsActions({ refresh }: { refresh: () => void }) {
 
   const refreshRecords = useCallback(async () => { refresh(); }, [refresh]);
 
-  const openPayment = useCallback((row: SssPaymentsRow) => {
-    const report = rowAsReport(row);
+  const openPaymentReport = useCallback((report: Report) => {
     setActionError("");
     setPaymentForm({
       amountPaid: report.amountPaid ?? report.amountDue,
@@ -42,13 +39,9 @@ export function useSssPaymentsActions({ refresh }: { refresh: () => void }) {
     setPaymentReport(report);
   }, []);
 
-  const openEdit = useCallback((row: SssPaymentsRow) => {
-    if (row.kind !== "CONTRIBUTION") {
-      setViewReport(rowAsReport(row));
-      return;
-    }
+  const openEditReport = useCallback((report: Report) => {
     setActionError("");
-    setEditReport(rowAsReport(row));
+    setEditReport(report);
   }, []);
 
   const confirmDelete = useCallback(async () => {
@@ -78,7 +71,7 @@ export function useSssPaymentsActions({ refresh }: { refresh: () => void }) {
     deleteTarget, setDeleteTarget,
     deleting, confirmDelete,
     refreshRecords,
-    openPayment, openEdit,
+    openPaymentReport, openEditReport,
   };
 }
 

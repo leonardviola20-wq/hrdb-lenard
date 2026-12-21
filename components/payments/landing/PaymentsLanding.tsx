@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { ChevronRightIcon } from "@heroicons/react/24/outline";
 import PageHeader from "@/components/ui/PageHeader";
 import ReportsDashboardAnalyticsCard from "@/components/reports-dashboard/ReportsDashboardAnalyticsCard";
+import LoanPaymentAnalyticsCard from "@/components/reports-dashboard/LoanPaymentAnalyticsCard";
 import { PaymentsEmployerSelect } from "@/components/payments/shared/PaymentsEmployerSelect";
 import { EmployerAgencyPanel } from "@/components/payments/employer/EmployerAgencyPanel";
 import { employerProviderNumber, parseEmployerId } from "@/components/payments/employer/employerProfile";
@@ -19,7 +20,9 @@ import { PAYMENTS_AGENCIES, PAYMENTS_HOME_HREF, paymentsEmployersHref } from "@/
  */
 export default function PaymentsLanding({ initialEmployerId }: { initialEmployerId?: string }) {
   const router = useRouter();
-  const [employerId, setEmployerId] = useState(() => parseEmployerId(initialEmployerId));
+  const initialId = parseEmployerId(initialEmployerId);
+  const [employerId, setEmployerId] = useState(() => initialId);
+  const [analyticsEmployerId, setAnalyticsEmployerId] = useState("");
   const [confirmError, setConfirmError] = useState("");
   const { employers, employersLoading, employersError, employer, employerStatus, employerError } = usePaymentsEmployerProfile(employerId);
 
@@ -37,6 +40,7 @@ export default function PaymentsLanding({ initialEmployerId }: { initialEmployer
   const closeEmployer = () => {
     setConfirmError("");
     setEmployerId("");
+    setAnalyticsEmployerId("");
     router.replace(PAYMENTS_HOME_HREF);
   };
 
@@ -85,7 +89,7 @@ export default function PaymentsLanding({ initialEmployerId }: { initialEmployer
             <p role="alert" className="benefit-report-notice benefit-report-notice-error mb-4">{employerError}</p>
           )}
 
-          <div aria-label="Employer payments" className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
+          <section aria-label="Employer payments" className="grid min-w-0 grid-cols-1 items-stretch gap-4 lg:grid-cols-2 2xl:grid-cols-3">
             {PAYMENTS_AGENCIES.map((option) => (
               <EmployerAgencyPanel
                 key={option.key}
@@ -94,17 +98,18 @@ export default function PaymentsLanding({ initialEmployerId }: { initialEmployer
                 providerNumber={employerProviderNumber(employer, option.key)}
               />
             ))}
-          </div>
+          </section>
         </>
       ) : (
         <>
-          <PageHeader title="Payments" subtitle="Select an employer to open their profile, or review contribution analytics." />
+          <PageHeader title="Payments" subtitle="Select an employer to open their profile, or review payment analytics." />
 
           <section aria-label="Employer filter" className="payments-filter-bar mb-4">
             <PaymentsEmployerSelect
               employers={employers}
               value={employerId}
               onChange={() => undefined}
+              onDraftChange={setAnalyticsEmployerId}
               onConfirm={openEmployer}
               confirmationLabel="OK"
               errorMessage="Select an employer first."
@@ -115,7 +120,8 @@ export default function PaymentsLanding({ initialEmployerId }: { initialEmployer
 
           {employersError && <p role="alert" className="mb-4 rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{employersError}</p>}
 
-          <ReportsDashboardAnalyticsCard />
+          <ReportsDashboardAnalyticsCard employerId={analyticsEmployerId} />
+          <LoanPaymentAnalyticsCard employerId={analyticsEmployerId} />
         </>
       )}
     </main>

@@ -927,3 +927,32 @@ Checks:
 Conclusion: OK to close. Safe to commit the 15 files to `feature/ui-refine-20261219`; the rest of the working tree (unrelated modified/untracked/deleted `.agentkanban` archive files) should not be included.
 
 ### user
+
+### user
+
+close them
+
+### agent
+
+Closed the task's 15 audited files.
+
+- Staged only those 15 paths and committed to `feature/ui-refine-20261219`: `380395e` "feat(sales-entry): clickable analytics summary cards, chart granularity, drag-scroll charts" (15 files changed, 1239 insertions, 163 deletions; created `SalesEntryAnalyticsSummaryCards.tsx`, `lib/salesEntryAnalytics.ts`, `lib/salesEntryAnalytics.test.ts`).
+- Pushed: `origin/feature/ui-refine-20261219` now at `380395e` (`68fd503..380395e`).
+- Verified those paths show no remaining changes; the rest of the working tree (288 unrelated entries: other modified/untracked files and the `.agentkanban/tasks/archive` deletions) was left untouched.
+
+### user
+
+### user
+
+please clean them
+
+### agent
+
+Cleaned the throwaway QA scripts and captures from `.agentkanban/logs/` (all git-ignored; no tracked files touched):
+
+- Deleted 35 task-era scripts (created for this UI task's live verification), including the stale `sales-fullscreen-measure.mjs`, `sales-analytics-*.mjs`, `sales-chart-*.mjs`, `sales-summary-*-qa.mjs`, `sales-toolbar-layout-qa.mjs`, `sales-drag-scroll-qa.mjs`, `tasks-*.mjs`, `header-*-qa.mjs`, `page-card-padding-qa.mjs`, `page-inset-shots-qa.mjs`, plus `mint-token.mjs`, `mint-token-env.mjs`, `print-qa.mjs` (these contained a real email address) and `tasks-board-cleanup.mjs`.
+- Deleted 91 matching PNG/JSON/TXT captures produced by those scripts.
+- Left untouched the unrelated older logs (Pag-IBIG, SSS, Grab Sales, breach-notice scripts and captures from previous tasks) — say the word if you want those purged too.
+- Verified no `QA drag` task rows remained in the DB (`qaDragTasks: 0`).
+
+### user

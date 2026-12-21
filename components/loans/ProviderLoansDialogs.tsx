@@ -1,11 +1,13 @@
 "use client";
 
-import type { LoanRow } from "@/app/actions/loans";
+import type { LoanEmployee, LoanRow } from "@/app/actions/loans";
 import LoanDialog from "@/components/loans/LoanDialog";
 
 type Props = {
   provider: "SSS" | "PAGIBIG";
-  employees: { id: number; fullName: string }[];
+  employees: LoanEmployee[];
+  sssEmployees?: LoanEmployee[];
+  addingEmployeeId?: number;
   addingLoan: boolean;
   editingLoan: LoanRow | null;
   deletingLoan: LoanRow | null;
@@ -22,6 +24,8 @@ type Props = {
 export default function ProviderLoansDialogs({
   provider,
   employees,
+  sssEmployees,
+  addingEmployeeId,
   addingLoan,
   editingLoan,
   deletingLoan,
@@ -38,8 +42,9 @@ export default function ProviderLoansDialogs({
     <>
       {addingLoan && (
         <LoanDialog
-          employees={employees}
+          employees={provider === "SSS" ? sssEmployees ?? employees : employees}
           provider={provider}
+          initialEmployeeId={addingEmployeeId}
           onClose={onCloseAdd}
           onSaved={onAddSaved}
         />
@@ -65,7 +70,9 @@ export default function ProviderLoansDialogs({
             <p className="mt-2 text-sm text-slate-600">
               Delete the {deletingLoan.provider === "PAGIBIG" ? "Pag-IBIG" : "SSS"} {deletingLoan.loanType} loan
               (“{deletingLoan.loanAccountNumber}”) for <span className="font-semibold">{deletingLoan.employeeName}</span>?
-              Recorded payments on this loan are removed as well. This cannot be undone.
+              {" "}{deletingLoan.source === "LEGACY_SSS_LOAN"
+                ? "Existing report rows retain their saved account-number snapshots."
+                : "Recorded payments on this loan are removed as well."} This cannot be undone.
             </p>
             {deleteError && (
               <p role="alert" className="mt-3 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-700">{deleteError}</p>

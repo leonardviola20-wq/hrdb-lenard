@@ -18,6 +18,7 @@ import {
   filterLoanReportsByProvider,
   getLoanReportEmployerNames,
 } from "@/lib/loanReportDisplay";
+import { SSS_LOAN_LIST_PATH } from "@/lib/sssLoanEmployeeWorkflow";
 
 function historicalSssPaymentAsReport(report: HistoricalSssLoanReport): LoanReportRow {
   const applicableDate = `${report.applicableYear}-${String(report.applicableMonth).padStart(2, "0")}-01`;
@@ -65,7 +66,7 @@ type Props = {
   loans: LoanRow[];
   employees: LoanEmployee[];
   employers: { id: number; name: string }[];
-  buttonHref: string;
+  buttonHref?: string;
   addDisabled?: boolean;
   /** Enables a dashboard toggle to show saved SSS and Pag-IBIG reports. */
   reports?: LoanReportRow[];
@@ -230,9 +231,13 @@ export default function LoanProviderCard({
     <section className="flex h-full min-h-0 w-full min-w-0 flex-col gap-2 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sm:flex-row sm:gap-4 sm:p-4">
       {/* Left: provider link, filters, and report actions */}
       <div className={`w-full shrink-0 gap-2 sm:w-48 sm:gap-3 ${reports !== undefined ? "grid grid-cols-2 sm:flex sm:flex-col" : "flex flex-col"}`}>
-        <Link href={buttonHref} className={buttonClass}>
-          {buttonInner}
-        </Link>
+        {buttonHref ? (
+          <Link href={buttonHref} className={buttonClass}>
+            {buttonInner}
+          </Link>
+        ) : (
+          <div className={buttonClass}>{buttonInner}</div>
+        )}
 
         {reportView !== "loans" && reports !== undefined ? (
           <div className="col-span-2 grid grid-cols-2 gap-2 sm:col-span-1 sm:grid-cols-1 sm:gap-3">
@@ -392,9 +397,21 @@ export default function LoanProviderCard({
               </button>
               <h2 className="truncate text-sm font-bold text-slate-900">{fullName} List</h2>
             </div>
-            <span className="text-xs font-medium text-slate-700">
-              Showing {filtered.length} of {providerLoans.length}
-            </span>
+            <div className="flex shrink-0 items-center gap-2">
+              {provider === "SSS" && reports !== undefined && (
+                <Link
+                  href={SSS_LOAN_LIST_PATH}
+                  aria-label="Open full SSS loan list"
+                  title="Open full SSS loan list"
+                  className="rounded-lg border border-blue-200 bg-white px-2 py-1 text-xs font-semibold text-blue-800 transition hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                >
+                  Full list
+                </Link>
+              )}
+              <span className="text-xs font-medium text-slate-700">
+                Showing {filtered.length} of {providerLoans.length}
+              </span>
+            </div>
           </div>
           {filtered.length === 0 ? (
             <p className="min-h-0 flex-1 overflow-y-auto px-4 py-10 text-center text-sm text-slate-700">

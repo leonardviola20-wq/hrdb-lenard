@@ -33,10 +33,9 @@ You are an expert full-stack developer working on this **single Next.js full-sta
 
 ## 3. Prisma and databases
 
-- Schema source of truth: `prisma/schema.prisma` **plus** `prisma/sss-contributions/schema.prisma`, `prisma/sss-loans/schema.prisma`, `prisma/sss-reports/schema.prisma`. Four databases: central HR (`DATABASE_URL`) and the SSS reporting databases (`SSS_CONTRIBUTIONS_DATABASE_URL`, `SSS_LOANS_DATABASE_URL`).
-- The schema is split across databases **on purpose**. Do not move SSS report/loan tables into the central schema or merge clients.
-- Client usage: central data → `prisma` from `@/lib/prisma`. SSS reporting data → `getSssContributionsPrisma()` / `getSssLoansPrisma()` / `getSssLoanReportsPrisma()` from `@/lib/sssReportPrisma`. **Never** `import { PrismaClient } from "@prisma/client"` in app code.
-- Schema change: edit the schema → `npx prisma migrate dev --name <snake_case_name>` in the correct schema directory → `npx prisma generate …` → **always** run `npm run prisma:generate:sss`. That script also patches `prisma/generated/**` with `turbopackIgnore` hints (`scripts/turbopack-ignore-generated-prisma.mjs`); skipping it re-inflates the Turbopack bundle.
+- Schema source of truth: `prisma/schema.prisma` only. **One** database: central HR (`DATABASE_URL`), which also holds all SSS report/loan data (the former three-database split was retired 2026-12-21).
+- Client usage: everything → `prisma` from `@/lib/prisma`. `getSssContributionsPrisma()` / `getSssLoansPrisma()` / `getSssLoanReportsPrisma()` / `getCentralSssLoansPrisma()` in `@/lib/sssReportPrisma` remain as thin aliases to `prisma` for existing callers. **Never** `import { PrismaClient } from "@prisma/client"` in app code.
+- Schema change: edit `prisma/schema.prisma` → `npx prisma migrate dev --name <snake_case_name>` → `npx prisma generate` → **always** run `npm run prisma:generate:sss` (now only patches `prisma/generated/**` with `turbopackIgnore` hints via `scripts/turbopack-ignore-generated-prisma.mjs`; skipping it re-inflates the Turbopack bundle).
 - `prisma/generated/**` is generated. Never hand-edit; never commit the SSS generated clients (gitignored).
 - `prisma contract emit` generates Prisma contracts — run it after schema changes.
 - Duplicate/concurrency guards: `prisma.$transaction` + `pg_advisory_xact_lock` (see `app/api/grab-sales/route.ts`). Follow that pattern for date+scope uniqueness.

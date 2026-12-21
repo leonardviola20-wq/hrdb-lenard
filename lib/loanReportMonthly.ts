@@ -16,6 +16,14 @@ export function normalizeLoanReportMonthlyAmount(value: unknown): string {
   return `${whole}.${(match[2] ?? "").padEnd(2, "0")}`;
 }
 
+export function getLoanReportPerCutoffAmount(monthlyAmount: string): string {
+  const [whole, fraction] = normalizeLoanReportMonthlyAmount(monthlyAmount).split(".");
+  const monthlyCents = Number(whole) * 100 + Number(fraction);
+  const perCutoffCents = Math.ceil(monthlyCents / 2);
+
+  return `${Math.floor(perCutoffCents / 100)}.${String(perCutoffCents % 100).padStart(2, "0")}`;
+}
+
 export function formatLoanReportMonthlyAmount(value: string): string {
   if (!value) return "";
   const amount = Number(value);

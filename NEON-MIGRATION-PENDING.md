@@ -1,5 +1,7 @@
 # Neon Migration — Deferred Plan (Parked 2026-11-28)
 
+> **2026-12-21 update — superseded by single-database consolidation.** The three-database split is retired: the target is now **one** database, `hrdb_lenard_main`, on both local and Neon (via `DATABASE_URL`). Both were renamed to `hrdb_lenard_main` on 2026-12-21; Neon `hrdb_lenard_main` is schema-only (67 migrations, 50 tables). The `hrdb_sss_contributions` / `hrdb_sss_loans` steps below (Phase 3, the two `SSS_*_DATABASE_URL` vars) no longer apply. Local databases were dropped on request (backups in `backups/`). Remaining Neon work: load the local `hrdb_lenard_main` data into Neon `hrdb_lenard_main` and verify counts + login. See `TECHNICAL.md` → "Single database (2026-12-21)".
+
 Status: **PAUSED**. Local database work is complete; the Neon upload has **not** started.
 Everything required to resume is captured below.
 

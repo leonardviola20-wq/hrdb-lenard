@@ -36,7 +36,6 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
         include: { category: true, subCategory: true, stocks: true },
       });
       if (!current) throw new Error("PRODUCT_NOT_FOUND");
-      if (current.inventoryArea !== "STOCKROOM") throw new Error("PRODUCT_NOT_IN_STOCKROOM");
       if (current.catalogOnly) throw new Error("PRODUCT_NOT_STOCK_MANAGED");
       if (!current.branch || !isPurchasingAssignedLocation(current.branch)) throw new Error("INVALID_ASSIGNED_LOCATION");
 
@@ -74,7 +73,6 @@ export async function PATCH(request: NextRequest, context: { params: Promise<{ i
   } catch (error) {
     if (error instanceof Error) {
       if (error.message === "PRODUCT_NOT_FOUND") return NextResponse.json({ error: "Product not found" }, { status: 404 });
-      if (error.message === "PRODUCT_NOT_IN_STOCKROOM") return NextResponse.json({ error: "Only Stockroom products can be updated here" }, { status: 400 });
       if (error.message === "PRODUCT_NOT_STOCK_MANAGED") return NextResponse.json({ error: "Set up this catalog-only product as stock-managed before updating its stock" }, { status: 400 });
       if (error.message === "INVALID_ASSIGNED_LOCATION") return NextResponse.json({ error: "Assign this product to Stockroom or Commissary before updating its stock" }, { status: 400 });
       if (error.message === "INVALID_QUANTITY_UNIT") return NextResponse.json({ error: "Quantity must use the product unit, or cases for products measured in pcs" }, { status: 400 });

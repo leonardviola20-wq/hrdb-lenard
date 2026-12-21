@@ -20,6 +20,7 @@ export function SssListPaymentDialog({
   setNotice,
   onSaved,
   onClose,
+  paymentAction = "record",
 }: {
   report: ContributionReport;
   paymentForm: PaymentFormState;
@@ -31,6 +32,7 @@ export function SssListPaymentDialog({
   setNotice: (message: string) => void;
   onSaved?: () => void;
   onClose: () => void;
+  paymentAction?: "record" | "update";
 }) {
   const [submitting, setSubmitting] = useState(false);
   const busy = saving || submitting;
@@ -51,6 +53,7 @@ export function SssListPaymentDialog({
       setPaymentForm={setPaymentForm}
       saving={busy}
       error={error}
+      mode={paymentAction}
       onSubmit={(event) => void onSubmit(event)}
       onClose={onClose}
     />

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import type {
   GenerateLoanReportInput,
   HistoricalSssLoanReport,
+  LoanEmployee,
   LoanReportRow,
   LoanRow,
 } from "@/app/actions/loans";
@@ -17,7 +18,8 @@ type Provider = "SSS" | "PAGIBIG";
 type Props = {
   provider: Provider;
   loans: LoanRow[];
-  employees: { id: number; fullName: string }[];
+  employees: LoanEmployee[];
+  sssEmployees?: LoanEmployee[];
   employers: { id: number; name: string }[];
   previousReports: LoanReportRow[];
   historicalSssReports?: HistoricalSssLoanReport[];
@@ -32,6 +34,7 @@ export default function ProviderLoansClient({
   provider,
   loans,
   employees,
+  sssEmployees,
   employers,
   previousReports,
   historicalSssReports = [],
@@ -129,6 +132,7 @@ export default function ProviderLoansClient({
       <ProviderLoansDialogs
         provider={provider}
         employees={employees}
+        sssEmployees={sssEmployees}
         addingLoan={addingLoan}
         editingLoan={editingLoan}
         deletingLoan={deletingLoan}

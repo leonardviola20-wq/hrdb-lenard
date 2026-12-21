@@ -12,12 +12,14 @@ afterEach(cleanup);
 describe("PaymentsEmployerSelect confirmation", () => {
   it("stages a selection and only confirms it with OK", () => {
     const onChange = vi.fn();
+    const onDraftChange = vi.fn();
     const onConfirm = vi.fn();
     render(
       <PaymentsEmployerSelect
         employers={employers}
         value=""
         onChange={onChange}
+        onDraftChange={onDraftChange}
         onConfirm={onConfirm}
         confirmationLabel="OK"
       />,
@@ -32,6 +34,7 @@ describe("PaymentsEmployerSelect confirmation", () => {
     // Choosing staged the employer without navigating.
     expect(onChange).not.toHaveBeenCalled();
     expect(onConfirm).not.toHaveBeenCalled();
+    expect(onDraftChange).toHaveBeenCalledWith("3");
     expect(screen.getByRole("combobox", { name: "Employer" })).toHaveTextContent("Second Employer");
 
     fireEvent.click(screen.getByRole("button", { name: "OK" }));

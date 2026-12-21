@@ -9,7 +9,9 @@ import {
   pagibigPaymentsHref,
   philhealthPaymentsHref,
   sssContributionNewHref,
+  sssLoanReportReturnHref,
   sssPaymentsListHref,
+  sssPaymentsNewReportHref,
   withQuery,
 } from "./payments";
 
@@ -34,6 +36,33 @@ describe("payments module helpers", () => {
       sssContributionNewHref("12"),
       "/payments/contributions/all?employerId=12&provider=sss",
     );
+  });
+
+  it("routes the SSS Payments New action to the selected report kind", () => {
+    assert.equal(
+      sssPaymentsNewReportHref("12", "CONTRIBUTION"),
+      "/payments/contributions/all?employerId=12&provider=sss&from=sss-payments",
+    );
+    assert.equal(
+      sssPaymentsNewReportHref("12", "LOAN"),
+      "/payments/loans/new?employerId=12&kind=LOAN&from=sss-payments",
+    );
+  });
+
+  it("appends a saved-draft id to the same editor route", () => {
+    assert.equal(
+      sssPaymentsNewReportHref("12", "LOAN", { draftId: "7" }),
+      "/payments/loans/new?employerId=12&kind=LOAN&from=sss-payments&draftId=7",
+    );
+    assert.equal(
+      sssPaymentsNewReportHref("12", "CONTRIBUTION", { draftId: "7" }),
+      "/payments/contributions/all?employerId=12&provider=sss&from=sss-payments&draftId=7",
+    );
+  });
+
+  it("returns standalone Loan reports to their originating employer context", () => {
+    assert.equal(sssLoanReportReturnHref("12", "sss-payments"), "/payments/sss?employerId=12&kind=LOAN");
+    assert.equal(sssLoanReportReturnHref("12", null), "/payments?employerId=12");
   });
 
   it("builds Pag-IBIG and PhilHealth employer-view links", () => {

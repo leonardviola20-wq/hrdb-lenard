@@ -137,7 +137,7 @@ export function useGrabSalesPrint(
         period,
         branch: branch || null,
         employerName: selectedEmployer?.name ?? null,
-        // Address comes from the Employers data by selected branch (Arya 2 → Arya Level 1, etc.);
+        // Address comes from the Employers data by matching the selected branch;
         // fall back to the selected employer's own address, then "Address not set" in the report.
         employerAddress:
           (resolveGrabSalePrintAddress?.(branch || null, employers))

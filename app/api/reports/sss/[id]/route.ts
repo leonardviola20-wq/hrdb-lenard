@@ -3,17 +3,23 @@ import type { NextRequest } from "next/server";
 import { Prisma } from "@prisma/client";
 import { authorizeSssReports } from "@/lib/sssReportAccess";
 import { getSssContributionBracketForYear, toSssMoney } from "@/lib/sssContributionTable";
-import { isLoanAccountLinkedToReportEmployee } from "@/lib/sssReportLoanEntry";
+import {
+  isLoanAccountLinkedToReportEmployee,
+  isSssLoanListAccountLinkedToReportEmployee,
+  normalizeSssLoanAccountNumber,
+  parseSssReportLoanReference,
+  sssReportLoanReferenceKey,
+} from "@/lib/sssReportLoanEntry";
+import { isSssReportPaidAndPosted } from "@/lib/sssReportPaymentStatus";
 import { prisma } from "@/lib/prisma";
 import {
   findSssReportDatabase,
-  getSssLoanReportsPrisma,
   getSssLoansPrisma,
   getSssContributionsPrisma,
 } from "@/lib/sssReportPrisma";
 
 type RouteContext = { params: Promise<{ id: string }> };
-type ReportEntryInput = { employeeId: number; sssLoanId?: number | null; monthlySalaryCredit?: number; loanAmount?: string | number };
+type ReportEntryInput = { employeeId: number; sssLoanId?: unknown; loanId?: unknown; monthlySalaryCredit?: unknown; loanAmount?: unknown };
 const paymentTypes = ["Cash", "Check", "Bank", "GCash", "Others"];
 
 function parseMoney(value: unknown) {
@@ -62,24 +68,43 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
   }
 
   const reportEntries = entries as ReportEntryInput[];
-  const reportDatabase = kind === "LOAN" ? getSssLoanReportsPrisma() : getSssContributionsPrisma();
   const employeeIds = reportEntries.map((entry) => entry.employeeId);
   const uniqueEmployeeIds = [...new Set(employeeIds)];
-  const loanIds = reportEntries.map((entry) => entry.sssLoanId).filter((loanId): loanId is number => Number.isSafeInteger(loanId) && (loanId as number) > 0);
+  const loanReferences = reportEntries.map(parseSssReportLoanReference);
+  const validLoanReferences = loanReferences.filter((reference) => reference !== null);
+  const loanReferenceKeys = validLoanReferences.map(sssReportLoanReferenceKey);
+  const sssLoanIds = validLoanReferences.flatMap((reference) => reference.source === "SSS_LOAN" ? [reference.id] : []);
+  const loanListIds = validLoanReferences.flatMap((reference) => reference.source === "LOAN_LIST" ? [reference.id] : []);
   if (kind === "CONTRIBUTION" && new Set(employeeIds).size !== employeeIds.length) {
     return NextResponse.json({ error: "An employee can only be added once to a report" }, { status: 400 });
   }
-  if (kind === "LOAN" && (loanIds.length !== reportEntries.length || new Set(loanIds).size !== loanIds.length)) {
+  if (kind === "LOAN" && (validLoanReferences.length !== reportEntries.length
+    || new Set(loanReferenceKeys).size !== loanReferenceKeys.length)) {
     return NextResponse.json({ error: "Each loan report row must reference a unique saved loan account" }, { status: 400 });
   }
 
   try {
-    const existingReport = await reportDatabase.sssReport.findUnique({ where: { id }, select: { kind: true } });
+    const existingReport = kind === "LOAN"
+      ? await getSssLoansPrisma().sssReport.findUnique({
+        where: { id },
+        select: { kind: true, amountDue: true, amountPaid: true, payDate: true },
+      })
+      : await getSssContributionsPrisma().sssReport.findUnique({
+        where: { id },
+        select: { kind: true, amountDue: true, amountPaid: true, payDate: true },
+      });
     if (!existingReport) return NextResponse.json({ error: "SSS report not found" }, { status: 404 });
     if (existingReport.kind !== kind) {
       return NextResponse.json({ error: "An SSS report cannot be changed to a different report type" }, { status: 409 });
     }
-    const [employer, employees, loans] = await Promise.all([
+    if (!isSssReportPaidAndPosted({
+      amountDue: existingReport.amountDue.toString(),
+      amountPaid: existingReport.amountPaid?.toString() ?? null,
+      payDate: existingReport.payDate,
+    })) {
+      return NextResponse.json({ error: "Only paid and posted SSS reports can be updated" }, { status: 409 });
+    }
+    const [employer, employees, loans, loanListLoans] = await Promise.all([
       prisma.employer.findUnique({
         where: { id: employerId },
         select: { id: true, name: true, shortAddress: true, longAddress: true, sss: true },
@@ -93,8 +118,14 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
       }),
       kind === "LOAN"
         ? getSssLoansPrisma().sssLoan.findMany({
-          where: { id: { in: loanIds } },
+          where: { id: { in: sssLoanIds } },
           select: { id: true, employeeId: true, loanAccountNumber: true },
+        })
+        : Promise.resolve([]),
+      kind === "LOAN"
+        ? getSssLoansPrisma().loan.findMany({
+          where: { id: { in: loanListIds }, provider: "SSS" },
+          select: { id: true, provider: true, employeeId: true, loanAccountNumber: true },
         })
         : Promise.resolve([]),
     ]);
@@ -102,14 +133,16 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
     if (employees.length !== uniqueEmployeeIds.length) {
       return NextResponse.json({ error: "Each selected employee must still exist" }, { status: 400 });
     }
-    if (kind === "LOAN" && loans.length !== loanIds.length) {
+    if (kind === "LOAN" && (loans.length !== sssLoanIds.length || loanListLoans.length !== loanListIds.length)) {
       return NextResponse.json({ error: "Each loan report row must reference a saved loan account" }, { status: 400 });
     }
 
     const employeeById = new Map(employees.map((employee) => [employee.id, employee]));
-    const loanById = new Map(loans.map((loan) => [loan.id, loan]));
+    const sssLoanById = new Map(loans.map((loan) => [loan.id, loan]));
+    const loanListById = new Map(loanListLoans.map((loan) => [loan.id, loan]));
+    const seenAccountNumbers = new Set<string>();
     let totalCents = 0;
-    const entryData = reportEntries.map((entry) => {
+    const entryData = reportEntries.map((entry, index) => {
       const employee = employeeById.get(entry.employeeId)!;
       if (kind === "CONTRIBUTION") {
         const bracket = getSssContributionBracketForYear(applicableYear, Number(entry.monthlySalaryCredit));
@@ -136,15 +169,37 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
 
       const loanCents = parseMoney(entry.loanAmount);
       if (loanCents === null || loanCents <= 0) throw new Error("Each loan entry must have an amount greater than zero");
-      const loan = loanById.get(entry.sssLoanId!);
-      if (!isLoanAccountLinkedToReportEmployee(loan, employee.id)) {
-        throw new Error("Each loan entry must reference a saved loan account belonging to that employee");
+      const reference = loanReferences[index];
+      if (!reference) throw new Error("Each loan entry must reference a saved loan account");
+      let loanAccountNumber: string;
+      let sssLoanId: number | null = null;
+      let loanId: string | null = null;
+      if (reference.source === "SSS_LOAN") {
+        const loan = sssLoanById.get(reference.id);
+        if (!isLoanAccountLinkedToReportEmployee(loan, employee.id)) {
+          throw new Error("Each loan entry must reference a saved loan account belonging to that employee");
+        }
+        sssLoanId = loan.id;
+        loanAccountNumber = loan.loanAccountNumber;
+      } else {
+        const loan = loanListById.get(reference.id);
+        if (!isSssLoanListAccountLinkedToReportEmployee(loan, employee.id)) {
+          throw new Error("Each loan entry must reference a saved SSS loan account belonging to that employee");
+        }
+        loanId = loan.id;
+        loanAccountNumber = loan.loanAccountNumber;
       }
+      const accountNumberKey = normalizeSssLoanAccountNumber(loanAccountNumber);
+      if (!accountNumberKey || seenAccountNumbers.has(accountNumberKey)) {
+        throw new Error("Each loan entry must reference a unique loan account number");
+      }
+      seenAccountNumbers.add(accountNumberKey);
       totalCents += loanCents;
       return {
         employeeId: employee.id,
-        sssLoanId: loan.id,
-        loanAccountNumber: loan.loanAccountNumber,
+        sssLoanId,
+        loanId,
+        loanAccountNumber,
         employeeCode: employee.employeeCode,
         employeeName: formatEmployeeName(employee),
         employeeSssNumber: employee.sssNumber,
@@ -165,23 +220,81 @@ export async function PUT(request: NextRequest, { params }: RouteContext) {
       return NextResponse.json({ error: "The employee total does not match Amount Due. Recheck the breakdown before saving." }, { status: 409 });
     }
 
-    const report = await reportDatabase.sssReport.update({
-      where: { id },
-      data: {
-        kind,
-        employerId,
-        employerName: employer.name,
-        employerAddress: employer.longAddress || employer.shortAddress,
-        employerSssNumber: employer.sss,
-        prn,
-        applicableMonth,
-        applicableYear,
-        amountDue: new Prisma.Decimal((amountDueCents / 100).toFixed(2)),
-        entries: { deleteMany: {}, create: entryData },
-      },
-      include: { entries: { orderBy: { employeeName: "asc" } } },
+    const updateLoanReport = () => getSssLoansPrisma().$transaction(async (transaction) => {
+      const currentReport = await transaction.sssReport.findUnique({
+        where: { id },
+        select: { kind: true, amountDue: true, amountPaid: true, payDate: true },
+      });
+      if (!currentReport) return { status: "not-found" as const };
+      if (currentReport.kind !== kind) return { status: "kind-mismatch" as const };
+      if (!isSssReportPaidAndPosted({
+        amountDue: currentReport.amountDue.toString(),
+        amountPaid: currentReport.amountPaid?.toString() ?? null,
+        payDate: currentReport.payDate,
+      })) {
+        return { status: "not-paid-and-posted" as const };
+      }
+
+      const report = await transaction.sssReport.update({
+        where: { id },
+        data: {
+          kind,
+          employerId,
+          employerName: employer.name,
+          employerAddress: employer.longAddress || employer.shortAddress,
+          employerSssNumber: employer.sss,
+          prn,
+          applicableMonth,
+          applicableYear,
+          amountDue: new Prisma.Decimal((amountDueCents / 100).toFixed(2)),
+          entries: { deleteMany: {}, create: entryData },
+        },
+        include: { entries: { orderBy: { employeeName: "asc" } } },
+      });
+      return { status: "updated" as const, report };
     });
-    return NextResponse.json({ report }, { headers: { "Cache-Control": "private, no-store" } });
+    const updateContributionReport = () => getSssContributionsPrisma().$transaction(async (transaction) => {
+      const currentReport = await transaction.sssReport.findUnique({
+        where: { id },
+        select: { kind: true, amountDue: true, amountPaid: true, payDate: true },
+      });
+      if (!currentReport) return { status: "not-found" as const };
+      if (currentReport.kind !== kind) return { status: "kind-mismatch" as const };
+      if (!isSssReportPaidAndPosted({
+        amountDue: currentReport.amountDue.toString(),
+        amountPaid: currentReport.amountPaid?.toString() ?? null,
+        payDate: currentReport.payDate,
+      })) {
+        return { status: "not-paid-and-posted" as const };
+      }
+
+      const report = await transaction.sssReport.update({
+        where: { id },
+        data: {
+          kind,
+          employerId,
+          employerName: employer.name,
+          employerAddress: employer.longAddress || employer.shortAddress,
+          employerSssNumber: employer.sss,
+          prn,
+          applicableMonth,
+          applicableYear,
+          amountDue: new Prisma.Decimal((amountDueCents / 100).toFixed(2)),
+          entries: { deleteMany: {}, create: entryData },
+        },
+        include: { entries: { orderBy: { employeeName: "asc" } } },
+      });
+      return { status: "updated" as const, report };
+    });
+    const updateResult = kind === "LOAN" ? await updateLoanReport() : await updateContributionReport();
+    if (updateResult.status === "not-found") return NextResponse.json({ error: "SSS report not found" }, { status: 404 });
+    if (updateResult.status === "kind-mismatch") {
+      return NextResponse.json({ error: "An SSS report cannot be changed to a different report type" }, { status: 409 });
+    }
+    if (updateResult.status === "not-paid-and-posted") {
+      return NextResponse.json({ error: "Only paid and posted SSS reports can be updated" }, { status: 409 });
+    }
+    return NextResponse.json({ report: updateResult.report }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     if (error instanceof Error && (error.message.includes("valid SSS compensation") || error.message.includes("loan entry") || error.message.includes("Loan amount due"))) {
       return NextResponse.json({ error: error.message }, { status: 400 });
@@ -247,7 +360,13 @@ export async function PATCH(request: NextRequest, { params }: RouteContext) {
         include: { entries: { orderBy: { employeeName: "asc" } } },
       });
     }
-    return NextResponse.json({ report }, { headers: { "Cache-Control": "private, no-store" } });
+    const reportWithLoanReferences = report.kind === "LOAN"
+      ? await getSssLoansPrisma().sssReport.findUniqueOrThrow({
+        where: { id },
+        include: { entries: { orderBy: { employeeName: "asc" } } },
+      })
+      : report;
+    return NextResponse.json({ report: reportWithLoanReferences }, { headers: { "Cache-Control": "private, no-store" } });
   } catch (error) {
     if (error && typeof error === "object" && "code" in error && error.code === "P2025") {
       return NextResponse.json({ error: "SSS report not found" }, { status: 404 });

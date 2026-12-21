@@ -12,7 +12,7 @@ type Filters = {
 
 type ListResult = {
   entries: GrabSaleEntry[];
-  employers: Array<{ id: number; name: string; longAddress?: string | null; shortAddress?: string | null }>;
+  employers: Array<{ id: number; name: string; branches?: string | null; longAddress?: string | null; shortAddress?: string | null }>;
 };
 
 type CreateEntryResult = { ok: true } | { ok: false; error: string };
@@ -29,7 +29,7 @@ type CreateInput = {
 
 type UseGrabSalesReturn = {
   entries: GrabSaleEntry[];
-  employers: Array<{ id: number; name: string; longAddress?: string | null; shortAddress?: string | null }>;
+  employers: Array<{ id: number; name: string; branches?: string | null; longAddress?: string | null; shortAddress?: string | null }>;
   totals: ReturnType<typeof sumGrabSaleEntries>;
   loading: boolean;
   error: string | null;

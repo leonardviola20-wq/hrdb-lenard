@@ -32,26 +32,30 @@ import { usePopoverMenu } from "@/components/sss/reports/hooks/usePopoverMenu";
 // Routines
 import { filterLoanRecords, filterActiveLoanReportLoans } from "@/components/sss/reports/routines/loanFilters";
 import { handleLoanMenuAction } from "@/components/sss/reports/routines/loanMenuAction";
-import { deleteReport as deleteReportRoutine, deleteReportDraft as deleteReportDraftRoutine, resumeReportDraft as resumeReportDraftRoutine, saveReportRequest, savePaymentRequest } from "@/components/sss/reports/routines/reportCrud";
+import { deleteReport as deleteReportRoutine, claimReportDraft, deleteReportDraft as deleteReportDraftRoutine, resumeReportDraft as resumeReportDraftRoutine, saveReportRequest, savePaymentRequest } from "@/components/sss/reports/routines/reportCrud";
 import { draftHasContent, validateDraftFields } from "@/components/sss/reports/routines/draftGuard";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
 import { PAYMENTS_HOME_HREF, sssPaymentsListHref, withQuery } from "@/lib/payments";
 
 export default function SssReportsPage({
   directCreateMode = false,
+  loanCreateMode = false,
   onDirectCreateExit,
 }: {
   directCreateMode?: boolean;
+  loanCreateMode?: boolean;
   onDirectCreateExit?: () => void;
 }) {
-  return <Suspense fallback={<main className={`flex-1 ${directCreateMode ? "p-0" : "bg-slate-50 p-4 sm:p-6"}`} />}><SssReportsContent directCreateMode={directCreateMode} onDirectCreateExit={onDirectCreateExit} /></Suspense>;
+  return <Suspense fallback={<main className={`flex-1 ${directCreateMode ? "p-0" : "bg-slate-50 p-4 sm:p-6"}`} />}><SssReportsContent directCreateMode={directCreateMode} loanCreateMode={loanCreateMode} onDirectCreateExit={onDirectCreateExit} /></Suspense>;
 }
 
 function SssReportsContent({
   directCreateMode,
+  loanCreateMode,
   onDirectCreateExit,
 }: {
   directCreateMode: boolean;
+  loanCreateMode: boolean;
   onDirectCreateExit?: () => void;
 }) {
   const pathname = usePathname();
@@ -62,20 +66,21 @@ function SssReportsContent({
   const selectedEmployerId = Number.isSafeInteger(employerIdValue) && employerIdValue > 0 ? String(employerIdValue) : "";
   const currentYear = new Date().getFullYear();
   const currentMonth = new Date().getMonth() + 1;
-  const kind: "CONTRIBUTION" | "LOAN" = searchParams.get("kind") === "LOAN" ? "LOAN" : "CONTRIBUTION";
+  const kind: "CONTRIBUTION" | "LOAN" = loanCreateMode || searchParams.get("kind") === "LOAN" ? "LOAN" : "CONTRIBUTION";
   const reportAction = searchParams.get("reportAction");
   const reportActionId = Number(searchParams.get("reportId"));
   const [createIntentActive, setCreateIntentActive] = useState(directCreateMode || (kind === "CONTRIBUTION" && reportAction === "create"));
-  const isActionPage = kind === "CONTRIBUTION" && createIntentActive;
+  const isActionPage = createIntentActive && (kind === "CONTRIBUTION" || loanCreateMode);
   const handledActionRef = useRef("");
   const handledRouteActionRef = useRef("");
+  const handledDirectCreateRef = useRef("");
   const [deferredRouteAction, setDeferredRouteAction] = useState<{ action: "payment" | "edit" | "delete"; report: Report } | null>(null);
 
   const data = useSssReportData({ kind, selectedEmployerId, currentYear });
   const {
     employers, reports, setReports, canEditPayments, visibleReportDrafts, removeDraft,
     loading, error, setError, notice, setNotice, yearFilter, setYearFilter, search, setSearch,
-    refreshingRecords, refreshSssRecords, resetFiltersAndRefresh, years, annualReports,
+    refreshingRecords, refreshSssRecords, reloadReports, resetFiltersAndRefresh, years, annualReports,
   } = data;
   useAutoDismissNotice(notice, () => setNotice(""));
 
@@ -93,23 +98,34 @@ function SssReportsContent({
     loanEntrySearch, setLoanEntrySearch, selectedMsc, setSelectedMsc,
     employeeSssSearch, setEmployeeSssSearch, loadingEmployerEmployees, loadingPreviousEntries,
     rangePickerTarget, setRangePickerTarget,
-    draft, rawDraft, setDraft, entries, setEntries,
+    draft, setDraft, entries, setEntries,
     selectedEmployer, chosenEmployeeIds, filteredContributionEmployees, availableLoanEntries,
     existingLoanReportMonths, existingContributionReportMonths, employeeTotal, calculatedTotal, amountDue,
     hasLegacyLoanEntries, hasUnconfiguredEntries, isTally,
     selectedContributionEmployee, compensationEmployeeName,
-    resetReportDraft, openCreate, addSelectedEmployee, selectEmployeeForContribution,
+    resetReportDraft, openCreate, openDraft, addSelectedEmployee, selectEmployeeForContribution,
     openEmployeePicker, addAllEmployees, addPreviousEntries,
     updateLoanEntry, removeEntry, selectContributionRange, openReportEdit,
   } = form;
 
-  const drafts = useSssDraftPersistence({ kind, draft: rawDraft, entries });
-  const { draftId, draftSaveQueueRef, draftSaveStatus, setDraftSaveStatus, persistReportDraft, resetDraftId, setDraftIdDirect } = drafts;
+  const drafts = useSssDraftPersistence({ kind, draft, entries });
+  const { draftId, draftIdRef, draftSaveQueueRef, draftSaveStatus, setDraftSaveStatus, persistReportDraft, resetDraftId, setDraftIdDirect } = drafts;
+  const finishDirectCreate = () => {
+    if (!selectedEmployerId) return;
+    const destination = loanCreateMode
+      ? sssPaymentsListHref(selectedEmployerId, "LOAN")
+      : sssPaymentsListHref(selectedEmployerId, "CONTRIBUTION");
+    router.replace(destination);
+  };
   const applicableMonth = Number(draft.month);
-  const isApplicablePeriodAvailable = kind !== "CONTRIBUTION" || editReport !== null
+  const isApplicablePeriodAvailable = editReport !== null
     || (Number.isInteger(applicableMonth) && applicableMonth >= 1 && applicableMonth <= 12
-      && !existingContributionReportMonths.has(applicableMonth));
+      && !(kind === "LOAN"
+        ? existingLoanReportMonths.has(applicableMonth)
+        : existingContributionReportMonths.has(applicableMonth)));
 
+  const draftIdParam = Number(searchParams.get("draftId"));
+  const draftToOpenId = searchParams.has("draftId") && Number.isSafeInteger(draftIdParam) && draftIdParam > 0 ? draftIdParam : null;
   const [viewReport, setViewReport] = useState<Report | null>(null);
   const [deleteReportTarget, setDeleteReportTarget] = useState<Report | null>(null);
   const [deleteReportSaving, setDeleteReportSaving] = useState(false);
@@ -117,6 +133,9 @@ function SssReportsContent({
   const [paymentForm, setPaymentForm] = useState<PaymentFormState>({ amountPaid: "", paymentType: "", payDate: "", sssBranch: "", transactionReference: "" });
   const [saving, setSaving] = useState(false);
   const [draftMenuOpen, setDraftMenuOpen] = useState(false);
+  const [resumeFailed, setResumeFailed] = useState(false);
+  // A draft deep link opened this editor, so leaving it must not fall back to the hosting page's list.
+  const leaveAfterDraft = Boolean(onDirectCreateExit) || loanCreateMode || draftToOpenId !== null;
   const currentEmployer = employers.find((employer) => String(employer.id) === selectedEmployerId) ?? null;
 
   const loanMenu = usePopoverMenu();
@@ -185,12 +204,12 @@ function SssReportsContent({
     setSaving(true);
     try {
       await draftSaveQueueRef.current;
-      const shouldPersist = draftHasContent({ draftId, draft: rawDraft, entries, currentMonth, currentYear }) && Boolean(rawDraft.prn.trim());
+      const shouldPersist = draftHasContent({ draftId, draft, entries, currentMonth, currentYear }) && Boolean(draft.prn.trim());
       if (shouldPersist) await persistReportDraft(true);
       setCreateOpen(false);
       if (isActionPage) {
-        setCreateIntentActive(false);
-        exitDirectCreate = true;
+        if (leaveAfterDraft) exitDirectCreate = true;
+        else setCreateIntentActive(false);
       }
       resetReportDraft();
       resetDraftId();
@@ -200,7 +219,7 @@ function SssReportsContent({
     } finally {
       setSaving(false);
     }
-    if (exitDirectCreate) onDirectCreateExit?.();
+    if (exitDirectCreate) finishDirectCreate();
   };
 
   const saveReportDraft = async () => {
@@ -219,17 +238,41 @@ function SssReportsContent({
       setCreateOpen(false);
       resetReportDraft();
       resetDraftId();
-      setNotice("Draft saved. You can reopen it from Saved Drafts.");
+      setNotice("Draft saved. It now shows as a Draft row in the SSS payments list.");
       if (isActionPage) {
         setCreateIntentActive(false);
-        exitDirectCreate = true;
+        if (leaveAfterDraft) exitDirectCreate = true;
       }
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "Unable to save SSS report draft");
     } finally {
       setSaving(false);
     }
-    if (exitDirectCreate) onDirectCreateExit?.();
+    if (exitDirectCreate) finishDirectCreate();
+  };
+
+  const deleteCurrentDraft = async () => {
+    if (draftId === null) return;
+    let exitDirectCreate = false;
+    setSaving(true);
+    setError("");
+    try {
+      const deleted = await deleteReportDraftRoutine({ id: draftId }, {
+        removeDraft,
+        refreshSssRecords,
+        setError,
+        setNotice,
+      });
+      if (!deleted) return;
+      setCreateOpen(false);
+      resetReportDraft();
+      resetDraftId();
+      setCreateIntentActive(false);
+      exitDirectCreate = true;
+    } finally {
+      setSaving(false);
+    }
+    if (exitDirectCreate) finishDirectCreate();
   };
 
   const deleteReportDraft = async (savedDraft: SssReportDraft) => {
@@ -238,8 +281,9 @@ function SssReportsContent({
 
   const saveReport = async () => {
     if (!selectedEmployer) return;
-    if (kind === "CONTRIBUTION" && !editReport && !isApplicablePeriodAvailable) {
-      setError(existingContributionReportMonths.size === 12
+    if (!editReport && !isApplicablePeriodAvailable) {
+      const occupiedMonthCount = kind === "LOAN" ? existingLoanReportMonths.size : existingContributionReportMonths.size;
+      setError(occupiedMonthCount === 12
         ? "No months are available for this employer and year. Choose another year or edit an existing report."
         : "Select an available Applicable Month before generating the report.");
       setPreview(false);
@@ -266,9 +310,14 @@ function SssReportsContent({
     setSaving(true);
     setError("");
     try {
+      let reportDraftId = draftIdRef.current;
       if (!editReport) {
         await draftSaveQueueRef.current;
-        if (draftId === null && draft.prn.trim()) await persistReportDraft(false);
+        reportDraftId = draftIdRef.current;
+        if (reportDraftId === null && draft.prn.trim()) {
+          const savedDraft = await persistReportDraft(false);
+          reportDraftId = savedDraft.id;
+        }
       }
       const succeeded = await saveReportRequest({
         editReport, kind, employer,
@@ -276,23 +325,33 @@ function SssReportsContent({
         applicableMonth: Number(draft.month),
         applicableYear: Number(draft.year),
         amountDue: String(amountDue),
-        entries, draftId, prnTrimmed: Boolean(draft.prn.trim()),
+        entries, draftId: reportDraftId, prnTrimmed: Boolean(draft.prn.trim()),
       }, { refreshSssRecords, setError, setNotice });
       if (succeeded) {
         setCreateOpen(false);
         resetReportDraft();
         resetDraftId();
-        if (isActionPage && !editReport && kind === "CONTRIBUTION") {
+        // A resumed Payments draft always returns to its own kind's list, whichever page hosted the editor.
+      if (isActionPage && !editReport) {
           setCreateIntentActive(false);
-          if (onDirectCreateExit) exitDirectCreate = true;
-          else router.push(sssPaymentsListHref(String(employer.id), "CONTRIBUTION"));
+          if (leaveAfterDraft) exitDirectCreate = true;
+          else router.push(sssPaymentsListHref(String(employer.id), kind));
         }
       }
     } finally {
       setSaving(false);
     }
-    if (exitDirectCreate) onDirectCreateExit?.();
+    if (exitDirectCreate) finishDirectCreate();
   };
+
+  // Resumed draft hydration waits for the draft list, so the claim settles before the editor autosaves.
+  useEffect(() => {
+    if (!isDirectCreatePage || draftToOpenId === null || !selectedEmployerId || createOpen) return;
+    const claimed = visibleReportDrafts.find((savedDraft) => savedDraft.id === draftToOpenId);
+    if (!claimed) return;
+    setDraftIdDirect(claimed.id);
+    openDraft(claimed);
+  });
 
   const openPaymentForm = useCallback((report: Report) => {
     setPaymentReport(report);
@@ -323,9 +382,31 @@ function SssReportsContent({
   useEffect(() => {
     if (directCreateMode) {
       if (!selectedEmployerId || loading) return;
-      const actionKey = `direct-create:${selectedEmployerId}`;
-      if (handledActionRef.current === actionKey) return;
-      handledActionRef.current = actionKey;
+      // A Payments-list draft reopens here (`?draftId=`) so its Saved Drafts link lands on an editable form.
+      if (draftToOpenId !== null) {
+        const actionKey = `draft-create:${draftToOpenId}`;
+        if (handledActionRef.current === actionKey) return;
+        handledActionRef.current = actionKey;
+        void claimReportDraft({ id: draftToOpenId })
+          .then((claimedDraft) => {
+            if (!claimedDraft) throw new Error("SSS report draft not found");
+            // The route decides the report type; a mismatched draft would otherwise save into the wrong database.
+            if (claimedDraft.kind !== kind) {
+              throw new Error(`This is a ${claimedDraft.kind === "LOAN" ? "Loan" : "Contribution"} draft. Open it from the SSS Payments ${claimedDraft.kind === "LOAN" ? "Loan" : "Contribution"} tab.`);
+            }
+            setDraftIdDirect(claimedDraft.id);
+            openDraft(claimedDraft);
+          })
+          .catch((resumeError: unknown) => {
+            setError(resumeError instanceof Error ? resumeError.message : "Unable to open this SSS report draft");
+            setResumeFailed(true);
+          });
+        return;
+      }
+      const directCreateKey = `${selectedEmployerId}:${kind}`;
+      if (handledDirectCreateRef.current === directCreateKey) return;
+      handledDirectCreateRef.current = directCreateKey;
+      // Refreshing reports (including Add Prev) must not reopen and reset the active form.
       openCreate();
       return;
     }
@@ -359,7 +440,7 @@ function SssReportsContent({
     if (reportAction === "create" || reportAction === "edit" || reportAction === "delete" || (reportAction === "payment" && (canEditPayments || !reports.find((item) => item.id === reportActionId)?.amountPaid))) {
       router.replace(query ? `${pathname}?${query}` : pathname, { scroll: false });
     }
-  }, [canEditPayments, directCreateMode, kind, loading, openCreate, pathname, reportAction, reportActionId, reports, router, searchParams, selectedEmployerId]);
+  }, [canEditPayments, directCreateMode, draftToOpenId, kind, loading, openCreate, openDraft, pathname, reportAction, reportActionId, reports, router, searchParams, selectedEmployerId, setDraftIdDirect, setError]);
 
   useEffect(() => {
     if (!deferredRouteAction) return;
@@ -372,20 +453,26 @@ function SssReportsContent({
     return () => window.clearTimeout(timeout);
   }, [deferredRouteAction, openPaymentForm, openReportEdit, resetDraftId]);
 
-  const addSelected = () => addSelectedEmployee(loans.loanRecords);
-  const handleOpenEmployeePicker = () => void openEmployeePicker(async () => { await loans.loadOutstandingLoans(); });
+  const addSelected = (loanKeys?: string[]) => addSelectedEmployee(loans.reportableLoanAccounts, loanKeys);
+  const handleOpenEmployeePicker = () => void openEmployeePicker(loans.loadReportableLoanAccounts);
   const handleAddAll = () => void addAllEmployees((period) => loans.loadOutstandingLoans({ employerId: selectedEmployer!.id, reportPeriod: period, forLoanEntry: true, forReportEntry: true }));
   const handleAddPrevious = () => void addPreviousEntries(
     (period) => loans.loadOutstandingLoans({ employerId: selectedEmployer!.id, reportPeriod: period, forLoanEntry: true, forReportEntry: true }),
-    async () => { await refreshSssRecords(); },
+    reloadReports,
   );
 
   const PageContainer = directCreateMode ? "div" : "main";
   const isDirectCreatePage = directCreateMode && isActionPage;
-  const pageTitle = kind === "CONTRIBUTION" && isActionPage
-    ? isDirectCreatePage && preview ? "Review SSS Report" : "Generate Contribution Report"
+  useEffect(() => {
+    if (isDirectCreatePage && draftSaveStatus === "saved") {
+      setNotice("Draft saved automatically.");
+    }
+  }, [draftSaveStatus, isDirectCreatePage, setNotice]);
+  const reportKindLabel = kind === "CONTRIBUTION" ? "Contribution" : "Loan";
+  const pageTitle = isActionPage
+    ? isDirectCreatePage && preview ? "Review SSS Report" : `Generate ${reportKindLabel} Report`
     : "SSS Reports";
-  const pageSubtitle = kind === "CONTRIBUTION" && isActionPage
+  const pageSubtitle = isActionPage
     ? isDirectCreatePage && preview ? "Check the totals and employer details before saving." : "Build the report first. Payment details are recorded after payment."
     : "Monitor SSS employer contributions and loan payments.";
   const createReportFooter = (
@@ -404,12 +491,18 @@ function SssReportsContent({
       onSaveReport={() => void saveReport()}
       onStartPreview={() => setPreview(true)}
       showContributionTableLink={!isDirectCreatePage}
+      showReportGenerationButton={!isDirectCreatePage}
+      showDraftSaveButton={!isDirectCreatePage}
+      directSaveLabel={isDirectCreatePage ? (draftToOpenId === null ? "Save" : "Update") : undefined}
+      draftSaveStatus={isDirectCreatePage ? draftSaveStatus : undefined}
+      showDeleteDraftButton={isDirectCreatePage && draftId !== null}
+      onDeleteDraft={() => void deleteCurrentDraft()}
     />
   );
   const createReportContent = (
     <>
       {error && <div role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">{error}</div>}
-      {draftSaveStatus !== "idle" && <p role="status" className="text-right text-xs font-medium text-slate-500">{draftSaveStatus === "saving" ? "Saving draft..." : "Draft saved automatically."}</p>}
+      {draftSaveStatus !== "idle" && !(isDirectCreatePage && kind === "LOAN") && <p role="status" className="text-right text-xs font-medium text-slate-700">{draftSaveStatus === "saving" ? "Saving draft..." : "Draft saved automatically."}</p>}
       {!preview ? <>
         <ReportFields
           kind={kind}
@@ -424,13 +517,6 @@ function SssReportsContent({
           clearError={() => setError("")}
           clearEntries={() => setEntries([])}
         />
-        {/* Table links sit directly below the PRN / period / amount row. */}
-        {isDirectCreatePage && (
-          <div className="flex flex-wrap items-center gap-4 text-xs">
-            <button type="button" onClick={() => loans.setContributionTableOpen(true)} className="font-semibold text-blue-700 hover:underline">SSS contribution table · Effective Jan 2025</button>
-            <button type="button" onClick={() => loans.openLoans(Boolean(selectedEmployer))} className="font-semibold text-blue-700 hover:underline">SSS loans</button>
-          </div>
-        )}
         <EmployeeEntriesSection
           kind={kind}
           draft={draft}
@@ -492,13 +578,13 @@ function SssReportsContent({
           </Link>
           <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
           <Link
-            href={sssPaymentsListHref(selectedEmployerId, "CONTRIBUTION")}
+            href={sssPaymentsListHref(selectedEmployerId, kind)}
             className="rounded text-blue-800 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             SSS
           </Link>
           <ChevronRightIcon aria-hidden="true" className="h-3 w-3" />
-          <span aria-current="page" className="text-slate-900">New</span>
+          <span aria-current="page" className="text-slate-900">{draftToOpenId !== null ? "Draft" : "New"}</span>
         </nav>
       )}
       {isDirectCreatePage ? (
@@ -557,13 +643,13 @@ function SssReportsContent({
       </div>}
 
       {isDirectCreatePage && (
-        <section aria-label="Generate Contribution Report form" className="flex min-w-0 flex-col">
+        <section aria-label={`Generate ${reportKindLabel} Report form`} className="flex min-w-0 flex-col">
           {createOpen
             ? <>
                 <div className="min-w-0 space-y-4 pb-4">{createReportContent}</div>
                 {createReportFooter}
               </>
-            : <p role="status" className="pb-4 text-sm text-slate-700">Loading contribution report form...</p>}
+            : <p role="status" className="pb-4 text-sm text-slate-700">{draftToOpenId !== null && !resumeFailed ? "Opening saved draft..." : `Loading ${reportKindLabel.toLocaleLowerCase()} report form...`}</p>}
         </section>
       )}
 
@@ -589,7 +675,7 @@ function SssReportsContent({
         selectedMsc={selectedMsc}
         setSelectedMsc={setSelectedMsc}
         setRangePickerTarget={setRangePickerTarget}
-        availableLoanEntries={availableLoanEntries(loans.loanRecords)}
+        availableLoanEntries={availableLoanEntries(loans.reportableLoanAccounts)}
         loadingLoans={loans.loadingLoans}
         selectedLoanIds={selectedLoanIds}
         setSelectedLoanIds={setSelectedLoanIds}

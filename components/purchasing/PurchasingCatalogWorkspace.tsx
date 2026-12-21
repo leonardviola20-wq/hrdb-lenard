@@ -1,11 +1,11 @@
 "use client";
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowsRightLeftIcon, ChevronDownIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, PencilSquareIcon, PlusIcon, TrashIcon, XMarkIcon } from "@heroicons/react/24/outline";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
+import { CategoryActionsMenu } from "./CategoryActionsMenu";
 
 type InventoryArea = "STOCKROOM" | "COMMISSARY";
-type CategoryAreaFilter = InventoryArea | "ALL";
 type SubCategory = { id: number; name: string; code: string | null; description: string | null; active: boolean; _count: { products: number } };
 type Category = {
   id: number;
@@ -25,8 +25,7 @@ type CategoryDialog =
 
 const fieldClass = "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100";
 const inventoryAreas: InventoryArea[] = ["STOCKROOM", "COMMISSARY"];
-const categoryAreaFilters: CategoryAreaFilter[] = ["ALL", ...inventoryAreas];
-const areaLabels: Record<CategoryAreaFilter, string> = { ALL: "All", STOCKROOM: "Stockroom", COMMISSARY: "Commissary" };
+const areaLabels: Record<InventoryArea, string> = { STOCKROOM: "Stockroom", COMMISSARY: "Commissary" };
 
 async function fetchCategories(): Promise<Category[]> {
   const response = await fetch("/api/purchasing/categories");
@@ -50,7 +49,7 @@ async function fetchCategories(): Promise<Category[]> {
 
 export function PurchasingCatalogWorkspace() {
   const [categories, setCategories] = useState<Category[]>([]);
-  const [inventoryArea, setInventoryArea] = useState<CategoryAreaFilter>("ALL");
+  const [inventoryArea, setInventoryArea] = useState<InventoryArea>("STOCKROOM");
   const [expandedCategoryIds, setExpandedCategoryIds] = useState<Set<number>>(() => new Set());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -62,9 +61,6 @@ export function PurchasingCatalogWorkspace() {
   const [entryDescription, setEntryDescription] = useState("");
   const [saveError, setSaveError] = useState("");
   const [saving, setSaving] = useState(false);
-  const [transferCategory, setTransferCategory] = useState<Category | null>(null);
-  const [transferError, setTransferError] = useState("");
-  const [transferring, setTransferring] = useState(false);
   const [categoryToDelete, setCategoryToDelete] = useState<Category | null>(null);
   const [deleteError, setDeleteError] = useState("");
   const [deleting, setDeleting] = useState(false);
@@ -101,10 +97,9 @@ export function PurchasingCatalogWorkspace() {
   }, []);
 
   const visibleCategories = useMemo(
-    () => inventoryArea === "ALL" ? categories : categories.filter((category) => category.inventoryArea === inventoryArea),
+    () => categories.filter((category) => category.inventoryArea === inventoryArea),
     [categories, inventoryArea],
   );
-  const displayedAreas = inventoryArea === "ALL" ? inventoryAreas : [inventoryArea];
   const parentCategory = dialog?.kind === "subcategory"
     ? categories.find((category) => category.id === dialog.parentCategoryId)
     : undefined;
@@ -200,34 +195,6 @@ export function PurchasingCatalogWorkspace() {
     }
   }
 
-  async function confirmCategoryTransfer() {
-    if (!transferCategory) return;
-    const category = transferCategory;
-    const destinationInventoryArea = category.inventoryArea === "STOCKROOM" ? "COMMISSARY" : "STOCKROOM";
-    setTransferError("");
-    setTransferring(true);
-
-    try {
-      const response = await fetch(`/api/purchasing/categories/${category.id}/transfer`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          sourceInventoryArea: category.inventoryArea,
-          destinationInventoryArea,
-        }),
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Unable to transfer category");
-      setNotice(`Transferred "${category.name}" and its contents to ${areaLabels[destinationInventoryArea]}.`);
-      setTransferCategory(null);
-      await load();
-    } catch (transferError) {
-      setTransferError(transferError instanceof Error ? transferError.message : "Unable to transfer category");
-    } finally {
-      setTransferring(false);
-    }
-  }
-
   async function confirmCategoryDelete() {
     if (!categoryToDelete || categoryToDelete._count.products > 0) return;
     const category = categoryToDelete;
@@ -286,7 +253,7 @@ export function PurchasingCatalogWorkspace() {
 
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div role="tablist" aria-label="Inventory area" className="flex border-b border-slate-200">
-          {categoryAreaFilters.map((area) => (
+          {inventoryAreas.map((area) => (
             <button
               key={area}
               id={`categories-tab-${area.toLowerCase()}`}
@@ -301,138 +268,86 @@ export function PurchasingCatalogWorkspace() {
             </button>
           ))}
         </div>
-        {inventoryArea !== "ALL" && (
-          <button type="button" onClick={() => openCreateCategory(inventoryArea)} className="inline-flex items-center gap-1.5 rounded-lg bg-blue-700 px-3 py-2 text-sm font-semibold text-white hover:bg-blue-800">
-            <PlusIcon className="h-4 w-4" />Add Category
-          </button>
-        )}
       </div>
 
       <div id="categories-panel" role="tabpanel" aria-labelledby={`categories-tab-${inventoryArea.toLowerCase()}`} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-        {loading ? <div className="p-8 text-center text-sm text-slate-500">Loading categories...</div> : visibleCategories.length || inventoryArea === "ALL" ? (
+        <div className="flex items-center justify-between gap-3 bg-slate-50 px-4 py-3">
+          <h2 id={`category-area-${inventoryArea.toLowerCase()}`} className="text-sm font-bold text-slate-900">{areaLabels[inventoryArea]}</h2>
+          <button type="button" onClick={() => openCreateCategory(inventoryArea)} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-blue-700 hover:bg-blue-100">
+            <PlusIcon className="h-4 w-4" />Add Category
+          </button>
+        </div>
+        {loading ? <div className="p-8 text-center text-sm text-slate-500">Loading categories...</div> : visibleCategories.length ? (
           <div className="divide-y divide-slate-200">
-            {displayedAreas.map((area) => {
-              const areaCategories = visibleCategories.filter((category) => category.inventoryArea === area);
+            {visibleCategories.map((category) => {
+              const isExpanded = expandedCategoryIds.has(category.id);
               return (
-                <section key={area} aria-labelledby={`category-area-${area.toLowerCase()}`}>
-                  {inventoryArea === "ALL" && (
-                    <div className="flex items-center justify-between gap-3 bg-slate-50 px-4 py-3">
-                      <h2 id={`category-area-${area.toLowerCase()}`} className="text-sm font-bold text-slate-800">{areaLabels[area]}</h2>
-                      <button type="button" onClick={() => openCreateCategory(area)} className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-sm font-semibold text-blue-700 hover:bg-blue-100">
-                        <PlusIcon className="h-4 w-4" />Add Category
-                      </button>
-                    </div>
-                  )}
-                  {areaCategories.length ? (
-                    <div className="divide-y divide-slate-200">
-                      {areaCategories.map((category) => {
-                        const isExpanded = expandedCategoryIds.has(category.id);
-                        const destinationInventoryArea = category.inventoryArea === "STOCKROOM" ? "COMMISSARY" : "STOCKROOM";
-                        const areaContext = inventoryArea === "ALL" ? ` in ${areaLabels[category.inventoryArea]}` : "";
-                        return (
-                          <section key={category.id}>
-                            <div className="flex items-center gap-2 p-2 sm:p-3">
+                <section key={category.id}>
+                  <div className="flex items-center gap-2 p-2 sm:p-3">
+                    <button
+                      type="button"
+                      aria-label={`${isExpanded ? "Collapse" : "Expand"} ${category.name}`}
+                      aria-expanded={isExpanded}
+                      onClick={() => toggleCategory(category.id)}
+                      className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-left text-slate-900 hover:bg-slate-50"
+                    >
+                      <ChevronDownIcon className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${isExpanded ? "" : "-rotate-90"}`} />
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate font-semibold">{category.name}</span>
+                        {(category.code || category.description) && (
+                          <span className="hidden truncate text-xs font-normal text-slate-600 sm:block">
+                            {[category.code && `Code: ${category.code}`, category.description].filter(Boolean).join(" · ")}
+                          </span>
+                        )}
+                      </span>
+                    </button>
+                    <CategoryActionsMenu
+                      categoryId={category.id}
+                      categoryName={category.name}
+                      canAddSubCategory={category.active}
+                      onAddSubCategory={() => openAddSubCategory(category)}
+                      onEdit={() => openEditCategory(category)}
+                      onDelete={() => { setDeleteError(""); setCategoryToDelete(category); }}
+                    />
+                  </div>
+                  {isExpanded && (
+                    <div className="border-t border-slate-100 bg-slate-50/70 py-1 pl-8 pr-3 sm:pl-12">
+                      {category.subCategories.length ? (
+                        <ul className="divide-y divide-slate-200">
+                          {category.subCategories.map((subCategory) => (
+                            <li key={subCategory.id} className="flex items-center gap-3 py-2.5">
+                              <span className="min-w-0 flex-1">
+                                <span className="block truncate text-sm text-slate-800">{subCategory.name}</span>
+                                {(subCategory.code || subCategory.description) && (
+                                  <span className="block truncate text-xs text-slate-600">
+                                    {[subCategory.code && `Code: ${subCategory.code}`, subCategory.description].filter(Boolean).join(" · ")}
+                                  </span>
+                                )}
+                              </span>
+                              <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${subCategory.active ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>{subCategory.active ? "Active" : "Inactive"}</span>
                               <button
                                 type="button"
-                                aria-label={`${isExpanded ? "Collapse" : "Expand"} ${category.name}${areaContext}`}
-                                aria-expanded={isExpanded}
-                                onClick={() => toggleCategory(category.id)}
-                                className="flex min-w-0 flex-1 items-center gap-3 rounded-lg px-3 py-2 text-left text-slate-900 hover:bg-slate-50"
-                              >
-                                <ChevronDownIcon className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${isExpanded ? "" : "-rotate-90"}`} />
-                                <span className="min-w-0 flex-1">
-                                  <span className="block truncate font-semibold">{category.name}</span>
-                                  {(category.code || category.description) && (
-                                    <span className="block truncate text-xs font-normal text-slate-600">
-                                      {[category.code && `Code: ${category.code}`, category.description].filter(Boolean).join(" · ")}
-                                    </span>
-                                  )}
-                                </span>
-                                <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${category.active ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>{category.active ? "Active" : "Inactive"}</span>
-                                <span className="hidden text-xs text-slate-500 sm:inline">{category.subCategories.length} sub-categories</span>
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Add sub-category to ${category.name}${areaContext}`}
-                                disabled={!category.active}
-                                onClick={() => openAddSubCategory(category)}
-                                className="rounded-lg p-2 text-blue-700 hover:bg-blue-50 disabled:cursor-not-allowed disabled:text-slate-400"
-                              >
-                                <PlusIcon className="h-4 w-4" />
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Transfer ${category.name} to ${areaLabels[destinationInventoryArea]}`}
-                                title={`Transfer to ${areaLabels[destinationInventoryArea]}`}
-                                onClick={() => { setTransferError(""); setTransferCategory(category); }}
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-                              >
-                                <ArrowsRightLeftIcon className="h-4 w-4" />
-                                <span className="hidden sm:inline">Move to {areaLabels[destinationInventoryArea]}</span>
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Edit ${category.name}${areaContext}`}
-                                onClick={() => openEditCategory(category)}
-                                className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                                aria-label={`Edit ${subCategory.name} in ${category.name}`}
+                                onClick={() => openEditSubCategory(category, subCategory)}
+                                className="rounded-lg p-2 text-slate-600 hover:bg-white hover:text-slate-900"
                               >
                                 <PencilSquareIcon className="h-4 w-4" />
                               </button>
                               <button
                                 type="button"
-                                aria-label={`Delete category ${category.name}${areaContext}`}
-                                title={`Delete category ${category.name}`}
-                                onClick={() => { setDeleteError(""); setCategoryToDelete(category); }}
-                                className="rounded-lg p-2 text-red-600 hover:bg-red-50 hover:text-red-700"
+                                aria-label={`Delete sub-category ${subCategory.name} in ${category.name}`}
+                                title={`Delete sub-category in ${category.name}`}
+                                onClick={() => openDeleteSubCategory(category, subCategory)}
+                                className="rounded-lg p-2 text-red-600 hover:bg-white hover:text-red-700"
                               >
                                 <TrashIcon className="h-4 w-4" />
                               </button>
-                            </div>
-                            {isExpanded && (
-                              <div className="border-t border-slate-100 bg-slate-50/70 py-1 pl-8 pr-3 sm:pl-12">
-                                {category.subCategories.length ? (
-                                  <ul className="divide-y divide-slate-200">
-                                    {category.subCategories.map((subCategory) => (
-                                      <li key={subCategory.id} className="flex items-center gap-3 py-2.5">
-                                        <span className="min-w-0 flex-1">
-                                          <span className="block truncate text-sm text-slate-800">{subCategory.name}</span>
-                                          {(subCategory.code || subCategory.description) && (
-                                            <span className="block truncate text-xs text-slate-600">
-                                              {[subCategory.code && `Code: ${subCategory.code}`, subCategory.description].filter(Boolean).join(" · ")}
-                                            </span>
-                                          )}
-                                        </span>
-                                        <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${subCategory.active ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}`}>{subCategory.active ? "Active" : "Inactive"}</span>
-                                        <button
-                                          type="button"
-                                          aria-label={`Edit ${subCategory.name} in ${category.name}`}
-                                          onClick={() => openEditSubCategory(category, subCategory)}
-                                          className="rounded-lg p-2 text-slate-600 hover:bg-white hover:text-slate-900"
-                                        >
-                                          <PencilSquareIcon className="h-4 w-4" />
-                                        </button>
-                                        <button
-                                          type="button"
-                                          aria-label={`Delete sub-category ${subCategory.name} in ${category.name}`}
-                                          title={`Delete sub-category in ${category.name}`}
-                                          onClick={() => openDeleteSubCategory(category, subCategory)}
-                                          className="rounded-lg p-2 text-red-600 hover:bg-white hover:text-red-700"
-                                        >
-                                          <TrashIcon className="h-4 w-4" />
-                                        </button>
-                                      </li>
-                                    ))}
-                                  </ul>
-                                ) : <p className="py-3 text-sm text-slate-500">No sub-categories yet.</p>}
-                              </div>
-                            )}
-                          </section>
-                        );
-                      })}
+                            </li>
+                          ))}
+                        </ul>
+                      ) : <p className="py-3 text-sm text-slate-500">No sub-categories yet.</p>}
                     </div>
-                  ) : inventoryArea === "ALL" ? (
-                    <p className="px-4 py-3 text-sm text-slate-500">No categories in {areaLabels[area]} yet.</p>
-                  ) : null}
+                  )}
                 </section>
               );
             })}
@@ -459,27 +374,6 @@ export function PurchasingCatalogWorkspace() {
               <button type="submit" disabled={saving} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60">{saving ? "Saving..." : dialog.action === "edit" ? "Save Changes" : "Add"}</button>
             </div>
           </form>
-        </div>
-      )}
-
-      {transferCategory && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4">
-          <div role="dialog" aria-modal="true" aria-labelledby="category-transfer-title" className="w-full max-w-lg rounded-xl bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-              <h2 id="category-transfer-title" className="text-lg font-semibold text-slate-900">Transfer Category</h2>
-              <button type="button" disabled={transferring} onClick={() => setTransferCategory(null)} aria-label="Close" className="disabled:opacity-60"><XMarkIcon className="h-5 w-5" /></button>
-            </div>
-            <div className="space-y-3 p-5">
-              <p className="text-sm font-semibold text-slate-900">{transferCategory.name}: {areaLabels[transferCategory.inventoryArea]} to {areaLabels[transferCategory.inventoryArea === "STOCKROOM" ? "COMMISSARY" : "STOCKROOM"]}</p>
-              <p className="text-sm text-slate-700">This transfers the category, all of its sub-categories, and every assigned product together. Stock quantities, locations, and delivery history will remain unchanged.</p>
-              <p className="text-sm text-slate-600">The transfer will be blocked if the destination already contains the category or a matching product name, or if this category contains duplicate product names.</p>
-              {transferError && <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">{transferError}</p>}
-            </div>
-            <div className="flex justify-end gap-2 border-t border-slate-200 px-5 py-4">
-              <button type="button" disabled={transferring} onClick={() => setTransferCategory(null)} className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 disabled:opacity-60">Cancel</button>
-              <button type="button" disabled={transferring} onClick={() => void confirmCategoryTransfer()} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800 disabled:opacity-60">{transferring ? "Transferring..." : "Confirm Transfer"}</button>
-            </div>
-          </div>
         </div>
       )}
 

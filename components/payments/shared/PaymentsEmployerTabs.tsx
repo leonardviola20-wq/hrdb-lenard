@@ -14,6 +14,7 @@ export function PaymentsEmployerTabs({
   activeTab,
   tabLabel = "Payment type",
   variant = "pill",
+  className = "",
 }: {
   agency: PaymentsAgency;
   selectedEmployerId: string;
@@ -22,12 +23,14 @@ export function PaymentsEmployerTabs({
   tabLabel?: string;
   /** `pill` (default, gray track) or `underline` (hairline with an underlined active tab). */
   variant?: "pill" | "underline";
+  /** Extra classes on the tab rail (e.g. spacing tweaks per page). */
+  className?: string;
 }) {
   const underline = variant === "underline";
   return (
     <section aria-label={`${agency} payment type`} className="shrink-0">
       {tabs.length > 0 && (
-        <div role="tablist" aria-label={tabLabel} className={underline ? "payments-tabs-underline" : "payments-tabs"}>
+        <div role="tablist" aria-label={tabLabel} className={`${underline ? "payments-tabs-underline" : "payments-tabs"} ${className}`.trim()}>
           {tabs.map((tab) => {
             const active = tab.key === activeTab;
             return (

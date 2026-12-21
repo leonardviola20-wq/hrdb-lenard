@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Modal } from "../shared/Modal";
 import { ReportPreview } from "../tables/ReportsTables";
 import { EmployeeEntriesSection } from "./EmployeeEntriesSection";
@@ -9,10 +9,11 @@ import { CompensationRangePicker } from "../shared/CompensationRangePicker";
 import { ContributionTableDialog } from "./ReportDialogs";
 import { ReportFields } from "./ReportFields";
 import { useSssReportForm } from "../hooks/useSssReportForm";
+import { useSssLoanManagement } from "../hooks/useSssLoanManagement";
 import { saveReportRequest } from "../routines/reportCrud";
 import { contributionReportAsReport } from "../routines/listReportAdapter";
 import { formatMoney } from "../shared/format";
-import type { Report } from "../shared/types";
+import type { Employer, Report } from "../shared/types";
 import type { ContributionReport } from "@/components/contribution-provider/types";
 
 /** Component: edit a saved SSS contribution report (details + employee breakdown) from the list. */
@@ -37,22 +38,38 @@ export function SssListReportEditDialog({
   const [saving, setSaving] = useState(false);
   const [preview, setPreview] = useState(false);
   const [contributionTableOpen, setContributionTableOpen] = useState(false);
-  const initialReport = useRef<Report>((report ?? (row ? contributionReportAsReport(row) : null)) as Report);
+  const [initialReport] = useState<Report | null>(() => report ?? (row ? contributionReportAsReport(row) : null));
+  const kind = initialReport?.kind ?? "CONTRIBUTION";
   const openedRef = useRef(false);
+  const employer = useMemo<Employer | null>(() => initialReport ? {
+    id: initialReport.employerId,
+    name: initialReport.employerName,
+    shortAddress: null,
+    longAddress: initialReport.employerAddress,
+    sss: initialReport.employerSssNumber,
+    employees: [],
+  } : null, [initialReport]);
 
   const form = useSssReportForm({
-    kind: "CONTRIBUTION",
-    selectedEmployerId: "",
+    kind,
+    selectedEmployerId: employer ? String(employer.id) : "",
     currentMonth,
     currentYear,
     reports: [],
-    employers: [],
+    employers: employer ? [employer] : [],
     setError,
-    setNotice: () => { },
+    setNotice,
   });
+  const loans = useSssLoanManagement({
+    selectedEmployerId: employer ? String(employer.id) : "",
+    currentMonth,
+    currentYear,
+  });
+  const { loadOutstandingLoans: loadLoanRecords, loadReportableLoanAccounts } = loans;
   const {
     editReport, pickerOpen, setPickerOpen, selectedEmployeeId, employeeDropdownOpen, setEmployeeDropdownOpen,
-    loanEntrySearch, setLoanEntrySearch, selectedMsc, setSelectedMsc, employeeSssSearch, setEmployeeSssSearch,
+    selectedLoanIds, setSelectedLoanIds, loanEntrySearch, setLoanEntrySearch, selectedMsc, setSelectedMsc,
+    employeeSssSearch, setEmployeeSssSearch,
     loadingEmployerEmployees, rangePickerTarget, setRangePickerTarget, draft, entries, setEntries,
     selectedEmployer, chosenEmployeeIds, filteredContributionEmployees, availableLoanEntries,
     employeeTotal, calculatedTotal, amountDue, isTally, hasUnconfiguredEntries, hasLegacyLoanEntries,
@@ -62,10 +79,25 @@ export function SssListReportEditDialog({
   } = form;
 
   useEffect(() => {
-    if (openedRef.current) return;
+    if (openedRef.current || !initialReport) return;
     openedRef.current = true;
-    openReportEdit(initialReport.current);
-  }, [openReportEdit]);
+    openReportEdit(initialReport);
+  }, [initialReport, openReportEdit]);
+
+  const loadOutstandingLoans = useCallback((period?: { month: number; year: number }) => {
+    if (!selectedEmployer) return Promise.reject(new Error("Select an employer before loading loan accounts."));
+    return loadLoanRecords({
+      employerId: selectedEmployer.id,
+      ...(period ? { reportPeriod: period } : {}),
+      forLoanEntry: true,
+      forReportEntry: true,
+    });
+  }, [loadLoanRecords, selectedEmployer]);
+  const openEntryPicker = () => void openEmployeePicker(loadReportableLoanAccounts);
+  const addAllEntries = () => void addAllEmployees((period) => loadOutstandingLoans(period));
+  const addPreviousEntriesForReport = () => kind === "LOAN"
+    ? void form.addPreviousEntries((period) => loadOutstandingLoans(period))
+    : addAllEntries();
 
   const close = () => {
     if (saving) return;
@@ -75,14 +107,15 @@ export function SssListReportEditDialog({
 
   const save = async () => {
     if (!editReport || !selectedEmployer || !isTally) return;
-    const confirmed = window.confirm(`Update this contribution report for ${editReport.employerName}?`);
+    const reportLabel = kind === "CONTRIBUTION" ? "contribution" : "loan";
+    const confirmed = window.confirm(`Update this ${reportLabel} report for ${editReport.employerName}?`);
     if (!confirmed) return;
     setSaving(true);
     setError("");
     try {
       const succeeded = await saveReportRequest({
         editReport,
-        kind: "CONTRIBUTION",
+        kind,
         employer: { id: editReport.employerId, name: editReport.employerName },
         prn: draft.prn,
         applicableMonth: Number(draft.month),
@@ -110,15 +143,17 @@ export function SssListReportEditDialog({
   const footer = (
     <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-white px-5 py-3 sm:px-7">
       <div className="text-xs font-semibold text-slate-600">
-        {preview ? `Employee Count: ${entries.length} · Calculated: ${formatMoney(calculatedTotal)}` : <>Employees: <strong className="text-slate-900">{entries.length}</strong> · Amount Due: <strong className="text-slate-900">{formatMoney(amountDue)}</strong></>}
+        {preview
+          ? `${kind === "LOAN" ? "Loan Accounts" : "Employee Count"}: ${entries.length} · Calculated: ${formatMoney(calculatedTotal)}`
+          : <>{kind === "LOAN" ? "Loan Accounts" : "Employees"}: <strong className="text-slate-900">{entries.length}</strong> · Amount Due: <strong className="text-slate-900">{formatMoney(amountDue)}</strong></>}
       </div>
       <div className="flex gap-2">
         <button type="button" onClick={close} disabled={saving} className="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Cancel</button>
         {preview && <button type="button" onClick={() => setPreview(false)} disabled={saving} className="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">Back</button>}
         <button
           type="button"
-          disabled={saving || (!preview && (!isTally || hasUnconfiguredEntries || hasLegacyLoanEntries))}
-          form="sss-list-report-edit-form"
+          onClick={() => preview ? void save() : setPreview(true)}
+          disabled={saving || !isTally || hasUnconfiguredEntries || hasLegacyLoanEntries || !selectedEmployer}
           className="h-10 rounded-lg bg-blue-600 px-4 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-50"
         >
           {preview ? (saving ? "Updating..." : "Update Report") : "Review"}
@@ -143,9 +178,10 @@ export function SssListReportEditDialog({
       ) : !preview ? (
         <form id="sss-list-report-edit-form" onSubmit={onSubmit}>
           <ReportFields
-            kind="CONTRIBUTION"
+            kind={kind}
             editReport={editReport}
             employers={selectedEmployer ? [selectedEmployer] : []}
+            employer={selectedEmployer}
             draft={draft}
             setDraft={form.setDraft}
             existingLoanReportMonths={new Set()}
@@ -155,7 +191,7 @@ export function SssListReportEditDialog({
             clearEntries={() => setEntries([])}
           />
           <EmployeeEntriesSection
-            kind="CONTRIBUTION"
+            kind={kind}
             draft={draft}
             entries={entries}
             employeeTotal={employeeTotal}
@@ -170,20 +206,20 @@ export function SssListReportEditDialog({
             setRangePickerTarget={setRangePickerTarget}
             updateLoanEntry={updateLoanEntry}
             removeEntry={removeEntry}
-            onAddPrevious={() => void addAllEmployees(async () => [])}
-            onAddAll={() => void addAllEmployees(async () => [])}
-            onOpenEmployeePicker={() => void openEmployeePicker(async () => { })}
+            onAddPrevious={addPreviousEntriesForReport}
+            onAddAll={addAllEntries}
+            onOpenEmployeePicker={openEntryPicker}
             onOpenContributionTable={() => setContributionTableOpen(true)}
           />
           <p role="note" className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">Amount Due must match the employee total before the report can be updated.</p>
         </form>
       ) : (
-        <ReportPreview kind="CONTRIBUTION" employer={selectedEmployer} draft={draft} entries={entries} year={Number(draft.year)} />
+        <ReportPreview kind={kind} employer={selectedEmployer} draft={draft} entries={entries} year={Number(draft.year)} />
       )}
 
       {pickerOpen && (
         <EmployeeEntryPicker
-          kind="CONTRIBUTION"
+          kind={kind}
           onClose={() => setPickerOpen(false)}
           employeeSssSearch={employeeSssSearch}
           setEmployeeSssSearch={setEmployeeSssSearch}
@@ -200,15 +236,15 @@ export function SssListReportEditDialog({
           selectedMsc={selectedMsc}
           setSelectedMsc={setSelectedMsc}
           setRangePickerTarget={setRangePickerTarget}
-          availableLoanEntries={availableLoanEntries([])}
-          loadingLoans={false}
-          selectedLoanIds={[]}
-          setSelectedLoanIds={() => { }}
-          addSelected={() => addSelectedEmployee([])}
+          availableLoanEntries={availableLoanEntries(loans.reportableLoanAccounts)}
+          loadingLoans={loans.loadingLoans}
+          selectedLoanIds={selectedLoanIds}
+          setSelectedLoanIds={setSelectedLoanIds}
+          addSelected={(loanKeys) => addSelectedEmployee(loans.reportableLoanAccounts, loanKeys)}
         />
       )}
 
-      {rangePickerTarget !== null && (
+      {kind === "CONTRIBUTION" && rangePickerTarget !== null && (
         <CompensationRangePicker
           employeeName={compensationEmployeeName}
           onClose={() => setRangePickerTarget(null)}

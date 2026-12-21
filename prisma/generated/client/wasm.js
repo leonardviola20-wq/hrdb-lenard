@@ -373,6 +373,7 @@ exports.Prisma.SssReportEntryScalarFieldEnum = {
   employeeCode: 'employeeCode',
   employeeSssNumber: 'employeeSssNumber',
   sssLoanId: 'sssLoanId',
+  loanId: 'loanId',
   loanAccountNumber: 'loanAccountNumber',
   employeeEmployerId: 'employeeEmployerId',
   employeeEmployerName: 'employeeEmployerName',
@@ -685,6 +686,55 @@ exports.Prisma.GrabSaleScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.SalesEntryScalarFieldEnum = {
+  id: 'id',
+  date: 'date',
+  employerId: 'employerId',
+  branch: 'branch',
+  grossSales: 'grossSales',
+  serviceCharge: 'serviceCharge',
+  deliveryCharge: 'deliveryCharge',
+  lessVat: 'lessVat',
+  grossRefund: 'grossRefund',
+  localTax: 'localTax',
+  seniorDiscount: 'seniorDiscount',
+  pwdDiscount: 'pwdDiscount',
+  promoDiscount: 'promoDiscount',
+  cashTender: 'cashTender',
+  grabSales: 'grabSales',
+  gcashPayment: 'gcashPayment',
+  refund: 'refund',
+  vatSales: 'vatSales',
+  vatCollected: 'vatCollected',
+  vatExempt: 'vatExempt',
+  pax: 'pax',
+  tableCount: 'tableCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SalesCardTypeScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  normalizedName: 'normalizedName',
+  active: 'active',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SalesEntryCardScalarFieldEnum = {
+  id: 'id',
+  salesEntryId: 'salesEntryId',
+  cardTypeId: 'cardTypeId',
+  amount: 'amount'
+};
+
+exports.Prisma.SalesEntryRefundScalarFieldEnum = {
+  id: 'id',
+  salesEntryId: 'salesEntryId',
+  name: 'name',
+  amount: 'amount'
+};
+
 exports.Prisma.OfficeContactScalarFieldEnum = {
   id: 'id',
   employeeId: 'employeeId',
@@ -884,6 +934,10 @@ exports.Prisma.ModelName = {
   LoanMonitorReportEntry: 'LoanMonitorReportEntry',
   LoanPayment: 'LoanPayment',
   GrabSale: 'GrabSale',
+  SalesEntry: 'SalesEntry',
+  SalesCardType: 'SalesCardType',
+  SalesEntryCard: 'SalesEntryCard',
+  SalesEntryRefund: 'SalesEntryRefund',
   OfficeContact: 'OfficeContact',
   PurchasingCategory: 'PurchasingCategory',
   PurchasingSubCategory: 'PurchasingSubCategory',
