@@ -26,6 +26,7 @@ const nextConfig: NextConfig = {
         "192.168.1.220:3000",
         "127.0.0.1:3000",
         "localhost:3000",
+        "hrdb-lenard.vercel.app",
       ],
     },
   },
