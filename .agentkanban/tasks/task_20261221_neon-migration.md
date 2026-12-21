@@ -215,3 +215,27 @@ Neon data load completed.
 No git commits.
 
 ### user
+
+### agent (Vercel build fix)
+
+Vercel build at `13b83bd` failed type-check on 4 pre-existing errors in `components/sss/reports/page/SssLoanDialogs.tsx` (unused `previewLoans`/`setPreviewLoans` + unsupported `showCancel` prop). Investigation showed the file has **no importers anywhere** — it is a leftover of the refactor that inlined the dialogs into `SssReportsPage.tsx`.
+
+**Fixes committed & pushed (branch `feature/ui-refine-20261219`):**
+- `5123284` — deleted the dead `SssLoanDialogs.tsx`.
+- `9f8abd1` — `next.config.ts`: added `hrdb-lenard.vercel.app` to `serverActions.allowedOrigins`.
+
+**Verification:** `npx tsc --noEmit` → 0 errors; `npm run build` → compiled successfully; `npm run test` → 444 pass / 1 skip / 0 fail; `npx vitest run` → 43 files / 234 tests pass.
+
+**Remaining (user action / deploy):** update Vercel `DATABASE_URL` to the Neon `hrdb_lenard_main` pooler URL (the old `neondb` database no longer exists), redeploy, then verify login + a report save on the deployed app.
+
+### user
+
+### agent (merge to main + deploy verification)
+
+- Fast-forwarded `origin/main` to `9f8abd1` (`git push origin feature/ui-refine-20261219:main`). `main` local worktree (`.kilo/worktrees/main`) was left untouched — it has a large unrelated staged state.
+- Vercel production rebuilt from `main` (fresh deployment: `/login` Age=0, new `x-vercel-id`).
+- `GET /api/me` → 401 (expected), `GET /api/session/refresh` → 405 (POST-only, expected), `POST /api/login` → **500 {"error":"Server error"}**.
+- Neon `.env` URL verified working from local (hrdb_lenard_main, 5 users, 148 SssReport). So the 500 is the deployed function's `DATABASE_URL` — Vercel env still points at the dropped `neondb` (or has not been updated).
+- **Next:** update Vercel Production `DATABASE_URL` to the Neon `hrdb_lenard_main` pooler URL + confirm `JWT_SECRET`, redeploy, re-test login.
+
+### user
