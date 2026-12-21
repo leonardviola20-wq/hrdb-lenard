@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "predev": "node scripts/turbopack-ignore-generated-prisma.mjs",
-    "prebuild": "node scripts/check-port-free.mjs && node scripts/turbopack-ignore-generated-prisma.mjs",
+    "predev": "prisma generate && node scripts/turbopack-ignore-generated-prisma.mjs",
+    "prebuild": "node scripts/check-port-free.mjs && prisma generate && node scripts/turbopack-ignore-generated-prisma.mjs",
     "build": "next build",
     "start": "next start",
     "test": "tsx --test \"lib/**/*.test.ts\"",
