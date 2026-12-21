@@ -1,20 +1,11 @@
 import { NextResponse } from "next/server";
-import type { NextRequest } from "next/server";
-import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 
 /**
- * TEMPORARY deployment diagnostic. Token-gated by a hash of JWT_SECRET so it is
- * not an open endpoint. Remove after the production DB issue is resolved.
+ * TEMPORARY deployment diagnostic. Returns only non-secret env shape and the
+ * database error (if any). Remove after the production DB issue is resolved.
  */
-export async function GET(request: NextRequest) {
-  const expected = createHash("sha256")
-    .update(String(process.env.JWT_SECRET ?? ""))
-    .digest("hex")
-    .slice(0, 16);
-  if (request.nextUrl.searchParams.get("t") !== expected) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
+export async function GET() {
   const out: Record<string, unknown> = {
     nodeEnv: process.env.NODE_ENV,
     hasDatabaseUrl: Boolean(process.env.DATABASE_URL),
@@ -27,6 +18,7 @@ export async function GET(request: NextRequest) {
       }
     })(),
     hasJwtSecret: Boolean(process.env.JWT_SECRET),
+    jwtSecretLength: String(process.env.JWT_SECRET ?? "").length,
   };
   try {
     const r = await prisma.$queryRawUnsafe("SELECT current_database() AS db");
