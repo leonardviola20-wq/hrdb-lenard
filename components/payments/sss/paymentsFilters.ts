@@ -1,4 +1,4 @@
-import { monthNames } from "@/components/sss/reports/shared/format";
+import { monthNames } from "@/components/payments/sss/reports/shared/format";
 
 export type PaymentStatusFilter = "ALL" | "DRAFT" | "PAID" | "UNPAID";
 
@@ -38,14 +38,6 @@ export const PAYMENT_STATUS_TONE_CLASS: Record<"draft" | "paid" | "partial" | "p
   partial: "bg-amber-100 text-amber-800",
   pending: "bg-amber-100 text-amber-800",
 };
-
-export function paginate<T>(items: T[], page: number, pageSize = 8): { items: T[]; page: number; pageCount: number; total: number } {
-  const total = items.length;
-  const pageCount = Math.max(1, Math.ceil(total / pageSize));
-  const current = Math.min(Math.max(1, page), pageCount);
-  const start = (current - 1) * pageSize;
-  return { items: items.slice(start, start + pageSize), page: current, pageCount, total };
-}
 
 /** Formats an ISO date (or date-time) as MM/DD/YYYY; `—` when missing or invalid. */
 export function formatPaymentDate(value: string | null): string {

@@ -16,7 +16,7 @@ export const employerAgencyLinks: Record<PaymentsAgency, EmployerAgencyLinks> = 
     secondary: [{ label: "Loan", href: (employerId) => sssPaymentsListHref(employerId, "LOAN") }],
   },
   pagibig: {
-    label: "PagIBIG",
+    label: "Pag-IBIG",
     primary: { label: "Payments", href: (employerId) => pagibigPaymentsHref(employerId, "payments") },
     secondary: [{ label: "Members", href: (employerId) => pagibigPaymentsHref(employerId, "members") }],
   },

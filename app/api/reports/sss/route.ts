@@ -107,14 +107,14 @@ export async function GET(request: NextRequest) {
       requestedKind === "LOAN"
         ? Promise.resolve([])
         : getSssContributionsPrisma().sssReport.findMany({
-          where: { employerId },
+          where: { employerId, kind: "CONTRIBUTION" },
           orderBy: [{ employerName: "asc" }, { applicableYear: "desc" }, { applicableMonth: "desc" }, { createdAt: "desc" }],
           include: { entries: { orderBy: { employeeName: "asc" } } },
         }),
       requestedKind === "CONTRIBUTION"
         ? Promise.resolve([])
         : getSssLoansPrisma().sssReport.findMany({
-          where: { employerId },
+          where: { employerId, kind: "LOAN" },
           orderBy: [{ employerName: "asc" }, { applicableYear: "desc" }, { applicableMonth: "desc" }, { createdAt: "desc" }],
           include: { entries: { orderBy: { employeeName: "asc" } } },
         }),

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { formatMoney } from "@/components/sss/reports/shared/format";
+import { formatMoney } from "@/components/payments/sss/reports/shared/format";
 import { formatPeriodShort } from "./paymentsFilters";
 import type { SssPaymentsRow } from "./useSssPaymentsData";
 

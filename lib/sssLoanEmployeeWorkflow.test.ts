@@ -17,7 +17,7 @@ test("recognizes only the SSS loan employee-create return marker", () => {
 });
 
 test("builds a return URL only for a valid employee id", () => {
-  assert.equal(getSssLoanListAddEmployeeHref(42), "/payments/loans/sss-list?addEmployeeId=42");
+  assert.equal(getSssLoanListAddEmployeeHref(42), "/payments/sss/loans/list?addEmployeeId=42");
   assert.equal(getSssLoanListAddEmployeeHref(0), null);
   assert.equal(getSssLoanListAddEmployeeHref(Number.NaN), null);
 });
@@ -29,13 +29,13 @@ test("validates and carries the originating Payments tab through the loan-list f
   assert.deepEqual(getSssLoanListReturnContext("7", "CONTRIBUTION"), contributionContext);
   assert.equal(getSssLoanListReturnContext("0", "LOAN"), null);
   assert.equal(getSssLoanListReturnContext("7", "OTHER"), null);
-  assert.equal(getSssLoanListHref(contributionContext), "/payments/loans/sss-list?employerId=7&kind=CONTRIBUTION");
+  assert.equal(getSssLoanListHref(contributionContext), "/payments/sss/loans/list?employerId=7&kind=CONTRIBUTION");
   assert.equal(
     getSssLoanListEmployeeCreateHref(contributionContext),
     "/employees/new?returnTo=sssLoanList&employerId=7&kind=CONTRIBUTION",
   );
   assert.equal(
     getSssLoanListAddEmployeeHref(42, contributionContext),
-    "/payments/loans/sss-list?addEmployeeId=42&employerId=7&kind=CONTRIBUTION",
+    "/payments/sss/loans/list?addEmployeeId=42&employerId=7&kind=CONTRIBUTION",
   );
 });

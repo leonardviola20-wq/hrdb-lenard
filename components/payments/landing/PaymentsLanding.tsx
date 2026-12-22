@@ -22,6 +22,12 @@ export default function PaymentsLanding({ initialEmployerId }: { initialEmployer
   const router = useRouter();
   const initialId = parseEmployerId(initialEmployerId);
   const [employerId, setEmployerId] = useState(() => initialId);
+  const [syncedInitialId, setSyncedInitialId] = useState(initialId);
+  // Re-seed when the URL's `?employerId=` changes through client navigation.
+  if (initialId !== syncedInitialId) {
+    setSyncedInitialId(initialId);
+    setEmployerId(initialId);
+  }
   const [analyticsEmployerId, setAnalyticsEmployerId] = useState("");
   const [confirmError, setConfirmError] = useState("");
   const { employers, employersLoading, employersError, employer, employerStatus, employerError } = usePaymentsEmployerProfile(employerId);
@@ -88,6 +94,11 @@ export default function PaymentsLanding({ initialEmployerId }: { initialEmployer
           {employerError && employerStatus === "error" && (
             <p role="alert" className="benefit-report-notice benefit-report-notice-error mb-4">{employerError}</p>
           )}
+          {employerStatus === "not-found" && (
+            <p role="alert" className="benefit-report-notice benefit-report-notice-error mb-4">
+              This employer could not be found. Choose another employer on the Payments dashboard.
+            </p>
+          )}
 
           <section aria-label="Employer payments" className="grid min-w-0 grid-cols-1 items-stretch gap-4 lg:grid-cols-2 2xl:grid-cols-3">
             {PAYMENTS_AGENCIES.map((option) => (
@@ -108,7 +119,7 @@ export default function PaymentsLanding({ initialEmployerId }: { initialEmployer
             <PaymentsEmployerSelect
               employers={employers}
               value={employerId}
-              onChange={() => undefined}
+              onChange={setEmployerId}
               onDraftChange={setAnalyticsEmployerId}
               onConfirm={openEmployer}
               confirmationLabel="OK"

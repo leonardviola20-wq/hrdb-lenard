@@ -337,7 +337,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const publicRoute = pathname === "/" || pathname === "/login" || pathname === "/register";
   // Routes whose own layout fills the page card and scrolls internally instead of the page card.
-  const isInternalScrollPage = pathname === "/payments/loans/sss-list" || pathname === "/tasks" || pathname.startsWith("/tasks/");
+  const isInternalScrollPage = pathname === "/payments/sss/loans/list" || pathname === "/tasks" || pathname.startsWith("/tasks/");
   const [user, setUser] = useState<CurrentUser | null>(null);
   const [passwordBreachRecommended, setPasswordBreachRecommended] = useState(false);
   const [collapsed, setCollapsed] = useState(false);

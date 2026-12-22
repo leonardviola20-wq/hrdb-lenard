@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { SssPaymentsDialogs } from "./SssPaymentsDialogs";
 import { useSssPaymentsActions } from "./useSssPaymentsActions";
-import type { Report } from "@/components/sss/reports/shared/types";
+import type { Report } from "@/components/payments/sss/reports/shared/types";
 
 afterEach(cleanup);
 

@@ -14,7 +14,7 @@ export default async function SssLoansPage({
     : undefined;
   const selectedKind = kind === "CONTRIBUTION" || kind === "LOAN" ? kind : undefined;
 
-  redirect(withQuery("/payments/loans/sss-list", {
+  redirect(withQuery("/payments/sss/loans/list", {
     employerId: selectedEmployerId,
     kind: selectedKind,
   }));

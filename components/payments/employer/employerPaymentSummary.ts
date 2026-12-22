@@ -1,4 +1,5 @@
 import type { PaymentsAgency } from "@/lib/payments";
+import { isSssReportPaid } from "@/lib/sssReportPaymentStatus";
 
 export type EmployerPaymentRow = {
   id: number;
@@ -62,7 +63,7 @@ export function buildEmployerPaymentSummary(value: unknown, agency: PaymentsAgen
     const amountDue = money(row.amountDue);
     const amountPaid = paidValue == null ? null : money(paidValue);
     const payDate = typeof date === "string" && date ? date : null;
-    const paid = agency === "sss" ? amountPaid !== null && Number(amountPaid) >= Number(amountDue)
+    const paid = agency === "sss" ? isSssReportPaid({ amountDue, amountPaid, payDate })
       : agency === "pagibig" ? amountPaid !== null && payDate !== null
         : payment !== null;
     return {

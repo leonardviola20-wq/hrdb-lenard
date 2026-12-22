@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { SssListPaymentDialog } from "@/components/sss/reports/dialogs/ListPaymentDialog";
-import { SssListReportEditDialog } from "@/components/sss/reports/dialogs/ListReportEditDialog";
-import { ViewReportModal } from "@/components/sss/reports/dialogs/ViewReportModal";
-import { PaymentAlreadyRecordedDialog, ReportDeleteDialog } from "@/components/sss/reports/dialogs/ReportDialogs";
+import { SssListPaymentDialog } from "@/components/payments/sss/reports/dialogs/ListPaymentDialog";
+import { SssListReportEditDialog } from "@/components/payments/sss/reports/dialogs/ListReportEditDialog";
+import { ViewReportModal } from "@/components/payments/sss/reports/dialogs/ViewReportModal";
+import { PaymentAlreadyRecordedDialog, ReportDeleteDialog } from "@/components/payments/sss/reports/dialogs/ReportDialogs";
 import { hasSssReportRecordedPayment, isSssReportPaid, isSssReportPaidAndPosted } from "@/lib/sssReportPaymentStatus";
 import type { SssPaymentsActions } from "./useSssPaymentsActions";
 import { rowAsContributionReport } from "./paymentsRowAdapter";
-import type { Report } from "@/components/sss/reports/shared/types";
+import type { Report } from "@/components/payments/sss/reports/shared/types";
 
 /** Dialogs opened from the Payments / SSS list rows. */
 export function SssPaymentsDialogs({

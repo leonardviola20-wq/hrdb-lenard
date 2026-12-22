@@ -1,5 +1,5 @@
 
-import EmployeePagIbigLoansPage from "@/components/pagibig/loans/EmployeePagIbigLoansPage";
+import EmployeePagIbigLoansPage from "@/components/payments/pagibig/EmployeePagIbigLoansPage";
 
 export default function Page() {
   return <EmployeePagIbigLoansPage />;

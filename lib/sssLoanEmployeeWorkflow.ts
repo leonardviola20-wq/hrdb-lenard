@@ -1,6 +1,6 @@
 import { withQuery } from "./payments";
 
-export const SSS_LOAN_LIST_PATH = "/payments/loans/sss-list";
+export const SSS_LOAN_LIST_PATH = "/payments/sss/loans/list";
 export type SssLoanListReturnKind = "CONTRIBUTION" | "LOAN";
 export type SssLoanListReturnContext = {
   employerId: string;

@@ -1,5 +1,5 @@
-import type { ContributionReport } from "@/components/contribution-provider/types";
-import type { Report, SssReportDraft } from "@/components/sss/reports/shared/types";
+import type { ContributionReport } from "@/components/payments/contributions/types";
+import type { Report, SssReportDraft } from "@/components/payments/sss/reports/shared/types";
 import type { SssPaymentsRow } from "./useSssPaymentsData";
 
 /**

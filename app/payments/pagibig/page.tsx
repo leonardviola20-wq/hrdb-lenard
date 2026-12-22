@@ -1,4 +1,4 @@
-import PagIbigReportsPage from "@/components/pagibig/contributions/PagIbigReportsPage";
+import PagIbigReportsPage from "@/components/payments/pagibig/PagIbigReportsPage";
 
 export default function Page() {
   return <PagIbigReportsPage />;

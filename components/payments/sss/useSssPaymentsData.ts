@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import type { SavedEntry, SssReportDraft } from "@/components/sss/reports/shared/types";
+import type { SavedEntry, SssReportDraft } from "@/components/payments/sss/reports/shared/types";
 
 import { draftAsRow } from "./paymentsRowAdapter";
 
@@ -155,7 +155,14 @@ export function useSssPaymentsData(selectedEmployerId: string) {
     const draftRows = reportDrafts
       .filter((draft) => draft.employerId === null || String(draft.employerId) === selectedEmployerId)
       .map((draft) => draftAsRow(draft, employerSummary));
-    return [...rows, ...draftRows];
+    // Finalized reports and drafts share an id space per kind, so the same row key can collide.
+    const seen = new Set<string>();
+    return [...rows, ...draftRows].filter((row) => {
+      const key = `${row.kind}:${row.status}:${row.id}`;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
   }, [rows, reportDrafts, employer, selectedEmployerId]);
 
   return {

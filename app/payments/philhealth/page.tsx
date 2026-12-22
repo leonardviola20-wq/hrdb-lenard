@@ -1,4 +1,4 @@
-import PhilHealthReportsPage from "@/components/philhealth/contributions/PhilHealthReportsPage";
+import PhilHealthReportsPage from "@/components/payments/philhealth/PhilHealthReportsPage";
 
 export default function Page() {
   return <PhilHealthReportsPage />;

@@ -15,7 +15,7 @@ import { prisma } from "@/lib/prisma";
 import { getSssContributionsPrisma, getSssLoansPrisma, getSssLoanReportsPrisma, findSssDraftDatabase } from "@/lib/sssReportPrisma";
 import { nextSssReportDraftId } from "@/lib/sssReportIds";
 import { describeDuplicateSssDraft, isSameSssDraft } from "@/lib/sssReportDraftDuplicate";
-import { monthNames } from "@/components/sss/reports/shared/format";
+import { monthNames } from "@/components/payments/sss/reports/shared/format";
 
 function employeeName(employee: { firstName: string; middleName: string | null; lastName: string }) {
   const middleInitial = employee.middleName?.trim().charAt(0);

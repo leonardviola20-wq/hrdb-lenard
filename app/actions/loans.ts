@@ -546,7 +546,7 @@ export async function deleteLegacySssLoan(id: number): Promise<{ ok: true }> {
     }
     throw error;
   }
-  revalidatePath("/payments/loans/sss-list");
+  revalidatePath("/payments/sss/loans/list");
   return { ok: true };
 }
 

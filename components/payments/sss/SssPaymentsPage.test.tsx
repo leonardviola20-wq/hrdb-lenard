@@ -5,7 +5,7 @@ import SssPaymentsPage from "./SssPaymentsPage";
 const { navigation, paymentsData, paymentActions, draftActions } = vi.hoisted(() => ({
   navigation: { push: vi.fn(), replace: vi.fn(), search: "employerId=2&kind=LOAN" },
   paymentActions: { setViewReport: vi.fn() },
-  draftActions: { openDraftInEditor: vi.fn().mockResolvedValue("/payments/loans/new?draftId=11") },
+  draftActions: { openDraftInEditor: vi.fn().mockResolvedValue("/payments/sss/loans/new?draftId=11") },
   paymentsData: {
     rows: [] as unknown[],
     employer: {
@@ -44,7 +44,7 @@ vi.mock("./useSssPaymentsActions", () => ({
   }),
 }));
 vi.mock("./SssPaymentsDialogs", () => ({ SssPaymentsDialogs: () => null }));
-vi.mock("@/components/sss/reports/routines/reportCrud", () => ({
+vi.mock("@/components/payments/sss/reports/routines/reportCrud", () => ({
   deleteReportDraft: vi.fn(),
   openDraftInEditor: draftActions.openDraftInEditor,
 }));
@@ -54,17 +54,26 @@ afterEach(() => {
   vi.clearAllMocks();
   paymentsData.rows = [];
   paymentsData.reportDrafts = [];
+  paymentsData.canEditPayments = false;
   navigation.search = "employerId=2&kind=LOAN";
 });
 
 describe("SssPaymentsPage", () => {
   it("links from the SSS Loan payments toolbar to the all-employer loan list", () => {
+    paymentsData.canEditPayments = true;
     navigation.search = "employerId=2&kind=LOAN";
     render(<SssPaymentsPage initialEmployerId="2" />);
 
     const link = screen.getByRole("link", { name: "Loans" });
-    expect(link).toHaveAttribute("href", "/payments/loans/sss-list?employerId=2&kind=LOAN");
+    expect(link).toHaveAttribute("href", "/payments/sss/loans/list?employerId=2&kind=LOAN");
     expect(screen.getByLabelText("Applicable year").closest(".benefit-report-toolbar")).toContainElement(link);
+  });
+
+  it("hides the Loans link from non-admin users", () => {
+    navigation.search = "employerId=2&kind=LOAN";
+    render(<SssPaymentsPage initialEmployerId="2" />);
+
+    expect(screen.queryByRole("link", { name: "Loans" })).not.toBeInTheDocument();
   });
 
   it("omits the Loans link from the Contribution payments tab", () => {
@@ -90,6 +99,7 @@ describe("SssPaymentsPage", () => {
   });
 
   it("places the Loans link after the year filter and styles it like Table", () => {
+    paymentsData.canEditPayments = true;
     navigation.search = "employerId=2&kind=LOAN";
     render(<SssPaymentsPage initialEmployerId="2" />);
 
@@ -153,7 +163,7 @@ describe("SssPaymentsPage", () => {
         "2",
         expect.objectContaining({ setError: paymentsData.setError }),
       );
-      await waitFor(() => expect(navigation.push).toHaveBeenCalledWith("/payments/loans/new?draftId=11"));
+      await waitFor(() => expect(navigation.push).toHaveBeenCalledWith("/payments/sss/loans/new?draftId=11"));
       expect(paymentActions.setViewReport).not.toHaveBeenCalled();
     });
   });

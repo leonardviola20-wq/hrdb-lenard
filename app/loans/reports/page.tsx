@@ -1,6 +1,6 @@
 import { getEmployeesLookup, getLoanReports } from "@/app/actions/loans";
 import { requireAdminSession } from "@/app/loans/loadLoansData";
-import LoanReportsSection from "@/components/loans/LoanReportsSection";
+import LoanReportsSection from "@/components/payments/loans/LoanReportsSection";
 import PageHeader from "@/components/ui/PageHeader";
 
 export const dynamic = "force-dynamic";

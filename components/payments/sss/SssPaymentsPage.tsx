@@ -18,12 +18,12 @@ import { rowAsReport } from "@/components/payments/sss/paymentsRowAdapter";
 import { SssPaymentsDialogs } from "@/components/payments/sss/SssPaymentsDialogs";
 import { matchesPaymentStatus, type PaymentStatusFilter } from "@/components/payments/sss/paymentsFilters";
 import type { SssPaymentsRow } from "@/components/payments/sss/useSssPaymentsData";
-import { startSssContributionCreateIntent } from "@/components/sss/contributions/sssContributionCreateIntent";
-import { openDraftInEditor } from "@/components/sss/reports/routines/reportCrud";
-import { formatMoney } from "@/components/sss/reports/shared/format";
+import { startSssContributionCreateIntent } from "@/components/payments/sss/contributions/sssContributionCreateIntent";
+import { openDraftInEditor } from "@/components/payments/sss/reports/routines/reportCrud";
+import { formatMoney } from "@/components/payments/sss/reports/shared/format";
 import { sssPaymentsListHref, sssPaymentsNewReportHref, withQuery } from "@/lib/payments";
 import { SSS_LOAN_LIST_PATH } from "@/lib/sssLoanEmployeeWorkflow";
-import { ContributionTableDialog } from "@/components/sss/reports/dialogs/ReportDialogs";
+import { ContributionTableDialog } from "@/components/payments/sss/reports/dialogs/ReportDialogs";
 
 const selectClass = "h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-200";
 
@@ -46,7 +46,7 @@ export default function SssPaymentsPage({ initialEmployerId }: { initialEmployer
     () => [...new Set(kindRows.map((row) => String(row.applicableYear)))].sort((a, b) => Number(b) - Number(a)),
     [kindRows],
   );
-  const activeYear = yearFilter === "ALL" ? (years[0] ?? "") : yearFilter;
+  const activeYear = yearFilter === "ALL" || !years.includes(yearFilter) ? (years[0] ?? "") : yearFilter;
   const filteredRows = useMemo(
     () => kindRows
       .filter((row) => matchesPaymentStatus(row, statusFilter))
@@ -121,26 +121,11 @@ export default function SssPaymentsPage({ initialEmployerId }: { initialEmployer
         returnEmployerId={employerId}
       />
 
-      {employerId && (
-        <div className="relative z-20 flex shrink-0 flex-col gap-2 sm:hidden">
-          <span className="self-start flex items-center gap-2">
-            {newReportButton}
-          </span>
-          <PaymentsEmployerTabs
-            agency="sss"
-            selectedEmployerId={employerId}
-            tabs={tabs}
-            activeTab={kind}
-            variant="underline"
-          />
-        </div>
-      )}
-
       {(data.employerError || data.error || actions.actionError) && (
         <p role="alert" className="benefit-report-notice benefit-report-notice-error">{data.employerError || data.error || actions.actionError}</p>
       )}
 
-      <div className="hidden sm:block">
+      {employerId && (
         <PaymentsEmployerTabs
           agency="sss"
           selectedEmployerId={employerId}
@@ -148,7 +133,7 @@ export default function SssPaymentsPage({ initialEmployerId }: { initialEmployer
           activeTab={kind}
           variant="underline"
         />
-      </div>
+      )}
 
       {!employerId ? (
         <section className="benefit-report-panel p-6">
@@ -158,7 +143,7 @@ export default function SssPaymentsPage({ initialEmployerId }: { initialEmployer
       ) : (
         <section aria-label="SSS payments list" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
           <div className="benefit-report-toolbar border-b border-slate-200 py-2.5">
-            <span className="hidden sm:inline-flex">{newReportButton}</span>
+            {newReportButton}
             <label htmlFor="sss-payments-status" className="sr-only">Payment status</label>
             <select id="sss-payments-status" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value as PaymentStatusFilter)} className={selectClass}>
               <option value="ALL">All statuses</option>
@@ -179,7 +164,7 @@ export default function SssPaymentsPage({ initialEmployerId }: { initialEmployer
                 Table
               </button>
             )}
-            {kind === "LOAN" && (
+            {kind === "LOAN" && data.canEditPayments && (
               <Link
                 href={withQuery(SSS_LOAN_LIST_PATH, { employerId, kind })}
                 className="inline-flex h-10 shrink-0 items-center rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-blue-800 shadow-sm transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"

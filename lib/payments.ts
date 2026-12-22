@@ -9,8 +9,8 @@ export type PaymentsAgencyOption = {
 
 export const PAYMENTS_AGENCIES: PaymentsAgencyOption[] = [
   { key: "sss", label: "SSS", description: "Contribution and loan payments", providerNumberLabel: "SSS Number" },
-  { key: "pagibig", label: "PagIBIG", description: "Member savings, MP2, and loan payments", providerNumberLabel: "Pag-IBIG Number" },
-  { key: "philhealth", label: "Philhealth", description: "Monthly contribution payments", providerNumberLabel: "PhilHealth Number" },
+  { key: "pagibig", label: "Pag-IBIG", description: "Member savings, MP2, and loan payments", providerNumberLabel: "Pag-IBIG Number" },
+  { key: "philhealth", label: "PhilHealth", description: "Monthly contribution payments", providerNumberLabel: "PhilHealth Number" },
 ];
 
 export const PAYMENTS_HOME_HREF = "/payments";
@@ -54,7 +54,7 @@ export function sssPaymentsListHref(employerId: string, kind: "CONTRIBUTION" | "
 
 /** Path of the standalone "Generate Contribution Report" form for an employer. */
 export function sssContributionNewHref(employerId: string, extras: Record<string, string> = {}): string {
-  return withQuery(`${PAYMENTS_HOME_HREF}/contributions/all`, { employerId, provider: "sss", ...extras });
+  return withQuery(`${PAYMENTS_HOME_HREF}/sss/new`, { employerId, provider: "sss", ...extras });
 }
 
 /** New-report route for the selected SSS Payments tab. Pass `extras.draftId` to reopen a saved draft. */
@@ -64,7 +64,7 @@ export function sssPaymentsNewReportHref(
   extras: { draftId?: string } = {},
 ): string {
   if (kind === "LOAN") {
-    return withQuery(`${PAYMENTS_HOME_HREF}/loans/new`, { employerId, kind, from: "sss-payments", ...extras });
+    return withQuery(`${PAYMENTS_HOME_HREF}/sss/loans/new`, { employerId, kind, from: "sss-payments", ...extras });
   }
   return sssContributionNewHref(employerId, { from: "sss-payments", ...extras });
 }
@@ -104,6 +104,11 @@ export function legacyReportsRedirectTarget(pathname: string, search: string): s
   if (pathname === "/reports/contributions" && params.get("kind") === "LOAN") {
     params.set("kind", "LOAN");
     return withQuery(`${PAYMENTS_HOME_HREF}/sss`, Object.fromEntries(params.entries()));
+  }
+
+  if (pathname === "/reports/pagibig/payments") {
+    params.set("view", "payments");
+    return withQuery(`${PAYMENTS_HOME_HREF}/pagibig`, Object.fromEntries(params.entries()));
   }
 
   const base = pathname === "/reports"

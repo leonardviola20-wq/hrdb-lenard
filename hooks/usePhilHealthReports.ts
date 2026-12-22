@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { philhealthPaymentsHref } from "@/lib/payments";
-import type { Employee } from "@/components/philhealth/contributions/philhealth-reports/shared/types";
+import type { Employee } from "@/components/payments/philhealth/philhealth-reports/shared/types";
 
 type Report = {
   id: number;

@@ -1,9 +1,9 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { PaymentFormState, Report } from "@/components/sss/reports/shared/types";
+import type { PaymentFormState, Report } from "@/components/payments/sss/reports/shared/types";
 import { useAutoDismissNotice } from "@/hooks/useAutoDismissNotice";
-import { deleteReport as deleteReportRoutine } from "@/components/sss/reports/routines/reportCrud";
+import { deleteReport as deleteReportRoutine } from "@/components/payments/sss/reports/routines/reportCrud";
 
 /** Dialog state and handlers for the Payments / SSS list actions. */
 export function useSssPaymentsActions({ refresh }: { refresh: () => void }) {

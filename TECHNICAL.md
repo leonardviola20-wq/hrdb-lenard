@@ -6,26 +6,27 @@ The component directory is organised **by government agency first**, then by cap
 
 ```text
 components/
-├── sss/                          SSS contributions + loans + reports
-│   ├── contributions/            SssContribution*, useSssContributionData, sssContributionCreateIntent
-│   ├── loans/                    SssHistoricalLoan*, SssLoanReport*, SssLoanTable*, useSssLoanReportPanel
-│   └── reports/                  SssReportsPage + dialogs/ hooks/ page/ shared/ tables/
-├── pagibig/                      Pag-IBIG contributions + loans
-│   ├── contributions/            PagIbigReportsPage + pagibig-reports/
-│   └── loans/                    PagIbigLoansPage, EmployeePagIbigLoansPage
-├── philhealth/contributions/     PhilHealthReportsPage + philhealth-reports/ (no loans: PhilHealth has none)
+├── payments/                      Payments module (2026-12-22): all payments-page code
+│   ├── landing/                   PaymentsLanding (employer selector + analytics | employer profile)
+│   ├── employer/                  employer profile + payment summary panels/hooks
+│   ├── shared/                    PaymentsAgencyHeader, PaymentsEmployerTabs, PaymentsEmployerSelect, usePaymentsEmployers
+│   ├── contributions/             legacy contribution-provider/ (ContributionLanding, EmployerProviderLauncher, ContributionPaymentSummary, types)
+│   ├── sss/                       SSS payments page, contributions/ (create intent + all-reports), loans/, reports/ (editor SDK)
+│   ├── pagibig/                   PagIbigReportsPage + pagibig-reports/, loans/PagIbigLoansPage
+│   └── philhealth/                PhilHealthReportsPage + philhealth-reports/
+├── pagibig/loans/                 EmployeePagIbigLoansPage (employee profile, not payments)
 ├── app-shell/                    rendered by the root layout on every route
 │   AppShell (was Sidebar.tsx), SessionIdleController, SessionExpiredDialog, AppNavigationHistoryTracker
 ├── ui/                           primitives with no business logic
 │   PageHeader, BackButton, ScrollableListTable, HistoryBackLink
-├── contribution-provider/        the only multi-provider dispatchers + EmployerProviderLauncher
-├── loans/                        provider-neutral loan shell (Loan, LoanPayment, shared tables)
+├── loans/                        provider-neutral loan shell (Loan, LoanPayment, shared tables) — legacy /loans/* admin pages
 └── attendance/ employees/ dashboard/ contacts/ tasks/ reports-dashboard/ chat/ purchasing/ grab-sales/
 ```
 
 Rules that follow from this:
 
-- **Agency code goes under its agency folder.** Shared dispatchers that genuinely branch on provider (`ContributionReportsTable`, `ContributionPaymentSummary`, `ContributionLanding`, `types`) stay in `contribution-provider/`.
+- **Payments-module code lives under `components/payments/<agency>/`.** The agency trees were moved there on 2026-12-22 (`components/sss/{contributions,loans,reports}` → `components/payments/sss/`, `components/pagibig/contributions/{PagIbigReportsPage,pagibig-reports}` → `components/payments/pagibig/`, `components/philhealth/contributions/{PhilHealthReportsPage,philhealth-reports}` → `components/payments/philhealth/`, `components/contribution-provider` → `components/payments/contributions`). Later that day `components/loans` → `components/payments/loans/` (the provider-neutral loan-report shell used by `/loans/hdmf|reports|posted-reports` and by the SSS loan report views) and `components/pagibig/loans/EmployeePagIbigLoansPage.tsx` → `components/payments/pagibig/EmployeePagIbigLoansPage.tsx`; the old `components/pagibig` and `components/loans` folders are gone. `useDismissableMenu` is shared at `hooks/useDismissableMenu.ts`. Dead loan files removed: `LoansClient`, `LoanSummaryCards`, `LoanProviderCard` (+test), `LoanProviderTabs`, `useRefreshOnRestore`, `LoanExposureCards` (its `LoanExposure` type is now inline in `app/api/reports/loan-exposure/route.ts`).
+- **All agency code now sits under `components/payments/<agency>/`** (`sss`, `pagibig`, `philhealth`, `loans`, `contributions`); `attendance/ employees/ contacts/ tasks/ reports-dashboard/ app-shell/ ui/` stay where they are.
 - **Layout-level components go in `app-shell/`**, never in an agency folder or `ui/`.
 - **`ui/` holds primitives only** — no business logic, no data access.
 - `components/` has no loose files; every component lives in a folder.
@@ -262,6 +263,10 @@ The attendance toolbar's Date Range controls end with the Go button, followed im
 
 Attendance list rows vertically center their cell content. The top toolbar groups Upload, icon-only Backup/Delete controls, and the imported-record count on the left; the count omits the redundant "uploaded" label.
 
+The Attendance page shares its types (`AttendanceEmployee`, `AttendeePunch`, `AttendanceListRow`, `AttendanceSort`, `AttendanceSortColumn`, `formatTime`, `isDateText`) with `lib/attendanceReport.ts` instead of redeclaring them, and renders list durations with `formatDurationClock` from `lib/duration.tsx` so the list and the printable report agree. Range reports track the generated `rangeWindow` separately from the defaulted input values, so Refresh and the per-employee/print-all reports always use the range that was actually loaded; changing the daily date after generating a range is silent (the range view stays visible even if the daily refresh fails). Upload notices list `unmatchedBiometricNos` returned by the API. The upload notice and delete-confirm dialogs autofocus their primary/cancel button and close on Escape (`role="alertdialog"`). The grid header labels the action column with screen-reader-only `Actions`, and the per-employee print sheet uses the `.attendance-report-sheet` class instead of a duplicate `#attendance-report` id. `POST /api/attendance` (20/min) and `DELETE /api/attendance` (5/min) are rate limited per client IP via `checkRateLimit`/`getClientIp` and return `429` with `Retry-After`.
+
+Refactor (2026-12-26): all of the page's report math moved to pure, unit-tested helpers in `lib/attendanceReport.ts` — `buildAttendancePrintRows` (punch → in/break/out/OT columns + duration), `attendanceMinutes`, `buildDailyAttendanceRows`, `buildRangeAttendanceRows`, `collectAttendanceBranches`, `filterAttendanceRowsByBranch`, `paginateAttendanceRows` (clamps the page at render time so filter/sort changes cannot leave a stale out-of-range page), and `buildPrintAllItems`. `components/attendance/AttendancePrintReport.tsx` now renders `AttendancePrintRow` from that module. Stateful behavior lives in `components/attendance/hooks/`: `useAttendanceReport` (daily + range fetching with monotonic request ids, saved-range restore, refresh, backup, delete, derived rows, filter/sort/paging) and `useAttendanceUpload` (sequential multi-file upload, reload of visible reports, unmatched-biometric notice). `useAttendanceDialog` provides Escape-to-close + initial focus for both alert dialogs (`AttendanceNoticeDialog`/`AttendanceDeleteDialog`), and `components/attendance/AttendanceList.tsx` owns the grid rendering. The page is now a thin composition; the previous `react-hooks/set-state-in-effect` lint errors are gone because pagination clamping is derived, not synchronised in an effect.
+
 Requirements tab checklist lists now span the full inner width of each card, so labels and controls use the available space as the viewport resizes.
 
 The Employee Profile Requirements tab shows three cards per row at the extra-large breakpoint and reduces the column count on narrower viewports. The selected profile tab is included in previous/next employee links and restored from the `tab` query parameter.
@@ -456,7 +461,7 @@ Reference schedule for the SSS Contribution/Loan Payments workflow. Only the 202
 
 - The former unified monitoring feature added Prisma models Loan (uuid id, employeeId Int? onDelete SetNull, provider enum SSS/PAGIBIG, loanType, unique loanAccountNumber, Decimal(12,2) totalAmount/monthlyAmortization/outstandingBalance, LoanStatus enum PENDING_VERIFICATION/ACTIVE/FULLY_PAID/ON_HOLD) and LoanPayment (loanId cascade, descriptive payrollPeriodId string, amountPaid, paymentDate, source default MANUAL_ENTRY). Migration 20261110090000_add_loan_monitoring. These models remain separate from existing SssLoan/PagibigLoan/PagibigEmployeeLoan systems; the unified dashboard route is retired.
 - Server actions in app/actions/loans.ts (getLoans, getEmployeesLookup defaults to Regular/Contractual/Trainee/Leave employees, and createLoan with P2002 duplicate handling). The SSS Add Loan popup uses an explicit all-status employee lookup and permits any existing employee with a Biometric Number; Pag-IBIG creation keeps the existing eligible-status restriction. Inactive loan reasons are Fully Paid, Closed, and Hold, validated on save. logLoanDeduction decrements balance, records a payment for the current YYYY-MM payroll period, and flips status to FULLY_PAID at zero. Admin guard verifies the JWT token cookie via next/headers cookies() since getAuthenticatedSession requires a NextRequest.
-- Legacy components under components/loans include LoansClient, LoanSummaryCards, LoanTable, AddLoanDialog, and AddLoanForm. The active `app/loans/page.tsx` is a compatibility redirect to `/payments`, preserving a valid `employerId`.
+- Legacy loan components (now under `components/payments/loans`, moved from `components/loans` on 2026-12-22) include `LoanTable`, `LoanDialog`, `LoanDetailsForm`; `LoansClient`, `LoanSummaryCards`, `LoanProviderCard`, `LoanProviderTabs`, `useRefreshOnRestore`, `LoanExposureCards` were deleted (no live importers). The active `app/loans/page.tsx` is a compatibility redirect to `/payments`, preserving a valid `employerId`.
 - The unified `/loans` dashboard is retired: `/loans` redirects to `/payments`, preserving a valid `employerId`, and `/loans/sss` redirects to `/payments/loans/sss-list`, preserving valid employer and tab context. `/loans/hdmf`, `/loans/reports`, and `/loans/posted-reports` remain available. The HDMF Back fallback returns to `/payments`; loan payment analytics are part of `/payments`.
 - The Reports dashboard no longer renders Loan Exposure; `/api/reports/loan-exposure` remains without a consumer. Provider cards and payment histories are in components/reports-dashboard/ProviderCard.tsx and ProviderPaymentHistory.tsx.
 - The standalone admin Loans sidebar item was removed. The `/loans` compatibility route remains and redirects to `/payments`.
@@ -981,3 +986,34 @@ The unified `/loans` dashboard is retired and redirects to `/payments`. The lega
 ### Payments Iteration 41 — SSS Employee Loans Source Alignment
 
 `/payments/loans/sss-list` includes employee-linked legacy `SssLoan` accounts alongside SSS Loan List accounts. The merged list deduplicates normalized account numbers in the same order as the report-entry picker, preferring Loan List rows. Rows and the details dialog identify the account source. Legacy S/C/R codes display as Salary/Calamity/Emergency to match Loan List labels. Legacy rows remain read-only in this list and use a confirmation-gated, admin-only delete action targeting `SssLoan`; saved report entries retain their account-number snapshots. Below `sm`, the table shows Employee with source/status, Loan Type with the full account number wrapping within its cell, and Monthly; Employer, Date Started, Start of Payment, and Per Cut-Off remain visible at `sm` and wider. The narrow table surface fills its container without horizontal page overflow.
+
+## Payments module refactor (2026-12-22)
+
+All Payments-module code now lives under `components/payments/<agency>/`: `components/sss/{contributions,loans,reports}` → `components/payments/sss/`, `components/pagibig/contributions/{PagIbigReportsPage,pagibig-reports}` → `components/payments/pagibig/`, `components/philhealth/contributions/{PhilHealthReportsPage,philhealth-reports}` → `components/payments/philhealth/`, `components/contribution-provider` → `components/payments/contributions`. `useDismissableMenu` moved to `hooks/useDismissableMenu.ts`. `components/loans/**` and `components/pagibig/loans/EmployeePagIbigLoansPage.tsx` stay outside `payments/` (shared with legacy `/loans/*` / employee profile).
+
+Routes:
+- `/payments/sss/new` renders the SSS contribution editor + all-reports list (was `/payments/contributions/all?provider=sss`; that path now redirects here for SSS and to `/payments` for other providers).
+- `/payments/sss/loans/new` and `/payments/sss/loans/list` replace `/payments/loans/new` and `/payments/loans/sss-list`, which now redirect (query preserved). `SSS_LOAN_LIST_PATH = "/payments/sss/loans/list"`.
+- `/payments/pagibig/payments` redirects to `/payments/pagibig?view=payments`; legacy `/reports/pagibig/payments` maps to the same.
+- `lib/payments.ts`: `sssContributionNewHref` → `/payments/sss/new`; `sssPaymentsNewReportHref(LOAN)` → `/payments/sss/loans/new`; agency labels normalised (`Pag-IBIG`, `PhilHealth`).
+
+Fixes folded in: SSS Loans toolbar link is admin-only (`canEditPayments`); `SssPaymentsPage` renders one `PaymentsEmployerTabs` and one New button (was duplicated mobile/desktop); `activeYear` clamps to the available years; `PaymentsLanding` re-seeds `employerId` when the URL param changes and shows a not-found notice; `employerPaymentSummary` uses cents-based `isSssReportPaid`; `usePaymentsEmployers` reads `/api/employers?summary=1`; `/payments/contributions` validates `employerId`. Dead files removed: `PaymentsPager`, `useSssDrafts`, `SssCurrentLoanPreviewAction`, `SssLoanReportGenerateDialog`, `loanRowAdapters`, `paginate()`.
+
+DB audit (2026-12-22): no true duplicate reports/drafts; `SssReportEntry` "duplicates" are null-`employeeId` former employees + multi-loan entries; `PagibigEmployeeRecord` duplicates are per-employer rows; `prisma migrate status` is clean. Pag-IBIG PIN reuse across months exists for manual reports (not changed).
+
+- SSS list duplicate keys (2026-12-22): `GET /api/reports/sss` without a `kind` param now filters the contribution query by `kind: CONTRIBUTION` and the loan query by `kind: LOAN` (before, after the single-DB merge, both returned the same rows and every report rendered twice). `useSssPaymentsData` also dedupes `allRows` by `kind:status:id`.
+
+- SSS Add Prev / draft entries (2026-12-22): `SssReportEntry.employeeId` is nullable (deleted employees, `onDelete: SetNull`). `useSssReportForm.addPreviousEntries` (CONTRIBUTION) skips entries without a positive `employeeId` and names the skipped former employees in the notice; `openReportEdit` drops `employeeId: null` rows but keeps `0` (list-row adapter placeholder used by the Edit dialog). `SavedEntry.employeeId` is typed `number | null`.
+
+## Payments module refactor — Iteration 5 (2026-12-22, later)
+
+Moved the last two agency folders under `components/payments/`:
+- `components/loans/**` → `components/payments/loans/**` (provider-neutral loan-report shell: `ProviderLoansClient/Dialogs/Workspace/Header`, `LoanReportsSection`, `LoanReportList`, `LoanReportPanel*`, `LoanReportSnapshot*`, `LoanTable`, `LoanActionsMenu`, `LoanToast`, `LoanDialog`, `LoanDetailsForm`, `shared/format`, hooks). All `@/components/loans/*` imports rewritten in `app/loans/**`, `components/payments/sss/loans/**`, `app/api/reports/loan-exposure/route.ts` and tests.
+- `components/pagibig/loans/EmployeePagIbigLoansPage.tsx` → `components/payments/pagibig/EmployeePagIbigLoansPage.tsx`; `app/employees/[id]/pagibig-loans/page.tsx` import updated.
+- Deleted dead loan files: `LoansClient.tsx`, `LoanSummaryCards.tsx`, `LoanProviderCard.tsx` + `.test.tsx`, `LoanProviderTabs.tsx`, `useRefreshOnRestore.ts`, `LoanExposureCards.tsx`. The `LoanExposure` type is now declared inline in `app/api/reports/loan-exposure/route.ts` (the API route stays; no page consumes it).
+- Removed the now-empty `components/loans` and `components/pagibig` folders. Every agency component folder now lives under `components/payments/`.
+
+## Payments refactor — Iteration 7 (2026-12-22, later)
+
+- #14 retired `/payments/contributions` (legacy `ContributionLanding` landing): the page now `redirect()`s to `/payments`, preserving a valid `?employerId=`. The legacy `/payments/contributions/{sss,pagibig,philhealth}` sub-paths also redirect straight to `/payments`. Deleted the now-unused `ContributionLanding.tsx`, `EmployerProviderLauncher.tsx` (+test), `ContributionPaymentSummary.tsx` (+test); `components/payments/contributions/` keeps only `ContributionReportsTable.tsx` and `types.ts`.
+- #15 deleted the unreferenced `components/payments/shared/usePaymentsEmployers.ts` hook.

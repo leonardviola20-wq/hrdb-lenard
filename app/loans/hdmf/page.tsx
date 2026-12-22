@@ -1,4 +1,4 @@
-import ProviderLoansClient from "@/components/loans/ProviderLoansClient";
+import ProviderLoansClient from "@/components/payments/loans/ProviderLoansClient";
 import { loadLoansPageData, requireAdminSession } from "@/app/loans/loadLoansData";
 
 export const dynamic = "force-dynamic";

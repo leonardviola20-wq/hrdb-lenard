@@ -17,7 +17,7 @@ import {
 
 describe("payments module helpers", () => {
   it("lists the government agencies in display order", () => {
-    assert.deepEqual(PAYMENTS_AGENCIES.map((agency) => agency.label), ["SSS", "PagIBIG", "Philhealth"]);
+    assert.deepEqual(PAYMENTS_AGENCIES.map((agency) => agency.label), ["SSS", "Pag-IBIG", "PhilHealth"]);
   });
 
   it("recognises only known agencies", () => {
@@ -34,29 +34,29 @@ describe("payments module helpers", () => {
     assert.equal(sssPaymentsListHref("12", "LOAN"), "/payments/sss?employerId=12&kind=LOAN");
     assert.equal(
       sssContributionNewHref("12"),
-      "/payments/contributions/all?employerId=12&provider=sss",
+      "/payments/sss/new?employerId=12&provider=sss",
     );
   });
 
   it("routes the SSS Payments New action to the selected report kind", () => {
     assert.equal(
       sssPaymentsNewReportHref("12", "CONTRIBUTION"),
-      "/payments/contributions/all?employerId=12&provider=sss&from=sss-payments",
+      "/payments/sss/new?employerId=12&provider=sss&from=sss-payments",
     );
     assert.equal(
       sssPaymentsNewReportHref("12", "LOAN"),
-      "/payments/loans/new?employerId=12&kind=LOAN&from=sss-payments",
+      "/payments/sss/loans/new?employerId=12&kind=LOAN&from=sss-payments",
     );
   });
 
   it("appends a saved-draft id to the same editor route", () => {
     assert.equal(
       sssPaymentsNewReportHref("12", "LOAN", { draftId: "7" }),
-      "/payments/loans/new?employerId=12&kind=LOAN&from=sss-payments&draftId=7",
+      "/payments/sss/loans/new?employerId=12&kind=LOAN&from=sss-payments&draftId=7",
     );
     assert.equal(
       sssPaymentsNewReportHref("12", "CONTRIBUTION", { draftId: "7" }),
-      "/payments/contributions/all?employerId=12&provider=sss&from=sss-payments&draftId=7",
+      "/payments/sss/new?employerId=12&provider=sss&from=sss-payments&draftId=7",
     );
   });
 
@@ -90,6 +90,10 @@ describe("payments module helpers", () => {
     assert.equal(
       legacyReportsRedirectTarget("/reports/contributions/all", "?provider=sss&employerId=9"),
       "/payments/contributions/all?provider=sss&employerId=9",
+    );
+    assert.equal(
+      legacyReportsRedirectTarget("/reports/pagibig/payments", "?employerId=3"),
+      "/payments/pagibig?employerId=3&view=payments",
     );
   });
 

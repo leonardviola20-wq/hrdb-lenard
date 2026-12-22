@@ -1,7 +1,7 @@
 "use client";
 
 import ScrollableListTable from "@/components/ui/ScrollableListTable";
-import { formatMoney } from "@/components/sss/reports/shared/format";
+import { formatMoney } from "@/components/payments/sss/reports/shared/format";
 import { PAYMENT_STATUS_TONE_CLASS, formatPaymentDate, formatPeriod, paymentStatusLabel } from "./paymentsFilters";
 import type { SssPaymentsRow } from "./useSssPaymentsData";
 import SssPaymentsMobileList from "./SssPaymentsMobileList";
@@ -51,7 +51,7 @@ export function SssPaymentsListCard({
 }) {
   return (
     <>
-      <div className="hidden min-h-0 w-full flex-1 sm:flex">
+      <div key="desktop" className="hidden min-h-0 w-full flex-1 sm:flex">
         <ScrollableListTable
           ariaLabel="SSS payments"
           className="min-h-0 w-full flex-1 text-left text-sm"

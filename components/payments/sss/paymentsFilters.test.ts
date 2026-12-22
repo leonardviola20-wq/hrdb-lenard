@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { formatPaymentDate, isPaymentPaid, matchesPaymentStatus, paginate, paymentStatusLabel } from "./paymentsFilters";
+import { formatPaymentDate, isPaymentPaid, matchesPaymentStatus, paymentStatusLabel } from "./paymentsFilters";
 
 describe("payments status filters", () => {
   const paid = { amountDue: "1000.00", amountPaid: "1000.00", payDate: "2026-02-01" };
@@ -37,13 +37,7 @@ describe("payments status filters", () => {
     assert.equal(paymentStatusLabel(draft).tone, "draft");
   });
 
-  it("pages eight rows at a time and clamps the page", () => {
-    const rows = Array.from({ length: 18 }, (_, index) => index);
-    assert.deepEqual(paginate(rows, 1).items.length, 8);
-    assert.deepEqual(paginate(rows, 3), { items: [16, 17], page: 3, pageCount: 3, total: 18 });
-    assert.equal(paginate(rows, 99).page, 3);
-    assert.equal(paginate([], 1).pageCount, 1);
-  });
+
 
   it("formats pay dates as MM/DD/YYYY", () => {
     assert.equal(formatPaymentDate("2026-09-29"), "09/29/2026");

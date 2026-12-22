@@ -3,7 +3,15 @@ import type { NextRequest } from "next/server";
 import { getAuthenticatedSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { getSssLoansPrisma } from "@/lib/sssReportPrisma";
-import type { LoanExposure } from "@/components/loans/LoanExposureCards";
+
+type LoanExposure = {
+  sssOutstanding: number;
+  pagibigOutstanding: number;
+  monthlyProjection: number;
+  sssMonthly: number;
+  pagibigMonthly: number;
+  activeLoanCount: number;
+};
 
 export async function GET(request: NextRequest) {
   const session = getAuthenticatedSession(request);
