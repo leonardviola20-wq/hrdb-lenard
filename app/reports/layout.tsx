@@ -2,7 +2,7 @@
 
 import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { clearSssContributionCreateIntent } from "@/components/sss/contributions/sssContributionCreateIntent";
+import { clearSssContributionCreateIntent } from "@/components/payments/sss/contributions/sssContributionCreateIntent";
 
 export default function ReportsLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();

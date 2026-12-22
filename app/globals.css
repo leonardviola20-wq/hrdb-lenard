@@ -910,7 +910,8 @@ body {
     margin: 0.5in 0.25in;
   }
 
-  body:has(#attendance-print-overlay) > *:not(#attendance-print-overlay) {
+  body:has(#attendance-print-overlay) > *:not(#attendance-print-overlay),
+  body:has(#attendance-print-all-overlay) > *:not(#attendance-print-all-overlay) {
     display: none !important;
   }
 }

@@ -2,11 +2,14 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { getAuthenticatedSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import * as XLSX from "xlsx";
 import { toCsv } from "@/lib/csv";
 
 const activeStatuses = ["Regular", "Contractual", "Trainee", "Leave"];
 const maxUploadSize = 10 * 1024 * 1024;
+const UPLOAD_RATE_LIMIT = { limit: 20, windowMs: 60_000 };
+const DELETE_RATE_LIMIT = { limit: 5, windowMs: 60_000 };
 
 type ParsedPunch = { biometricNo: string; date: Date; dateText: string; time: string; deviceNumber: string };
 
@@ -395,6 +398,18 @@ export async function POST(req: NextRequest) {
   const access = await canAccessAttendance(req);
   if ("error" in access) return access.error;
 
+  const rateLimit = checkRateLimit(
+    `attendance-upload:${getClientIp(req)}`,
+    UPLOAD_RATE_LIMIT.limit,
+    UPLOAD_RATE_LIMIT.windowMs,
+  );
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many attendance uploads. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
+
   let formData: FormData;
   try {
     formData = await req.formData();
@@ -558,6 +573,18 @@ export async function POST(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   const access = await canAccessAttendance(req);
   if ("error" in access) return access.error;
+
+  const rateLimit = checkRateLimit(
+    `attendance-delete:${getClientIp(req)}`,
+    DELETE_RATE_LIMIT.limit,
+    DELETE_RATE_LIMIT.windowMs,
+  );
+  if (!rateLimit.allowed) {
+    return NextResponse.json(
+      { error: "Too many delete requests. Please try again shortly." },
+      { status: 429, headers: { "Retry-After": String(rateLimit.retryAfterSeconds) } },
+    );
+  }
 
   try {
     // Punches reference attendance days and import batches, so delete them first.

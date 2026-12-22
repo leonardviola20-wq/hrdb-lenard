@@ -8,6 +8,14 @@
   - [x] Dropped/recreated Neon DB empty after partial-restore failure
   - [x] Full restore (schema + data) exit 0
 - [x] Verify per-table counts local vs Neon — 21,057 rows each, 0 diffs; sequences in sync
-- [ ] Update Vercel `DATABASE_URL` to the Neon `hrdb_lenard_main` connection string (user action)
-- [ ] Verify login + report save on the Neon-backed deployment
+- [x] Vercel build fixes (dead `SssLoanDialogs.tsx`, Server Action origin, Linux `binaryTargets`, `prisma generate` in prebuild)
+- [x] Merge `feature/ui-refine-20261219` → `main`; production rebuilt
+- [x] Update Vercel Production `DATABASE_URL` to `/hrdb_lenard_main` + redeploy
+- [x] Verify production login works (`current_database = hrdb_lenard_main`)
+- [x] Remove temporary `/api/diag-db-check` endpoint; commit regenerated client + task record
+- [x] Mapped the real Payments flow (routes + APIs) in the task file
+- [ ] Verify deployed **Payments → employer → SSS** (Contribution + Loan tabs load data)
+- [ ] Verify deployed **Payments → employer → Pag-IBIG** (Payments + Members tabs load)
+- [ ] Verify deployed **Payments → employer → PhilHealth** (Reports + Employee List load)
+- [ ] (optional) create + save one SSS contribution report (write test)
 - [ ] Restart the local dev server (stopped for the dump)
