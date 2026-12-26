@@ -24,17 +24,29 @@ export function SalesEntryCardPaymentDialog({
   onCreateCardType: (name: string) => Promise<SalesEntryCreateCardTypeResult>;
 }) {
   const dialogRef = useRef<HTMLDivElement>(null);
+  const addButtonRef = useRef<HTMLButtonElement>(null);
+  const doneButtonRef = useRef<HTMLButtonElement>(null);
   const closeDialogRef = useRef(onClose);
-  const [selectionOpen, setSelectionOpen] = useState(false);
+  const hasAvailableCardTypes = cardTypes.some((card) => !payments.some((payment) => payment.cardTypeId === card.id));
+  const openSelectionOnMount = payments.length === 0 && hasAvailableCardTypes;
+  const [selectionOpen, setSelectionOpen] = useState(openSelectionOnMount);
   const [newCardIds, setNewCardIds] = useState<Set<number>>(() => new Set());
   const [unfinishedCardIds, setUnfinishedCardIds] = useState<Set<number>>(() => new Set());
   const focusNextPaymentIdRef = useRef<number | null>(null);
+  const selectionDismissedRef = useRef(false);
+  const wasSelectionOpenRef = useRef(false);
   const paymentCountRef = useRef(payments.length);
   const availableCardTypes = cardTypes.filter((card) => !payments.some((payment) => payment.cardTypeId === card.id));
+  const focusAddButtonOnMountRef = useRef(!openSelectionOnMount);
 
   useEffect(() => {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    dialogRef.current?.focus();
+    if (focusAddButtonOnMountRef.current) addButtonRef.current?.focus();
+    const restoreOnClose = () => {
+      const gcashInput = document.getElementById("sales-entry-gcash");
+      if (gcashInput instanceof HTMLInputElement && !gcashInput.disabled) gcashInput.focus();
+      else previousFocus?.focus();
+    };
 
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
@@ -47,9 +59,25 @@ export function SalesEntryCardPaymentDialog({
     document.addEventListener("keydown", closeOnEscape);
     return () => {
       document.removeEventListener("keydown", closeOnEscape);
-      previousFocus?.focus();
+      restoreOnClose();
     };
   }, []);
+
+  useEffect(() => {
+    const wasOpen = wasSelectionOpenRef.current;
+    wasSelectionOpenRef.current = selectionOpen;
+    if (selectionOpen || !wasOpen) return;
+    if (selectionDismissedRef.current) {
+      selectionDismissedRef.current = false;
+      const lastPayment = payments[payments.length - 1];
+      const lastAmount = lastPayment ? document.getElementById(`sales-entry-card-amount-${lastPayment.cardTypeId}`) : null;
+      if (lastAmount instanceof HTMLInputElement) {
+        lastAmount.focus();
+        return;
+      }
+    }
+    addButtonRef.current?.focus();
+  }, [selectionOpen, payments]);
 
   useEffect(() => {
     closeDialogRef.current = closeDialog;
@@ -74,6 +102,12 @@ export function SalesEntryCardPaymentDialog({
     setUnfinishedCardIds((current) => new Set(current).add(cardType.id));
     focusNextPaymentIdRef.current = cardType.id;
     onChange([...payments, { cardTypeId: cardType.id, cardName: cardType.name, amount: 0 }]);
+    selectionDismissedRef.current = false;
+    setSelectionOpen(false);
+  }
+
+  function closeSelection() {
+    selectionDismissedRef.current = true;
     setSelectionOpen(false);
   }
 
@@ -86,6 +120,47 @@ export function SalesEntryCardPaymentDialog({
       else next.add(cardTypeId);
       return next;
     });
+  }
+
+  function handleKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
+    if (event.key === "Tab") {
+      const target = event.target;
+      if (!event.shiftKey && target instanceof HTMLInputElement && target.id.startsWith("sales-entry-card-amount-")) {
+        event.preventDefault();
+        doneButtonRef.current?.focus();
+        return;
+      }
+      const dialog = dialogRef.current;
+      if (dialog) {
+        const focusable = Array.from(
+          dialog.querySelectorAll<HTMLElement>(
+            'button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])',
+          ),
+        ).filter((element) => element.tabIndex >= 0 && !element.hasAttribute("readonly"));
+        if (focusable.length === 0) {
+          event.preventDefault();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (!event.shiftKey && target === last) {
+          event.preventDefault();
+          first.focus();
+          return;
+        }
+        if (event.shiftKey && (target === first || target === dialog)) {
+          event.preventDefault();
+          last.focus();
+          return;
+        }
+      }
+      return;
+    }
+    if (event.key !== "Enter" || event.defaultPrevented || event.nativeEvent.isComposing) return;
+    const target = event.target;
+    if (!(target instanceof HTMLInputElement) || !target.id.startsWith("sales-entry-card-amount-")) return;
+    event.preventDefault();
+    setSelectionOpen(true);
   }
 
   function removePayment(cardTypeId: number) {
@@ -125,6 +200,7 @@ export function SalesEntryCardPaymentDialog({
           aria-modal="true"
           aria-labelledby="sales-entry-card-payment-heading"
           tabIndex={-1}
+          onKeyDown={handleKeyDown}
           className="flex max-h-[calc(100dvh-1rem)] w-full max-w-md flex-col overflow-hidden rounded-xl bg-white shadow-2xl sm:max-h-[calc(100dvh-3rem)]"
         >
           <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 sm:px-5">
@@ -147,6 +223,7 @@ export function SalesEntryCardPaymentDialog({
               onAmountChange={updatePaymentAmount}
               onRemove={removePayment}
               onAdd={() => setSelectionOpen(true)}
+              addButtonRef={addButtonRef}
             />
             {availableCardTypes.length === 0 && (
               <p className="text-sm text-slate-700">
@@ -162,6 +239,7 @@ export function SalesEntryCardPaymentDialog({
           </div>
           <footer className="flex shrink-0 justify-end border-t border-slate-200 px-4 py-3 sm:px-5">
             <button
+              ref={doneButtonRef}
               type="button"
               onClick={closeDialog}
               className="rounded-lg bg-[#172554] px-4 py-2 text-sm font-semibold text-white hover:bg-blue-900"
@@ -175,7 +253,7 @@ export function SalesEntryCardPaymentDialog({
         <SalesEntryCardTypeSelectorDialog
           cardTypes={availableCardTypes}
           onConfirm={addCardToList}
-          onClose={() => setSelectionOpen(false)}
+          onClose={closeSelection}
           onCreateCardType={onCreateCardType}
         />
       )}

@@ -47,8 +47,10 @@ function cardStates(summary: SalesEntryAnalyticsSummary): SummaryCardState[][] {
 
 export function SalesEntryAnalyticsSummaryCards({
   summary,
+  periodLabel,
 }: {
   summary: SalesEntryAnalyticsSummary;
+  periodLabel?: string;
 }) {
   const [states, setStates] = useState<number[]>([0, 0, 0, 0, 0, 0]);
   const cards = cardStates(summary);
@@ -64,7 +66,7 @@ export function SalesEntryAnalyticsSummaryCards({
           <button
             key={cardIndex}
             type="button"
-            aria-label={`${active.label}: ${full}${isCycleable ? `. Click to switch to ${options[(states[cardIndex] + 1) % options.length].label}` : ""}`}
+            aria-label={`${active.label}: ${full}${periodLabel ? ` for ${periodLabel}` : ""}${isCycleable ? `. Click to switch to ${options[(states[cardIndex] + 1) % options.length].label}` : ""}`}
             onClick={() => {
               if (!isCycleable) return;
               setStates((current) => current.map((state, index) =>

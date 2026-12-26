@@ -35,6 +35,7 @@ const entry = {
   grossSales: 100,
   serviceCharge: 0,
   deliveryCharge: 0,
+  tip: 0,
   lessVat: 0,
   grossRefund: 0,
   localTax: 0,
@@ -75,13 +76,16 @@ function stubSalesEntryFetch(options: { canDeleteCardTypes?: boolean } = {}) {
     if (url.pathname.startsWith("/api/sales-entry/cards/") && init?.method === "DELETE") {
       return Promise.resolve({ ok: true, json: async () => ({ ok: true }) });
     }
+    const analyticsFrom = url.searchParams.get("analyticsFrom") ?? "";
+    const analyticsTo = url.searchParams.get("analyticsTo") ?? "";
+    const analyticsEntries = [entry, priorYearEntry].filter((item) => item.date >= analyticsFrom && item.date <= analyticsTo);
     return Promise.resolve({
       ok: true,
       json: async () => ({
         branches: [branch],
         cardTypes: [{ id: 1, name: "Visa" }],
         entries: url.searchParams.has("branch") ? [entry, priorYearEntry] : [],
-        analyticsEntries: url.searchParams.has("analyticsFrom") ? [entry] : [],
+        analyticsEntries,
         canDeleteCardTypes: options.canDeleteCardTypes === true,
       }),
     });
@@ -93,9 +97,9 @@ async function openBranch(user: ReturnType<typeof userEvent.setup>, fetchMock: R
 
   const branchSelector = await screen.findByLabelText("Branch");
   await waitFor(() => expect(branchSelector).toBeEnabled());
-  expect(fetchMock).toHaveBeenCalledTimes(1);
+  expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(1);
   expect(screen.queryByRole("heading", { name: "Analytics" })).not.toBeInTheDocument();
-  const summaryRegion = screen.getByRole("region", { name: "Sales analytics summary" });
+  const summaryRegion = await screen.findByRole("region", { name: "Sales analytics summary" });
   expect(summaryRegion).toBeInTheDocument();
   expect(within(summaryRegion).getByText("Gross Sales")).toBeInTheDocument();
   expect(within(summaryRegion).getByText("Net Sales")).toBeInTheDocument();
@@ -103,8 +107,6 @@ async function openBranch(user: ReturnType<typeof userEvent.setup>, fetchMock: R
   expect(within(summaryRegion).getByText("Service Charge")).toBeInTheDocument();
   expect(within(summaryRegion).getByText("VAT Sales")).toBeInTheDocument();
   expect(within(summaryRegion).getByText("Avg. Sales / Pax")).toBeInTheDocument();
-  expect(screen.getByRole("img", { name: /Gross line chart by date and branch/ })).toBeInTheDocument();
-
   const summaryButtons = within(summaryRegion).getAllByRole("button");
   expect(summaryButtons).toHaveLength(6);
   await user.click(summaryButtons[0]);
@@ -138,7 +140,7 @@ async function openBranch(user: ReturnType<typeof userEvent.setup>, fetchMock: R
   expect(await screen.findByRole("img", { name: /Gross line chart by date and branch/ })).toBeInTheDocument();
   expect(screen.queryByRole("img", { name: "Greenhills logo" })).not.toBeInTheDocument();
   expect(screen.queryByText(branch.contactNumber)).not.toBeInTheDocument();
-  expect(fetchMock).toHaveBeenCalledTimes(2);
+  expect(fetchMock.mock.calls.some(([input]) => String(input).includes(`branch=${encodeURIComponent(branch.name)}`))).toBe(true);
   await user.click(screen.getByRole("button", { name: "OK" }));
   await screen.findByRole("button", { name: "New Entry" });
   await screen.findByRole("row", { name: "Open sales entry 12/01/2026" });
@@ -279,6 +281,49 @@ describe("SalesEntryPage", () => {
     expect(screen.queryByLabelText("Analytics month")).not.toBeInTheDocument();
   });
 
+  it("shows the previous full month's analytics when the current month has no sales", async () => {
+    const novemberEntry = {
+      ...entry,
+      date: "2026-11-15",
+      grossSales: 340,
+      netSales: 300,
+      grossReceipts: 340,
+      totalCollection: 340,
+    };
+
+    const requestedRanges: Array<{ from: string; to: string }> = [];
+    const fetchMock = vi.fn().mockImplementation((input: RequestInfo | URL) => {
+      const url = new URL(String(input), "http://localhost");
+      const from = url.searchParams.get("analyticsFrom") ?? "";
+      const to = url.searchParams.get("analyticsTo") ?? "";
+      requestedRanges.push({ from, to });
+      const entriesInRange = novemberEntry.date >= from && novemberEntry.date <= to ? [novemberEntry] : [];
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          branches: [branch],
+          cardTypes: [],
+          entries: [],
+          analyticsEntries: entriesInRange,
+          canDeleteCardTypes: false,
+        }),
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    render(<SalesEntryPage />);
+
+    await waitFor(() => expect(requestedRanges.some((range) => range.from === "2026-11-01" && range.to === "2026-11-30")).toBe(true));
+    expect(requestedRanges.some((range) => range.from === "2026-12-01")).toBe(true);
+    const summaryRegion = await screen.findByRole("region", { name: "Sales analytics summary" });
+    await waitFor(() => expect(within(summaryRegion).getByText("Gross Sales").closest("button")).toHaveAttribute("aria-label", expect.stringContaining("340.00")));
+    expect(within(summaryRegion).getByText("Gross Sales").closest("button")).toHaveAttribute("aria-label", expect.stringContaining("for Nov 2026"));
+    expect(screen.queryByText("No sales entries found for this date range and branch selection.")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.getByLabelText("Analytics start date")).toHaveValue("2026-11-01"));
+    expect(screen.getByLabelText("Analytics end date")).toHaveValue("2026-11-30");
+    expect(screen.getByRole("img", { name: /Gross line chart by date and branch/ })).toBeInTheDocument();
+    expect(screen.queryByText("Updating analytics...")).not.toBeInTheDocument();
+  });
+
   it("shows branch analytics refresh progress in a popup status notice", async () => {
     type MockResponse = { ok: boolean; json: () => Promise<unknown> };
     let resolveBranchRequest: (response: MockResponse) => void = () => {
@@ -322,7 +367,7 @@ describe("SalesEntryPage", () => {
 
     await openBranch(user, fetchMock);
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls.length).toBeGreaterThanOrEqual(2);
     expect(screen.getByRole("navigation", { name: "Breadcrumb" })).toHaveTextContent("Sales Entry");
     expect(screen.getByRole("heading", { name: "Greenhills" })).toBeInTheDocument();
     expect(screen.queryByRole("heading", { name: "Sales Entry" })).not.toBeInTheDocument();
@@ -411,11 +456,14 @@ describe("SalesEntryPage", () => {
     await openBranch(user, fetchMock);
 
     const headers = screen.getAllByRole("columnheader").map((header) => header.textContent);
-    expect(headers).toEqual(["Date", "Gross Sales", "Collections", "Cash", "Card", "Grab", "Discounts", "VAT Sales", "VAT Collected", "VAT Exempt", "Net Sales", "Gross Receipts", "Service Charge"]);
+    expect(headers).toEqual(["Date", "Gross Sales", "Collections", "Cash", "Card", "Grab", "Discounts", "VAT Sales", "VAT Collected", "VAT Exempt", "Net Sales", "Gross Receipts", "Service Charge", "Tip"]);
     const row = screen.getByRole("row", { name: "Open sales entry 12/01/2026" });
     expect(within(row).getAllByRole("cell").map((cell) => cell.textContent)).toEqual([
-      "12/01/2026", "100.00", "100.00", "100.00", "0.00", "0.00", "0.00", "0.00", "0.00", "0.00", "100.00", "100.00", "0.00",
+      "12/01/2026", "100.00", "100.00", "100.00", "0.00", "0.00", "0.00", "0.00", "0.00", "0.00", "100.00", "100.00", "0.00", "0.00",
     ]);
+    // The Date cell carries its own neutral tint so the global even-row stripe
+    // does not show through as banded white/slate bands.
+    expect(within(row).getAllByRole("cell")[0]).toHaveClass("bg-slate-50");
     const totalsRow = screen.getByRole("row", { name: "Sales entry totals" });
     expect(totalsRow).toHaveTextContent("Total");
     expect(totalsRow).toHaveTextContent("200.00");
@@ -435,6 +483,7 @@ describe("SalesEntryPage", () => {
       expect(screen.getByRole("columnheader", { name })).toHaveClass("hidden", "md:block");
     }
     expect(screen.getByRole("columnheader", { name: "Service Charge" })).toHaveClass("hidden", "xl:block");
+    expect(screen.getByRole("columnheader", { name: "Tip" })).toHaveClass("hidden", "xl:block");
     expect(screen.getByRole("columnheader", { name: "Gross Receipts" })).toHaveClass("md:hidden", "xl:block");
     for (const name of ["Date", "Net Sales"]) {
       expect(screen.getByRole("columnheader", { name })).not.toHaveClass("hidden");
@@ -472,26 +521,25 @@ describe("SalesEntryPage", () => {
     expect(within(entryDialog).queryByLabelText("Card type")).not.toBeInTheDocument();
     await user.click(cardPaymentButton);
     const cardPaymentDialog = await screen.findByRole("dialog", { name: "Card Payments" });
-    await user.click(within(cardPaymentDialog).getByRole("button", { name: "Add card payment" }));
     const selectorDialog = await screen.findByRole("dialog", { name: "Select Card Type" });
-    const cardTypeChoices = within(selectorDialog).getByRole("list", { name: "Card type choices" });
-    expect(within(selectorDialog).queryByRole("combobox")).not.toBeInTheDocument();
-    expect(within(cardTypeChoices).getAllByRole("button").map((button) => button.textContent)).toEqual([
-      "MastercardAdd",
-      "VisaAdd",
+    const cardTypeSelect = within(selectorDialog).getByRole("combobox", { name: "Card type" });
+    expect(cardTypeSelect).toHaveFocus();
+    expect(within(cardTypeSelect).getAllByRole("option").map((option) => option.textContent)).toEqual([
+      "Mastercard",
+      "Visa",
     ]);
-    await user.click(within(cardTypeChoices).getByRole("button", { name: /Mastercard/ }));
+    await user.keyboard("{Enter}");
     expect(screen.queryByRole("dialog", { name: "Select Card Type" })).not.toBeInTheDocument();
     const stagedAmount = within(cardPaymentDialog).getByLabelText("Mastercard Amount");
+    expect(stagedAmount).toHaveFocus();
     await user.clear(stagedAmount);
     await user.type(stagedAmount, "250");
     expect(within(entryDialog).getByLabelText("Card payment total")).toHaveTextContent("250.00");
     await user.click(within(cardPaymentDialog).getByRole("button", { name: "Add card payment" }));
     const secondSelectorDialog = await screen.findByRole("dialog", { name: "Select Card Type" });
-    const secondChoices = within(secondSelectorDialog).getByRole("list", { name: "Card type choices" });
-    expect(within(secondChoices).getByRole("button", { name: /Visa/ })).toBeInTheDocument();
-    expect(within(secondChoices).queryByRole("button", { name: /Mastercard/ })).not.toBeInTheDocument();
-    await user.click(within(secondChoices).getByRole("button", { name: /Visa/ }));
+    const secondCardTypeSelect = within(secondSelectorDialog).getByRole("combobox", { name: "Card type" });
+    expect(within(secondCardTypeSelect).getAllByRole("option").map((option) => option.textContent)).toEqual(["Visa"]);
+    await user.keyboard("{Enter}");
     const visaAmount = within(cardPaymentDialog).getByLabelText("Visa Amount");
     await user.clear(visaAmount);
     await user.type(visaAmount, "50");
@@ -503,14 +551,17 @@ describe("SalesEntryPage", () => {
     expect(screen.queryByRole("dialog", { name: "Card Payments" })).not.toBeInTheDocument();
     await user.click(within(entryDialog).getByRole("button", { name: "Card" }));
     const reopenedCardDialog = await screen.findByRole("dialog", { name: "Card Payments" });
-    expect(within(reopenedCardDialog).queryByRole("list", { name: "Card type choices" })).not.toBeInTheDocument();
+    expect(within(reopenedCardDialog).queryByRole("dialog", { name: "Select Card Type" })).not.toBeInTheDocument();
+    expect(within(reopenedCardDialog).queryByRole("combobox", { name: "Card type" })).not.toBeInTheDocument();
     expect(within(reopenedCardDialog).getByRole("button", { name: "Add card payment" })).toBeEnabled();
+    expect(within(reopenedCardDialog).getByRole("button", { name: "Add card payment" })).toHaveFocus();
     await user.click(within(reopenedCardDialog).getByRole("button", { name: "Add card payment" }));
     const emptySelectorDialog = await screen.findByRole("dialog", { name: "Select Card Type" });
     expect(within(emptySelectorDialog).getByText("Card not on the list?")).toBeInTheDocument();
     await user.click(within(emptySelectorDialog).getByRole("button", { name: "Close Select Card Type dialog" }));
     expect(within(reopenedCardDialog).getByLabelText("Mastercard Amount")).toHaveValue("250.00");
-    expect(within(reopenedCardDialog).getByLabelText("Visa Amount")).toHaveValue("50.00");
+    expect(within(reopenedCardDialog).getByLabelText("Visa Amount")).toHaveFocus();
+    expect(within(reopenedCardDialog).getByLabelText("Visa Amount")).toHaveValue("50");
     await user.click(within(reopenedCardDialog).getByRole("button", { name: "Done" }));
   });
 
@@ -604,6 +655,128 @@ describe("SalesEntryPage", () => {
     expect(calculatedSection?.textContent?.match(/1,234\.50/g) ?? []).toHaveLength(2);
   });
 
+  it("moves focus with Enter instead of submitting the entry form", async () => {
+    const user = userEvent.setup();
+    const fetchMock = stubSalesEntryFetch();
+    vi.stubGlobal("fetch", fetchMock);
+    await openBranch(user, fetchMock);
+
+    await user.click(screen.getByRole("button", { name: "New Entry" }));
+    const dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
+    const dateInput = within(dialog).getByLabelText("Sales Date");
+    const tip = within(dialog).getByLabelText("Tip");
+    const grossSales = within(dialog).getByLabelText("Gross Sales");
+    const serviceCharge = within(dialog).getByLabelText("Service Charge");
+
+    dateInput.focus();
+    await user.keyboard("{Enter}");
+    expect(tip).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+    expect(grossSales).toHaveFocus();
+
+    await user.keyboard("{Enter}");
+    expect(serviceCharge).toHaveFocus();
+    expect(screen.getByRole("dialog", { name: "New Sales Entry" })).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalledWith("/api/sales-entry", expect.objectContaining({ method: "POST" }));
+
+    const grabSales = within(dialog).getByLabelText("Grab Sales");
+    const cardButton = within(dialog).getByRole("button", { name: "Card" });
+    const cashTender = within(dialog).getByLabelText("Cash Tender");
+    const gcash = within(dialog).getByLabelText("GCash Payment");
+
+    grabSales.focus();
+    await user.tab();
+    expect(cardButton).toHaveFocus();
+
+    cashTender.focus();
+    await user.keyboard("{Enter}");
+    expect(grabSales).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(cardButton).toHaveFocus();
+    await user.keyboard("{Enter}");
+    const cardPaymentsDialog = await screen.findByRole("dialog", { name: "Card Payments" });
+    await user.click(within(cardPaymentsDialog).getByRole("button", { name: "Done" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "Card Payments" })).not.toBeInTheDocument());
+
+    cashTender.focus();
+    await user.tab();
+    expect(grabSales).toHaveFocus();
+    await user.tab();
+    expect(cardButton).toHaveFocus();
+
+    gcash.focus();
+    await user.keyboard("{Enter}");
+    expect(within(dialog).getByLabelText("Senior")).toHaveFocus();
+
+    const vatExempt = within(dialog).getByLabelText("VAT Exempt");
+    const pax = within(dialog).getByLabelText("Total Number of Pax");
+    const tableCount = within(dialog).getByLabelText("Table Count");
+    const vatSales = within(dialog).getByLabelText("VAT Sales");
+    const vatCollected = within(dialog).getByLabelText("VAT Collected");
+    const saveButton = within(dialog).getByRole("button", { name: "Save Sales Entry" });
+
+    vatSales.focus();
+    await user.keyboard("{Enter}");
+    expect(vatCollected).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(vatExempt).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(pax).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(tableCount).toHaveFocus();
+    await user.keyboard("{Enter}");
+    expect(saveButton).toHaveFocus();
+    expect(fetchMock).not.toHaveBeenCalledWith("/api/sales-entry", expect.objectContaining({ method: "POST" }));
+
+    vatSales.focus();
+    await user.tab();
+    expect(vatCollected).toHaveFocus();
+    await user.tab();
+    expect(vatExempt).toHaveFocus();
+    await user.tab();
+    expect(pax).toHaveFocus();
+    await user.tab();
+    expect(tableCount).toHaveFocus();
+    expect(fetchMock).not.toHaveBeenCalledWith("/api/sales-entry", expect.objectContaining({ method: "POST" }));
+  });
+
+  it("focuses Gross Sales when a new entry dialog opens", async () => {
+    const user = userEvent.setup();
+    const fetchMock = stubSalesEntryFetch();
+    vi.stubGlobal("fetch", fetchMock);
+    await openBranch(user, fetchMock);
+
+    await user.click(screen.getByRole("button", { name: "New Entry" }));
+    const dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
+    expect(within(dialog).getByLabelText("Gross Sales")).toHaveFocus();
+
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "New Sales Entry" })).not.toBeInTheDocument());
+    await user.click(screen.getByRole("row", { name: "Open sales entry 12/01/2026" }));
+    await screen.findByRole("dialog", { name: "View Sales" });
+    await user.click(within(screen.getByRole("dialog", { name: "View Sales" })).getByRole("button", { name: "Edit" }));
+    const editDialog = await screen.findByRole("dialog", { name: "Edit Sales Entry" });
+    expect(within(editDialog).getByLabelText("Gross Sales")).not.toHaveFocus();
+  });
+
+  it("scrolls the Senior entry to the bottom of the dialog's scroll area when it gains focus", async () => {
+    const user = userEvent.setup();
+    const fetchMock = stubSalesEntryFetch();
+    vi.stubGlobal("fetch", fetchMock);
+    await openBranch(user, fetchMock);
+
+    await user.click(screen.getByRole("button", { name: "New Entry" }));
+    const dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
+    const senior = within(dialog).getByLabelText("Senior");
+    const scroller = senior.closest("[data-sales-entry-scroller]") as HTMLElement;
+    expect(scroller).not.toBeNull();
+    const scrollTo = vi.fn();
+    scroller.scrollTo = scrollTo;
+    senior.focus();
+    expect(scrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: "smooth" }));
+  });
+
   it("adds named refunds through the Refund routine and calculates Net Sales from VAT amounts", async () => {
     const user = userEvent.setup();
     const fetchMock = stubSalesEntryFetch();
@@ -663,6 +836,25 @@ describe("SalesEntryPage", () => {
       expect(screen.queryByRole("dialog", { name: "View Sales" })).not.toBeInTheDocument();
     });
     confirmSpy.mockRestore();
+  });
+
+  it("closes the view dialog after updating an entry from Edit", async () => {
+    const user = userEvent.setup();
+    const fetchMock = stubSalesEntryFetch();
+    vi.stubGlobal("fetch", fetchMock);
+    await openBranch(user, fetchMock);
+
+    await user.click(screen.getByRole("row", { name: "Open sales entry 12/01/2026" }));
+    const viewDialog = await screen.findByRole("dialog", { name: "View Sales" });
+    await user.click(within(viewDialog).getByRole("button", { name: "Edit" }));
+    const editDialog = await screen.findByRole("dialog", { name: "Edit Sales Entry" });
+    await user.click(within(editDialog).getByRole("button", { name: "Update" }));
+
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledWith("/api/sales-entry/1", expect.objectContaining({ method: "PATCH" }));
+      expect(screen.queryByRole("dialog", { name: "Edit Sales Entry" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("dialog", { name: "View Sales" })).not.toBeInTheDocument();
+    });
   });
 
   it("uses the saved-list month and year filters for next-entry dates", async () => {
@@ -730,6 +922,42 @@ describe("SalesEntryPage", () => {
     expect(within(dialog).getByLabelText("Sales Date")).toHaveValue("2026-12-03");
   });
 
+  it("keeps the selected month and year filters after saving an entry", async () => {
+    let savedEntries = [entry, priorYearEntry];
+    const fetchMock = vi.fn().mockImplementation((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), "http://localhost");
+      if (url.pathname === "/api/sales-entry" && init?.method === "POST") {
+        savedEntries = [...savedEntries, { ...entry, id: 3, date: "2026-12-02" }];
+        return Promise.resolve({ ok: true, json: async () => ({}) });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          branches: [branch],
+          cardTypes: [],
+          entries: url.searchParams.has("branch") ? savedEntries : [],
+          analyticsEntries: [],
+          canDeleteCardTypes: false,
+        }),
+      });
+    });
+    const user = userEvent.setup();
+    vi.stubGlobal("fetch", fetchMock);
+    await openBranch(user, fetchMock);
+    await user.selectOptions(screen.getByLabelText("Month"), "12");
+    await user.selectOptions(screen.getByLabelText("Year"), "2026");
+
+    await user.click(screen.getByRole("button", { name: "New Entry" }));
+    const dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
+    await user.click(within(dialog).getByRole("button", { name: "Save Sales Entry" }));
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "New Sales Entry" })).not.toBeInTheDocument());
+    await screen.findByRole("row", { name: "Open sales entry 12/02/2026" });
+
+    expect(screen.getByLabelText("Month")).toHaveValue("12");
+    expect(screen.getByLabelText("Year")).toHaveValue("2026");
+    expect(screen.queryByRole("row", { name: "Open sales entry 11/15/2025" })).not.toBeInTheDocument();
+  });
+
   it("moves the working month forward when the next date crosses a month boundary", async () => {
     let savedEntries = [entry, { ...entry, id: 3, date: "2026-12-31" }, priorYearEntry];
     const fetchMock = vi.fn().mockImplementation((input: RequestInfo | URL, init?: RequestInit) => {
@@ -756,15 +984,21 @@ describe("SalesEntryPage", () => {
     await user.selectOptions(screen.getByLabelText("Year"), "2026");
 
     await user.click(screen.getByRole("button", { name: "New Entry" }));
-    let dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
+    const dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
     expect(within(dialog).getByLabelText("Sales Date")).toHaveValue("2027-01-01");
     await user.click(within(dialog).getByRole("button", { name: "Save Sales Entry" }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "New Sales Entry" })).not.toBeInTheDocument());
+
+    expect(screen.getByLabelText("Month")).toHaveValue("12");
+    expect(screen.getByLabelText("Year")).toHaveValue("2026");
+
+    await user.selectOptions(screen.getByLabelText("Month"), "");
+    await user.selectOptions(screen.getByLabelText("Year"), "");
     await screen.findByRole("row", { name: "Open sales entry 01/01/2027" });
 
     await user.click(screen.getByRole("button", { name: "New Entry" }));
-    dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
-    expect(within(dialog).getByLabelText("Sales Date")).toHaveValue("2027-01-02");
+    const nextDialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
+    expect(within(nextDialog).getByLabelText("Sales Date")).toHaveValue("2027-01-02");
   });
 
   it("opens New and Edit in an accessible dialog and restores focus on close", async () => {
@@ -782,6 +1016,10 @@ describe("SalesEntryPage", () => {
     const dateSelector = within(newDialog).getByLabelText("Sales Date");
     expect(dateSelector.parentElement).not.toHaveClass("rounded-lg", "border");
     expect(dateSelector).toHaveClass("w-44");
+    const tipField = within(newDialog).getByLabelText("Tip");
+    expect(tipField.parentElement).toHaveClass("flex", "items-center", "gap-3");
+    expect(tipField.parentElement?.parentElement).toHaveClass("ml-auto");
+    expect(tipField.parentElement?.parentElement?.parentElement).toBe(dateSelector.parentElement);
     expect(
       within(newDialog).getByRole("heading", { name: "Greenhills" })
         .compareDocumentPosition(dateSelector) & Node.DOCUMENT_POSITION_FOLLOWING,
@@ -792,7 +1030,8 @@ describe("SalesEntryPage", () => {
     const grossSalesInput = within(newDialog).getByLabelText("Gross Sales");
     expect(grossSalesInput).toHaveAttribute("type", "text");
     expect(grossSalesInput).toHaveAttribute("inputmode", "decimal");
-    expect(grossSalesInput).toHaveValue("0.00");
+    expect(grossSalesInput).toHaveFocus();
+    expect(grossSalesInput).toHaveValue("");
     const grossSalesCard = grossSalesInput.closest("div.rounded-lg.border");
     const grossSalesRow = grossSalesInput.closest("div.grid");
     expect(grossSalesCard).toHaveClass("rounded-lg", "border", "bg-white");
@@ -932,10 +1171,9 @@ describe("SalesEntryPage", () => {
 
     await user.click(within(newDialog).getByRole("button", { name: "Card" }));
     const cardPaymentDialog = await screen.findByRole("dialog", { name: "Card Payments" });
-    await user.click(within(cardPaymentDialog).getByRole("button", { name: "Add card payment" }));
     const selectorDialog = await screen.findByRole("dialog", { name: "Select Card Type" });
-    const selectorChoices = within(selectorDialog).getByRole("list", { name: "Card type choices" });
-    await user.click(within(selectorChoices).getByRole("button", { name: /Visa/ }));
+    expect(within(selectorDialog).getByRole("combobox", { name: "Card type" })).toHaveFocus();
+    await user.keyboard("{Enter}");
     const cardAmount = within(cardPaymentDialog).getByLabelText("Visa Amount");
     expect(cardAmount).toHaveAttribute("type", "text");
     expect(cardAmount).toHaveFocus();
@@ -973,5 +1211,47 @@ describe("SalesEntryPage", () => {
     await user.click(within(keyboardOpenedView).getByRole("button", { name: "Close View Sales dialog" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
     expect(entryRow).toHaveFocus();
+  });
+
+  it("saves the Tip entry and shows it in View Sales and Total Collection", async () => {
+    const user = userEvent.setup();
+    const posted: { body: Record<string, unknown> | null } = { body: null };
+    const fetchMock = vi.fn().mockImplementation((input: RequestInfo | URL, init?: RequestInit) => {
+      const url = new URL(String(input), "http://localhost");
+      if (url.pathname === "/api/sales-entry" && init?.method === "POST") {
+        posted.body = JSON.parse(String(init.body)) as Record<string, unknown>;
+        return Promise.resolve({ ok: true, json: async () => ({}) });
+      }
+      return Promise.resolve({
+        ok: true,
+        json: async () => ({
+          branches: [branch],
+          cardTypes: [{ id: 1, name: "Visa" }],
+          entries: url.searchParams.has("branch") ? [{ ...entry, tip: 25 }] : [],
+          analyticsEntries: url.searchParams.has("analyticsFrom") ? [{ ...entry, tip: 25 }] : [],
+          canDeleteCardTypes: false,
+        }),
+      });
+    });
+    vi.stubGlobal("fetch", fetchMock);
+    await openBranch(user, fetchMock);
+
+    await user.click(screen.getByRole("button", { name: "New Entry" }));
+    const dialog = await screen.findByRole("dialog", { name: "New Sales Entry" });
+    const tipInput = within(dialog).getByLabelText("Tip");
+    await user.type(tipInput, "25");
+    await user.tab();
+    expect(tipInput).toHaveValue("25.00");
+    await user.click(within(dialog).getByRole("button", { name: "Save Sales Entry" }));
+    await waitFor(() => expect(posted.body).not.toBeNull());
+    expect(posted.body?.tip).toBe(25);
+    await waitFor(() => expect(screen.queryByRole("dialog", { name: "New Sales Entry" })).not.toBeInTheDocument());
+
+    await user.click(screen.getByRole("row", { name: "Open sales entry 12/01/2026" }));
+    const viewDialog = await screen.findByRole("dialog", { name: "View Sales" });
+    const tipLabel = within(viewDialog).getByText("Tip", { exact: true });
+    expect(tipLabel.parentElement).toHaveTextContent("25.00");
+    const totalCollectionLabel = within(viewDialog).getByText("Total Collection", { exact: true });
+    expect(totalCollectionLabel.parentElement).toHaveTextContent("125.00");
   });
 });

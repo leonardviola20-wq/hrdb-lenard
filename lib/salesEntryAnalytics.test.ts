@@ -2,8 +2,11 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
   buildSalesEntryAnalyticsSeries,
+  formatSalesEntryAnalyticsPeriod,
   formatSalesEntryCompactAmount,
   formatSalesEntryFullAmount,
+  getPreviousSalesEntryAnalyticsMonthRange,
+  getSalesEntryAnalyticsFallbackRange,
   getSalesEntryAnalyticsGranularity,
   parseSalesEntryAnalyticsDateRange,
   SALES_ENTRY_ANALYTICS_METRICS,
@@ -155,6 +158,14 @@ describe("Sales Entry analytics", () => {
     assert.equal(oneMonth.averageSalesPerMonth, 600);
   });
 
+  it("formats the analytics period label for a month range", () => {
+    assert.equal(formatSalesEntryAnalyticsPeriod("2026-12-01", "2026-12-31"), "Dec 2026");
+    assert.equal(formatSalesEntryAnalyticsPeriod("2026-11-01", "2026-11-30"), "Nov 2026");
+    assert.equal(formatSalesEntryAnalyticsPeriod("2026-12-15", "2026-12-20"), "Dec 2026");
+    assert.equal(formatSalesEntryAnalyticsPeriod("2026-12-01", "2027-01-31"), "Dec 2026 – Jan 2027");
+    assert.equal(formatSalesEntryAnalyticsPeriod("", "2026-12-31"), "");
+  });
+
   it("abbreviates summary amounts with M/K suffixes and keeps the full amount for tooltips", () => {
     assert.equal(formatSalesEntryCompactAmount(0), "₱ 0.00");
     assert.equal(formatSalesEntryCompactAmount(987.5), "₱ 987.50");
@@ -207,5 +218,41 @@ describe("Sales Entry analytics", () => {
       { date: "2026-01-01", value: 100 },
       { date: "2026-02-01", value: 50 },
     ]);
+  });
+
+  it("falls back to the full previous month when the current-month default range has no sales", () => {
+    const today = new Date(2026, 11, 26);
+    const keys = ["7:greenhills"];
+
+    assert.equal(
+      getSalesEntryAnalyticsFallbackRange([entry(7, "2026-12-05", 100)], branches, keys, "2026-12-01", "2026-12-26", today),
+      null,
+    );
+    assert.deepEqual(
+      getSalesEntryAnalyticsFallbackRange([entry(8, "2026-12-05", 100)], branches, keys, "2026-12-01", "2026-12-26", today),
+      { from: "2026-11-01", to: "2026-11-30" },
+    );
+    assert.deepEqual(
+      getSalesEntryAnalyticsFallbackRange([], branches, keys, "2026-12-01", "2026-12-26", today),
+      { from: "2026-11-01", to: "2026-11-30" },
+    );
+    assert.deepEqual(
+      getSalesEntryAnalyticsFallbackRange([], branches, keys, "2026-12-01", "2026-12-31", today),
+      { from: "2026-11-01", to: "2026-11-30" },
+    );
+    assert.equal(
+      getSalesEntryAnalyticsFallbackRange([], branches, keys, "2026-10-01", "2026-10-31", today),
+      null,
+    );
+    assert.deepEqual(
+      getSalesEntryAnalyticsFallbackRange([], branches, keys, "2027-01-01", "2027-01-15", new Date(2027, 0, 15)),
+      { from: "2026-12-01", to: "2026-12-31" },
+    );
+  });
+
+  it("walks back one full month at a time to the previous month range", () => {
+    assert.deepEqual(getPreviousSalesEntryAnalyticsMonthRange("2026-11-01"), { from: "2026-10-01", to: "2026-10-31" });
+    assert.deepEqual(getPreviousSalesEntryAnalyticsMonthRange("2027-01-01"), { from: "2026-12-01", to: "2026-12-31" });
+    assert.equal(getPreviousSalesEntryAnalyticsMonthRange("bad"), null);
   });
 });

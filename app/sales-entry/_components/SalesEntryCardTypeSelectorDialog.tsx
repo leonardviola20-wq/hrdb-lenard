@@ -19,7 +19,9 @@ export function SalesEntryCardTypeSelectorDialog({
   const dialogRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const selectRef = useRef<HTMLSelectElement>(null);
   const [addOpen, setAddOpen] = useState(false);
+  const [selectedCardId, setSelectedCardId] = useState(() => cardTypes[0]?.id ?? 0);
   const [name, setName] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -33,9 +35,12 @@ export function SalesEntryCardTypeSelectorDialog({
     nameInputRef.current?.focus();
   }, [addOpen]);
 
+  const hasCardTypes = cardTypes.length > 0;
+
   useEffect(() => {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    dialogRef.current?.focus();
+    if (hasCardTypes) selectRef.current?.focus();
+    else dialogRef.current?.focus();
 
     function closeOnEscape(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
@@ -50,7 +55,19 @@ export function SalesEntryCardTypeSelectorDialog({
       document.removeEventListener("keydown", closeOnEscape);
       previousFocus?.focus();
     };
-  }, []);
+  }, [hasCardTypes]);
+
+  function confirmSelectedCard() {
+    const card = cardTypes.find((item) => item.id === selectedCardId) ?? cardTypes[0];
+    if (card) onConfirm(card);
+  }
+
+  function handleSelectKeyDown(event: React.KeyboardEvent<HTMLSelectElement>) {
+    if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    event.stopPropagation();
+    confirmSelectedCard();
+  }
 
   function closeAddForm() {
     setAddOpen(false);
@@ -111,22 +128,23 @@ export function SalesEntryCardTypeSelectorDialog({
           </button>
         </header>
         <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-5">
-          <p className="mb-3 text-sm text-slate-700">Click a card type to add it to the payment list.</p>
+          <p className="mb-3 text-sm text-slate-700">Select a card type and press Enter to add it to the payment list.</p>
           {cardTypes.length > 0 ? (
-            <ul aria-label="Card type choices" className="space-y-2">
-              {cardTypes.map((card) => (
-                <li key={card.id}>
-                  <button
-                    type="button"
-                    onClick={() => onConfirm(card)}
-                    className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2 text-left text-sm font-semibold text-slate-900 hover:border-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  >
-                    <span className="min-w-0 break-words">{card.name}</span>
-                    <span aria-hidden="true" className="shrink-0 text-sm font-semibold text-blue-800">Add</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <label className="block">
+              <span className="sr-only">Card type</span>
+              <select
+                ref={selectRef}
+                aria-label="Card type"
+                value={selectedCardId}
+                onChange={(event) => setSelectedCardId(Number(event.target.value))}
+                onKeyDown={handleSelectKeyDown}
+                className="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
+              >
+                {cardTypes.map((card) => (
+                  <option key={card.id} value={card.id}>{card.name}</option>
+                ))}
+              </select>
+            </label>
           ) : (
             <p className="text-sm text-slate-700">No saved card types are available yet.</p>
           )}

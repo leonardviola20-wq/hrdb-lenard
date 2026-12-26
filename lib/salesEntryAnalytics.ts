@@ -40,6 +40,18 @@ export type SalesEntryAnalyticsSeries = {
 
 export type SalesEntryAnalyticsGranularity = "day" | "week" | "month";
 
+const SALES_ENTRY_ANALYTICS_PERIOD_LABEL = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
+
+/** Human-readable label for an inclusive analytics date range, e.g. `Dec 2026` or `Dec 2026 – Jan 2027`. */
+export function formatSalesEntryAnalyticsPeriod(from: string, to: string): string {
+  const fromDate = parseDateOnly(from);
+  const toDate = parseDateOnly(to);
+  if (!fromDate || !toDate) return "";
+  const fromLabel = SALES_ENTRY_ANALYTICS_PERIOD_LABEL.format(fromDate);
+  const toLabel = SALES_ENTRY_ANALYTICS_PERIOD_LABEL.format(toDate);
+  return fromLabel === toLabel ? fromLabel : `${fromLabel} – ${toLabel}`;
+}
+
 /**
  * Chooses the chart bucket size from the inclusive range length:
  * up to 6 weeks is per day, up to 6 months is per week, longer ranges are per month.
@@ -49,6 +61,59 @@ export function getSalesEntryAnalyticsGranularity(from: string, to: string): Sal
   if (days <= 42) return "day";
   if (monthsBetween(from, to) <= 6) return "week";
   return "month";
+}
+
+/**
+ * When the analytics range is the current-month default (1st → today or 1st → last day)
+ * and no sales entries exist for the selected branches inside it, returns the previous
+ * calendar month only (1st → last day). The caller walks further back one month at a
+ * time until it finds a month with sales.
+ * Returns `null` when no fallback applies (entries exist, or the range is a custom range).
+ */
+export function getSalesEntryAnalyticsFallbackRange(
+  entries: readonly SalesEntryAnalyticsInput[],
+  branches: readonly SalesEntryBranch[],
+  selectedBranchKeys: readonly string[],
+  from: string,
+  to: string,
+  today: Date = new Date(),
+): { from: string; to: string } | null {
+  const currentMonth = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+  const defaultToday = `${currentMonth}-${String(today.getDate()).padStart(2, "0")}`;
+  const lastDay = new Date(Date.UTC(today.getFullYear(), today.getMonth() + 1, 0)).getUTCDate();
+  const defaultMonthEnd = `${currentMonth}-${String(lastDay).padStart(2, "0")}`;
+  if (from !== `${currentMonth}-01` || (to !== defaultToday && to !== defaultMonthEnd)) return null;
+  const selectedKeys = new Set(selectedBranchKeys);
+  const branchByScope = new Map(
+    branches
+      .filter((branch) => selectedKeys.has(branch.key))
+      .map((branch) => [`${branch.employerId}|${branch.name}`, branch]),
+  );
+  if (!branchByScope.size) return null;
+  const hasEntries = entries.some((entry) =>
+    entry.date >= from
+    && entry.date <= to
+    && branchByScope.has(`${entry.employerId}|${entry.branch}`),
+  );
+  if (hasEntries) return null;
+  const start = new Date(Date.UTC(today.getFullYear(), today.getMonth() - 1, 1));
+  const end = new Date(Date.UTC(today.getFullYear(), today.getMonth(), 0));
+  return {
+    from: start.toISOString().slice(0, 10),
+    to: end.toISOString().slice(0, 10),
+  };
+}
+
+/** Full calendar month range immediately before the given inclusive month range. */
+export function getPreviousSalesEntryAnalyticsMonthRange(from: string): { from: string; to: string } | null {
+  const date = parseDateOnly(from);
+  if (!date) return null;
+  const start = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth() - 1, 1));
+  const end = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 0));
+  return {
+    from: start.toISOString().slice(0, 10),
+    to: end.toISOString().slice(0, 10),
+  };
 }
 
 function bucketKey(date: string, granularity: SalesEntryAnalyticsGranularity): string {

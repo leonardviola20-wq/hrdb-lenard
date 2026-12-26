@@ -14,6 +14,7 @@ const sampleEntry: SalesEntryCalculationInput = {
   grossSales: 1200,
   serviceCharge: 60,
   deliveryCharge: 25.75,
+  tip: 0,
   lessVat: 120,
   grossRefund: 10,
   localTax: 3.25,
@@ -41,6 +42,14 @@ test("calculates sales-entry totals in integer cents", () => {
     totalCollection: 1150.5,
     averageSalesPerPax: 287.63,
   });
+});
+
+test("adds Tip to Total Collection but not to Gross Receipts or Net Sales", () => {
+  const totals = calculateSalesEntry({ ...sampleEntry, tip: 50 });
+  assert.equal(totals.totalCollection, 1200.5);
+  assert.equal(totals.grossReceipts, 1069);
+  assert.equal(totals.netSales, 904.68);
+  assert.equal(totals.averageSalesPerPax, 300.13);
 });
 
 test("aggregates current-scope analytics without floating-point drift", () => {
@@ -116,6 +125,7 @@ test("validates sales-entry input and rejects excessive money precision", () => 
     grossSales: "10.25",
     serviceCharge: 0,
     deliveryCharge: 0,
+    tip: 2.5,
     lessVat: 0,
     grossRefund: 0,
     localTax: 0,
@@ -135,7 +145,10 @@ test("validates sales-entry input and rejects excessive money precision", () => 
   };
   const valid = validateSalesEntryInput(entry);
   assert.equal(valid.ok, true);
-  if (valid.ok) assert.equal(valid.input.grabSales, 1.25);
+  if (valid.ok) {
+    assert.equal(valid.input.grabSales, 1.25);
+    assert.equal(valid.input.tip, 2.5);
+  }
 
   const invalid = validateSalesEntryInput({ ...entry, grossSales: 1.001 });
   assert.deepEqual(invalid, {

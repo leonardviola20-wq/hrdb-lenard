@@ -16,7 +16,7 @@ const listGrid = [
   "grid-cols-[6rem_repeat(2,minmax(0,1fr))]",
   "sm:grid-cols-[5.5rem_repeat(4,minmax(0,1fr))]",
   "md:grid-cols-[6.5rem_repeat(5,minmax(0,1fr))]",
-  "xl:grid-cols-[7rem_repeat(11,minmax(0,1fr))]",
+  "xl:grid-cols-[7rem_repeat(12,minmax(0,1fr))]",
 ].join(" ");
 const columnColor = {
   date: "text-black",
@@ -29,9 +29,10 @@ const columnColor = {
   sales: "text-black",
   receipts: "text-black",
   serviceCharge: "text-black",
+  tip: "text-black",
 } as const;
 const columnBg = {
-  date: "",
+  date: "bg-slate-50",
   collections: "bg-emerald-50",
   cash: "bg-emerald-50",
   card: "bg-blue-50",
@@ -41,6 +42,7 @@ const columnBg = {
   sales: "bg-violet-50",
   receipts: "bg-sky-50",
   serviceCharge: "bg-teal-50",
+  tip: "bg-pink-50",
 } as const;
 
 function formatDate(value: string) {
@@ -65,6 +67,7 @@ function rowValues(entry: SalesEntryRecord) {
     netSales: cents(entry.netSales),
     grossReceipts: cents(entry.grossReceipts),
     serviceCharge: cents(entry.serviceCharge),
+    tip: cents(entry.tip),
     cash,
     card,
     grab,
@@ -93,6 +96,7 @@ export function SalesEntryList({
         netSales: sum.netSales + values.netSales,
         grossReceipts: sum.grossReceipts + values.grossReceipts,
         serviceCharge: sum.serviceCharge + values.serviceCharge,
+        tip: sum.tip + values.tip,
         cash: sum.cash + values.cash,
         card: sum.card + values.card,
         grab: sum.grab + values.grab,
@@ -103,7 +107,7 @@ export function SalesEntryList({
         vatExempt: sum.vatExempt + values.vatExempt,
       };
     },
-    { grossSales: 0, netSales: 0, grossReceipts: 0, serviceCharge: 0, cash: 0, card: 0, grab: 0, collections: 0, discounts: 0, vatSales: 0, vatCollected: 0, vatExempt: 0 },
+    { grossSales: 0, netSales: 0, grossReceipts: 0, serviceCharge: 0, tip: 0, cash: 0, card: 0, grab: 0, collections: 0, discounts: 0, vatSales: 0, vatCollected: 0, vatExempt: 0 },
   );
   return (
     <section className="flex min-h-0 max-h-[calc(100dvh-13rem)] flex-1 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:max-h-[697px]">
@@ -134,6 +138,7 @@ export function SalesEntryList({
               <div role="columnheader" className={`${cell} text-right font-bold ${columnColor.sales}`}>Net Sales</div>
               <div role="columnheader" className={`${cell} ${grossReceiptsVisibility} text-right font-bold ${columnColor.receipts}`}>Gross Receipts</div>
               <div role="columnheader" className={`${cell} ${wideOnly} text-right font-bold ${columnColor.serviceCharge}`}>Service Charge</div>
+              <div role="columnheader" className={`${cell} ${wideOnly} text-right font-bold ${columnColor.tip}`}>Tip</div>
             </div>
           }
           footer={
@@ -151,6 +156,7 @@ export function SalesEntryList({
               <div role="cell" className={`${footerCell} text-right tabular-nums ${columnColor.sales}`}>{formatCents(totals.netSales)}</div>
               <div role="cell" className={`${footerCell} ${grossReceiptsVisibility} text-right tabular-nums ${columnColor.receipts}`}>{formatCents(totals.grossReceipts)}</div>
               <div role="cell" className={`${footerCell} ${wideOnly} text-right tabular-nums ${columnColor.serviceCharge}`}>{formatCents(totals.serviceCharge)}</div>
+              <div role="cell" className={`${footerCell} ${wideOnly} text-right tabular-nums ${columnColor.tip}`}>{formatCents(totals.tip)}</div>
             </div>
           }
         >
@@ -171,19 +177,23 @@ export function SalesEntryList({
                 }}
                 className={`${listGrid} cursor-pointer border-b border-slate-100 text-sm text-slate-900 last:border-b-0 hover:bg-blue-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-700`}
               >
-                <div role="cell" className={`${cell} whitespace-nowrap text-left ${columnColor.date}`}>{formatDate(entry.date)}</div>
-                <div role="cell" className={`${cell} ${compactHidden} text-right font-bold tabular-nums ${columnColor.sales} ${columnBg.sales}`}>{formatCents(values.grossSales)}</div>
-                <div role="cell" className={`${cell} ${mdHiddenBelowXl} text-right font-semibold tabular-nums ${columnColor.collections} ${columnBg.collections}`}>{formatCents(values.collections)}</div>
-                <div role="cell" className={`${cell} ${wideOnly} text-right font-semibold tabular-nums ${columnColor.cash} ${columnBg.cash}`}>{formatCents(values.cash)}</div>
-                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.card} ${columnBg.card}`}>{formatCents(values.card)}</div>
-                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.grab} ${columnBg.grab}`}>{formatCents(values.grab)}</div>
-                <div role="cell" className={`${cell} ${mobileHidden} text-right tabular-nums ${columnColor.discounts} ${columnBg.discounts}`}>{formatCents(values.discounts)}</div>
-                <div role="cell" className={`${cell} ${compactHidden} text-right tabular-nums ${columnColor.vat} ${columnBg.vat}`}>{formatCents(values.vatSales)}</div>
-                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.vat} ${columnBg.vat}`}>{formatCents(values.vatCollected)}</div>
-                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.vat} ${columnBg.vat}`}>{formatCents(values.vatExempt)}</div>
-                <div role="cell" className={`${cell} text-right font-bold tabular-nums ${columnColor.sales} ${columnBg.sales}`}>{formatCents(values.netSales)}</div>
-                <div role="cell" className={`${cell} ${grossReceiptsVisibility} text-right font-bold tabular-nums ${columnColor.receipts} ${columnBg.receipts}`}>{formatCents(values.grossReceipts)}</div>
-                <div role="cell" className={`${cell} ${wideOnly} text-right font-bold tabular-nums ${columnColor.serviceCharge} ${columnBg.serviceCharge}`}>{formatCents(values.serviceCharge)}</div>
+                {/* Tints are dropped in dark mode (`dark:bg-transparent`) so the row's
+                    even-band (`--night-row-stripe`) shows through evenly across the
+                    whole row; light mode keeps the per-column tints. */}
+                <div role="cell" className={`${cell} whitespace-nowrap text-left ${columnColor.date} ${columnBg.date} dark:bg-transparent`}>{formatDate(entry.date)}</div>
+                <div role="cell" className={`${cell} ${compactHidden} text-right font-bold tabular-nums ${columnColor.sales} ${columnBg.sales} dark:bg-transparent`}>{formatCents(values.grossSales)}</div>
+                <div role="cell" className={`${cell} ${mdHiddenBelowXl} text-right font-semibold tabular-nums ${columnColor.collections} ${columnBg.collections} dark:bg-transparent`}>{formatCents(values.collections)}</div>
+                <div role="cell" className={`${cell} ${wideOnly} text-right font-semibold tabular-nums ${columnColor.cash} ${columnBg.cash} dark:bg-transparent`}>{formatCents(values.cash)}</div>
+                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.card} ${columnBg.card} dark:bg-transparent`}>{formatCents(values.card)}</div>
+                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.grab} ${columnBg.grab} dark:bg-transparent`}>{formatCents(values.grab)}</div>
+                <div role="cell" className={`${cell} ${mobileHidden} text-right tabular-nums ${columnColor.discounts} ${columnBg.discounts} dark:bg-transparent`}>{formatCents(values.discounts)}</div>
+                <div role="cell" className={`${cell} ${compactHidden} text-right tabular-nums ${columnColor.vat} ${columnBg.vat} dark:bg-transparent`}>{formatCents(values.vatSales)}</div>
+                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.vat} ${columnBg.vat} dark:bg-transparent`}>{formatCents(values.vatCollected)}</div>
+                <div role="cell" className={`${cell} ${wideOnly} text-right tabular-nums ${columnColor.vat} ${columnBg.vat} dark:bg-transparent`}>{formatCents(values.vatExempt)}</div>
+                <div role="cell" className={`${cell} text-right font-bold tabular-nums ${columnColor.sales} ${columnBg.sales} dark:bg-transparent`}>{formatCents(values.netSales)}</div>
+                <div role="cell" className={`${cell} ${grossReceiptsVisibility} text-right font-bold tabular-nums ${columnColor.receipts} ${columnBg.receipts} dark:bg-transparent`}>{formatCents(values.grossReceipts)}</div>
+                <div role="cell" className={`${cell} ${wideOnly} text-right font-bold tabular-nums ${columnColor.serviceCharge} ${columnBg.serviceCharge} dark:bg-transparent`}>{formatCents(values.serviceCharge)}</div>
+                <div role="cell" className={`${cell} ${wideOnly} text-right font-bold tabular-nums ${columnColor.tip} ${columnBg.tip} dark:bg-transparent`}>{formatCents(values.tip)}</div>
               </div>
             );
           })}

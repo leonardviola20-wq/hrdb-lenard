@@ -129,9 +129,9 @@ export default function SalesEntryPage() {
           <SalesEntryAnalytics
             branches={sales.branches}
             entries={sales.analyticsEntries}
-            dateFrom={sales.analyticsDateFrom}
-            dateTo={sales.analyticsDateTo}
-            loading={sales.loading}
+            dateFrom={sales.analyticsChartDateFrom}
+            dateTo={sales.analyticsChartDateTo}
+            loading={sales.analyticsLoading}
             metric={analyticsMetric}
             activeBranchKeys={activeAnalyticsBranchKeys}
           />

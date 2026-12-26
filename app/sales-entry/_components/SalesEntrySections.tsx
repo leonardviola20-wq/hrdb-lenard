@@ -144,7 +144,7 @@ export function SalesEntryTotalsSection({
   const amounts = calculateSalesEntry(value);
   return (
     <SalesEntrySection title="Totals">
-      <div className={salesEntryCardClass}>
+      <div className={salesEntryCardClass} data-tab-column-order="true">
         <div className={salesEntryColumnRowClass}>
           <SalesEntryColumnMoneyField id="sales-entry-vat-sales" label="VAT Sales" value={value.vatSales} onChange={(amount) => onMoneyChange("vatSales", amount)} />
           <SalesEntryColumnCountField id="sales-entry-pax" label="Total Number of Pax" value={value.pax} onChange={(count) => onCountChange("pax", count)} />

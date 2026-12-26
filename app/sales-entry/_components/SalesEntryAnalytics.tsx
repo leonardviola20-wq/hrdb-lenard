@@ -1,5 +1,6 @@
 import {
   buildSalesEntryAnalyticsSeries,
+  formatSalesEntryAnalyticsPeriod,
   getSalesEntryAnalyticsGranularity,
   SALES_ENTRY_ANALYTICS_METRICS,
   summarizeSalesEntryAnalytics,
@@ -22,6 +23,7 @@ export function SalesEntryAnalytics({
   entries,
   dateFrom,
   dateTo,
+  forceMonthly = false,
   loading,
   metric,
   activeBranchKeys,
@@ -30,13 +32,15 @@ export function SalesEntryAnalytics({
   entries: SalesEntryRecord[];
   dateFrom: string;
   dateTo: string;
+  forceMonthly?: boolean;
   loading: boolean;
   metric: SalesEntryAnalyticsMetricKey;
   activeBranchKeys: string[];
 }) {
   const selectedBranches = branches.filter((branch) => activeBranchKeys.includes(branch.key));
   const metricLabel = SALES_ENTRY_ANALYTICS_METRICS.find((option) => option.key === metric)?.label ?? "Gross Sales";
-  const granularity = getSalesEntryAnalyticsGranularity(dateFrom, dateTo);
+  const periodLabel = formatSalesEntryAnalyticsPeriod(dateFrom, dateTo);
+  const granularity = forceMonthly ? "month" : getSalesEntryAnalyticsGranularity(dateFrom, dateTo);
   const series = buildSalesEntryAnalyticsSeries(
     entries,
     branches,
@@ -60,7 +64,7 @@ export function SalesEntryAnalytics({
       className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain rounded-xl border border-slate-200 bg-white shadow-sm focus-visible:outline-2 focus-visible:outline-blue-700 focus-visible:outline-offset-[-2px]"
     >
       <div className="flex min-h-0 flex-1 flex-col gap-3 px-4 pb-4 pt-3">
-        <SalesEntryAnalyticsSummaryCards summary={summary} />
+        <SalesEntryAnalyticsSummaryCards summary={summary} periodLabel={periodLabel} />
         {selectedBranches.length === 0 ? (
           <p role="status" className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-5 text-center text-sm text-slate-700">
             Select at least one branch to display the chart.

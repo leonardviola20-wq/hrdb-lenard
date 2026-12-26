@@ -1,5 +1,6 @@
 "use client";
 
+import type { RefObject } from "react";
 import { PlusIcon } from "@heroicons/react/24/outline";
 import type { SalesEntryCardPayment } from "@/lib/salesEntry";
 import { SalesEntryMoneyInput } from "./SalesEntryFields";
@@ -9,17 +10,20 @@ export function SalesEntryCardPaymentList({
   onAmountChange,
   onRemove,
   onAdd,
+  addButtonRef,
 }
 : {
   payments: SalesEntryCardPayment[];
   onAmountChange: (cardTypeId: number, amount: number) => void;
   onRemove: (cardTypeId: number) => void;
   onAdd: () => void;
+  addButtonRef?: RefObject<HTMLButtonElement | null>;
 }) {
   return (
     <section aria-label="Card payment list" className="space-y-3 rounded-lg border border-blue-200 bg-blue-50 p-3">
       <div className="flex items-center gap-2">
         <button
+          ref={addButtonRef}
           type="button"
           aria-label="Add card payment"
           title="Add card payment"

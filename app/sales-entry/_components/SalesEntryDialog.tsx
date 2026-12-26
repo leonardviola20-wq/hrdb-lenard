@@ -35,8 +35,12 @@ export function SalesEntryDialog({
   useEffect(() => {
     const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     dialogRef.current?.focus();
+    if (!initialEntry) {
+      const grossSales = document.getElementById("sales-entry-gross-sales");
+      if (grossSales instanceof HTMLInputElement) grossSales.focus();
+    }
     return () => previousFocus?.focus();
-  }, []);
+  }, [initialEntry]);
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
@@ -81,7 +85,7 @@ export function SalesEntryDialog({
             <XMarkIcon aria-hidden="true" className="h-5 w-5" />
           </button>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-5">
+        <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-5" data-sales-entry-scroller="true">
           <SalesEntryForm
             key={initialEntry?.id ?? `${branch.key}:${month}`}
             month={month}

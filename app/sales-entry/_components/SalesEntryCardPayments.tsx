@@ -28,6 +28,7 @@ export function SalesEntryCardPayments({
         aria-haspopup="dialog"
         aria-controls="sales-entry-card-payment-dialog"
         aria-expanded={open}
+        data-keyboard-enter="true"
         onClick={() => setOpen(true)}
         className={`${salesEntryColumnLabelClass} w-fit cursor-pointer text-left text-blue-800 underline decoration-blue-800 underline-offset-2 hover:text-blue-900`}
       >

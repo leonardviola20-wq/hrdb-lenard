@@ -19,6 +19,7 @@ export type SalesEntryInput = {
   grossSales: number;
   serviceCharge: number;
   deliveryCharge: number;
+  tip: number;
   lessVat: number;
   grossRefund: number;
   localTax: number;
@@ -43,6 +44,7 @@ export type SalesEntryCalculationInput = Pick<
   | "grossSales"
   | "serviceCharge"
   | "deliveryCharge"
+  | "tip"
   | "lessVat"
   | "grossRefund"
   | "localTax"
@@ -142,6 +144,7 @@ export function validateSalesEntryInput(body: unknown): SalesEntryValidationResu
     "grossSales",
     "serviceCharge",
     "deliveryCharge",
+    "tip",
     "lessVat",
     "grossRefund",
     "localTax",
@@ -214,6 +217,7 @@ export function validateSalesEntryInput(body: unknown): SalesEntryValidationResu
       grossSales: values.grossSales ?? 0,
       serviceCharge: values.serviceCharge ?? 0,
       deliveryCharge: values.deliveryCharge ?? 0,
+      tip: values.tip ?? 0,
       lessVat: values.lessVat ?? 0,
       grossRefund: values.grossRefund ?? 0,
       localTax: values.localTax ?? 0,
@@ -253,7 +257,7 @@ export function calculateSalesEntry(input: SalesEntryCalculationInput): SalesEnt
     toCents(input.vatCollected) +
     toCents(input.vatExempt);
   const totalCollectionCents =
-    toCents(input.cashTender) + toCents(input.grabSales) + cardsCents + toCents(input.gcashPayment);
+    toCents(input.cashTender) + toCents(input.grabSales) + cardsCents + toCents(input.gcashPayment) + toCents(input.tip);
 
   return {
     discounts: fromCents(discountsCents),

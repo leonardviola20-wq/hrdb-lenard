@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import type { SalesEntryBranch, SalesEntryCalculations, SalesEntryInput } from "@/lib/salesEntry";
+import { getPreviousSalesEntryAnalyticsMonthRange, getSalesEntryAnalyticsFallbackRange } from "@/lib/salesEntryAnalytics";
 
 export type SalesEntryCardType = { id: number; name: string };
 export type SalesEntryCreateCardTypeResult =
@@ -48,7 +49,7 @@ function isSalesEntryRecord(value: unknown): value is SalesEntryRecord {
     || !Array.isArray(value.cardPayments)
     || !Array.isArray(value.refundItems)) return false;
   const amounts = [
-    "grossSales", "serviceCharge", "deliveryCharge", "lessVat", "grossRefund", "localTax",
+    "grossSales", "serviceCharge", "deliveryCharge", "tip", "lessVat", "grossRefund", "localTax",
     "seniorDiscount", "pwdDiscount", "promoDiscount",
     "cashTender", "grabSales", "gcashPayment", "refund", "vatSales", "vatCollected", "vatExempt", "pax",
     "tableCount", "netSales", "discounts", "grossReceipts", "cards", "refunds", "totalCollection",
@@ -92,9 +93,10 @@ function currentMonth() {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
 }
 
-function currentDateOnly() {
+function currentMonthLastDate() {
   const date = new Date();
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  return `${currentMonth()}-${String(lastDay).padStart(2, "0")}`;
 }
 
 function buildSalesEntryUrl(
@@ -147,7 +149,7 @@ export function useSalesEntryData() {
   const urlScope = readSalesEntryScopeFromSearch(search);
   const [userMonth, setUserMonth] = useState<string | null>(null);
   const [analyticsDateFrom, setAnalyticsDateFromState] = useState(() => `${currentMonth()}-01`);
-  const [analyticsDateTo, setAnalyticsDateToState] = useState(currentDateOnly);
+  const [analyticsDateTo, setAnalyticsDateToState] = useState(currentMonthLastDate);
   const [entryMonthFilter, setEntryMonthFilter] = useState("");
   const [entryYearFilter, setEntryYearFilter] = useState("");
   const [userRequestedBranchKey, setUserRequestedBranchKey] = useState<string | null>(null);
@@ -168,6 +170,11 @@ export function useSalesEntryData() {
     setAnalyticsDateToState(nextDate);
     setAnalyticsDateFromState((currentDate) => currentDate > nextDate ? nextDate : currentDate);
   }, []);
+  const setAnalyticsDateRange = useCallback((nextFrom: string, nextTo: string) => {
+    if (!nextFrom || !nextTo) return;
+    setAnalyticsDateFromState(nextFrom);
+    setAnalyticsDateToState(nextTo);
+  }, []);
   const requestedBranchKey = userRequestedBranchKey !== null ? userRequestedBranchKey : urlScope.branch;
   const confirmedBranchKey = userConfirmedBranchKey !== null ? userConfirmedBranchKey : urlScope.branch;
   const setRequestedBranchKey = useCallback((nextKey: string) => setUserRequestedBranchKey(nextKey), []);
@@ -177,6 +184,12 @@ export function useSalesEntryData() {
   const [cardTypes, setCardTypes] = useState<SalesEntryCardType[]>([]);
   const [entries, setEntries] = useState<SalesEntryRecord[]>([]);
   const [analyticsEntries, setAnalyticsEntries] = useState<SalesEntryRecord[]>([]);
+  const [fallbackAnalytics, setFallbackAnalytics] = useState<{
+    key: string;
+    from: string;
+    to: string;
+    entries: SalesEntryRecord[];
+  } | null>(null);
   const [loadedRequestKey, setLoadedRequestKey] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [refreshVersion, setRefreshVersion] = useState(0);
@@ -256,6 +269,61 @@ export function useSalesEntryData() {
     return () => controller.abort();
   }, [month, selectedEmployerId, selectedBranchName, analyticsDateFrom, analyticsDateTo, requestKey]);
 
+  const analyticsLoaded = loadedRequestKey === requestKey;
+  const analyticsFallbackRange = analyticsLoaded
+    ? getSalesEntryAnalyticsFallbackRange(
+        analyticsEntries,
+        branches,
+        branches.map((branch) => branch.key),
+        analyticsDateFrom,
+        analyticsDateTo,
+      )
+    : null;
+  const analyticsFallbackKey = analyticsFallbackRange
+    ? `${analyticsFallbackRange.from}|${analyticsFallbackRange.to}|${refreshVersion}|${analyticsDateFrom}|${analyticsDateTo}`
+    : "";
+
+  useEffect(() => {
+    if (!analyticsFallbackKey) return;
+    const controller = new AbortController();
+    const [fallbackFrom, fallbackTo] = analyticsFallbackKey.split("|");
+    if (!fallbackFrom || !fallbackTo) return;
+
+    async function loadFallback() {
+      let range: { from: string; to: string } | null = { from: fallbackFrom, to: fallbackTo };
+      try {
+        for (let step = 0; range && step < 24; step += 1) {
+          const response = await fetch(buildSalesEntryUrl(
+            month,
+            selectedEmployerId,
+            selectedBranchName,
+            range.from,
+            range.to,
+          ), {
+            cache: "no-store",
+            signal: controller.signal,
+          });
+          const payload: unknown = await response.json().catch(() => null);
+          if (!response.ok || !isSalesEntryResponse(payload)) return;
+          if (controller.signal.aborted) return;
+          if (payload.analyticsEntries.length) {
+            setFallbackAnalytics({ key: analyticsFallbackKey, from: range.from, to: range.to, entries: payload.analyticsEntries });
+            setAnalyticsDateRange(range.from, range.to);
+            return;
+          }
+          range = getPreviousSalesEntryAnalyticsMonthRange(range.from);
+        }
+      } catch {
+        // Fallback analytics are optional; keep the current-month empty view on failure.
+      }
+    }
+
+    void loadFallback();
+    return () => controller.abort();
+  }, [analyticsFallbackKey, month, selectedEmployerId, selectedBranchName, setAnalyticsDateRange]);
+
+  const activeFallback = fallbackAnalytics && fallbackAnalytics.key === analyticsFallbackKey ? fallbackAnalytics : null;
+
   const saveEntry = useCallback(async (input: SalesEntryInput, id?: number): Promise<SaveResult> => {
     try {
       const response = await fetch(id ? `/api/sales-entry/${id}` : "/api/sales-entry", {
@@ -272,8 +340,6 @@ export function useSalesEntryData() {
         (branch) => branch.employerId === input.employerId && branch.name === input.branch,
       ) ?? selectedBranch;
       setMonth(nextMonth);
-      setEntryMonthFilter("");
-      setEntryYearFilter("");
       if (nextBranch) {
         setRequestedBranchKey(nextBranch.key);
         setConfirmedBranchKey(nextBranch.key);
@@ -336,6 +402,9 @@ export function useSalesEntryData() {
   }, []);
 
   const loading = loadedRequestKey !== requestKey;
+  const analyticsLoading = loading;
+  const analyticsChartDateFrom = activeFallback ? activeFallback.from : analyticsDateFrom;
+  const analyticsChartDateTo = activeFallback ? activeFallback.to : analyticsDateTo;
   const filteredEntries = entries.filter((entry) =>
     (!entryYearFilter || entry.date.slice(0, 4) === entryYearFilter)
     && (!entryMonthFilter || entry.date.slice(5, 7) === entryMonthFilter),
@@ -348,8 +417,11 @@ export function useSalesEntryData() {
     setMonth,
     analyticsDateFrom,
     analyticsDateTo,
+    analyticsChartDateFrom,
+    analyticsChartDateTo,
     setAnalyticsDateFrom,
     setAnalyticsDateTo,
+    setAnalyticsDateRange,
     entryMonthFilter,
     setEntryMonthFilter,
     entryYearFilter,
@@ -365,7 +437,9 @@ export function useSalesEntryData() {
     cardTypes,
     entries: visibleEntries,
     allEntries: loading ? [] : entries,
-    analyticsEntries: loading ? [] : analyticsEntries,
+    analyticsEntries: analyticsLoading ? [] : (activeFallback ? activeFallback.entries : analyticsEntries),
+    analyticsFallback: activeFallback !== null,
+    analyticsLoading,
     loading,
     error: visibleError,
     setError: setManualError,

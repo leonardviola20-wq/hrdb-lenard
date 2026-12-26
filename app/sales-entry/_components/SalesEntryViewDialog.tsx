@@ -141,6 +141,10 @@ export function SalesEntryViewDialog({
             <div className="mb-4 flex flex-wrap items-center gap-3 text-sm text-slate-900">
               <span className="font-semibold text-slate-700">Sales Date</span>
               <span className="font-semibold tabular-nums text-slate-900">{formatDate(entry.date)}</span>
+              <span className="ml-auto flex items-center gap-3">
+                <span className="font-semibold text-slate-700">Tip</span>
+                <span className="font-semibold tabular-nums text-slate-900">{currency.format(entry.tip)}</span>
+              </span>
             </div>
 
             <div className="space-y-4">
@@ -291,7 +295,11 @@ export function SalesEntryViewDialog({
           initialEntry={entry}
           existingEntryDates={existingEntryDates}
           onClose={() => setEditing(false)}
-          onSave={(input) => onSave(input, entry.id)}
+          onSave={async (input) => {
+            const result = await onSave(input, entry.id);
+            if (result.ok) onClose();
+            return result;
+          }}
           onDelete={(id) => onDelete(id)}
           onCreateCardType={onCreateCardType}
         />
